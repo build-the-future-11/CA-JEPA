@@ -1,0 +1,9 @@
+{
+  "status": "source_consistency_resolved_no_dataset_mutation",
+  "supersedes_status_notice": "PROVISIONAL_SOURCE_VERIFICATION.json",
+  "verified_at_utc": "2026-11-18T16:57:11Z",
+  "resolution_record": "../../data/public/source/source_integrity_resolution.json",
+  "resolution_record_sha256": "00e9e489b7272bb27775013d405955f4db6b4ee539943991a8414cd725d051ac",
+  "basis": "Independent isolated re-downloads of SN77_L35 and SN77_L41 exactly match the current frozen source and final download receipts. All 31 conversion source hashes match the final manifest. No processed NPZ or manifest was rewritten.",
+  "retained_limits": "The earlier mismatched receipts remain invalid for final-byte identity and are retained. Physical timing metadata conflicts, biological-independence limitations, and endpoint missingness remain unresolved by this byte-integrity check."
+}

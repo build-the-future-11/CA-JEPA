@@ -1,0 +1,29 @@
+{
+  "reason": "Retained residual-study manuscript and release records before Fourier integration",
+  "files": {
+    "Makefile": "0e5d2e6f218d6d18748b389f8973843ffb93633b681158b199c07a4ee97850ac",
+    "README.md": "fc826aa7ce472eabc262170c8e4dbd0df7eb2ea0bcb57913674cbf780f8a3b2b",
+    "manuscript/main.pdf": "3663edcba5173933eeed16a73ce2b9a26b60ebf3250557b51cc858ad702bd47c",
+    "manuscript/results_generated.tex": "20d9c94793703ce4a008be2cbabcb129eb1c23c51014a0353c81e8a50bdb3160",
+    "manuscript/references.bib": "b6a878782bc544229e6b60c51e619e92cf58c37897b99c0220ad888d55144d8d",
+    "manuscript/continuation_results.tex": "abbdbf3db203bf386e9d582c0ce526487474f401e7aa33792d0668fe4f8b9141",
+    "manuscript/main.tex": "66a53906c81eabacf6db147161550d59ac67abea08196204631cc0949a7a2f76",
+    "manuscript/continuation_methods.tex": "482e7ab45c3c914bde2766ed712a8f7352c4ceda2869d9ca2bc3acb5edc9f599",
+    "manuscript/main.blg": "36a26a35030c17e6a29ed5fa683a298f907726cf9a3af844f8f4d3b56dd6020e",
+    "output/integrity_audit.json": "e44d8d7dab6bb2265ffa9d2cb733f84253fe4f0ef95aa06c34387b3e3396a76d",
+    "output/package_receipt_v2.json": "b7e4b9034c40a764253d3d79a55a70f909f86576c77626f236f99f642d37932b",
+    "docs/METHODOLOGY_REVIEW.md": "9fc343a6976c6fcfe5a26a6991b407f6d8d2d17e0a536c0b9c4556248839a2a1",
+    "docs/IMPLEMENTATION.md": "e0d885f3e38e487827cdfd5399e6162fbfc277fe0ad905722767a45accf52860",
+    "docs/FINAL_REPORT.md": "892c199c117ff592cd903f4a36bebfe50643bf11afe6ee0d3f84f8c83fc9a76a",
+    "docs/RELATED_WORK_AUDIT.md": "c3335b28e2737dd30ee3ecbb937dba2284265accfeb1060f2e3efe1526293376",
+    "docs/DATA.md": "aac9cb241002958da08ae0e89c0a26f6dc7a3f93c58c036d96d5c976379adb9b",
+    "docs/CONTINUATION_PROTOCOL_20261119.md": "681b8d33c8a9002bed2c79163aebb981c4d6509d060abdb998770d645a972d2f",
+    "docs/EXPERIMENT_COMPLETENESS.md": "889aea513836f63dfec9e6cf0372b7ef85b049d0b7336589b9fa96edc9268165",
+    "docs/REPRODUCIBILITY.md": "241ef202d16f06dd5ae3b3f17e0fb85a89ba3a61c15ab8ec77ad7db48b0f5308",
+    "docs/ABLATION_INVALIDATION.md": "0c4017f9d4ed5bd676dd84d3a71c3f8ef75b2e6cc5ebe55aef7bd04a0ee320e5",
+    "results/manuscript_build_v2.json": "e72ec6f97f0e44ca97d76232725fb955fe4a8f07463e1bf0d446a31a3a7b1dcd",
+    "scripts/audit_repository.py": "38a39b138d80f189f2a9cd35a12560933ef42644622f4176297fd39d6b957c25",
+    "scripts/package_release.py": "5dffa5aec831d7616a09cb48de3256e9fdcec58aec9429dafa5df05aa3ae23e3",
+    "scripts/update_continuation_summary.py": "c3cf431e3a9a0f4f10ff36fe57e740fd0e48df80f55383a274ed32b881b4d0a9"
+  }
+}

@@ -1,0 +1,45 @@
+evidence_type: synthetic_engineering
+capacity: compact
+synthetic:
+  n_groups: 80
+  n_frames: 11
+  image_size: 24
+  seed: 1701
+split_seed: 101
+seeds:
+- 11
+- 23
+- 37
+- 51
+- 71
+cutoff: 2.0
+future_times:
+- 5.0
+- 8.0
+- 10.0
+hurdle: true
+epochs: 30
+warmup_epochs: 5
+steps_per_epoch: 2
+batch_size: 16
+patience: 15
+learning_rate: 0.0003
+controller_lr: 0.0001
+methods:
+- ca_jepa
+- fixed_jepa
+- fixed_role_matched
+- global_jepa
+- fixed_fusion
+- visual_only
+- numerical_gru
+- cnn_gru
+- convlstm
+- same_frame
+- latent_persistence
+- no_count
+- no_invariance
+- no_descriptor
+- shuffled_descriptor
+- gradnorm
+- uncertainty

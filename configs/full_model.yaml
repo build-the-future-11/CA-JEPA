@@ -1,0 +1,58 @@
+evidence_type: biomaterial_confirmatory_pending_data
+capacity: full
+seeds:
+- 11
+- 23
+- 37
+- 51
+- 71
+cutoff: 24.0
+future_times:
+- 48.0
+- 72.0
+hurdle: false
+epochs: 100
+warmup_epochs: 10
+steps_per_epoch: 10
+batch_size: 16
+patience: 15
+learning_rate: 0.0003
+controller_lr: 0.0001
+model:
+  widths:
+  - 32
+  - 64
+  - 128
+  - 256
+  blocks_per_stage: 2
+  latent_dim: 128
+  numerical_hidden: 64
+  metadata_hidden: 64
+  dynamics_hidden: 256
+  controller_hidden: 32
+  adapter_rank: 4
+  max_step: 1.0
+split_fractions:
+  fit: 0.4
+  meta: 0.2
+  select: 0.15
+  calibration: 0.1
+  test: 0.15
+methods:
+- ca_jepa
+- fixed_jepa
+- fixed_role_matched
+- global_jepa
+- fixed_fusion
+- visual_only
+- numerical_gru
+- cnn_gru
+- convlstm
+- same_frame
+- latent_persistence
+- no_count
+- no_invariance
+- no_descriptor
+- shuffled_descriptor
+- gradnorm
+- uncertainty

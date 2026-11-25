@@ -1,0 +1,11 @@
+{
+  "status": "provisional_pending_raw_source_consistency",
+  "date": "2026-11-18",
+  "reason": "The processed NPZ hashes were verified, but two raw archive SHA-256 values differ between an earlier download receipt and the current source files. Independent re-download and gzip integrity checks are pending.",
+  "affected_archives": [
+    "SN77_L35.tar.gz",
+    "SN77_L41.tar.gz"
+  ],
+  "protocol_use": "Retain this processed-data partition snapshot as provisional. Do not cite it as the final source-verified public protocol.",
+  "resolution": "If authoritative source bytes or reprocessed arrays change, retain this version and create a new versioned protocol after source consistency is established."
+}

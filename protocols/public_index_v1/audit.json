@@ -1,0 +1,1543 @@
+{
+  "admitted_group_count": 31,
+  "allocation_uses_outcome_values": false,
+  "claim_boundary": "Exploratory scratch-assay forecasting; no independent biomaterial confirmation or guaranteed coverage under condition shift.",
+  "clock_audit_status": "eligible",
+  "clock_tolerance": 0.0001,
+  "clock_unit": "acquisition_index",
+  "cutoff": 12.0,
+  "dataset_doi": "10.5524/100118",
+  "dataset_manifest_sha256": "d7d8a7c453ffad90f0794b71dacf123a1d199e009e3bd0b916ffe405541614d8",
+  "excluded_group_count": 0,
+  "exclusions": [],
+  "expected_group_count": 31,
+  "expected_groups": [
+    "DKWH7_L1",
+    "DKWH7_L10",
+    "DKWH7_L15",
+    "DKWH7_L16",
+    "DKWH7_L18",
+    "DKWH7_L19",
+    "DKWH7_L3",
+    "DKWH7_L4",
+    "DKWH7_L5",
+    "DKWH7_L6",
+    "SN29_L1",
+    "SN29_L10",
+    "SN29_L11",
+    "SN29_L12",
+    "SN29_L5",
+    "SN29_L6",
+    "SN29_L8",
+    "SN29_L9",
+    "SN77_L1",
+    "SN77_L2",
+    "SN77_L20",
+    "SN77_L28",
+    "SN77_L29",
+    "SN77_L30",
+    "SN77_L33",
+    "SN77_L35",
+    "SN77_L36",
+    "SN77_L38",
+    "SN77_L40",
+    "SN77_L41",
+    "SN77_L8"
+  ],
+  "folds": [
+    {
+      "axis": "condition",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 3
+        },
+        "fit": {
+          "24.0": 13,
+          "36.0": 11
+        },
+        "meta": {
+          "24.0": 7,
+          "36.0": 4
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 1
+        },
+        "test": {
+          "24.0": 2,
+          "36.0": 0
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "DA3_cell-line_+HGF/SF",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "condition_00",
+      "shared_test_development_prefixes": [
+        "SN29"
+      ],
+      "splits": {
+        "calibration": [
+          "DKWH7_L16",
+          "SN77_L30",
+          "SN77_L38"
+        ],
+        "fit": [
+          "DKWH7_L1",
+          "DKWH7_L10",
+          "DKWH7_L18",
+          "DKWH7_L5",
+          "SN29_L1",
+          "SN77_L1",
+          "SN77_L2",
+          "SN77_L20",
+          "SN77_L28",
+          "SN77_L29",
+          "SN77_L35",
+          "SN77_L40",
+          "SN77_L41"
+        ],
+        "meta": [
+          "DKWH7_L15",
+          "DKWH7_L19",
+          "DKWH7_L4",
+          "DKWH7_L6",
+          "SN29_L5",
+          "SN77_L36",
+          "SN77_L8"
+        ],
+        "select": [
+          "DKWH7_L3",
+          "SN29_L6",
+          "SN77_L33"
+        ],
+        "test": [
+          "SN29_L10",
+          "SN29_L11",
+          "SN29_L12",
+          "SN29_L8",
+          "SN29_L9"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [
+        "36.0"
+      ],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 13,
+        "meta": 7,
+        "select": 3,
+        "test": 5
+      }
+    },
+    {
+      "axis": "condition",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "fit": {
+          "24.0": 11,
+          "36.0": 7
+        },
+        "meta": {
+          "24.0": 5,
+          "36.0": 3
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "test": {
+          "24.0": 6,
+          "36.0": 5
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "DA3_cell-line_Control",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "condition_01",
+      "shared_test_development_prefixes": [
+        "SN29",
+        "SN77"
+      ],
+      "splits": {
+        "calibration": [
+          "DKWH7_L1",
+          "DKWH7_L3",
+          "SN77_L29"
+        ],
+        "fit": [
+          "DKWH7_L10",
+          "DKWH7_L19",
+          "DKWH7_L5",
+          "SN29_L10",
+          "SN29_L11",
+          "SN29_L12",
+          "SN29_L9",
+          "SN77_L20",
+          "SN77_L28",
+          "SN77_L30",
+          "SN77_L33",
+          "SN77_L36",
+          "SN77_L38"
+        ],
+        "meta": [
+          "DKWH7_L16",
+          "DKWH7_L6",
+          "SN29_L8",
+          "SN77_L35",
+          "SN77_L40",
+          "SN77_L41"
+        ],
+        "select": [
+          "DKWH7_L15",
+          "DKWH7_L18",
+          "DKWH7_L4"
+        ],
+        "test": [
+          "SN29_L1",
+          "SN29_L5",
+          "SN29_L6",
+          "SN77_L1",
+          "SN77_L2",
+          "SN77_L8"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 13,
+        "meta": 6,
+        "select": 3,
+        "test": 6
+      }
+    },
+    {
+      "axis": "condition",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "fit": {
+          "24.0": 13,
+          "36.0": 7
+        },
+        "meta": {
+          "24.0": 5,
+          "36.0": 4
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "test": {
+          "24.0": 4,
+          "36.0": 4
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "DA3_cell-line_PHA",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "condition_02",
+      "shared_test_development_prefixes": [
+        "SN77"
+      ],
+      "splits": {
+        "calibration": [
+          "SN29_L12",
+          "SN77_L33",
+          "SN77_L8"
+        ],
+        "fit": [
+          "DKWH7_L1",
+          "DKWH7_L16",
+          "DKWH7_L18",
+          "DKWH7_L19",
+          "DKWH7_L4",
+          "DKWH7_L6",
+          "SN29_L11",
+          "SN29_L6",
+          "SN29_L9",
+          "SN77_L2",
+          "SN77_L35",
+          "SN77_L36",
+          "SN77_L38",
+          "SN77_L40"
+        ],
+        "meta": [
+          "DKWH7_L10",
+          "DKWH7_L15",
+          "DKWH7_L5",
+          "SN29_L1",
+          "SN29_L10",
+          "SN29_L8",
+          "SN77_L1"
+        ],
+        "select": [
+          "DKWH7_L3",
+          "SN29_L5",
+          "SN77_L41"
+        ],
+        "test": [
+          "SN77_L20",
+          "SN77_L28",
+          "SN77_L29",
+          "SN77_L30"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 14,
+        "meta": 7,
+        "select": 3,
+        "test": 4
+      }
+    },
+    {
+      "axis": "condition",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "fit": {
+          "24.0": 10,
+          "36.0": 5
+        },
+        "meta": {
+          "24.0": 6,
+          "36.0": 6
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "test": {
+          "24.0": 6,
+          "36.0": 4
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "DA3_cell-line_PHA+HGF/SF",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "condition_03",
+      "shared_test_development_prefixes": [
+        "SN77"
+      ],
+      "splits": {
+        "calibration": [
+          "DKWH7_L10",
+          "DKWH7_L15",
+          "SN29_L12"
+        ],
+        "fit": [
+          "DKWH7_L1",
+          "DKWH7_L3",
+          "DKWH7_L4",
+          "DKWH7_L6",
+          "SN29_L1",
+          "SN29_L10",
+          "SN29_L11",
+          "SN29_L6",
+          "SN29_L8",
+          "SN29_L9",
+          "SN77_L20",
+          "SN77_L30",
+          "SN77_L8"
+        ],
+        "meta": [
+          "DKWH7_L16",
+          "DKWH7_L18",
+          "DKWH7_L19",
+          "SN77_L1",
+          "SN77_L28",
+          "SN77_L29"
+        ],
+        "select": [
+          "DKWH7_L5",
+          "SN29_L5",
+          "SN77_L2"
+        ],
+        "test": [
+          "SN77_L33",
+          "SN77_L35",
+          "SN77_L36",
+          "SN77_L38",
+          "SN77_L40",
+          "SN77_L41"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 13,
+        "meta": 6,
+        "select": 3,
+        "test": 6
+      }
+    },
+    {
+      "axis": "condition",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 2,
+          "36.0": 1
+        },
+        "fit": {
+          "24.0": 11,
+          "36.0": 9
+        },
+        "meta": {
+          "24.0": 7,
+          "36.0": 4
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 3
+        },
+        "test": {
+          "24.0": 5,
+          "36.0": 2
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "MDCK_cell-line_+HGF/SF",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "condition_04",
+      "shared_test_development_prefixes": [
+        "DKWH7"
+      ],
+      "splits": {
+        "calibration": [
+          "SN29_L5",
+          "SN29_L9",
+          "SN77_L40"
+        ],
+        "fit": [
+          "DKWH7_L1",
+          "DKWH7_L10",
+          "DKWH7_L15",
+          "DKWH7_L16",
+          "SN29_L1",
+          "SN29_L10",
+          "SN29_L11",
+          "SN29_L6",
+          "SN29_L8",
+          "SN77_L20",
+          "SN77_L29",
+          "SN77_L35",
+          "SN77_L41"
+        ],
+        "meta": [
+          "DKWH7_L3",
+          "SN29_L12",
+          "SN77_L1",
+          "SN77_L30",
+          "SN77_L36",
+          "SN77_L38",
+          "SN77_L8"
+        ],
+        "select": [
+          "SN77_L2",
+          "SN77_L28",
+          "SN77_L33"
+        ],
+        "test": [
+          "DKWH7_L18",
+          "DKWH7_L19",
+          "DKWH7_L4",
+          "DKWH7_L5",
+          "DKWH7_L6"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 13,
+        "meta": 7,
+        "select": 3,
+        "test": 5
+      }
+    },
+    {
+      "axis": "condition",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 1
+        },
+        "fit": {
+          "24.0": 12,
+          "36.0": 9
+        },
+        "meta": {
+          "24.0": 5,
+          "36.0": 4
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 1
+        },
+        "test": {
+          "24.0": 5,
+          "36.0": 4
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "MDCK_cell-line_Control",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "condition_05",
+      "shared_test_development_prefixes": [
+        "DKWH7"
+      ],
+      "splits": {
+        "calibration": [
+          "DKWH7_L4",
+          "SN29_L12",
+          "SN77_L33"
+        ],
+        "fit": [
+          "DKWH7_L18",
+          "DKWH7_L5",
+          "DKWH7_L6",
+          "SN29_L1",
+          "SN29_L10",
+          "SN29_L5",
+          "SN77_L1",
+          "SN77_L2",
+          "SN77_L29",
+          "SN77_L38",
+          "SN77_L40",
+          "SN77_L41",
+          "SN77_L8"
+        ],
+        "meta": [
+          "DKWH7_L19",
+          "SN29_L6",
+          "SN29_L8",
+          "SN29_L9",
+          "SN77_L28",
+          "SN77_L30",
+          "SN77_L35"
+        ],
+        "select": [
+          "SN29_L11",
+          "SN77_L20",
+          "SN77_L36"
+        ],
+        "test": [
+          "DKWH7_L1",
+          "DKWH7_L10",
+          "DKWH7_L15",
+          "DKWH7_L16",
+          "DKWH7_L3"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 13,
+        "meta": 7,
+        "select": 3,
+        "test": 5
+      }
+    },
+    {
+      "axis": "prefix_proxy",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "fit": {
+          "24.0": 8,
+          "36.0": 6
+        },
+        "meta": {
+          "24.0": 4,
+          "36.0": 3
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "test": {
+          "24.0": 10,
+          "36.0": 6
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "DKWH7",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "prefix_proxy_00",
+      "shared_test_development_prefixes": [],
+      "splits": {
+        "calibration": [
+          "SN77_L29",
+          "SN77_L35",
+          "SN77_L36"
+        ],
+        "fit": [
+          "SN29_L1",
+          "SN29_L10",
+          "SN29_L11",
+          "SN29_L5",
+          "SN29_L6",
+          "SN29_L9",
+          "SN77_L20",
+          "SN77_L28",
+          "SN77_L33",
+          "SN77_L8"
+        ],
+        "meta": [
+          "SN29_L8",
+          "SN77_L1",
+          "SN77_L38",
+          "SN77_L40",
+          "SN77_L41"
+        ],
+        "select": [
+          "SN29_L12",
+          "SN77_L2",
+          "SN77_L30"
+        ],
+        "test": [
+          "DKWH7_L1",
+          "DKWH7_L10",
+          "DKWH7_L15",
+          "DKWH7_L16",
+          "DKWH7_L18",
+          "DKWH7_L19",
+          "DKWH7_L3",
+          "DKWH7_L4",
+          "DKWH7_L5",
+          "DKWH7_L6"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 10,
+        "meta": 5,
+        "select": 3,
+        "test": 10
+      }
+    },
+    {
+      "axis": "prefix_proxy",
+      "calibration_video_count": 3,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "fit": {
+          "24.0": 11,
+          "36.0": 8
+        },
+        "meta": {
+          "24.0": 6,
+          "36.0": 5
+        },
+        "select": {
+          "24.0": 3,
+          "36.0": 2
+        },
+        "test": {
+          "24.0": 5,
+          "36.0": 2
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "SN29",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "prefix_proxy_01",
+      "shared_test_development_prefixes": [],
+      "splits": {
+        "calibration": [
+          "DKWH7_L10",
+          "SN77_L28",
+          "SN77_L40"
+        ],
+        "fit": [
+          "DKWH7_L16",
+          "DKWH7_L18",
+          "DKWH7_L3",
+          "DKWH7_L5",
+          "DKWH7_L6",
+          "SN77_L1",
+          "SN77_L20",
+          "SN77_L30",
+          "SN77_L33",
+          "SN77_L35",
+          "SN77_L38"
+        ],
+        "meta": [
+          "DKWH7_L1",
+          "DKWH7_L19",
+          "DKWH7_L4",
+          "SN77_L29",
+          "SN77_L41",
+          "SN77_L8"
+        ],
+        "select": [
+          "DKWH7_L15",
+          "SN77_L2",
+          "SN77_L36"
+        ],
+        "test": [
+          "SN29_L1",
+          "SN29_L10",
+          "SN29_L11",
+          "SN29_L12",
+          "SN29_L5",
+          "SN29_L6",
+          "SN29_L8",
+          "SN29_L9"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 3,
+        "fit": 11,
+        "meta": 6,
+        "select": 3,
+        "test": 8
+      }
+    },
+    {
+      "axis": "prefix_proxy",
+      "calibration_video_count": 2,
+      "eligible_labels_by_role_and_checkpoint": {
+        "calibration": {
+          "24.0": 2,
+          "36.0": 1
+        },
+        "fit": {
+          "24.0": 7,
+          "36.0": 4
+        },
+        "meta": {
+          "24.0": 5,
+          "36.0": 2
+        },
+        "select": {
+          "24.0": 1,
+          "36.0": 1
+        },
+        "test": {
+          "24.0": 13,
+          "36.0": 11
+        }
+      },
+      "endpoint_eligibility_warning": "A checkpoint with no reference labels is not evaluated; missing contours are not zero area or closure.",
+      "finite_90pct_group_conformal_possible_even_if_videos_independent": false,
+      "held_out": "SN77",
+      "independence_warning": "Video IDs are not established independent preparations. Four non-test roles may share acquisition-prefix proxies; this is not a fully batch-disjoint confirmatory design.",
+      "name": "prefix_proxy_02",
+      "shared_test_development_prefixes": [],
+      "splits": {
+        "calibration": [
+          "DKWH7_L18",
+          "DKWH7_L4"
+        ],
+        "fit": [
+          "DKWH7_L15",
+          "DKWH7_L16",
+          "DKWH7_L3",
+          "SN29_L1",
+          "SN29_L11",
+          "SN29_L5",
+          "SN29_L6",
+          "SN29_L8",
+          "SN29_L9"
+        ],
+        "meta": [
+          "DKWH7_L1",
+          "DKWH7_L10",
+          "DKWH7_L5",
+          "DKWH7_L6",
+          "SN29_L12"
+        ],
+        "select": [
+          "DKWH7_L19",
+          "SN29_L10"
+        ],
+        "test": [
+          "SN77_L1",
+          "SN77_L2",
+          "SN77_L20",
+          "SN77_L28",
+          "SN77_L29",
+          "SN77_L30",
+          "SN77_L33",
+          "SN77_L35",
+          "SN77_L36",
+          "SN77_L38",
+          "SN77_L40",
+          "SN77_L41",
+          "SN77_L8"
+        ]
+      },
+      "status": "exploratory_video_group_partition",
+      "test_checkpoints_with_no_eligible_labels": [],
+      "video_counts": {
+        "calibration": 2,
+        "fit": 9,
+        "meta": 5,
+        "select": 2,
+        "test": 13
+      }
+    }
+  ],
+  "future_checkpoints": [
+    24.0,
+    36.0
+  ],
+  "noneligible_clock_groups": [],
+  "partition_seed": 18112026,
+  "rows": [
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_Control",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00000.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L1",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "9651f7c8f39c1c67d3717a6086c99c8fcc4e9a39482ce911fa1af3c40dee8d6a",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_Control",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00001.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L10",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "b0f00fbd470de51771c66dd722e422fdab656362087cb4d40d3a6a3ce11b1b94",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_Control",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00002.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L15",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "4e48073453ea840c23a08d1ae81b20689fc5e9d7cc824def9104082e3e828d1d",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_Control",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00003.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L16",
+      "prefix_clock_positions": 13,
+      "prefix_images": 12,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "785709b0c8e10d9aec051a873a0fc42ec1e0f5d3a562145aa4f9fc6293040f4f",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00004.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L18",
+      "prefix_clock_positions": 13,
+      "prefix_images": 12,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "7d0bcb4d9991c9ba20d500fa30293e0814a59888ef354d217b242eece9a23552",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00005.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L19",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "a7ae59981beb4a255670eab925e6628c4f4121bc256e7412f1d48f06e4335f79",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_Control",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00006.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L3",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "e0c65f3a24521bd7d0a9899cc70dd5ed01ab21c091683c19d18fd58b2240b684",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00007.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L4",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "79e6cb7516301c42165e58528606699fcdd4d4ed80a0b368add58b30f218663c",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00008.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L5",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "ddeed442935589d383a9d33585ceb3a15ed5d1d6e3f9152d10182e16873ff8ce",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "end_clock_value": 59.0,
+      "file": "trajectory_00009.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 60,
+      "group": "DKWH7_L6",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "DKWH7",
+      "sha256": "78df13e52a75fd60f78a87e911884d639847294d99f8aedbf70b747109c14115",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_Control",
+      "end_clock_value": 113.0,
+      "file": "trajectory_00010.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 114,
+      "group": "SN29_L1",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 11,
+      "prefix_proxy": "SN29",
+      "sha256": "e5c0f4c8da5b68d24002f9dacbab966c74ee6e36a3edb5d362f6857ac1002e2e",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_+HGF/SF",
+      "end_clock_value": 76.0,
+      "file": "trajectory_00011.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 0,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 77,
+      "group": "SN29_L10",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 10,
+      "prefix_proxy": "SN29",
+      "sha256": "3806b7e35377465a07ed9e4a64ca205cadd59d59d820f2644ae79e8b33f02c7e",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_+HGF/SF",
+      "end_clock_value": 113.0,
+      "file": "trajectory_00012.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 114,
+      "group": "SN29_L11",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN29",
+      "sha256": "1d589e162fc0e0793ec0b8181c561a97e15735256a4987639b385f66ae41b9b9",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_+HGF/SF",
+      "end_clock_value": 76.0,
+      "file": "trajectory_00013.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 77,
+      "group": "SN29_L12",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN29",
+      "sha256": "ea231c1f8eb524fbfbda0996acd1535a446bf54dfe0ecf9b68560276a6217f4d",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_Control",
+      "end_clock_value": 113.0,
+      "file": "trajectory_00014.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 114,
+      "group": "SN29_L5",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN29",
+      "sha256": "a90749362b320a95dc9e5f55135f46f2661b46c91f827a35f940c59dd807abe8",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_Control",
+      "end_clock_value": 113.0,
+      "file": "trajectory_00015.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 114,
+      "group": "SN29_L6",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN29",
+      "sha256": "4fad2bbe750bf623a66021f8ca235010774d583a05f26882c24c3dc0b976cae4",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_+HGF/SF",
+      "end_clock_value": 113.0,
+      "file": "trajectory_00016.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 0,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 114,
+      "group": "SN29_L8",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 9,
+      "prefix_proxy": "SN29",
+      "sha256": "7f1ac034ef72c7578ddbac07719fde4b701416838bd336c2f0a2ec61bc6122ad",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_+HGF/SF",
+      "end_clock_value": 113.0,
+      "file": "trajectory_00017.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 0,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 114,
+      "group": "SN29_L9",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 11,
+      "prefix_proxy": "SN29",
+      "sha256": "ba5f258c7f444e18ea108eceeaefabda6538eb231047533893df361a84dca869",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_Control",
+      "end_clock_value": 99.0,
+      "file": "trajectory_00018.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 100,
+      "group": "SN77_L1",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "3691a8d03a7809668b234c5546b30694cf3e92ebe8b531323d655777e2005724",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_Control",
+      "end_clock_value": 89.0,
+      "file": "trajectory_00019.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 90,
+      "group": "SN77_L2",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "599bb35a5500ed4c2fc0efaad5a7887c12a5588ed00c3c5ab986e069a2332dc3",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA",
+      "end_clock_value": 199.0,
+      "file": "trajectory_00020.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 200,
+      "group": "SN77_L20",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "c925ecd4af0c90311772ff6194c736e1ed7ca38ee61d7a026cec291ab63fbd39",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA",
+      "end_clock_value": 115.0,
+      "file": "trajectory_00021.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 116,
+      "group": "SN77_L28",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 11,
+      "prefix_proxy": "SN77",
+      "sha256": "a44764d35aa202ebb242a8d4310d97bf29fca344fc65153a6edef36438199204",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA",
+      "end_clock_value": 199.0,
+      "file": "trajectory_00022.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 200,
+      "group": "SN77_L29",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "279060fdaa30d54bbe78ab7d29ec0b7d5533c32accf3fe19e4a75408d21005e9",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA",
+      "end_clock_value": 179.0,
+      "file": "trajectory_00023.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 180,
+      "group": "SN77_L30",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "0d41cdd940f06175e81f0845d981b0e38afbdee877ff2d8f04626e14b47bbbea",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "end_clock_value": 199.0,
+      "file": "trajectory_00024.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 200,
+      "group": "SN77_L33",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "5ee0220cf1bf03bb02bfcab4d92f07b2247f521b2b11fe690befa0d99cbf18fa",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "end_clock_value": 199.0,
+      "file": "trajectory_00025.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 200,
+      "group": "SN77_L35",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "4c6a71f779ed96de0c0a07f0647e5062f66fcc9040da2a44a788a16db1b3fdf1",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "end_clock_value": 99.0,
+      "file": "trajectory_00026.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 100,
+      "group": "SN77_L36",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "4261904bf5f49c17831cc0a36b7136ad980a934edf8db47970d29768c604886b",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "end_clock_value": 89.0,
+      "file": "trajectory_00027.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 90,
+      "group": "SN77_L38",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "6fe17640a97af6eefc2bc4924ce8ba5d5aa632984f6995bab4268b659aed9a0c",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "end_clock_value": 69.0,
+      "file": "trajectory_00028.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 0
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 70,
+      "group": "SN77_L40",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "252bac8c0287b4b86465d527f02bfc9170fe026f6185b9d7b5d4c1f7e0eb6f45",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "end_clock_value": 199.0,
+      "file": "trajectory_00029.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 200,
+      "group": "SN77_L41",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 13,
+      "prefix_proxy": "SN77",
+      "sha256": "ab49076c9356e88cc5c81630c5e6167a1ed0033869af0d30400b2203b8143cb1",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    },
+    {
+      "clock_eligible": true,
+      "condition": "DA3_cell-line_Control",
+      "end_clock_value": 89.0,
+      "file": "trajectory_00030.npz",
+      "fixed_checkpoint_eligible_labels": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "fixed_checkpoint_matches": {
+        "24.0": 1,
+        "36.0": 1
+      },
+      "frames": 90,
+      "group": "SN77_L8",
+      "prefix_clock_positions": 13,
+      "prefix_images": 13,
+      "prefix_numeric_observations": 12,
+      "prefix_proxy": "SN77",
+      "sha256": "4f0575fc02532cb714cd1ceda0330afabab128fddd7fb1eabf63e81ed6de6004",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "start_clock_value": 0.0
+    }
+  ],
+  "schema_version": 2,
+  "status": "frozen_development_protocol"
+}

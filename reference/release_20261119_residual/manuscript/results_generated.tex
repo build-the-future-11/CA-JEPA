@@ -1,0 +1,163 @@
+\subsection{Executed controlled benchmark}
+
+The controlled simulator comprised 80 independent simulated trajectories, with 32 inner-role, 16 meta-role, 8 selection, 12 calibration, and 12 test groups. Each trajectory contained 11 frames at 24-by-24 pixels. The fixed prefix ended at simulator time 2, with targets at 5, 8, and 10. The compact screening matrix completed 85 of 85 seed runs across 17 variants and five seeds. Each run allowed 30 epochs, two updates per epoch, five warm-up epochs, and selection patience 15. These are software and simulator experiments, not biological replicates.
+
+\begin{table}[htbp]\centering\small
+
+\caption{Controlled synthetic test errors. Neural rows use the exact five-seed predictive mixture; baseline point forecasts have no ensemble. MAE averages the three fixed horizons within each group.}
+
+\begin{tabular}{lrrr}\toprule Method & Group MAE & RMSE & 90\% coverage\\\midrule
+
+persistence & 0.5143 & 0.5571 & --\\
+
+constant\_rate & 0.0763 & 0.0943 & --\\
+
+gaussian\_process & 0.0355 & 0.0482 & --\\
+
+ca\_jepa & 0.1585 & 0.1812 & 1.0000\\
+
+fixed\_jepa & 0.1629 & 0.1878 & 1.0000\\
+
+fixed\_role\_matched & 0.1600 & 0.1835 & 1.0000\\
+
+global\_jepa & 0.1586 & 0.1813 & 1.0000\\
+
+fixed\_fusion & 0.1570 & 0.1798 & 1.0000\\
+
+cnn\_gru & 0.1631 & 0.1905 & 1.0000\\
+
+numerical\_gru & 0.2539 & 0.3079 & 1.0000\\
+
+convlstm & 0.2340 & 0.2803 & 1.0000\\
+
+same\_frame & 0.1618 & 0.1865 & 1.0000\\
+
+latent\_persistence & 0.2479 & 0.3019 & 1.0000\\
+
+\bottomrule\end{tabular}\label{tab:synthetic}\end{table}
+
+The aggregate CA-JEPA minus fixed-JEPA ensemble difference was -0.00433, with paired group-bootstrap 95\% interval [-0.01147, 0.00277] over 12 simulator groups. The interval includes zero. Both neural methods were substantially worse than the numerical Gaussian process and constant-rate baseline. The controller therefore did not establish the proposed contribution on this screening task. This result also shows why a comparison against persistence alone would be misleading.
+
+The complete ablation record retains all variants and disabled auxiliaries. The original descriptor-shuffling arm also consumed the model-initialization random stream; it is invalid for isolating descriptor association, and its raw results remain retained as invalidated evidence. The primary CA-JEPA versus fixed-weight comparison is unaffected. Representation diagnostics, seed variation, per-group errors, interval widths, missing-input failures, and runtimes accompany the endpoint scores. A favorable isolated horizon is not substituted for the declared aggregate screening comparison.
+
+CA-JEPA's empirical interval coverage was 1.000, with mean interval width 1.0537 in normalized-area units. The broad intervals and overcoverage do not establish calibrated nominal 90\% uncertainty.
+
+\paragraph{Prefix adaptation.} The equal-prefix adaptation comparison retained all frozen and adapted predictions. On 60 test group-seed pairs (12 groups, 5 seeds), mean group-seed MAE changed from 0.1610719056 to 0.1610736979. 35 of 60 pairs worsened; 60 adapters passed the reserved-prefix check. These are simulator results. The group-seed count does not increase the number of independent experiments.
+
+\paragraph{Morphology auxiliary.} The count heads performed poorly: mean seed count MAE was 141.45 for CA-JEPA and 142.32 for fixed JEPA, compared with observed simulated counts from 107 to 182. Count point forecasts invert the predicted log-count, not a predictive mean. Every eligible test count was positive; presence Brier scores do not establish event discrimination or zero-cell performance. No count labels were available for the public benchmark.
+
+\paragraph{Full-layer numerical check.} The 5,993,454-parameter full configuration (including the EMA encoder) completed a forward/backward check with two simulated trajectories and 256-pixel images. Online gradients were finite and the target encoder received no gradients. This single check is separate from training a full-capacity model or establishing predictive efficacy.
+
+\subsection{Longer training after screening}
+
+A separate exploratory follow-up used four candidate configurations per primary method and two search seeds, scoring only selection groups during search. Candidates varied learning rate and auxiliary allocation/budget. Training allowed 100 epochs, four updates per epoch, ten warm-up epochs, and patience 25. The selected configurations were then trained with the original five seeds and scored on the retained test partition. Because the earlier screening test had already been examined, this is a development follow-up, not a pristine confirmatory study.
+
+The search retained 12 successful seed runs and 4 failed runs. The failed CA-JEPA candidates at learning rate $10^{-3}$ produced nonfinite training objectives and were ineligible for selection. Selection chose CA-JEPA with learning rate $3\times10^{-4}$ and auxiliary budget one, and fixed JEPA with learning rate $10^{-3}$ and weights $(0.8,0.1,0.1)$. Failed candidates were not assigned favorable scores.
+
+The final comparison does not contain five completed runs for both methods. Counts below include only completed receipts; these are conditional-on-completion diagnostics. CA-JEPA has no complete all-seed mean, and its missing or failed seed is not averaged away as a complete five-seed comparison.
+
+For ca\_jepa, 4 final seeds produced mean seed MAE 0.06433 (seed standard deviation 0.02811). These are mean seed errors, distinct from the ensemble medians in Table~\ref{tab:synthetic}.
+
+For fixed\_jepa, 5 final seeds produced mean seed MAE 0.03769 (seed standard deviation 0.00333). These are mean seed errors, distinct from the ensemble medians in Table~\ref{tab:synthetic}.
+
+An additional final CA-JEPA seed retained a nonfinite training diagnostic and failed strict receipt serialization. Its checkpoint and predictions remain in the failure record but are not counted as a completed run.
+
+\subsection{Public acquisition-step development benchmark}
+
+The source audit attempted all 31 published processed archives and admitted 31 movies under the retained conversion rules. Individual decoding failures and exclusions are recorded in the acquisition audit. These movie IDs are computational grouping units; their independence as biological preparations is unverified.
+
+A metadata conflict prevents a verified common physical-clock interpretation: the original CIL MDCK records state a different acquisition interval and pixel scale from the processed archive parameters~\cite{cil_mdck,gigadb2015}. We preserve both claims and forecast at acquired-frame indices 24 and 36 from a prefix through index 12, with the first frame indexed zero. These are acquisition-step forecasts, not validated 5.8-hour or 8.7-hour forecasts. Normalized area does not require a pixel-to-micrometre conversion. The prospective biomaterial task remains specified in physical units.
+
+The compact public matrix completed 85 of 85 planned seed runs. Role sizes were fit: 12, meta: 6, select: 3, calibration: 5, test: 5 movies. Counts were unavailable, so the morphology auxiliary was disabled by its data mask. Inputs were resized to 64-by-64 pixels without future-dependent intensity normalization.
+
+\begin{table}[htbp]\centering\small
+
+\caption{Public acquisition-step development errors, averaged across eligible indices 24 and 36. Missing annotations are masked, never treated as closure. Video-level grouping does not establish biological independence.}
+
+\begin{tabular}{lrrr}\toprule Method & Group MAE & RMSE & Eligible labels\\\midrule
+
+persistence & 0.3152 & 0.3470 & 8\\
+
+constant\_rate & 0.0515 & 0.0651 & 8\\
+
+gaussian\_process & 0.1321 & 0.1873 & 8\\
+
+ca\_jepa & 0.1755 & 0.2091 & 8\\
+
+fixed\_jepa & 0.1733 & 0.2062 & 8\\
+
+fixed\_role\_matched & 0.1758 & 0.2095 & 8\\
+
+global\_jepa & 0.1755 & 0.2092 & 8\\
+
+fixed\_fusion & 0.1725 & 0.2055 & 8\\
+
+cnn\_gru & 0.1933 & 0.2282 & 8\\
+
+numerical\_gru & 0.2579 & 0.2868 & 8\\
+
+convlstm & 0.2288 & 0.2625 & 8\\
+
+\bottomrule\end{tabular}\label{tab:public}\end{table}
+
+Across the two fixed checkpoints, the pooled ensemble difference was 0.00215, with descriptive paired interval [-0.01785, 0.01682].
+
+At the first fixed checkpoint (index 24), the CA-JEPA minus fixed-JEPA ensemble MAE difference was 0.00612; the descriptive paired video-bootstrap interval was [-0.01109, 0.01535]. This interval does not repair unknown shared-preparation dependence.
+
+There were 5 calibration movies. The finite-sample 90\% group-conformal rank was unavailable, so the supplemental interval was unbounded. No finite guaranteed-coverage claim is made.
+
+\subsection{Exploratory full-capacity training}
+
+A separate public-data follow-up completed 10 of 10 requested runs, comprising the two primary methods and five declared seeds. The full architecture had 5,993,454 total parameters including its EMA encoder and 3,172,843 online optimizer parameters. It trained on the same 64-by-64 public images and retained splits, with at most 30 epochs, two updates per epoch, five warm-up epochs, and selection patience 15. The group batch size was reduced from 16 to four for local memory use; the architecture and batch-size changes are therefore not separately identified. This follow-up began after inspection of the compact results and is exploratory. It does not train at 256-pixel resolution or constitute an independent biological replication.
+
+\begin{table}[htbp]\centering\small
+
+\caption{Full-capacity public development comparison at 64-pixel resolution. Exact five-seed mixture medians are scored on the same five test movies and eight eligible outcomes.}
+
+\begin{tabular}{lrrr}\toprule Method & Group MAE & RMSE & 90\% coverage\\\midrule
+
+ca\_jepa & 0.1410 & 0.1793 & 0.9000\\
+
+fixed\_jepa & 0.1593 & 0.2098 & 0.9000\\
+
+\bottomrule\end{tabular}\label{tab:full-capacity}\end{table}
+
+The full-capacity CA-JEPA minus fixed-JEPA ensemble difference was -0.01823, with descriptive movie-bootstrap interval [-0.04187, 0.00536]. The unchanged constant-rate baseline scored 0.05152 on these outcomes. These are normalized-area development errors, with the same unresolved preparation independence and physical-clock limitations as the compact public study.
+
+Checkpoint selection chose 4 of the five CA-JEPA models during the fixed-weight warm-up, before controller updates. Thus a numerical advantage of the CA-JEPA training configuration cannot be attributed to adaptive weighting. The pooled ensemble interval includes zero. The index-24 ensemble difference was -0.02323, with descriptive interval [-0.04603, -0.00219]; that narrower contrast does not resolve the checkpoint-mechanism limitation, test exposure, or preparation dependence.
+
+\subsection{Condition and acquisition-prefix sensitivity}
+
+The shift runner completed 90 seed runs across 9 explicit holdout folds. Complete per-fold errors and simple baselines are retained. Acquisition-name prefixes are proxies, not verified batches; these analyses remain exploratory.
+
+\begin{table}[htbp]\centering\small
+
+\caption{Out-of-fold public errors by checkpoint. Neural errors average seed-specific absolute errors within each movie; these are not ensemble-median scores. Each movie occurs once per holdout axis.}
+
+\begin{tabular}{llrrrrr}\toprule Holdout & Index & Videos & CA-JEPA & Fixed & Rate & GP\\\midrule
+
+Condition & 24 & 28 & 0.2474 & 0.2511 & 0.0954 & 0.1362\\
+
+Condition & 36 & 19 & 0.2345 & 0.2561 & 0.1485 & 0.2324\\
+
+Prefix & 24 & 28 & 0.2959 & 0.2859 & 0.0954 & 0.1812\\
+
+Prefix & 36 & 19 & 0.2872 & 0.2804 & 0.1485 & 0.1928\\
+
+\bottomrule\end{tabular}\label{tab:shift}\end{table}
+
+At index 24 under condition holdout, the CA-JEPA minus fixed difference was -0.00373, with descriptive movie-bootstrap interval [-0.00990, 0.00310]. These intervals do not establish independent biological replication or include model-refitting uncertainty.
+
+At index 24 under acquisition-prefix holdout, the CA-JEPA minus fixed difference was 0.00993, with descriptive movie-bootstrap interval [0.00158, 0.01778]. These intervals do not establish independent biological replication or include model-refitting uncertainty.
+
+The constant-rate baseline had substantially lower error than either neural method at both checkpoints. The apparent secondary advantage over fixed weights under condition holdout does not overcome this stronger comparator or the lack of advantage under acquisition-prefix holdout. Only 19 movies had index-36 labels; the entire DA3 plus HGF condition is not evaluated at that checkpoint.
+
+\paragraph{Public prefix adaptation.} Forecasting index 36 after observing through index 24 produced mean seed MAE 0.2113728 frozen and 0.2113723 adapted. There were 15 scored movie-seed pairs, of which 7 worsened. The five nominal test movies supplied only three scored movies at this horizon. This negligible descriptive difference does not establish an adaptation benefit.
+
+\subsection{Corrected descriptor control}
+
+A private permutation generator now preserves the model-initialization random state while retaining the same shuffled descriptor rows. The original five-seed shuffle arms in each dataset are invalidated and retained; replacement runs use the same data, splits, budgets, and declared seeds. This is a correctness repair after screening, not a new pristine confirmatory study.
+
+The engineering replacement completed 5 seeds with exact-ensemble group MAE 0.15719.
+
+The public replacement completed 5 seeds with exact-ensemble group MAE 0.17209.

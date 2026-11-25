@@ -1,0 +1,39 @@
+evidence_type: public_full_resolution_safe_gate_development
+capacity: full
+split_seed: 101
+seeds: [11, 23, 37, 51, 71]
+cutoff: 12.0
+future_times: [24.0, 36.0]
+hurdle: true
+epochs: 80
+warmup_epochs: 4
+steps_per_epoch: 4
+batch_size: 4
+patience: 20
+learning_rate: 0.0002
+controller_lr: 0.0005
+cpu_threads: 4
+selection_start_epoch: 8
+auxiliary_scale_floor: 0.01
+auxiliary_ramp_epochs: 8
+model:
+  time_unit: 6.0
+  max_step: 6.0
+  stem_stride: 4
+  encoder_chunk_size: 8
+  residual_bound: 0.25
+  safe_gate_max: 0.5
+  safe_gate_bias: -4.0
+  safe_disagreement_scale: 3.0
+loss:
+  auxiliary_budget: 0.1
+  variance_weight: 0.05
+  covariance_weight: 0.005
+  branch_weight: 0.1
+  point_weight: 1.0
+  outer_mae_weight: 0.0
+  do_no_harm_weight: 0.0
+  gate_supervision_weight: 0.0
+  gate_activation_weight: 0.0
+  gate_help_margin: 0.0
+methods: [safe_residual_ca_jepa]

@@ -1,0 +1,31 @@
+evidence_type: synthetic_engineering
+capacity: compact
+synthetic:
+  n_groups: 80
+  n_frames: 11
+  image_size: 24
+  seed: 1701
+split_seed: 101
+seeds:
+- 11
+- 23
+- 37
+- 51
+- 71
+cutoff: 2.0
+future_times:
+- 5.0
+- 8.0
+- 10.0
+hurdle: true
+epochs: 30
+warmup_epochs: 5
+steps_per_epoch: 2
+batch_size: 16
+patience: 15
+learning_rate: 0.0003
+controller_lr: 0.0001
+methods:
+- shuffled_descriptor
+experiment_note: 'Corrected descriptor ablation: isolated permutation RNG preserves
+  model initialization; original arm invalidated.'

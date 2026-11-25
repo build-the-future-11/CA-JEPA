@@ -1,0 +1,35 @@
+\section{Channel--frequency composition inside CA-JEPA}\label{sec:fourier-methods}
+\subsection{A reconstructive spatial-frequency partition}
+We test whether explicitly separating spatial frequencies helps the residual image pathway. For an observed, registered measured channel $I_c$, let $\mathcal F$ denote the orthonormal two-dimensional Fourier transform after eight-pixel reflection padding, and let $\rho$ be radial frequency in cycles per pixel. With $a_1<a_2$, $\tau=0.015$, and $\sigma$ the logistic function, define
+\begin{align}
+ L_j(\rho)&=\sigma((a_j-\rho)/\tau),\qquad j\in\{1,2\},\\
+ M_1&=L_1,\qquad M_2=L_2-L_1,\qquad M_3=1-L_2,\\
+ B_{kc}&=\operatorname{crop}\!\left[\mathcal F^{-1}\{M_k\mathcal F(I_c)\}\right].
+\end{align}
+The DC coefficient is assigned entirely to $M_1$. The masks are nonnegative and sum to one. The complex phase is preserved, and the signed spatial bands satisfy $\sum_k B_{kc}=I_c$ up to numerical error. Clipping each band would violate this reconstruction. These smooth overlapping bands are not orthogonal, so their separate energies need not sum to the input energy. Reflection padding mitigates periodic-edge artifacts without eliminating them.
+
+The fixed version uses $a=(0.06,0.18)$. The learned version uses three positive intervals $d_j=\softplus(r_j)+10^{-8}$ and
+\begin{equation}
+ a_j=\sqrt{1/2}\,\frac{\sum_{\ell=1}^{j}d_\ell}{\sum_{\ell=1}^{3}d_\ell},\qquad j\in\{1,2\},
+\end{equation}
+initialized to the same cutoffs. This maintains order and bounds throughout optimization. These frequencies are spatial coordinates, not optical wavelengths or identified biological layers. Nor do they represent the same physical length across acquisitions with inconsistent pixel metadata.
+
+\subsection{Learned composition and feature fusion}
+A shared small CNN encodes every channel--band pair. Its input is average-pooled fourfold to limit compute; the Fourier transform, signed mean, absolute mean, RMS statistic and recomposition still use all $256\times256$ input pixels. A linear projection of the three statistics and categorical band/channel embeddings are added to each token $u_{kc}$. Attention weights $\alpha_{kc}$ sum to one over observed channel--band pairs. Bounded gains and the integrated image representation are
+\begin{align}
+ g_{kc}&=1+\tfrac12\tanh(w_g^\top\tanh u_{kc}+b_g),\\
+ \widetilde I_c&=\sum_k g_{kc} B_{kc},\qquad
+ z=f_{\rm raw}(\widetilde I)+P\sum_{k,c}\alpha_{kc}u_{kc}.
+\end{align}
+Thus the composition directly affects the full image backbone and the forecasting loss. Gains initialize to one and $P$ to zero, giving the original raw-image mapping at initialization. The added module is initialized in a private random-number context after all shared modules: the original backbone, downstream parameters and training random stream remain matched. The entire wrapped encoder also has an EMA target copy. All new online parameters enter the ordinary updates and the differentiable virtual update; only observed prefix images enter a forecast.
+
+The module accepts multiple registered measured channels, but the present corpus supplies one grayscale channel. Synthetic two-channel tests exercise reconstruction and missing-channel masks. They do not establish multi-wavelength predictive value. Moreover, the current end-to-end dataset pipeline has frame-level availability, whereas the standalone composer supports partially missing individual channels. A real multichannel dataset and its acquisition model remain necessary for that extension.
+
+\subsection{Frozen controls and analysis}
+The added composition control replaces $B_{kc}$ with three identical raw-image shares $I_c/3$, retaining the same added architecture and parameter count without Fourier separation. Identical shares and symmetric initial embeddings can reduce its effective token diversity; matching parameter counts does not prove equal functional expressivity. This control tests the proposed frequency separation against a learned raw-image transformation, not against every alternative filter bank. The fixed and learned Fourier models share this architecture and differ only in cutoff optimization. Each wrapper has 6,017,112 total parameters including the EMA encoder, versus 6,004,686 in the raw residual model. The fixed wrapper adds 6,210 online parameters; learning cutoffs adds three more. This small increase is explicitly controlled rather than attributed automatically to frequency information.
+
+Before efficacy runs, we froze five methods and seeds $11,23,37,51,71$, giving 25 declared attempts. The methods are the established numerical residual comparator, raw-image residual CA-JEPA, composition control, fixed Fourier CA-JEPA and learned Fourier CA-JEPA. The unchanged 12/6/3/5/5 fit/meta/selection/calibration/test roles, cutoff 12, targets 24 and 36, full backbone, revised objective, 40-epoch maximum, two updates per epoch, batch size four, warmup, early stopping and selection rule match the preceding residual study. All image arms share the fitting and meta-query schedules. The numerical comparator retains pooled development training, metadata, availability indicators and its supervised objective; its forecast is invariant to image pixels. This is a practical comparator rather than a one-factor feature-removal ablation.
+
+The main estimand remains movie-balanced MAE of the exact equal-seed predictive-mixture median. The final archive retains all declared slots, selected checkpoints, histories, numerical failures and eight evaluation conditions. Infrastructure interruptions and unavailable intermediate artifacts are disclosed separately in the results. Declared contrasts compare each Fourier arm with raw images, numerical residual and the composition control, plus learned versus fixed cutoffs. We report per-movie and per-horizon outcomes, descriptive paired movie-bootstrap intervals, uncertainty scores, runtime, common-completed-seed comparisons and checks that the raw/numerical reruns reproduce their predecessors. Selected cutoffs, gains and feature-projection norms are implementation diagnostics, not biological explanations. The test set has already been examined; neither the frozen extension nor five optimization seeds create a new independent test sample.
+
+Frequency-based channel attention and learned Fourier filtering have established precedents in FcaNet~\cite{qin2021fcanet} and GFNet~\cite{rao2021gfnet}. The present contribution is this reconstructive integration and its controlled evaluation in CA-JEPA, not Fourier transforms or spectral attention themselves.

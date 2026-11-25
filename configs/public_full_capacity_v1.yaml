@@ -1,0 +1,18 @@
+evidence_type: public_acquisition_index_capacity_development
+capacity: full
+split_seed: 101
+seeds: [11, 23, 37, 51, 71]
+cutoff: 12.0
+future_times: [24.0, 36.0]
+hurdle: true
+epochs: 30
+warmup_epochs: 5
+steps_per_epoch: 2
+batch_size: 4
+patience: 15
+learning_rate: 0.0003
+controller_lr: 0.0001
+model:
+  time_unit: 6.0
+  max_step: 6.0
+methods: [ca_jepa, fixed_jepa]

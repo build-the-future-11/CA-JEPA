@@ -1,0 +1,33 @@
+evidence_type: public_full_resolution_residual_development
+capacity: full
+split_seed: 101
+seeds:
+- 11
+- 23
+- 37
+- 51
+- 71
+cutoff: 12.0
+future_times:
+- 24.0
+- 36.0
+hurdle: true
+epochs: 40
+warmup_epochs: 2
+steps_per_epoch: 2
+batch_size: 4
+patience: 10
+learning_rate: 0.0003
+controller_lr: 0.001
+cpu_threads: 2
+selection_start_epoch: 4
+auxiliary_scale_floor: 1.0e-06
+auxiliary_ramp_epochs: 0
+model:
+  time_unit: 6.0
+  max_step: 6.0
+  stem_stride: 4
+  encoder_chunk_size: 8
+loss: {}
+methods:
+- residual_ca_jepa

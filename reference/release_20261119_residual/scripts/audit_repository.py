@@ -1,0 +1,707 @@
+#!/usr/bin/env python3
+"""Audit retained evidence without changing experiments; write only the audit report.
+
+A passed integrity check is not a claim that every attempted experiment succeeded.
+Current, derived tuning, and legacy smoke provenance are reported separately.
+"""
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import ast
+import hashlib
+import json
+import math
+import time
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+problems, limitations, suites, verified, failures, snapshots = [], [], [], {}, [], []
+pending_completion_reports = []
+seen_receipts, seen_failures, validated_files, dataset_registry = set(), set(), set(), {}
+declared_run_dirs, published_during_audit = set(), []
+artifact_bindings = {}
+audit_started_at = datetime.now(timezone.utc).isoformat()
+
+
+def relative(path):
+    return str(path.resolve().relative_to(ROOT))
+
+
+def problem(path, message):
+    problems.append(f"{relative(path)}: {message}")
+
+
+def sha(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def bind_file(path, raw=None):
+    """Retain the digest actually inspected, and reject mutation during the audit."""
+    item = {"path": relative(path), "bytes": len(raw) if raw is not None else path.stat().st_size,
+            "sha256": hashlib.sha256(raw).hexdigest() if raw is not None else sha(path)}
+    if path in artifact_bindings and artifact_bindings[path] != item:
+        problem(path, "Artifact changed while it was being audited")
+    artifact_bindings[path] = item
+    validated_files.add(path)
+
+
+def reject_constant(value):
+    raise ValueError(f"Nonfinite JSON constant {value}")
+
+
+def read_json(path):
+    for attempt in range(3):
+        try:
+            raw = path.read_bytes()
+            value = json.loads(raw, parse_constant=reject_constant)
+            bind_file(path, raw)
+            return value
+        except (OSError, ValueError) as error:
+            if attempt < 2:
+                time.sleep(.05)  # Avoid reading a just-published live receipt mid-write.
+            else:
+                problem(path, f"Unreadable JSON: {error}")
+    return None
+
+
+def contained(base, name):
+    if not isinstance(name, str) or not name:
+        raise ValueError("Missing relative artifact path")
+    path = (base / name).resolve()
+    if not path.is_relative_to(base.resolve()):
+        raise ValueError("Artifact path leaves its owning directory")
+    return path
+
+
+def finite(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def equal_number(a, b):
+    return a is None and b is None or finite(a) and finite(b) and math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-9)
+
+
+def source_snapshot(protocol_path, protocol, legacy=False):
+    directory = protocol_path.parent / "source_snapshot" / "ca_jepa"
+    if not directory.exists():
+        if legacy:
+            limitations.append(f"{relative(protocol_path)}: legacy smoke source snapshot is absent; not source-verified")
+        else:
+            problem(protocol_path, "Required source snapshot is absent")
+        return
+    files = sorted(directory.glob("*.py"))
+    digest = hashlib.sha256()
+    for path in files:
+        raw = path.read_bytes()
+        digest.update(path.name.encode()); digest.update(raw)
+        bind_file(path, raw)
+    if not files or digest.hexdigest() != protocol.get("source_sha256"):
+        problem(protocol_path, "Source snapshot digest differs from the protocol")
+    else:
+        snapshots.append(relative(directory))
+
+
+def register_dataset(manifest_path):
+    before = len(problems)
+    manifest = read_json(manifest_path)
+    if not manifest or not isinstance(manifest.get("records"), list):
+        problem(manifest_path, "Dataset records are missing"); return
+    digest, records = hashlib.sha256(), {}
+    order = sorted(manifest["records"], key=lambda r: (r["experiment_id"], r["specimen_id"], r["field_id"]))
+    for record in order:
+        try:
+            path = contained(manifest_path.parent, record["file"])
+            if sha(path) != record["sha256"]:
+                raise ValueError("NPZ checksum differs from manifest")
+            bind_file(path)
+            identity = tuple(record[k] for k in ("experiment_id", "specimen_id", "field_id"))
+            if identity in records:
+                raise ValueError("Duplicate trajectory identity")
+            for key in ("experiment_id", "specimen_id", "field_id", "condition", "source"):
+                digest.update(key.encode()); digest.update(str(record[key]).encode())
+            with np.load(path, allow_pickle=False) as arrays:
+                for key in ("times", "images", "target", "target_mask", "image_mask", "metadata", "count", "count_mask"):
+                    digest.update(key.encode())
+                    if key in arrays:
+                        value = np.ascontiguousarray(arrays[key])
+                        digest.update(str(value.dtype).encode()); digest.update(str(value.shape).encode()); digest.update(value.tobytes())
+                records[identity] = {key: arrays[key].copy() for key in ("times", "target", "target_mask")}
+                records[identity]["metadata_dim"] = int(arrays["metadata"].size)
+        except (OSError, ValueError, KeyError) as error:
+            problem(manifest_path, f"{record.get('file')}: {error}")
+    result = {"manifest": relative(manifest_path), "records": records}
+    if len(problems) == before:
+        dataset_registry[digest.hexdigest()] = result
+    return result
+
+
+def audit_history(run, receipt, cfg):
+    path = run/"history.json"; history = read_json(path)
+    if not isinstance(history, list) or not history or len(history) != receipt.get("epochs_run"):
+        raise ValueError("History length differs from receipt or is empty")
+    if len(history) > cfg.get("epochs", 30):
+        raise ValueError("History exceeds configured epoch budget")
+    for epoch, record in enumerate(history):
+        if record.get("epoch") != epoch or not finite(record.get("selection_mae")):
+            raise ValueError("History has missing/nonfinite selection scores or unordered epochs")
+        if len(record.get("steps", [])) != cfg.get("steps_per_epoch", 2):
+            raise ValueError("History step count differs from configured budget")
+        if any(not finite(step.get("objective")) for step in record["steps"]):
+            raise ValueError("Completed history contains an invalid objective")
+    selection_start = cfg.get("selection_start_epoch",0)
+    selected = min(range(selection_start,len(history)), key=lambda i: history[i]["selection_mae"])
+    if receipt.get("selected_epoch") != selected or not equal_number(receipt.get("selection_mae"), history[selected]["selection_mae"]):
+        raise ValueError("Receipt selection differs from the best retained selection epoch")
+
+
+def audit_model_config(receipt, cfg, protocol_path, dataset):
+    """Read literal frozen defaults without importing or executing historical code."""
+    source = protocol_path.parent/"source_snapshot/ca_jepa"
+    if not source.exists(): return  # Explicitly classified legacy provenance.
+    tree = ast.parse((source/"model.py").read_text())
+    model_class = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "ModelConfig")
+    expected = {node.target.id: ast.literal_eval(node.value) for node in model_class.body if isinstance(node, ast.AnnAssign)}
+    if cfg.get("capacity", "compact") == "compact":
+        compact = next(node for node in model_class.body if isinstance(node, ast.FunctionDef) and node.name == "compact")
+        value = next(node.value for node in compact.body if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "values" for t in node.targets))
+        expected.update({item.arg: ast.literal_eval(item.value) for item in value.keywords})
+    training_tree = ast.parse((source/"training.py").read_text())
+    methods = next(ast.literal_eval(node.value) for node in training_tree.body if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "METHODS" for t in node.targets))
+    spec = methods[receipt["method"]]
+    # This repository's causal prefix builder exposes four numerical and one context feature.
+    dims = {record["metadata_dim"] for record in dataset["records"].values()}
+    if len(dims) != 1: raise ValueError("Dataset metadata dimensions are inconsistent")
+    expected.update(numerical_dim=4, metadata_dim=next(iter(dims)), context_dim=1,
+                    hurdle=cfg.get("hurdle", True), gate_mode=spec.get("gate_mode", "learned"))
+    expected.update(cfg.get("model", {}))
+    if spec.get("residual_prior"): expected["residual_prior"] = True
+    if spec.get("latent_persistence"): expected["latent_persistence"] = True
+    if json.loads(json.dumps(expected)) != receipt["model_config"]:
+        raise ValueError("Model configuration differs from frozen defaults, method and declared overrides")
+
+
+def audit_distribution(run, name, rows, cfg, method):
+    path = run/f"distribution_{name}.npz"
+    identities = list(dict.fromkeys((row["group"], row["specimen"], row["field"]) for row in rows))
+    shape = (len(identities), len(cfg["future_times"]))
+    components = 1 if method == "convlstm" else 2
+    with np.load(path, allow_pickle=False) as arrays:
+        if set(arrays.files) != {"mu", "sigma", "weights", "zero_logit", "failure"}:
+            raise ValueError("Distribution archive fields differ from the declared schema")
+        for key in ("mu", "sigma", "weights"):
+            if arrays[key].shape != shape+(components,):
+                raise ValueError(f"Distribution {key} shape differs from prediction inventory")
+        if arrays["zero_logit"].shape != shape or arrays["failure"].shape != (shape[0],) or arrays["failure"].dtype != np.bool_:
+            raise ValueError("Distribution hurdle/failure shapes or dtype are invalid")
+        success = ~arrays["failure"]
+        for key in ("mu", "sigma", "weights", "zero_logit"):
+            if not np.isfinite(arrays[key][success]).all():
+                raise ValueError("Successful distribution contains nonfinite parameters")
+        if np.any(arrays["sigma"][success] <= 0) or np.any(arrays["weights"][success] < 0) or not np.allclose(arrays["weights"][success].sum(-1), 1., atol=1e-6):
+            raise ValueError("Successful distribution has invalid scales or mixture weights")
+        failures_by_id = dict(zip(identities, arrays["failure"].tolist()))
+        if any(row["failure"] != failures_by_id[(row["group"], row["specimen"], row["field"])] for row in rows):
+            raise ValueError("Distribution and forecast failure flags disagree")
+    bind_file(path)
+
+
+def grouped_errors(rows, power=1):
+    fields, specimens, groups = {}, {}, {}
+    for row in rows:
+        key = (row["group"], row["specimen"], row["field"])
+        fields.setdefault(key, []).append(abs(row["prediction"] - row["target"]) ** power)
+    for (group, specimen, field), values in fields.items():
+        specimens.setdefault((group, specimen), []).append(float(np.mean(values)))
+    for (group, specimen), values in specimens.items():
+        groups.setdefault(group, []).append(float(np.mean(values)))
+    return {group: float(np.mean(values)) for group, values in groups.items()}
+
+
+def audit_predictions(run, receipt, cfg, splits, dataset, legacy):
+    predictions, evaluations = receipt.get("predictions"), receipt.get("evaluations")
+    if not isinstance(predictions, dict) or not predictions or set(predictions) != set(evaluations or {}):
+        raise ValueError("Prediction pointers and evaluation keys must be identical and nonempty")
+    for name, pointer in predictions.items():
+        path = contained(run, pointer); rows = read_json(path)
+        if not isinstance(rows, list):
+            problem(path, "Predictions must be a row list"); continue
+        role = name.split("_", 1)[0]
+        if role not in splits:
+            problem(path, "Evaluation role is absent from protocol"); continue
+        expected = None
+        if dataset is not None:
+            expected = {(g, s, f, float(h)): record
+                        for (g, s, f), record in dataset["records"].items() if g in splits[role]
+                        for h in cfg["future_times"]}
+        seen, eligible, good = set(), [], []
+        for row in rows:
+            try:
+                cutoff, target_time = row["cutoff"], row["target_time"]
+                if not finite(cutoff) or not finite(target_time) or target_time <= cutoff:
+                    raise ValueError("Nonfinite or nonprospective clock")
+                if not equal_number(cutoff, cfg["cutoff"]) or target_time not in cfg["future_times"]:
+                    raise ValueError("Forecast clock differs from configuration")
+                key = (row["group"], row["specimen"], row["field"], float(target_time))
+                if key in seen or row["group"] not in splits[role]:
+                    raise ValueError("Duplicate row or wrong evaluation group")
+                seen.add(key)
+                if not isinstance(row["eligible"], bool) or not isinstance(row["failure"], bool):
+                    raise ValueError("Eligibility/failure flags are not booleans")
+                if expected is not None:
+                    if key not in expected:
+                        raise ValueError("Trajectory/horizon is not in the verified dataset")
+                    record = expected[key]; index = np.flatnonzero(np.abs(record["times"] - target_time) <= 1e-4)
+                    observed = bool(len(index) == 1 and record["target_mask"][index[0]])
+                    if observed != row["eligible"]:
+                        raise ValueError("Eligibility differs from the dataset")
+                    if observed and not equal_number(float(record["target"][index[0]]), row.get("target")):
+                        raise ValueError("Target differs from the dataset")
+                if row["eligible"]:
+                    if not finite(row.get("target")) or row["target"] < 0:
+                        raise ValueError("Eligible target is missing/nonfinite/negative")
+                    eligible.append(row)
+                    if not row["failure"]:
+                        if not finite(row.get("prediction")):
+                            raise ValueError("Successful prediction is missing or nonfinite")
+                        good.append(row)
+            except (KeyError, ValueError, TypeError) as error:
+                problem(path, str(error))
+        if expected is not None and seen != set(expected):
+            problem(path, "Forecast row inventory is incomplete or includes extra rows")
+        metric = evaluations[name]; errors = grouped_errors(good)
+        mae = float(np.mean(list(errors.values()))) if errors else None
+        mse = grouped_errors(good, power=2)
+        rmse = float(np.sqrt(np.mean(list(mse.values())))) if mse else None
+        checks = {"mae": mae, "rmse": rmse, "eligible_labels": len(eligible),
+                  "scored_labels": len(good), "failed_labels": len(eligible)-len(good)}
+        for key, value in checks.items():
+            if not equal_number(metric.get(key), value):
+                problem(path, f"Recorded {key} differs from prediction rows")
+        if metric.get("group_mae") is None or set(metric["group_mae"]) != set(errors) or any(
+                not equal_number(metric["group_mae"][g], errors[g]) for g in errors):
+            problem(path, "Recorded group MAEs differ from prediction rows")
+        if not legacy or "all_case_mae" in metric:
+            expected_all = mae if len(good) == len(eligible) else None
+            if not equal_number(metric.get("all_case_mae"), expected_all):
+                problem(path, "All-case MAE hides a failed forecast or differs from rows")
+        audit_distribution(run, name, rows, cfg, receipt["method"])
+
+
+def audit_run(run, method, seed, cfg, protocol_path, protocol, dataset, provenance):
+    receipt_path, failure_path = run/"receipt.json", run/"failure.json"
+    if failure_path.exists():
+        seen_failures.add(failure_path.resolve())
+        value = read_json(failure_path)
+        failures.append({"path": relative(failure_path), "failure": value})
+        if not isinstance(value, dict) or value.get("seed") != seed or not value.get("error") or not value.get("type"):
+            problem(failure_path, "Failure receipt lacks its declared seed, error, or type")
+            return "invalid"
+        # Failed-run artifacts are preserved as bytes, never validated as successful training.
+        for path in run.iterdir():
+            if path.is_file(): bind_file(path)
+        if receipt_path.exists(): problem(receipt_path, "Completed receipt conflicts with a retained failure")
+        else: return "failed"
+    if not receipt_path.exists(): return "missing"
+    seen_receipts.add(receipt_path.resolve()); before = len(problems)
+    receipt = read_json(receipt_path)
+    if not isinstance(receipt, dict): return "invalid"
+    try:
+        if receipt.get("status") != "completed" or receipt.get("method") != method or receipt.get("seed") != seed:
+            raise ValueError("Receipt status/method/seed differs from its declared matrix slot")
+        if receipt.get("configuration") != cfg or receipt.get("splits") != protocol["splits"]:
+            raise ValueError("Receipt configuration or split roles differ from the owning protocol")
+        if not isinstance(receipt.get("model_config"), dict): raise ValueError("Missing model configuration")
+        if dataset is not None: audit_model_config(receipt, cfg, protocol_path, dataset)
+        if provenance == "receipt_bound":
+            for key in ("source_sha256", "dataset_content_sha256"):
+                if receipt.get(key) != protocol.get(key) or not receipt.get(key):
+                    raise ValueError(f"Receipt {key} differs from the owning protocol")
+            if receipt.get("protocol_sha256") != sha(protocol_path):
+                raise ValueError("Receipt protocol hash differs from its owning protocol")
+        checkpoint = run/"checkpoint.pt"
+        if not receipt.get("checkpoint_sha256") or sha(checkpoint) != receipt["checkpoint_sha256"]:
+            raise ValueError("Checkpoint hash differs from receipt")
+        bind_file(checkpoint)
+        if cfg.get("warm_start_suite"):
+            initialization=receipt.get("initialization") or {}
+            initial_path=contained(ROOT,str(Path(cfg["warm_start_suite"])/method/f"seed_{seed}"/"checkpoint.pt"))
+            old_receipt=read_json(initial_path.parent/"receipt.json")
+            if initialization.get("path")!=relative(initial_path) or sha(initial_path)!=initialization.get("sha256") or old_receipt.get("checkpoint_sha256")!=initialization.get("sha256"):
+                raise ValueError("Warm-start checkpoint provenance differs from the declared initialization")
+            if old_receipt.get("splits")!=protocol["splits"] or old_receipt.get("selected_epoch")!=initialization.get("selected_epoch"):
+                raise ValueError("Warm-start roles or checkpoint selection differ")
+            bind_file(initial_path)
+        audit_history(run, receipt, cfg)
+        audit_predictions(run, receipt, cfg, protocol["splits"], dataset, provenance == "legacy_smoke_partial")
+    except (OSError, ValueError, TypeError, KeyError, StopIteration, SyntaxError) as error:
+        problem(receipt_path, str(error))
+    if len(problems) != before: return "invalid"
+    verified[relative(receipt_path)] = {"provenance": provenance, "method": method, "seed": seed,
+                                      "protocol": relative(protocol_path)}
+    return "completed"
+
+
+def audit_matrix(directory, protocol_path, protocol, slots, provenance, summary_name=None):
+    declared_run_dirs.update(slot[0].resolve() for slot in slots)
+    before = len(problems); legacy = provenance == "legacy_smoke_partial"
+    source_snapshot(protocol_path, protocol, legacy)
+    dataset = dataset_registry.get(protocol.get("dataset_content_sha256"))
+    if dataset is None and not legacy: problem(protocol_path, "Content digest does not match any verified local dataset")
+    if legacy:
+        limitations.append(f"{relative(directory)}: legacy smoke receipts lack per-run source/data/protocol hashes")
+    if provenance == "derived_protocol_bound":
+        limitations.append(f"{relative(directory)}: tuning receipts lack per-run provenance hashes; config/splits are verified against the retained tuning protocol and source/data snapshots, without rewriting receipts")
+    groups = [group for values in protocol["splits"].values() for group in values]
+    if len(groups) != len(set(groups)): problem(protocol_path, "Split roles overlap or repeat a group")
+    if dataset is not None and set(groups) != {identity[0] for identity in dataset["records"]}:
+        problem(protocol_path, "Split roles do not partition the verified dataset")
+    owner_valid = len(problems) == before
+    counts, missing, invalid = Counter(), [], []
+    for run, method, seed, cfg in slots:
+        status = audit_run(run, method, seed, cfg, protocol_path, protocol, dataset, provenance)
+        if status == "completed" and not owner_valid:
+            verified.pop(relative(run/"receipt.json"), None)
+            status = "invalid"
+        counts[status] += 1
+        if status == "missing": missing.append(relative(run))
+        if status == "invalid": invalid.append(relative(run))
+    summary = directory/summary_name if summary_name else None
+    if summary and not summary.exists(): pending_completion_reports.append(relative(summary))
+    if summary and summary.exists():
+        value = read_json(summary)
+        if isinstance(value, dict) and (value.get("planned_runs") != len(slots)
+                or value.get("completed_runs") != counts["completed"]
+                or len(value.get("failed_runs", [])) != counts["failed"]):
+            problem(summary, "Summary counts differ from the declared method/seed matrix")
+        if missing: problem(summary, "Final summary exists while declared runs are missing")
+    state = "in_progress" if missing or summary and not summary.exists() else "completed_with_failures" if counts["failed"] else "complete"
+    if len(problems) != before or invalid: state = "integrity_failed"
+    suites.append({"path": relative(directory), "protocol": relative(protocol_path), "status": state,
+                   "provenance": provenance, "planned_runs": len(slots), **dict(counts), "missing_runs": missing})
+
+
+# Build a content registry before binding experiment protocols.
+manifest_paths = {*(ROOT/"data/public").glob("processed_index*/manifest.json"), *(ROOT/"results").rglob("dataset/manifest.json")}
+for manifest_path in sorted(manifest_paths): register_dataset(manifest_path)
+for protocol_path in sorted((ROOT/"results").rglob("protocol.json")):
+    protocol = read_json(protocol_path)
+    if not isinstance(protocol, dict) or "config" not in protocol or "splits" not in protocol: continue
+    cfg, directory = protocol["config"], protocol_path.parent
+    try:
+        slots = [(directory/method/f"seed_{seed}", method, seed, cfg)
+                 for method in cfg["methods"] for seed in cfg["seeds"]]
+        if len(slots) != len({slot[0] for slot in slots}): raise ValueError("Duplicate method/seed slots")
+        provenance = "legacy_smoke_partial" if directory.name == "engineering_smoke_v1" else "receipt_bound"
+        audit_matrix(directory, protocol_path, protocol, slots, provenance, "summary.json")
+    except (KeyError, TypeError, ValueError) as error: problem(protocol_path, str(error))
+for protocol_path in sorted((ROOT/"results").rglob("tuning_protocol.json")):
+    protocol = read_json(protocol_path)
+    if not isinstance(protocol, dict): continue
+    directory, slots = protocol_path.parent, []
+    for method, candidates in protocol["candidates"].items():
+        slots.extend((directory/"trials"/method/f"candidate_{index}"/f"seed_{seed}", method, seed, cfg)
+                     for index, cfg in enumerate(candidates) for seed in protocol["search_seeds"])
+    selected_path = directory/"selected_configurations.json"
+    selected = read_json(selected_path) if selected_path.exists() else None
+    if selected is not None:
+        for method, cfg in selected.items():
+            comparable = {**cfg, "evaluation_roles": ["select"]}
+            if comparable not in protocol["candidates"].get(method, []):
+                problem(selected_path, "Final configuration is not a declared search candidate")
+            slots.extend((directory/"final"/method/f"seed_{seed}", method, seed, cfg)
+                         for seed in protocol["final_seeds"])
+    else:
+        limitations.append(f"{relative(directory)}: final configurations are not selected; final matrix remains pending")
+        slots.extend((directory/"final"/method/f"seed_{seed}", method, seed, None)
+                     for method in protocol["candidates"] for seed in protocol["final_seeds"])
+    audit_matrix(directory, protocol_path, protocol, slots, "derived_protocol_bound")
+    completion_path = directory/"completion.json"
+    if not completion_path.exists(): pending_completion_reports.append(relative(completion_path))
+    if completion_path.exists():
+        completion = read_json(completion_path)
+        if not isinstance(completion, dict): continue
+        for stage, part in (("search", "trials"), ("final", "final")):
+            stage_slots = [slot for slot in slots if part in slot[0].relative_to(directory).parts]
+            completed = sum(relative(slot[0]/"receipt.json") in verified for slot in stage_slots)
+            if completion.get(f"planned_{stage}_runs") != len(stage_slots) or completion.get(f"completed_{stage}_runs") != completed:
+                problem(completion_path, f"{stage} completion count differs from retained slots")
+            failure_count = sum((slot[0]/"failure.json").exists() for slot in stage_slots)
+            if f"failed_{stage}_runs" in completion and completion[f"failed_{stage}_runs"] != failure_count:
+                problem(completion_path, f"{stage} failure count differs from retained slots")
+
+# Bind the nine sensitivity folds to their frozen allocation and aggregate receipt.
+shift_path = ROOT/"results/public_shifts/summary.json"
+if shift_path.exists():
+    shift_summary = read_json(shift_path)
+    allocation_path = ROOT/"protocols/public_index_final/audit.json"
+    allocation = read_json(allocation_path)
+    if isinstance(shift_summary, dict) and isinstance(allocation, dict):
+        folds = shift_summary.get("folds", [])
+        expected_folds = {fold["name"]: fold for fold in allocation["folds"]}
+        if len(folds) != len(expected_folds) or {fold["name"] for fold in folds} != set(expected_folds):
+            problem(shift_path, "Aggregate fold inventory differs from the frozen allocation")
+        complete, completed_runs = 0, 0
+        for fold in folds:
+            directory = shift_path.parent/fold["name"]
+            own = read_json(directory/"protocol.json")
+            own_summary = read_json(directory/"summary.json")
+            if not isinstance(own, dict) or not isinstance(own_summary, dict): continue
+            if own.get("splits") != expected_folds.get(fold["name"], {}).get("splits"):
+                problem(directory/"protocol.json", "Shift split differs from the frozen allocation")
+            if fold.get("summary") != own_summary or fold.get("exit_code") != 0:
+                problem(shift_path, "Aggregate fold summary differs from its retained suite or exit code")
+            complete += int(not own_summary.get("failed_runs"))
+            completed_runs += own_summary.get("completed_runs", 0)
+        if shift_summary.get("completed_folds") != complete or shift_summary.get("completed_seed_runs") != completed_runs:
+            problem(shift_path, "Aggregate fold/run counts differ from retained suites")
+
+# Classify other receipt schemas rather than silently counting/skipping them.
+other_receipts = []
+for path in sorted((ROOT/"results").rglob("receipt.json")):
+    if path.resolve() in seen_receipts: continue
+    if path.parent.resolve() in declared_run_dirs:
+        published_during_audit.append(relative(path))
+        continue  # This declared slot was pending when visited; validate on the next audit.
+    value = read_json(path)
+    if isinstance(value, dict) and ("model_config" in value or (path.parent/"checkpoint.pt").exists()):
+        problem(path, "Training receipt is outside any declared method/seed matrix")
+    else:
+        other_receipts.append(relative(path))
+for path in sorted((ROOT/"results").rglob("failure.json")):
+    if path.resolve() not in seen_failures:
+        if path.parent.resolve() in declared_run_dirs: published_during_audit.append(relative(path))
+        else: problem(path, "Failure receipt is outside every declared method/seed matrix")
+
+invalid_path = ROOT/"results/invalidated_runs.json"
+invalidation = read_json(invalid_path) if invalid_path.exists() else {"runs": []}
+invalidated, replacements = set(), []
+for entry in (invalidation or {}).get("runs", []):
+    try:
+        original = contained(ROOT, entry["receipt"]); key = relative(original)
+        if key in invalidated or not original.exists() or not entry.get("scientific_validity") or not entry.get("reason"):
+            raise ValueError("Invalidation must name a unique existing receipt with a validity code and reason")
+        invalidated.add(key)
+        if key not in verified: raise ValueError("Invalidation points to a receipt that failed integrity validation")
+        replacement = contained(ROOT, entry["replacement_suite"])
+        old = json.loads(original.read_text()); new_path = replacement/old["method"]/f"seed_{old['seed']}"/"receipt.json"
+        new_protocol_path = replacement/"protocol.json"
+        state = "pending"
+        if new_protocol_path.exists():
+            new_protocol = read_json(new_protocol_path)
+            old_protocol = json.loads((ROOT/verified[key]["protocol"]).read_text())
+            if any(new_protocol[k] != old_protocol[k] for k in ("splits", "dataset_content_sha256")):
+                raise ValueError("Replacement changed the original dataset or split roles")
+            strip = lambda cfg: {k: v for k, v in cfg.items() if k not in {"methods", "experiment_note"}}
+            if strip(new_protocol["config"]) != strip(old_protocol["config"]):
+                raise ValueError("Replacement changes more than the declared method/note configuration")
+            state = "completed" if relative(new_path) in verified else "pending"
+        replacements.append({"original": key, "replacement": relative(new_path), "status": state})
+    except (KeyError, ValueError, TypeError) as error: problem(invalid_path, str(error))
+
+resolution_path = ROOT/"data/public/source/source_integrity_resolution.json"
+resolution = read_json(resolution_path) or {}
+if resolution.get("status") != "resolved_no_dataset_mutation" or resolution.get("all_31_conversion_source_hashes_match_final_manifest") is not True:
+    problem(resolution_path, "Raw source transfer ambiguity is unresolved")
+for check in resolution.get("checks", []):
+    if not (check.get("same_as_frozen_source") is True and check.get("fresh_size") == check.get("expected_bytes")
+            and check.get("fresh_sha256") == check.get("current_sha256") == check.get("final_manifest_sha256")):
+        problem(resolution_path, "Independent source recheck is inconsistent")
+
+continuation_path=ROOT/"results/continuation_20261119/plan.json"
+if continuation_path.exists():
+    continuation=read_json(continuation_path)
+    for entry in continuation["suites"]:
+        config_path=contained(ROOT,entry["config"]);dataset_manifest=contained(ROOT,str(Path(entry["dataset"])/"manifest.json"))
+        if sha(config_path)!=entry["config_sha256"] or sha(dataset_manifest)!=entry["dataset_manifest_sha256"]:
+            problem(continuation_path,"Frozen continuation input changed")
+        bind_file(config_path);bind_file(dataset_manifest)
+        expected_protocol=ROOT/"results"/entry["name"]/"protocol.json"
+        if not expected_protocol.exists():pending_completion_reports.append(relative(expected_protocol))
+        else:
+            matching=[s for s in suites if s["protocol"]==relative(expected_protocol)]
+            if len(matching)!=1 or matching[0]["planned_runs"]!=entry["planned_runs"]:
+                problem(expected_protocol,"Continuation slot count differs from frozen plan")
+    # Bind the pre-execution source amendments and enforce their intended suites.
+    continuation_dir=continuation_path.parent
+    amendment_names=("source_amendment_before_residual_runs.json","sampling_amendment_before_residual_runs.json")
+    amendments=[read_json(continuation_dir/name) for name in amendment_names]
+    if all(isinstance(a,dict) for a in amendments):
+        if amendments[0]["new_source_sha256"]!=amendments[1]["old_source_sha256"]:
+            problem(continuation_path,"Source amendment chain is discontinuous")
+        for amendment in amendments:
+            preserved=continuation_dir/amendment["original_source_preserved"]/"ca_jepa"
+            digest=hashlib.sha256()
+            for path in sorted(preserved.glob("*.py")):
+                raw=path.read_bytes();digest.update(path.name.encode());digest.update(raw);bind_file(path,raw)
+            if digest.hexdigest()!=amendment["old_source_sha256"]:
+                problem(preserved,"Preserved pre-amendment source differs from its recorded hash")
+            if amendment.get("residual_runs_started_at_amendment")!=0 or not amendment.get("configuration_and_data_unchanged"):
+                problem(continuation_path,"Amendment is not declared before residual execution")
+        for entry in continuation["suites"]:
+            protocol_path=ROOT/"results"/entry["name"]/"protocol.json"
+            if protocol_path.exists():
+                protocol=read_json(protocol_path)
+                expected=amendments[0]["old_source_sha256"] if "legacy" in entry["name"] else amendments[-1]["new_source_sha256"]
+                if protocol.get("source_sha256")!=expected:
+                    problem(protocol_path,"Suite source differs from the declared pre-execution amendment")
+    resolution_audit=read_json(ROOT/"data/public/processed_index_256/acquisition_audit.json")
+    if resolution_audit.get("converted_movies")!=31 or resolution_audit.get("failures") or not resolution_audit.get("redecoded_from_original_archives"):
+        problem(continuation_path,"256-pixel conversion did not complete for all source movies")
+    low=read_json(ROOT/"data/public/processed_index/manifest.json")
+    high=read_json(ROOT/"data/public/processed_index_256/manifest.json")
+    low_records={r["experiment_id"]:r for r in low["records"]}
+    for record in high["records"]:
+        old=low_records.get(record["experiment_id"])
+        if old is None:
+            problem(continuation_path,"Resolution dataset identity changed");continue
+        for key in ("experiment_id","specimen_id","field_id","condition","source"):
+            if record[key]!=old[key]:problem(continuation_path,"Resolution changed trajectory metadata")
+        with np.load(ROOT/"data/public/processed_index"/old["file"],allow_pickle=False) as small, np.load(ROOT/"data/public/processed_index_256"/record["file"],allow_pickle=False) as large:
+            for key in ("times","target","target_mask","image_mask","metadata"):
+                if not np.array_equal(small[key],large[key]):problem(continuation_path,"Resolution changed labels, masks, clocks or descriptors")
+    comparison_path=continuation_dir/"comparison.json"
+    if comparison_path.exists():
+        comparison=read_json(comparison_path)
+        if comparison.get("status")!="complete":pending_completion_reports.append(relative(comparison_path))
+        for name,expected in comparison.get("input_sha256",{}).items():
+            path=contained(ROOT,name)
+            if sha(path)!=expected:problem(comparison_path,"Continuation analysis input changed: "+name)
+            bind_file(path)
+    else:pending_completion_reports.append(relative(comparison_path))
+    repair_plan_path=continuation_dir/"repair_v3/plan.json"
+    if repair_plan_path.exists():
+        repair=read_json(repair_plan_path)
+        software_path=continuation_dir/"software_verification.json"
+        software=read_json(software_path)
+        if software.get("status")!="passed" or software.get("source_sha256")!=repair["source_sha256"]:
+            problem(software_path,"Software verification does not match the corrected source")
+        bind_file(contained(ROOT,software["log"]))
+        working_digest=hashlib.sha256()
+        for path in sorted((ROOT/"src/ca_jepa").glob("*.py")):
+            raw=path.read_bytes();working_digest.update(path.name.encode());working_digest.update(raw);bind_file(path,raw)
+        if working_digest.hexdigest()!=repair["source_sha256"]:
+            problem(repair_plan_path,"Released working source differs from the corrected frozen source")
+        for entry in repair["suites"]:
+            config_path=contained(ROOT,entry["config"]);manifest_path=contained(ROOT,str(Path(entry["dataset"])/"manifest.json"))
+            if sha(config_path)!=entry["config_sha256"] or sha(manifest_path)!=entry["dataset_manifest_sha256"]:
+                problem(repair_plan_path,"Frozen repair input changed")
+            bind_file(config_path);bind_file(manifest_path)
+            protocol_path=ROOT/"results"/entry["name"]/"protocol.json"
+            if not protocol_path.exists():pending_completion_reports.append(relative(protocol_path))
+            else:
+                protocol=read_json(protocol_path)
+                if protocol.get("source_sha256")!=repair["source_sha256"]:
+                    problem(protocol_path,"Repair suite source differs from frozen repair plan")
+                matching=[s for s in suites if s["protocol"]==relative(protocol_path)]
+                if len(matching)!=1 or matching[0]["planned_runs"]!=entry["planned_runs"]:
+                    problem(protocol_path,"Repair run count differs from frozen plan")
+                predecessor=read_json(ROOT/"results"/entry["name"].replace("_v3","_v2")/"protocol.json")
+                if any(protocol[k]!=predecessor[k] for k in ("config","splits","dataset_content_sha256")):
+                    problem(protocol_path,"Disabled-term repair changed the original configuration, splits or dataset")
+        final_comparison=continuation_dir/"comparison_v3.json"
+        if not final_comparison.exists():pending_completion_reports.append(relative(final_comparison))
+        else:
+            comparison=read_json(final_comparison)
+            if comparison.get("status")!="complete":pending_completion_reports.append(relative(final_comparison))
+            for name,expected in comparison.get("input_sha256",{}).items():
+                path=contained(ROOT,name)
+                if sha(path)!=expected:problem(final_comparison,"Corrected analysis input changed: "+name)
+                bind_file(path)
+        quantile_check=continuation_dir/"quantile_verification_v3.json"
+        if not quantile_check.exists():pending_completion_reports.append(relative(quantile_check))
+        else:
+            check=read_json(quantile_check)
+            if check.get("status")!="passed" or check.get("quantiles_checked",0)<1:
+                problem(quantile_check,"Independent continuation quantile checks did not pass")
+            for name,expected in check.get("input_sha256",{}).items():
+                path=contained(ROOT,name)
+                if sha(path)!=expected:problem(quantile_check,"Quantile verification input changed: "+name)
+                bind_file(path)
+        inference_check=continuation_dir/"inference_verification_v3.json"
+        if not inference_check.exists():pending_completion_reports.append(relative(inference_check))
+        else:
+            check=read_json(inference_check)
+            if (check.get("status")!="passed" or check.get("rows_checked",0)<1
+                or check.get("source_sha256")!=repair["source_sha256"]
+                or check.get("maximum_absolute_difference",float("inf"))>check.get("absolute_tolerance",0)):
+                problem(inference_check,"Standalone corrected-checkpoint inference did not pass")
+            for name,expected in check.get("input_sha256",{}).items():
+                path=contained(ROOT,name)
+                if sha(path)!=expected:problem(inference_check,"Inference verification input changed: "+name)
+                bind_file(path)
+        build_path=ROOT/"results/manuscript_build_v2.json"
+        if not build_path.exists():pending_completion_reports.append(relative(build_path))
+        else:
+            build=read_json(build_path)
+            if (build.get("status")!="passed" or build.get("observed_compile_exit_code")!=0
+                or build.get("warnings_detected") is not False
+                or build.get("all_pages_rendered_and_visually_inspected") is not True
+                or build.get("rendered_page_count",0)!=build.get("pages")
+                or build.get("pages",0)<1):
+                problem(build_path,"Final manuscript build or visual verification is incomplete")
+            pdf_path=contained(ROOT,build["pdf"])
+            if sha(pdf_path)!=build["pdf_sha256"]:problem(build_path,"Final manuscript PDF changed")
+            bind_file(pdf_path);bind_file(contained(ROOT,build["compiler_log"]))
+            for item in build.get("inputs",[]):
+                path=contained(ROOT,item["path"])
+                if sha(path)!=item["sha256"]:problem(build_path,"Final manuscript input changed: "+item["path"])
+                bind_file(path)
+
+missing_count = sum(len(suite["missing_runs"]) for suite in suites)
+pending_replacements = sum(entry["status"] != "completed" for entry in replacements)
+non_smoke = {path for path, value in verified.items() if value["provenance"] != "legacy_smoke_partial"}
+execution_complete = (missing_count == 0 and pending_replacements == 0 and not pending_completion_reports
+                      and not any(suite.get("invalid", 0) for suite in suites))
+status = "failed" if problems else "in_progress" if not execution_complete else "passed"
+for final_pdf in (ROOT/"output/pdf/CA_JEPA_Revised.pdf",ROOT/"output/pdf/CA_JEPA_Revised_v2.pdf"):
+    if final_pdf.exists():
+        raw = final_pdf.read_bytes()
+        if raw[:5] != b"%PDF-": problem(final_pdf, "Canonical manuscript is not a PDF")
+        else: bind_file(final_pdf, raw)
+for path in sorted(validated_files):
+    try:
+        bind_file(path)
+    except OSError as error:
+        problem(path, f"Audited artifact became unavailable: {error}")
+if problems: status = "failed"
+interruptions=[]
+for path in sorted((ROOT/"results").rglob("interrupted_attempt_*.json")):
+    record=read_json(path)
+    if path.parent.resolve() not in declared_run_dirs:
+        problem(path,"Infrastructure interruption is outside a declared run slot")
+    state="completed" if (path.parent/"receipt.json").exists() else "failed" if (path.parent/"failure.json").exists() else "pending"
+    interruptions.append({"path":relative(path),"record":record,"resolved_slot_state":state})
+orchestrator_interruptions=[{"path":relative(path),"record":read_json(path)}
+                           for path in sorted((ROOT/"results").rglob("orchestrator_interruption_*.json"))]
+if problems: status = "failed"
+report = {"status": status, "problems": sorted(set(problems)), "limitations": sorted(set(limitations)),
+          "audit_started_at_utc": audit_started_at, "audit_completed_at_utc": datetime.now(timezone.utc).isoformat(),
+          "execution_complete": execution_complete,
+          "verified_training_receipts": len(verified), "source_snapshots_verified": len(snapshots),
+          "provenance_counts": dict(Counter(value["provenance"] for value in verified.values())),
+          "non_smoke_completed_training_runs": len(non_smoke), "invalidated_training_runs": len(invalidated),
+          "usable_non_smoke_training_runs": len(non_smoke-invalidated),
+          "planned_matrix_runs": sum(suite["planned_runs"] for suite in suites),
+          "missing_declared_runs": missing_count, "pending_descriptor_replacements": pending_replacements,
+          "pending_completion_reports": pending_completion_reports,
+          "artifacts_published_during_audit_not_yet_validated": published_during_audit,
+          "all_declared_jobs_resolved": execution_complete,
+          "all_declared_jobs_successful": execution_complete and not failures and not problems,
+          "verified_public_trajectories": len(json.loads((ROOT/"data/public/processed_index/manifest.json").read_text())["records"]),
+          "retained_failures": failures, "suites": suites, "receipts": sorted(verified),
+          "infrastructure_interruptions": interruptions,
+          "orchestrator_interruptions": orchestrator_interruptions,
+          "receipt_provenance": verified, "snapshots": snapshots, "other_receipt_schemas_not_counted_as_training": other_receipts,
+          "descriptor_replacements": replacements, "raw_integrity_resolution_status": resolution.get("status"),
+          "verified_artifact_inventory": [artifact_bindings[path] for path in sorted(artifact_bindings)],
+          "scope": "Artifact/configuration/prospective-row integrity; retained failures and legacy provenance remain explicit. Not biological validity, predictive efficacy, or proof that all proposed studies are complete."}
+output = ROOT/"output/integrity_audit.json"; output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+print(json.dumps({key: value for key, value in report.items() if key in {
+    "status", "problems", "limitations", "verified_training_receipts", "provenance_counts", "missing_declared_runs",
+    "usable_non_smoke_training_runs", "all_declared_jobs_resolved", "all_declared_jobs_successful"}}, indent=2))
+raise SystemExit(1 if problems else 2 if not execution_complete else 0)

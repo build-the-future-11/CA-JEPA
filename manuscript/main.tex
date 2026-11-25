@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CA-JEPA: Auditable Cellular Forecasting}
+\fancyhead[R]{\small Research and Implementation Report}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=*}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\softplus}{\operatorname{softplus}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\MAE}{\operatorname{MAE}}
+\newcommand{\NLL}{\operatorname{NLL}}
+\newcommand{\Norm}{\mathcal{N}}
+\newcommand{\Havg}[1]{\left\langle #1\right\rangle_{\mathrm{hier}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\vspace{-1.0cm}\textbf{CA-JEPA: Residual Forecasting with Channel--Frequency Composition}}
+\author{Ryan Gomez\\\small Oakridge International School, Bengaluru, India}
+\date{November 19, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+We investigate whether spatial-frequency decomposition improves forecasting beyond a strong numerical history. CA-JEPA combines image and numerical pathways, anchors its forecast to a causal constant-rate trend, and allocates auxiliary-loss weights through a bilevel controller. We integrate a phase-preserving Fourier partition, learned channel--band composition and feature fusion into the full image encoder. Fixed and learned frequency cutoffs are compared with raw-image CA-JEPA, a composition control without frequency separation, and a numerical residual model. The frozen comparison resolves 25 seed slots (25 completed, 0 failed) at 256-pixel resolution. Exact equal-seed predictive mixtures are evaluated on five public scratch-assay movies with eight eligible outcomes. Fixed-band Fourier CA-JEPA scores 0.058039 group MAE and learned-band Fourier CA-JEPA 0.058039, compared with 0.058000 for raw-image CA-JEPA, 0.058040 for the composition control and 0.042538 for numerical residual. Unchanged constant-rate extrapolation scores 0.051518. Numerical residual has the lowest observed error among these five arms. Neither Fourier variant improves observed MAE over raw-image CA-JEPA. Earlier published releases and failures are retained; documented infrastructure losses were rerun. A 117-test suite, full-resolution gradient probe, source-bound checkpoints and independent probability checks support computational verification. The experiments use one grayscale channel, limited update budgets and previously examined test movies. Consequently, neither spectral attention nor a favorable observed contrast establishes biological layers, multi-wavelength utility, independent image value or biomaterial efficacy.
+\end{abstract}
+\vspace{0.2cm}
+\noindent\textbf{Keywords:} cellular-image forecasting; joint embedding prediction; adaptive auxiliary learning; grouped evaluation; biomaterials; reproducibility
+
+\section{Introduction}
+A useful model of a cell--material experiment must forecast something that the experiment measures. Future image plausibility, latent representation agreement, molecular activation, and a cellular response are different quantities. We study a narrower question: does early microscopy improve a forecast of a subsequently measured image-defined phenotype beyond the history of that phenotype itself? This formulation makes a numerical persistence or constant-rate model a serious comparator, particularly in small longitudinal datasets.
+
+Traction-force-activated payloads (TrAPs) motivate a future biomaterial application. Ho et al. demonstrate functional responses to force-responsive biomaterials that harvest endogenous growth factors across several assay settings~\cite{ho2026trap}. Those findings motivate endpoint choice; they do not supply evidence for a new predictive model. Cell morphology alone cannot identify a force-dependent binding law, growth-factor concentration, receptor activity, or tissue-healing efficacy. A forecast of radial cell spread must be validated as that forecast.
+
+Microscopy and a scalar assay history offer different, but often statistically dependent, information. An image can show spatial organization before it changes a summary endpoint, yet also reveal acquisition artifacts. Numerical history can supply a strong low-dimensional trend but discard morphology. When the scalar is computed from the same image, agreement between the pathways is internal consistency, not independent biological corroboration. A model must demonstrate useful incremental information under matched observation cutoffs.
+
+CA-JEPA combines these pathways at the predictive-distribution level. Its central experimental question concerns training: can a controller conditioned on the observed prefix allocate auxiliary learning effort more effectively than fixed weights, while preserving an unweighted outcome criterion? The controller cannot reduce the primary-loss coefficient or choose the metric on which it is assessed. This does not guarantee better forecasts; it makes the comparison interpretable. Fusion and experiment-time adaptation are separate secondary questions.
+
+The contribution is an executable residual forecaster and an investigation of why its original image--history formulation loses to numerical controls. Earlier compact and full-capacity evaluations are retained, including unsuccessful tuning, shift, morphology and adaptation results. The 256-pixel continuation tests an explicit numerical anchor, role-matched adaptive and fixed weights, a numerical-only residual comparator, an unanchored control, an objective-package ablation and matched 64-pixel inputs. It also reproduces and repairs a numerical meta-gradient failure before rerunning every residual slot. The resulting improvement over the original network is substantial, but the numerical residual comparator remains strongest in the observed test scores. A favorable adaptive-versus-fixed ensemble contrast must be read alongside its seed sensitivity and repeated use of five test movies. Sections~\ref{sec:results} and~\ref{sec:continuation-results} separate the retained studies from this exploratory continuation; no prospective biomaterial validation is claimed.
+
+The additional frozen Fourier experiment in Sections~\ref{sec:fourier-methods} and~\ref{sec:fourier-results} tests explicit spatial-frequency separation against both raw images and a parameter-matched composition control. It also repeats the numerical residual comparator and preserves the prior experiments as distinct evidence.
+
+\section{Related work and contribution boundary}
+I-JEPA learns image representations by predicting latent targets from context~\cite{assran2023ijepa}; V-JEPA~2 extends video representation learning to action-conditioned latent prediction and robotic planning~\cite{assran2025vjepa2}. These precedents motivate predictive representations but do not establish their value for small microscopy datasets. Biological JEPA precedents also matter: Cell-JEPA studies transcriptomic representations and distinguishes absolute-state reconstruction from perturbation-effect estimation~\cite{elsheikh2026celljepa}; GB-JEPA uses graph-connected gene blocks as prediction units~\cite{wang2026gbjepa}. BioJEPA-AC provides public action-conditioned cellular software~\cite{gptomics2026biojepa}. Thus neither JEPA in biology nor conditioning a latent model on an intervention is a novelty claim here.
+
+Adaptive weighting also has established foundations. GradNorm balances task gradients~\cite{chen2018gradnorm}, while meta-reweighting learns weights through a separate training objective~\cite{ren2018reweight}. Our controller uses a truncated bilevel gradient to allocate coefficients among available auxiliary tasks. VICReg motivates fixed variance and covariance safeguards~\cite{bardes2021vicreg}, but a dispersed embedding is not necessarily biologically informative. LoRA motivates small parameter corrections~\cite{hu2021lora}; whether such corrections help a new experimental prefix requires an equal-prefix comparison and explicit reporting of negative transfer.
+
+The public dataset of Zaritsky et al. provides a small, relevant time-lapse scratch-assay development resource~\cite{zaritsky2015wound}. It is distinct from a longitudinal TrAP dataset. Likewise, existing Gaussian-process-guided hydrogel optimization demonstrates that machine-learning-assisted biomaterial screening already has precedent~\cite{cheong2026hydrogel}. CA-JEPA would need a separate prospective decision study to claim better experimental prioritization. Its immediate contribution is tested by forecast accuracy and reliability against appropriate controls, not by the number of architectural components.
+
+\section{Observable, sampling unit, and information contract}
+\subsection{Experimental hierarchy}
+Let $i=(e,w,b)$ index a field $b$ within specimen or well $w$ and experimental group $e$. A group should represent the independently held-out preparation or acquisition unit available in the data, not an arbitrary crop identifier. The ordered coordinate $t_{i,0}<\cdots<t_{i,K_i}$ denotes an arbitrary simulator coordinate in the engineering study, acquisition index in the public benchmark, and physical time in the prospective assay. Fields, cells, crops, and frames sharing preparation are not additional biological replicates. A video's identifier is retained as a grouping key when richer metadata are absent, but is not evidence of biological independence.
+
+At issue time $t$, the permissible information is
+\begin{equation}
+\mathcal H_{i,t}=\{I_{i,k},a_{i,k},r_{i,k},t_{i,k}:t_{i,k}\le t\}
+\cup\{m_i,c_{i,\le t}\},
+\label{eq:history}
+\end{equation}
+where $I$ denotes images, $a$ measured numerical summaries, $r$ availability masks, $m$ recorded descriptors, and $c$ observed acquisition context. A future intervention schedule is permissible only when its values were known at issue time; realized future context is not. The experiments reported here do not supply unobserved future context. Every issued forecast retains its cutoff and target time.
+
+The implementation constructs prefixes before encoding. Future images, numerical outcomes, and counts occupy separate target tensors consumed by losses and evaluation, not by the predictor. Missing numerical values are carried forward only from earlier available measurements and accompanied by masks and observation age. A masked value is not a measured zero. Numerical standardization is fitted on development inputs, and normalization never uses a test video's unseen suffix.
+
+\subsection{Public development endpoint}
+For a scratch assay, the endpoint is remaining wound area normalized by its initial area,
+\begin{equation}
+y_i^{\mathrm{scratch}}(t)=A_i(t)/A_i(t_0),\qquad A_i(t_0)>0.
+\label{eq:scratch}
+\end{equation}
+Zero area is a valid outcome when a source annotation establishes closure. Absence of a contour is not itself proof of closure, and unannotated suffixes are not filled with zeros. The denominator is part of the observed initial condition. The model does not impose monotone closure or silently cap area at one; apparent widening, registration error, and annotation behavior require examination in the data audit.
+
+The public source audit found a material timing conflict: GigaDB parameter files for examined MDCK movies report a 14.5-minute interval and 1.24-micrometre pixel size~\cite{gigadb2015}, while the linked Cell Image Library MDCK collection states 15.7 minutes and 0.879 micrometres~\cite{cil_mdck}. One archive's parameter member is also malformed. Neither a neighboring movie's metadata nor an assumed accession ordering resolves the exact mapping. We therefore define the executable public task on acquisition slots, preserving the original numeric frame positions relative to the first image, including masked missing positions. It observes through index 12 and requests indices 24 and 36. The model's time normalization and maximum substep are six acquisition slots for this task. These predictions are not claimed to share verified physical-hour horizons across cell lines.
+
+The original metadata and discrepancy remain in the acquisition audit; no conflicting value is silently overwritten. Both indices and eligibility are fixed before forecasting, and a cutoff is never selected as a fraction of the realized recording duration when termination may depend on closure. Missing annotations at requested indices remain missing. A physical-time benchmark requires further source reconciliation; the prospective biomaterial protocol remains defined in hours.
+
+\subsection{Prospective biomaterial endpoint}
+The planned biomaterial study uses a longitudinal endothelial bead-migration assay on functionalized surfaces and assay controls. For a registered bead center $o_i$, radius $R_i$, and detected nuclei $C_i(t)$ outside the bead in a fixed physical region,
+\begin{equation}
+y_i^{\mathrm{spread}}(t)=\frac{1}{N_i(t)}\sum_{n\in C_i(t)}
+\left(\|x_{i,n}(t)-o_i\|_2-R_i\right),\quad N_i(t)=|C_i(t)|>0.
+\label{eq:spread}
+\end{equation}
+The endpoint is expressed in micrometres and is undefined when $N_i(t)=0$. Such labels are masked while the zero-cell event remains an outcome. Count and event scores must accompany the conditional spread score. Equation~\eqref{eq:spread} describes population spread, not displacement of a fixed tracked cohort: recruitment, division, disappearance, and segmentation can change the population. Monotonicity is not assumed.
+
+The planned primary task is prediction at 48 hours from observations through 24 hours, with 72 hours secondary. A separate adaptation comparison would predict 72 hours after observing through 48 hours. These settings remain prospective and require pilot feasibility assessment before confirmation. No suitable paired biomaterial corpus or completed wet-laboratory study is claimed in this report.
+
+\subsection{Label and provenance audit}
+Images and outcomes require the same experiment and timestamp identity. Raw images are preferred to rendered movies containing colored contours, treatment labels, or time annotations. A network reading an overlaid wound border would not demonstrate latent anticipation of a separately quantified endpoint. The public importer therefore keeps original image and annotation sources distinct, records corrupt or missing members, and retains the supplied masks. Exact geometric processing validates a calculation, not the biological accuracy of its annotation.
+
+The manifest records file hashes, source identifiers, and transformations. A forecast is eligible only if the reference endpoint is defined under the frozen annotation rule. Acquisition prefixes and condition names are recorded for sensitivity analyses; filename prefixes are explicitly treated as proxies until their relation to biological preparation is established. Unknown provenance cannot be repaired by treating individual frames as independent samples.
+
+\section{Two-stream predictive model}
+Figure~\ref{fig:architecture} separates the observed-prefix prediction paths from training-only targets and loss allocation.
+\begin{figure}[!htb]
+\centering\includegraphics[width=\textwidth]{../output/figures/architecture.pdf}
+\caption{Base CA-JEPA information flow. At inference, both predictive streams receive only observations available by the forecast cutoff. The residual extension in Section~\ref{sec:continuation-methods} additionally anchors both distribution heads to the observed numerical trend. Future images enter the stop-gradient EMA target path during training; they never enter the prefix encoder or rollout as predictor inputs. The controller weights auxiliary losses through a separate meta role. Optional experiment-time adaptation uses earlier observed transitions and resets for each experiment.}
+\label{fig:architecture}
+\end{figure}
+\subsection{Image encoding and observed temporal state}
+A residual convolutional encoder maps an image to a pooled vector $v_{i,k}=E_\theta(I_{i,k})\in\R^d$. Group normalization avoids estimating population batch-normalization statistics from a test sequence. A metadata network produces $\xi_i=M(m_i)$. The visual recurrent state updates only at available image observations:
+\begin{equation}
+h^v_{i,k}=\operatorname{GRU}_v\!\left(h^v_{i,k^-},
+[v_{i,k},\xi_i,c_{i,k},r^I_{i,k},\log(1+\Delta t^v_{i,k}/t_*)]\right).
+\label{eq:visual}
+\end{equation}
+Here $k^-$ denotes the preceding available image and $\Delta t^v$ measures the coordinate difference since that update. The time unit $t_*$ is declared in configuration: one simulator unit in the engineering study, six acquisition slots in the public benchmark, and one hour in the prospective assay. At a missing image position, the state is retained. Inserting a fully missing clock row cannot shorten the interval between available images. The numerical pathway uses a separate GRU and its own observed-update clock.
+
+The executable numerical feature vector contains the last available endpoint, its current availability indicator, observation age, and image availability. Metadata and context are supplied to both pathways. In the base architecture, the visual branch does not receive the historical scalar endpoint as a predictive feature; the residual extension explicitly adds a shared numerical anchor to both output distributions. Historical cell counts and richer quality descriptors are not included in the current default feature builder; their addition would require a separately versioned feature contract.
+
+\subsection{Conditional latent rollout}
+From the observed state, each branch rolls forward through a conditional residual transition. For the visual stream,
+\begin{align}
+\widehat h^v_{s+\Delta}&=\widehat h^v_s+
+\frac{\Delta}{t_*}D_\phi\!\left(\widehat h^v_s,\xi,c_{\le t},
+\log(1+\Delta/t_*)\right),\label{eq:dynamics}\\
+\widehat v_{s+\Delta}&=P_\phi(\widehat h^v_{s+\Delta}).
+\end{align}
+The numerical branch has a distinct transition. Long requested intervals are subdivided at a declared maximum step. Each sample uses its own maximal-step grid, so another sample's horizon cannot change its forecast. The requested checkpoint schedule and maximum step remain part of the model configuration: this learned discrete transition is not a physically identified differential equation or a semigroup guarantee. Future images are never teacher-forced into the rollout.
+
+The target encoder is initialized from the online encoder and subsequently updated by
+\begin{equation}
+\bar v_{i,k}=\sg(E_{\bar\theta}(I_{i,k})),\qquad
+\bar\theta\leftarrow\tau\bar\theta+(1-\tau)\theta.
+\label{eq:ema}
+\end{equation}
+It receives images alone, without static metadata. The EMA target is held fixed during a differentiable look-ahead and updated once after a real optimizer step. An EMA by itself is not a proof against collapse. Static appearance can also be predictable, which motivates same-frame and latent-persistence controls.
+
+\subsection{Predictive distributions and missing branches}
+For positive outcomes, each branch predicts a Gaussian on $z=\log(y/s_*)$:
+\begin{equation}
+z\mid\mathcal H_t,r\sim\Norm(\mu_r,\sigma_r^2),\qquad
+\sigma_r=0.01+\softplus(\ell_r),\quad r\in\{v,n\}.
+\label{eq:distribution}
+\end{equation}
+The declared outcome scale $s_*>0$ is fixed within a run; normalized scratch area uses $s_*=1$. A positive raw-scale density is $f_r(y)=\varphi((\log(y/s_*)-\mu_r)/\sigma_r)/(y\sigma_r)$. Its $1/y$ Jacobian is retained in reported raw-scale likelihoods. Zero-area scratch targets use a shared hurdle probability $p_0$ from the available branch states:
+\begin{equation}
+p(y\mid\mathcal H_t)=
+\begin{cases}
+p_0,&y=0,\\
+(1-p_0)\sum_{r\in\mathcal R}\pi_r f_r(y),&y>0.
+\end{cases}
+\label{eq:hurdle}
+\end{equation}
+The positive-spread head disables this atom because zero-cell spread is undefined, not a zero spread measurement. A separate morphology event head can model the zero-cell event when corresponding labels exist.
+
+For available branches $\mathcal R$, the gate computes
+\begin{equation}
+\pi_r=\pi_{\min}+(1-|\mathcal R|\pi_{\min})
+\softmax_{r\in\mathcal R}(G_\omega(q_t)),\qquad \pi_{\min}=0.05.
+\label{eq:gate}
+\end{equation}
+An absent branch has exactly zero weight, one available branch has weight one, and no available branch produces an explicit forecast failure. Missing components are excluded before density, moment, and quantile calculations. This avoids a mathematically absent component influencing extreme-tail likelihoods or causing a $0\times\infty$ numerical error.
+
+The implemented gate features comprise recorded metadata and context, prefix mask fractions, last-observation ages, prefix duration, detached branch locations and scales, and detached standardized disagreement,
+\begin{equation}
+d_t(h)=\frac{|\mu_v(t+h)-\mu_n(t+h)|}
+{\sqrt{\sigma_v^2(t+h)+\sigma_n^2(t+h)+\epsilon}}.
+\label{eq:disagreement}
+\end{equation}
+This is a diagnostic, not a significance test. The streams may share context and measurement error. The model is not penalized for legitimate disagreement. No independently acquired biochemical modality is implied by the term ``two-stream.''
+
+\section{Protected objectives and context adaptation during training}
+\subsection{Hierarchical outcome loss}
+Let $\langle\cdot\rangle_{\mathrm{hier}}$ first average eligible forecast errors within a field, then fields within a specimen, then specimens within a group, and finally groups. Every level applies its availability mask before averaging. Empty primary-label sets contribute no primary score, and their counts remain visible. The observed-outcome and branch anchors are
+\begin{align}
+L_{\mathrm{obs}}&=\Havg{-\log p(y\mid\mathcal H_t)},\\
+L_{\mathrm{branch}}&=\Havg{\frac{1}{|\mathcal R|}
+\sum_{r\in\mathcal R}-\log p_r(y\mid\mathcal H_t)}.
+\label{eq:anchors}
+\end{align}
+For the hurdle task, branch anchors share $p_0$ and substitute the branch's positive density. Thus zero-area labels remain supervised. Observed nonfinite or negative outcomes are rejected; a missing label requires an explicit false mask.
+
+\subsection{Auxiliaries and fixed collapse safeguards}
+The first auxiliary compares predicted future embeddings with detached target embeddings over available future images:
+\begin{equation}
+L_J=\Havg{\frac{1}{|\mathcal A_I|}\sum_{h\in\mathcal A_I}
+\|\widehat v_{t+h}-\bar v_{t+h}\|_2^2/d}.
+\end{equation}
+Same-frame invariance is evaluated on the last available prefix image and its horizontal reflection,
+\begin{equation}
+L_A=\Havg{\|E_\theta(I)-E_\theta(TI)\|_2^2/d}.
+\end{equation}
+The reflection preserves whole-field wound area and radial-spread geometry. The current implementation does not use arbitrary crops, time reversal, learned tiling, or unvalidated fluorescence augmentation. Where count labels exist, $L_M$ averages a Huber loss on $\log(1+N)$ and binary cross-entropy for $N>0$, with equal internal weights. A count of zero is valid. The public scratch protocol does not supply cell-count labels, so this auxiliary is disabled there. Such a run evaluates two auxiliaries, not the full three-task objective.
+
+For distinct trajectory representatives with embedding matrix $Z\in\R^{B\times d}$, fixed penalties are
+\begin{align}
+R_{\mathrm{var}}(Z)&=\frac{1}{d}\sum_j
+\max\!\left(0,1-\sqrt{\operatorname{Var}(Z_{\cdot j})+10^{-4}}\right),\\
+R_{\mathrm{cov}}(Z)&=\frac{1}{d(d-1)}\sum_{j\ne\ell}
+\operatorname{Cov}(Z)_{j\ell}^2.
+\label{eq:collapse}
+\end{align}
+They are averaged across the two views. Repeated windows from the same field are not presented as new trajectories; specimen identity remains part of that key. With fewer than two representatives, the covariance penalty is unavailable rather than estimated from a detached memory buffer. Representation batch size is logged.
+
+The covariance rank cannot exceed $\min(d,B-1)$. Effective rank must therefore be interpreted with its sample-dependent ceiling, not against $d$ alone. Neither effective rank nor low latent prediction error can replace endpoint performance. A representation can encode acquisition variation, static morphology, or an annotation shortcut while exhibiting substantial variance.
+
+\subsection{Bounded auxiliary coefficients}
+Warm-up uses fixed auxiliary weights. Positive per-group auxiliary losses estimate scales $s_j$, frozen as a median with a $10^{-6}$ lower bound. Only development-training information is used. For available auxiliaries $\mathcal J_i$ of size $K_i$, a controller produces
+\begin{equation}
+\lambda_j(q_{i,t};\psi)=\lambda_{\min}+
+(1-K_i\lambda_{\min})\softmax_{j\in\mathcal J_i}g_\psi(q_{i,t}),
+\qquad \lambda_{\min}=0.05.
+\label{eq:controller}
+\end{equation}
+Unavailable objectives receive zero weight. No available auxiliary means the auxiliary contribution is absent. Controller inputs use the same permitted prefix-derived features as the gate, averaged over the registered forecast queries. The trained controller does not use prequential residual features. Standalone ledger and residual-feature utilities are provided, but their integration would require each error to derive from a prediction issued before its label arrived and a separately evaluated feature contract.
+
+The complete objective is
+\begin{equation}
+L_{\mathrm{train}}=L_{\mathrm{obs}}+\beta L_{\mathrm{branch}}
++\gamma_v R_{\mathrm{var}}+\gamma_c R_{\mathrm{cov}}
++\Lambda\Havg{\sum_{j\in\mathcal J_i}\lambda_{j,i}L_{j,i}/s_j}.
+\label{eq:total}
+\end{equation}
+Defaults are $\beta=0.25$, $\gamma_v=1$, $\gamma_c=0.1$, and $\Lambda=1$. The controller cannot modify these coefficients. The simplex fixes a coefficient budget; it does not bound auxiliary gradient norms or guarantee improved outcome error. Global gradient clipping at norm one is a separate numerical safeguard. Raw losses, normalized losses, and realized weights are retained so a low weighted objective cannot obscure poor predictions.
+
+\subsection{Differentiable training and fair controls}
+Development data are divided into inner and meta roles, with selection, calibration, and test groups outside gradient updates. For disjoint inner and meta groups at an update,
+\begin{align}
+\Theta'&=\Theta-\alpha\nabla_\Theta L_{\mathrm{train}}(B_{\mathrm{fit}};\Theta,\psi),\label{eq:lookahead}\\
+S(B;\Theta')&=\Havg{-\log p(y;\Theta')+
+0.1\,|\widehat y_{\mathrm{mean}}-y|/s_*},\label{eq:outer}\\
+\psi&\leftarrow\psi-\zeta\nabla_\psi\left[
+S(B_{\mathrm{meta}};\Theta')+10^{-3}\Havg{\KL(\lambda\|\lambda_0)}\right].
+\label{eq:meta}
+\end{align}
+Here $\Theta$ contains online model parameters and $\lambda_0$ is uniform over available auxiliaries. The mean in the training surrogate is analytic:
+\begin{equation}
+\widehat y_{\mathrm{mean}}=(1-p_0)s_*\sum_r\pi_r
+\exp(\mu_r+\sigma_r^2/2),
+\end{equation}
+with $p_0=0$ for positive-only outcomes. This avoids differentiating through a median solver. Reported MAE nevertheless uses the full predictive median.
+
+The look-ahead remains connected to the controller through second-order automatic differentiation. Online updates use AdamW, so the one-step SGD look-ahead is an explicit surrogate, not differentiation through the entire training trajectory. Real online and controller updates clip gradient norms at one, whereas the virtual SGD step uses the unclipped inner gradient. Clipping the real update therefore does not bound virtual predictive scales. The controller updates first, online weights then update using its revised allocation, and the EMA target updates once. An empty or unusable meta-primary set skips the controller update with a recorded reason.
+
+Inner and meta roles alternate within the development pool according to a frozen schedule. Both roles are training information across the run. A total-label-matched static baseline receives the full development pool, while a role-matched static baseline follows the same rotating inner-role restriction as CA-JEPA. Registered group identifiers are sampled uniformly before including their fields; this sampling rule does not establish biological independence. Selection access and stopping rules are shared, and actual runtime is reported; identical trial counts do not imply identical compute. The compact study is a bounded development comparison, not a completed large hyperparameter search.
+
+\input{continuation_methods}
+
+\input{fourier_methods}
+
+\section{Inference, calibration, and optional prefix adaptation}
+\subsection{Exact mixture summaries}
+The predictive distribution is evaluated as a mixture, without substituting a Gaussian with matching moments. For positive CDF $F_+$, the hurdle quantile is
+\begin{equation}
+Q(q)=
+\begin{cases}
+0,&q\le p_0,\\
+F_+^{-1}\!\left((q-p_0)/(1-p_0)\right),&q>p_0.
+\end{cases}
+\label{eq:quantile}
+\end{equation}
+Bisection is performed on the log scale. MAE uses $Q(0.5)$, and nominal central 90\% intervals use $Q(0.05)$ and $Q(0.95)$. These are predictive intervals; their nominal probability does not establish empirical coverage.
+
+An ensemble is the equal mixture of member distributions. If member $s$ has zero probability $p_{0,s}$, the ensemble zero probability is $\bar p_0=S^{-1}\sum_s p_{0,s}$ and its positive component weights are proportional to $(1-p_{0,s})\pi_{s,r}/S$. Averaging positive weights without this correction is incorrect when hurdle probabilities differ. Seed-averaged errors and ensemble-distribution errors are distinct estimands and are labeled separately in the result artifacts.
+
+\subsection{Group calibration and finite sample limits}
+For exchangeable calibration groups, a simultaneous group interval can use one score per group: the maximum standardized residual across that group's registered eligible fields and horizons. Let those scores be $s_1,\ldots,s_{n_{\mathrm{cal}}}$. The split-conformal threshold is the order statistic
+\begin{equation}
+k=\left\lceil(n_{\mathrm{cal}}+1)(1-\alpha_c)\right\rceil,
+\qquad q_c=s_{(k)},
+\label{eq:conformal}
+\end{equation}
+with $q_c=\infty$ when $k>n_{\mathrm{cal}}$~\cite{angelopoulos2022conformal}. A group with an empty defined-target set contributes score zero under the registered empty-maximum convention; its frequency is reported. Dropping those groups would change the target population by conditioning on future label availability.
+
+At 90\% nominal coverage, at least nine calibration groups are required for a finite threshold. This is a mathematical minimum, not a sufficient sample size for stable subgroup conclusions. The original suggestion of a 10\% calibration allocation would require at least 90 groups before rounding to meet even that minimum. With 31 public videos and several development roles, precise guaranteed-coverage claims are inappropriate. A condition holdout also challenges exchangeability. We therefore distinguish direct empirical mixture coverage, exploratory group calibration, and a future confirmatory calibration study. No guarantee under arbitrary material or acquisition shift is claimed.
+
+The calibration scale must match the declared endpoint. Positive spread may be calibrated on its log scale and inverted. A raw-scale residual construction can accommodate zero scratch area; a logarithm cannot be applied to a closure target. Any ensemble or adaptation procedure must be fixed before calibration and applied identically to calibration and deployment groups.
+
+\subsection{Past-only low-rank adaptation}
+Selected dynamics matrices can receive low-rank corrections
+\begin{equation}
+W_{\mathrm{adapt}}=W_0+AB^\top,\quad
+A\in\R^{d_{\mathrm{out}}\times r_a},\quad
+B\in\R^{d_{\mathrm{in}}\times r_a}.
+\label{eq:adapter}
+\end{equation}
+The backbone, outcome heads, gate, target encoder, and loss controller remain frozen. Initialization uses $A=0$ and a fixed-seed small random $B$, giving zero initial correction without setting both factors' gradients to zero. Adapters reset for each new experiment or public video. A failure during adaptation also resets corrections and restores the original training and gradient flags.
+
+At current cutoff $t$, adaptation windows must have their input and target times at or before $t$, with each target strictly after its own input cutoff. A later observed prefix segment is reserved for checking. Fit-window targets cannot extend past the start of that check segment. Up to five gradient steps minimize fixed observed-outcome and branch losses plus $\kappa\|AB^\top\|_F^2$, with $\kappa=10^{-2}$. Each step projects corrections to
+\begin{equation}
+\|AB^\top\|_F\le0.02\max(\|W_0\|_F,10^{-6}).
+\end{equation}
+Corrections are retained only when the reserved-prefix protected score improves. Otherwise they reset. Fewer than two suitable windows causes an explicit skip. The norm cap is a parameter constraint, not a bound on future error, and acceptance is a heuristic rather than a guarantee against negative transfer.
+
+After this decision, the model assimilates the same complete prefix available to its frozen comparator and issues a new forecast. Earlier predictions are not rescored retroactively. Evaluation records update counts, acceptance, skipped cases, and experiments made worse. Unit tests establish reset and information-boundary behavior; evidence that adaptation helps requires the separate forecast comparison.
+
+\section{Evaluation design and executable scope}
+\subsection{Evidence stages}
+Table~\ref{tab:evidence} separates what each evidence source can establish. The synthetic simulator generates textured images with moving wound boundaries, normalized geometric outcomes, and explicitly simulated counts. Its random groups are useful for executing the three-auxiliary path, controlled missingness, and distributional checks. They are not biological experiments, and their count mechanism is not an empirical cell-growth law.
+
+\begin{table}[ht]
+\centering\small
+\caption{Evidence levels are not interchangeable. Exact completed runs are reported in Section~\ref{sec:results}; this table defines their interpretation.}
+\label{tab:evidence}
+\begin{tabularx}{\textwidth}{@{}L{0.18\textwidth}YY@{}}
+\toprule
+Level & What is measured & Claim boundary\\
+\midrule
+Software checks & Causal interfaces, probability algebra, gradients, masks, reset behavior & Correctness of tested cases; no predictive efficacy\\
+Synthetic engineering & Forecasts on a specified boundary-motion simulator & Behavior under its generator and corruptions\\
+Public development & Scratch-area forecasts on paired source images and contours & Cellular-image development evidence under the audited grouping\\
+Biomaterial confirmation & Prospective spread/count forecasts on independent assay groups & Requires a new appropriate dataset and locked study\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The published public resource contains 31 movies across six conditions~\cite{zaritsky2015wound}. A dedicated acquisition audit establishes which bytes, images, annotations, clock metadata, and group identities are actually available in this repository. Missing or corrupt frames remain visible through masks. The acquisition-index analysis preserves unresolved timing metadata rather than treating every source parameter as verified. A protocol auditor verifies processed-array hashes and constructs six leave-condition-out partitions and three filename-prefix holdouts without reading outcome values. An explicitly reduced corpus requires a verified downloaded archive and a recorded processing failure for every exclusion; missing downloads do not qualify. The holdouts use acquisition proxies, not demonstrated biological batch labels. With only three such prefixes, they cannot establish a fully independent five-role batch design.
+
+The public benchmark is consequently exploratory. A condition-held-out experiment tests a specified shift, while a prefix-held-out experiment may combine acquisition and cell-line shifts. It does not isolate either cause without further metadata. Development role allocation, target eligibility, and uncertainty must be reported at video and known higher-level grouping, without promoting each frame to an independent unit.
+
+Annotation availability can also depend on the stage of closure or the source annotation workflow. Available-case scores therefore describe the registered reference set, not unseen post-annotation behavior. Each checkpoint requires its own eligible count and error summary in addition to any pooled forecast score. A condition with no labels at a secondary checkpoint is not evaluated there. Its missing outcomes cannot be interpreted as zero area, correct forecasts, or evidence of rapid closure without an independent annotation.
+
+\subsection{Baselines, ablations, and coefficient comparators}
+The primary architectural comparison is CA-JEPA against fixed-weight JEPA with the same label pool and prediction inputs. Global controller weights remove context conditioning; the role-matched fixed control isolates inner/meta allocation. Visual-only and numerical-only variants, fixed fusion, supervised CNN--GRU, and a ConvLSTM-style model test the value of modalities and temporal modeling~\cite{shi2015convlstm}. Persistence, prefix-fitted constant rate, and an RBF Gaussian-process posterior mean provide low-dimensional controls. The GP's length scale is selected from a declared three-value grid using selection groups alone.
+
+Same-frame-only self-supervision removes future-embedding prediction. Latent persistence disables learned latent rollout while retaining its supervised head. Other arms remove count or invariance supervision, remove descriptors, or shuffle descriptors in training. The original shuffled-descriptor arm is invalid for isolating descriptor association: its permutation consumed the global random-number stream before model initialization, so the same nominal seed produced different initial parameters. Its artifacts are retained, but neither favorable nor unfavorable scores support a descriptor claim. A private-generator correction preserves the initialized model state, and separately versioned five-seed replacements have completed for both datasets. This defect does not affect the primary CA-JEPA versus fixed-weight comparison. The implementation retains the fixed outcome anchors throughout coefficient-balancing comparisons. Parameter and runtime reports reveal when a branch-restricted variant still carries unused modules; it must not be described as an optimized minimal implementation.
+
+The ``GradNorm'' arm is a protected-budget variant: it compares weighted shared-encoder gradient norms against targets based on relative training rates with exponent 1.5, while retaining the simplex floor. The repository's ``uncertainty'' arm is more precisely a \emph{log-barrier weighting control}, with coefficient objective
+\begin{equation}
+J_{\mathrm{barrier}}(\lambda)=\sum_{j\in\mathcal J}
+\lambda_j\sg(\widetilde L_j)-0.1\sum_{j\in\mathcal J}\log\lambda_j.
+\label{eq:barrier}
+\end{equation}
+It is not an exact reproduction of homoscedastic uncertainty weighting. These constrained controls answer a narrower question about allocating the same auxiliary budget. Their names in file paths do not change the equations actually executed.
+
+\subsection{Metrics, seeds, and falsification}
+The primary reported error is hierarchical group MAE of the predictive median,
+\begin{equation}
+\MAE_{\mathrm{group}}=\frac{1}{E}\sum_{e=1}^E E_e,
+\end{equation}
+where $E_e$ preserves the field/specimen averaging described above. Secondary summaries include RMSE, raw-scale NLL, nominal interval coverage and width, zero-event Brier score, and failure counts. A nominal coverage average across fields is distinct from simultaneous group coverage. Both the endpoint scale and coverage unit must accompany a reported number.
+
+The primary paired contrast is $\Delta_e=E_e^{\mathrm{context}}-E_e^{\mathrm{fixed}}$, so a negative difference favors context adaptation. A paired cluster bootstrap resamples held-out groups, not frames or training seeds, using 2,000 resamples. Small-sample intervals are descriptive. Five declared initialization seeds, 11, 23, 37, 51, and 71, measure optimization variability separately from variation between groups. The study does not pick its best test seed. Exploratory contrasts do not establish a practically meaningful biomaterial improvement: a future confirmatory study must fix the assay-specific margin $\delta$ and group count before test access.
+
+Corruptions are applied only to available inference prefixes. The evaluation includes image dropout, complete image absence, numerical-observation dropout, blur, and absence of both streams. Removed numerical observations are removed from forward-filled values and ages as well as masks. The numerical-dropout arm is an availability stress test; it is not a mechanistic model of delayed laboratory reporting. Reference outcomes remain unchanged. When both streams are unavailable, failures remain in the all-case denominator rather than disappearing from a favorable conditional error average.
+
+The architecture fails to establish its proposed contribution if fixed or simpler controls match it within uncertainty, if gains depend on a leakage-prone split, or if added adaptation increases next-horizon error. Strong performance on the simulator alone does not rescue a negative public result. Equally, a negative short-budget compact run does not prove that every possible capacity or training regime is ineffective. Longer training, selection-only tuning, or capacity and batch-size changes initiated after viewing the initial test summaries are exploratory follow-ups, with separate protocols and the original results retained. Reusing that held-out population does not create a new untouched confirmation. The appropriate conclusion is limited to the tested method, data, and budget.
+
+\section{Results and retained evidence}\label{sec:results}
+\input{results_generated.tex}
+
+\IfFileExists{../results/final_comparison/engineering_performance.pdf}{%
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{../results/final_comparison/engineering_performance.pdf}
+\caption{Engineering comparison generated from retained synthetic-run artifacts. The endpoint is normalized simulator area; the figure does not measure biological assay performance. The descriptor-shuffle row uses the separately versioned correction; the original unmatched-initialization arm is invalidated and excluded.}
+\label{fig:engineering}
+\end{figure}}{}
+\IfFileExists{../results/final_comparison/public_performance.pdf}{%
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{../results/final_comparison/public_performance.pdf}
+\caption{Public scratch-assay development comparison on five test videos and eight eligible outcomes. Video identities are computational groups, with biological independence unverified. The descriptor-shuffle row uses the separately versioned correction; the original unmatched-initialization arm is invalidated and excluded.}
+\label{fig:public}
+\end{figure}}{}
+
+\input{continuation_results}
+
+\input{fourier_results}
+
+\input{fourier_interpretation}
+
+\section{Discussion, limitations, and confirmation}
+The continuation separates three questions that the original proposal conflated: whether higher-resolution input improves the original forecaster, whether an explicit trend prior improves prediction, and whether images or adaptive auxiliary weights add value beyond that prior. The original-encoder fine-tunes did not close the gap to constant-rate extrapolation. The residual, numerical-only, unanchored and matched-role comparisons in Section~\ref{sec:continuation-results} address the remaining questions under declared training budgets. A large improvement over the earlier unanchored network is insufficient evidence for the distinctive image or controller mechanisms when a simpler numerical residual model is competitive.
+
+The earlier full-capacity 64-pixel advantage also requires a limited interpretation. Four of five selected CA-JEPA checkpoints preceded controller updates, so that result concerns a training-and-selection configuration. The new post-warm-up eligibility rule and matched fitting minibatches remove that attribution problem from the residual comparison. Even then, an executed nonzero meta-gradient only establishes that the controller operated. Its contribution must be judged against the corresponding fixed-weight forecasts, including uncertainty and failed runs.
+
+Selection-set difficulty is a substantial constraint. Constant-rate error is much larger on the three selection movies than on the five test movies, and the unanchored model reverses its ranking against that baseline between the two sets. This is observed sensitivity to a small split, not proof of a particular biological mechanism or population shift. Repeated epoch selection on three movies supplies little protection against a misleading ranking. The follow-up reuses previously inspected test outcomes, so neither its best method nor a favorable horizon is an independent confirmation. More frames from these movies would not create more independent preparations.
+
+The normalization diagnostic and numerical repair have different evidential status. A roughly fourfold gradient-norm jump across warm-up motivated the gentler training package, but its coefficients, normalizer and point score change jointly; the package ablation cannot identify one coefficient as causal. In contrast, the disabled-mean overflow was reproduced at the same virtual outputs and removed by omitting a zero-weight term before differentiation. The original attempts remain retained, and the corrected matrix repeats every residual slot. A numerical fix can restore execution without establishing better forecasts or calibrated uncertainty.
+
+The earlier experiments remain relevant negative evidence. The compact synthetic model lost to its numerical Gaussian-process control; longer training retained four failed search trials and one failed final completion. Public shift results varied by horizon and grouping, with constant-rate errors lower in all four pooled shift comparisons. The residual continuation does not repeat that full condition/prefix holdout matrix; the earlier shift results cannot establish transfer of the revised model. Synthetic count errors were large and all tested presence labels were positive, preventing a zero-cell discrimination claim. Equal-prefix adaptation had negligible average effects and sometimes worsened forecasts despite passing its reserved-prefix check. These mechanisms therefore cannot be credited with general utility from their implementation alone.
+
+The current code passed 117 software tests, including residual-prior parity, boundary gradients, future-target invariance, encoder chunking, matched fitting minibatches and the disabled-term overflow regression. The 256-pixel continuation supplies actual training and held-out movie forecasts, rather than only a numerical execution check. Its public clock remains an acquisition index because physical metadata conflict. Nominal interval coverage on five videos is not calibrated simultaneous coverage; the available calibration set yields an unbounded 90\% group-conformal correction. No result establishes molecular activity, wet-laboratory efficacy or biological transfer.
+
+The trained experiments do not integrate the standalone prediction ledger, prequential residual-feature builder, exact tiling, support monitor or radial-endpoint utilities. Learned spatial tiling, validated segmentation of new microscopy, donor-aware acquisition reconciliation and a learned selective-abstention policy remain absent. Missing-input failure flags are not calibrated support decisions. The compact and full capacities also differ substantially (Table~\ref{tab:capacity}). The matched residual 64/256 comparison isolates working resolution within one architecture and schedule, not all resolutions, annotation quality or converged performance. Representation batches smaller than the latent dimension constrain covariance diagnostics; actual update budgets and model-selection access remain part of each result's scope.
+
+\begin{table}[ht]
+\centering\small
+\caption{Implemented capacity settings. The original full setting was trained at 64 pixels and continued at 256 pixels. Residual variants retain these stage widths but add a learned stride-four stem. Input resolution, architecture and training budget are recorded separately.}
+\label{tab:capacity}
+\begin{tabularx}{\textwidth}{@{}L{0.36\textwidth}YY@{}}
+\toprule
+Component & Compact setting & Full setting\\
+\midrule
+Residual stages & Widths 8, 16; one block each & Widths 32, 64, 128, 256; two blocks each\\
+Visual latent dimension & 16 & 128\\
+Numerical recurrent width & 12 & 64\\
+Metadata width & 8 & 64\\
+Dynamics hidden width & 32 & 256\\
+Gate/controller hidden width & 16 & 32\\
+Adaptation rank & 2 & 4\\
+Default maximum dynamics step & 1 declared unit & 1 declared unit\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For biomaterial confirmation, the next indispensable resource is a longitudinal, same-specimen image-and-metadata dataset with independent preparation and acquisition identifiers. The study should retain donor, cell, surface-preparation, loading-batch, well, and field identities where relevant; randomize acquisition order where feasible; and include controls that distinguish formulation from culture and imaging effects. Destructive measurements at different times cannot be silently concatenated into an individual trajectory.
+
+The endpoint and labeling protocol require a blinded annotation audit before model evaluation. Region-of-interest boundaries, bead registration, physical scale, truncation rules, and zero-cell handling must be fixed. Sample size should use development estimates of paired group-error variation and a practically meaningful improvement $\delta$, followed by simulation incorporating clustering, missingness, and separate calibration requirements. An initial paired approximation is
+\begin{equation}
+n\approx (z_{0.975}+z_{0.80})^2s_\Delta^2/\delta^2,
+\end{equation}
+but neither its inputs nor a required biomaterial sample count are established here. Counting more cells or frames cannot substitute for independent groups. Prospective material ranking or experimental cost reduction would require an additional decision study after forecasting is validated.
+
+\section{Conclusion}
+A causal numerical anchor substantially improves the original CA-JEPA formulation under the retained training protocols. The new Fourier comparison then asks whether frequency separation contributes beyond that anchor and an equally sized composition control. Fixed-band Fourier CA-JEPA scores 0.058039 group MAE and learned-band Fourier CA-JEPA 0.058039, compared with 0.058000 for raw-image CA-JEPA, 0.058040 for the composition control and 0.042538 for numerical residual. Constant-rate extrapolation scores 0.051518. Numerical residual has the lowest observed error among these five arms. Neither Fourier variant improves observed MAE over raw-image CA-JEPA. These values describe exact predictive mixtures on the same five previously examined movies, not independent confirmation. The full comparison retains unfavorable outcomes, uncertainty, seed and checkpoint sensitivity, image-corruption behavior and every failed slot. Reconstruction and nonzero parameter updates establish that the Fourier module executes; they are not evidence of meaningful biological layers. The real corpus has only one grayscale channel, so measured multi-wavelength composition remains unvalidated. Independent trajectories with reconciled physical metadata, adequate calibration groups and broader optimization are required before generalizing the observed ranking or claiming biomaterial utility.
+
+\appendix
+\section{Reproduction contract and implementation map}
+The repository separates immutable source references, processed trajectory manifests, model code, configurations, run artifacts, and manuscript sources. The original methodology document is preserved as a proposal reference: its planned assays and experimental requirements are not execution records. The present results are original local computational runs, not an independent scientific replication. The public import preserves image and annotation identities; synthetic generation is explicitly tagged in its source and evidence type. Dataset digests cover array contents as well as identities. Frozen protocols bind data, configuration, partitions, and source snapshots. Resume checks must verify a completed receipt and its checkpoint rather than treating the presence of a directory as success.
+
+Table~\ref{tab:map} maps the scientific obligations to executable modules. The test suite includes independent probability calculations, an analytic meta-gradient, future-target perturbations, batch-composition invariance, missing-clock behavior, observed-invalid-label rejection, adaptation reset after exceptions, and partition immutability. Passing these tests narrows implementation risk; it does not provide a confidence interval for biological efficacy.
+
+\begin{table}[ht]
+\centering\small
+\caption{Implementation responsibilities. Exact run receipts, rather than this module inventory, determine which experiments completed.}
+\label{tab:map}
+\begin{tabularx}{\textwidth}{@{}L{0.32\textwidth}Y@{}}
+\toprule
+Module or artifact & Responsibility\\
+\midrule
+\texttt{data.py}, preprocessing & Trajectories, causal prefixes, masks, fixed input fits, prefix corruption\\
+\texttt{spectral.py} & Signed Fourier bands, bounded channel--band composition, matched raw-share control\\
+\texttt{model.py} & Two streams, residual rollout, EMA target, bounded gate/controller, adapters\\
+\texttt{losses.py}, \texttt{meta.py} & Hierarchical protected losses, collapse safeguards, attached look-ahead\\
+\texttt{distributions.py} & Raw-scale hurdle likelihoods, exact mixture quantiles, ensemble composition\\
+\texttt{adaptation.py} & Window chronology, experiment-local reset, projection, acceptance\\
+\texttt{metrics.py}, baselines & Hierarchical error, paired bootstrap, group calibration, numerical controls\\
+Training and CLI & Frozen roles, checkpoint selection, receipts, predictions, retained failures\\
+Public protocol auditor & Content verification, clock audit, condition and prefix-proxy partitions\\
+\texttt{contracts.py} & Standalone ledger, residual, tiling, support, and endpoint checks; not integrated into trained experiments\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The completed compact screening study used 80 simulator groups, 11 frames per trajectory, and 24-pixel inputs, with a cutoff at simulator coordinate 2 and targets at 5, 8, and 10; these coordinates are not biological hours. Its 85 runs allowed at most 30 epochs, two optimizer steps per epoch, five fixed-weight warm-up epochs, and selection patience 15. AdamW used learning rate $3\times10^{-4}$ and weight decay $10^{-4}$; the controller used Adam at $10^{-4}$. The longer-training follow-up retained the compact architecture and used its separate 100-epoch, four-update protocol. The full-capacity public study completed five seeds per primary method using 64-pixel inputs, a four-group batch budget, up to 30 epochs, two updates per epoch, five warm-up epochs, and patience 15. It reused the public data and partitions under a new exploratory protocol. The larger 100-epoch full-capacity configuration remains unexecuted. The later 50-slot continuation uses the separate budgets in Section~\ref{sec:continuation-methods}, including actual 256-pixel training; it does not retroactively change the earlier studies.
+
+Raw predictions include group, specimen, field, issue cutoff, target time, endpoint eligibility, forecast failure, distribution summaries, and reference outcome when defined. Checkpoint hashes and source snapshots support reconstruction. Negative transfer, missing labels, failed jobs, and incomplete experiment arms remain in the record. Subsequent revisions should create a new versioned protocol or explicitly documented continuation, rather than overwrite earlier evidence.
+
+\section{Source-image audit example}
+Figure~\ref{fig:sourceqc} illustrates the distinction between an image supplied to the predictor and an annotation used to calculate its target. This visual check can reveal gross coordinate or mask errors; it does not replace a blinded annotation-quality study.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{../output/figures/public_source_qc.png}
+\caption{First frame of public movie \texttt{SN77\_L40} from the published GigaDB source~\cite{gigadb2015,zaritsky2015wound}. Left: original microscopy. Right: the supplied cellular-region boundary overlaid for audit only; the wound area is derived from the complementary noncellular region under the importer's fixed rule. Annotated overlays are excluded from model inputs. The figure demonstrates source correspondence, not a new segmentation result.}
+\label{fig:sourceqc}
+\end{figure}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

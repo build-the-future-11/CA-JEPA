@@ -1,0 +1,900 @@
+         CA-JEPA: C ONTEXT-A DAPTIVE J OINT E MBEDDING
+        P REDICTION FOR B IOMATERIAL R ESPONSE DYNAMICS
+
+                                R ESEARCH MANUSCRIPT THROUGH METHODOLOGY
+
+
+                                                   Ryan Gomez
+                                   Oakridge International School, Bengaluru, India
+
+
+                                                  November 18, 2026
+
+                                                     A BSTRACT
+         Predicting cellular responses to regenerative biomaterials requires models that distinguish observed
+         phenotypes from unmeasured molecular mechanisms and remain useful when experimental conditions
+         change. This manuscript proposes CA-JEPA, a context-adaptive joint embedding predictive architec-
+         ture for forecasting image-defined cellular response trajectories. The intended biomaterial task is to
+         predict future mean radial cell spread in an endothelial migration assay from early microscopy, for-
+         mulation descriptors, and observed assay history. A convolutional encoder and condition-dependent
+         latent dynamics model predict future visual representations. A separate numerical branch forecasts
+         the same observable from its measured history and experimental metadata. A bounded evidence
+         gate combines their predictive distributions and records disagreement without treating agreement
+         as independent biological validation. During training, a bilevel controller reallocates a fixed budget
+         among normalized auxiliary objectives; the primary observed-outcome objective and representation-
+         collapse safeguards retain fixed weights. During deployment, optional low-rank adaptation uses only
+         already observed portions of the current experiment. The methodology specifies experiment-level data
+         partitions, prospective information boundaries, uncertainty calibration, matched baselines, component
+         ablations, and falsification criteria. Public wound-assay videos provide a development benchmark,
+         while biomaterial-specific validation requires a separately acquired longitudinal dataset. The pro-
+         posed study tests whether adaptive auxiliary learning improves forecast accuracy and reliability under
+         defined experimental shifts. No model has been trained or empirically evaluated for this manuscript,
+         and no claims of molecular simulation, validated material ranking, or improved tissue healing are
+         made.
+
+Keywords joint embedding prediction · biomaterials · cellular dynamics · context adaptation · multimodal forecasting ·
+experimental validation
+
+
+1   Introduction
+
+A useful computational model for biomaterial research must predict a quantity that an experiment can actually measure.
+A plausible future image, a compact latent representation, and a biologically meaningful forecast are different objects.
+The practical question addressed here is whether early observations of a cell–material experiment can improve
+predictions of its subsequent cellular response. Such a model could eventually support experimental prioritization,
+provided its accuracy is established on independent experiments and the prediction target matches the decision being
+made.
+Traction-force-activated payloads (TrAPs) provide a motivating material system. These constructs use oligonucleotide
+aptamers coupled to a cell-adhesive handle and a material attachment, allowing cellular forces to influence growth-factor
+availability [1]. More recent work extends this approach to endogenous growth-factor capture and functional
+tissue-repair assays [2]. This system should not be reduced to generic protein–protein structure prediction: the
+observable response also depends on cells, material presentation, experimental history, and the assay used to quantify it.
+                                        CA-JEPA: Biomaterial Response Dynamics                   M ETHODOLOGY D RAFT
+
+
+
+The choice of target matters particularly here. Ho et al. explain that passive release can be near or below standard
+enzyme-linked immunosorbent assay detection limits, and that functional cellular responses can be more informative for
+localized TrAP activity [2]. Accordingly, this proposal targets a defined cell-spread phenotype rather than interpreting
+a bulk concentration curve as molecular activation. Predicting that phenotype would not identify an aptamer’s
+force-dependent dissociation law, establish receptor activity, or demonstrate tissue regeneration. Those would require
+different measurements and validation studies.
+The computational difficulty is also more specific than choosing a high-capacity architecture. Microscopy can
+contain useful spatial information but also batch-specific appearance. Numerical assay histories provide a strong
+low-dimensional signal but may omit changes visible before they affect the measured outcome. Material and culture
+descriptors can explain variation, yet a model may memorize formulations rather than generalize to a new experimental
+condition. These considerations motivate a model with separate evidence pathways and an explicit record of what each
+pathway knows at forecast time.
+Joint embedding predictive architectures (JEPAs) offer one representation-learning strategy: predict a target
+representation rather than reconstruct every observed pixel [3, 4]. This is a motivation, not a guarantee of biological
+relevance or superior performance with limited data. The proposed CNN-based implementation must earn its additional
+complexity against numerical models, supervised temporal image models, and a fixed-objective JEPA. Likewise, an
+adaptive loss must be evaluated by an objective that it cannot manipulate. Reducing its own weighted training loss is
+insufficient evidence of improved prediction.
+We propose three connected mechanisms. First, a convolutional temporal predictor learns an assay-specific visual state
+and forecasts its evolution conditional on observed experimental context. Second, an evidence gate combines visual
+and numerical forecasts of the same measured outcome, retaining disagreement as a diagnostic. Third, a constrained
+controller chooses the relative emphasis of auxiliary learning objectives using a separate meta-training objective. An
+optional adaptation procedure changes only small low-rank modules after additional observations become available.
+Training-time objective adaptation and experiment-time parameter adaptation are defined separately throughout.
+The contribution of this manuscript is a complete, testable research specification. It provides: (i) an operationally
+defined cellular endpoint and an explicit prediction-time information boundary; (ii) equations for the latent predictor,
+probabilistic evidence fusion, protected objective, bilevel controller, and limited adaptation; and (iii) an evaluation
+protocol that can reject the architecture if simpler alternatives perform as well. The component methods have
+established precedents. Novelty and utility would depend on demonstrating a benefit from their particular constrained
+use in this experimental setting, not on the name CA-JEPA.
+This is a methods-only manuscript. The public development resource and the intended biomaterial study are
+distinguished, no paired biomaterial training corpus is claimed to have been obtained, and all numerical settings below
+are proposed configurations rather than experimental findings.
+
+2     Related Work
+2.1   Joint embedding prediction and biological representations
+
+I-JEPA predicts representations of image regions from contextual image information [3]. V-JEPA studies feature
+prediction in video, while V-JEPA 2 adds action-conditioned latent prediction for robotic settings [4, 5]. MC-JEPA also
+connects content representations and motion learning [6]. These studies motivate temporal feature prediction, but
+neither image recognition performance nor robotic planning performance establishes validity for a cell–material assay.
+Biological JEPA models already exist. Cell-JEPA studies single-cell transcriptomic representations and reports that
+improved absolute-state reconstruction did not translate into improved perturbation effect-size estimation in its tested
+setting [7]. BioJEPA-AC is a publicly released software project for action-conditioned cellular perturbation prediction
+[8]; it is cited here as software rather than as a peer-reviewed empirical result. Thus, applying JEPA to biology or
+conditioning a latent model on an intervention is not the proposed novelty. Our scope is the controlled use of contextual
+auxiliary objectives, forecast-level evidence fusion, and prefix-limited adaptation for a measured biomaterial response.
+
+2.2   Loss balancing, meta-learning, and collapse prevention
+
+Adaptive weighting has substantial precedent. GradNorm balances task gradients, and uncertainty weighting learns
+task-level coefficients from a probabilistic formulation [9, 10]. Learning to reweight examples and Meta-Weight-Net
+optimize weighting rules through separate meta-data [11, 12]. Our controller follows this bilevel principle but operates
+on a bounded auxiliary-objective budget conditioned on the observed experimental prefix. It is not allowed to reduce
+the primary outcome coefficient or alter the evaluation metric.
+
+
+                                                           2
+                                         CA-JEPA: Biomaterial Response Dynamics                    M ETHODOLOGY D RAFT
+
+
+      Table 1: Prior-art boundary and the proposed test. A component’s inclusion is not evidence of a contribution.
+
+Established direction          Implication for this manuscript                Additional question to test
+Image/video and biological     Latent prediction and biological application   Does an assay-specific CNN representation
+JEPA                           already have precedents.                       improve held-out outcome forecasts?
+Adaptive task weighting        Learned weights are not intrinsically novel.   Do prefix-conditioned, bounded auxiliary
+                                                                              weights improve a protected outcome metric?
+Multimodal prediction          Combining inputs does not provide              Does gated fusion improve forecasts when one
+                               independent corroboration.                     evidence pathway degrades?
+Low-rank adaptation            Small parameter updates are an existing        Do past-only updates help a new experiment
+                               mechanism.                                     without increasing failures?
+Hydrogel active learning       AI-assisted formulation screening is           Is the underlying forecast reliable enough to
+                               established.                                   justify a later screening study?
+
+
+
+Representation prediction can collapse if constant embeddings solve its agreement objective. VICReg explicitly
+regularizes embedding variance and covariance [13]. We use that precedent for fixed anti-collapse terms, while treating
+future prediction and same-observation invariance as distinct auxiliary tasks. An exponential-moving-average target
+encoder is part of the learning design; it is not asserted to prove noncollapse. Effective rank and per-dimension
+dispersion are monitored in addition to the loss.
+
+2.3    Adaptation, uncertainty, and scientific modeling
+
+LoRA provides a precedent for learning low-rank parameter changes while retaining shared weights [14]. Test-time
+adaptation is also established, including Tent’s entropy-minimization approach [15]. Our proposed adaptation instead
+uses observed historical targets and a bounded update budget: lowering a model’s uncertainty without new evidence
+would not constitute correction. Deep ensembles motivate an empirical predictive-distribution estimate [16], while split
+conformal calibration provides a separate route to interval construction under appropriate exchangeability conditions
+[17].
+Hybrid scientific models such as universal differential equations combine mechanistic structure with learned
+components [18]. The initial model deliberately does not insert an unverified molecular force law or a cell-conservation
+equation. Cell appearance does not directly measure molecular traction, and population counts can change. A physical
+constraint would be added only after specifying a compatible state variable and validating its assumptions. This is a
+choice about model identifiability, not a claim that mechanistic models lack value.
+
+2.4    Biomaterial optimization and temporal assay data
+
+Cheong et al. use Gaussian process regression and active learning to optimize hydrogel release profiles [19]. Therefore,
+prediction-guided material experimentation is already a research area; adding a material-ranking interface would not
+establish a new scientific contribution.
+For temporal-image development, Zaritsky et al. provide 31 live scratch-assay experiments across two cell lines and
+six conditions, with processed wound contours and motion information [20]. These data support a cell-migration
+forecasting benchmark, not a release-kinetics benchmark. Published TrAP source data motivate endpoint selection, but
+this manuscript has not established access to a sufficiently sized, longitudinal, paired image-and-metadata corpus for
+the proposed confirmatory study. Unrelated release curves and cell videos will not be joined into artificial multimodal
+training examples.
+
+
+3     Problem Formulation and Study Scope
+
+3.1    Experimental units and available information
+
+An experiment e contains one or more assay wells or coverslips, indexed by w, and bead-centered fields, indexed by b.
+The independent acquisition run, culture batch, and any donor identifier are retained. Cells, frames, and beads sharing
+a preparation are not treated as independent biological experiments. For notation, a trajectory index i = (e, w, b)
+identifies a local time series, with observation times ti,0 < · · · < ti,Ki . All partitions and uncertainty calculations
+preserve the higher-level grouping.
+
+
+                                                                 3
+                                          CA-JEPA: Biomaterial Response Dynamics                            M ETHODOLOGY D RAFT
+
+
+
+At time t, the available history is
+
+                               Hi,t = {Ii,k , ai,k , ri,k , ti,k : ti,k ≤ t} ∪ {mi , ci,≤t , ui,≤t },                       (1)
+
+where I denotes images, a numerical assay summaries, r observation and quality masks, m recorded material
+descriptors, c culture/acquisition context, and u recorded interventions. A future schedule uplan
+                                                                                             i,(t,t+h] may be supplied
+only when it was specified and available at cutoff t. Realized future temperature, future images, and future assay
+measurements are not model inputs. Missing observations are masked, with their age represented explicitly; a missing
+measurement is not a biological zero.
+The forecasting target is a conditional distribution
+                                                                        
+                                    p yi (t + h) | Hi,t , mi , uplan
+                                                                i,(t,t+h] ,           h > 0.                                (2)
+
+Material descriptors include measured surface chemistry, TrAP/loading information, and relevant preparation metadata
+when available. Material stiffness is not substituted for molecular force. Arbitrary specimen identifiers are excluded as
+predictive features. Batch identifiers are used for splitting and analysis; measured acquisition settings may be included
+as context.
+
+3.2   Primary planned biomaterial endpoint
+
+The intended study uses a longitudinal endothelial bead-migration assay on HGF-TrAP-functionalized surfaces and
+corresponding assay controls. This is a proposed data-acquisition setting inspired by published functional assays, not a
+claim that a new experiment has been agreed or performed. The primary endpoint is mean radial cell spread, measured
+in micrometres. Given a registered bead center oi , bead radius Ri , and the set Ci (t) of detected nuclei outside the bead
+within a fixed physical region of interest,
+
+                                     1     X
+                         yi (t) =            (∥xi,n (t) − oi ∥2 − Ri ) ,           Ni (t) = |Ci (t)| > 0.                   (3)
+                                    Ni (t)
+                                          n∈Ci (t)
+
+
+When Ni (t) = 0, this conditional mean is undefined and its outcome label is masked; the zero count is retained. The
+fraction of undefined labels and a separate zero-cell prediction score are reported. The region of interest and boundary
+rules are fixed before forecasting. Fields whose usable region changes are flagged rather than silently cropped after
+observing the outcome.
+Equation (3) measures spatial population spread. It is not the displacement or speed of a fixed tracked cell cohort:
+recruitment, division, disappearance, and segmentation can change its composition. It need not be monotone. No
+cumulative-release interpretation is attached to it. Cell count and the presence of any cells outside the bead are
+secondary image-derived outcomes; they help expose cases in which the mean is misleading. Segmentation-derived
+labels share a source with the images and do not constitute independent biochemical evidence.
+The primary forecast is from the first 24 hours to the 48-hour measurement; the 72-hour outcome is a prespecified
+secondary horizon. These are proposed assay settings to be checked in a development pilot and frozen before
+confirmatory data collection. All comparisons use the same forecast cutoffs and available history. A later adaptation
+experiment forecasts 72 hours after observing through 48 hours, with a nonadaptive model given that identical 48-hour
+prefix.
+
+3.3   Development task and permissible claims
+
+The public scratch-assay development task instead predicts yiscratch (t) = Ai (t)/Ai (t0 ), where Ai (t) is wound area and
+Ai (t0 ) > 0. It uses a separate outcome head, scale, and metric. The proposed development protocol observes the first
+20% of a prespecified recording duration and evaluates subsequent clock-aligned checkpoints. Recording lengths and
+eligibility are audited before selecting these checkpoints; the horizon is never defined by when a test wound happens to
+close.
+Success on this resource would support an engineering claim about cellular-image forecasting. It would not validate
+HGF-TrAP response, protein interaction prediction, or wound healing in a patient. Likewise, equation (2) is an
+associative conditional forecast. A causal material comparison requires a defensible intervention design, adequate
+overlap, and control of confounding. Assigning a material label to a neural network is not itself causal identification.
+
+
+                                                                 4
+                                        CA-JEPA: Biomaterial Response Dynamics                   M ETHODOLOGY D RAFT
+
+
+
+3.4   Falsifiable hypotheses
+
+H1: contextual auxiliary learning. Relative to an otherwise identical, tuned fixed-weight CNN-JEPA, the controller
+reduces experiment-averaged forecast error on a prespecified held-out condition or batch. A latent-loss reduction
+without a measured-outcome improvement does not support H1.
+
+H2: evidence fusion. Relative to the strongest single branch and a fixed-mixture comparator, quality-conditioned
+fusion improves predictive scoring under predefined image or measurement degradation. Agreement between branches
+alone is not a success criterion.
+
+H3: limited adaptation. With the same observation prefix, constrained low-rank updates improve later forecasts
+compared with frozen weights, while retaining acceptable interval coverage and reporting the fraction of experiments
+made worse.
+
+4     Methodology
+4.1   Data specification, provenance, and preprocessing
+
+The primary record comprises original images; acquisition timestamps and pixel scale; bead/field/well/run identifiers;
+material formulation and loading metadata; recorded culture conditions and interventions; segmentation outputs with
+quality annotations; and observation masks. An immutable manifest records file hashes, dataset versions, licenses,
+and exclusions. Distinct specimens sampled destructively at different times are separate endpoint observations, not a
+time-lapse trajectory. Such data may support a separate regression analysis but cannot populate longitudinal targets
+without an explicit sampling model.
+Images are registered using the bead or fixed acquisition landmarks and resampled to a common physical resolution.
+The full predefined region is retained; if it exceeds memory, it is tiled using a fixed grid and pooled with known spatial
+positions. No training crop is allowed to redefine the whole-field outcome. Per-channel intensity normalization is
+fitted on training groups or on a documented prefix-only calibration reference. Per-movie normalization using future
+frames is prohibited. A segmentation/labeling pipeline is fitted using development annotations, checked with blinded
+manual labels, and frozen before confirmatory scoring. Pixel-level agreement and resulting endpoint error are audited
+separately.
+The initial implementation uses grayscale or channel-preserving images resized to 256 × 256 per fixed field/tile,
+retaining the physical pixel scale in metadata. A sensitivity analysis compares this resolution with 128 × 128 and
+512 × 512 on development groups. Spatial augmentation is restricted to transformations that preserve the endpoint and
+are applied consistently to the entire sequence and bead geometry. Rotations and reflections qualify for a radial assay;
+arbitrary crops, time reversal, or unvalidated fluorescence perturbations do not. Acquisition blur or missing frames are
+evaluated as explicit corruptions rather than assumed harmless augmentations.
+Numerical features are standardized using training-group statistics. Every imputed value is accompanied by a
+missingness flag and time since the last actual measurement. Interpolation through future observations is disallowed.
+When several fields share a specimen, the model may process them separately, but loss aggregation and statistical
+evaluation retain the specimen hierarchy. This prevents a long recording or a heavily imaged well from determining the
+effective sample size.
+
+4.2   Architecture and visual state encoding
+
+Figure 1 separates prediction pathways from training-only feedback. A compact residual CNN, motivated by
+residual representation learning [21], maps each observed image to a grid of visual features. The default uses four
+residual stages with widths (32, 64, 128, 256), two basic residual blocks per stage, group normalization [22], and
+spatial average pooling followed by a 128-dimensional projection. Group normalization avoids updating population
+batch-normalization statistics using an entire test sequence. Multiple tiles are pooled with fixed geometric weights or a
+development-selected attention pool whose parameters are frozen for testing.
+Writing the pooled feature as vi,k = Eθ (Ii,k ) ∈ R128 , a visual temporal state summarizes the observed prefix:
+                         hvi,k = GRUv hvi,k−1 , [vi,k , ξi , ci,k , ui,k , ri,k , log(1 + ∆ti,k /t∗ )] .
+                                                                                                      
+                                                                                                                      (4)
+Here ξi = MLPm (mi ), the GRU state has dimension 128, and t∗ = 1 hour is a declared unit. Metadata are embedded
+by a two-layer MLP of width 64. The visual branch uses material and acquisition context but not the historical scalar
+
+
+                                                            5
+                                          CA-JEPA: Biomaterial Response Dynamics                        M ETHODOLOGY D RAFT
+
+
+
+                Microscopy prefix                     Observed assay history                   Prefix quality, masks,
+              and registered geometry                and formulation metadata                  and recorded context
+
+
+
+               CNN + temporal state                      Numerical GRU                        Bounded evidence gate
+                 + latent forecast                   + same-outcome forecast                  and disagreement check
+
+
+
+                                            Mixture distribution for future cell spread
+                                             Forecast, interval, and support warning
+
+
+
+              Training only: target encoder, auxiliary losses,          Optional adaptation: observed-prefix labels
+                     and meta-trained loss controller                         update dynamics adapters only
+
+Figure 1: Proposed CA-JEPA workflow. Solid arrows carry prediction-time information. Dashed boxes denote
+separately controlled learning procedures. Future images are training targets only. The adaptation box describes an
+optional parameter update, not a route for future outcome leakage; the evidence gate itself remains frozen during
+adaptation.
+
+
+target, preserving an informative comparison with the numerical pathway. A deterministic measurement/metadata mask
+controls every input.
+
+4.3   Condition-dependent latent dynamics
+
+Starting from the last observed state, an autonomous latent transition is rolled forward over requested intervals:
+                               ∆tk
+                 hvk+1 = b
+                 b       hvk +         hvk , ξ, c≤t , uplan
+                                   Dϕ (b               k    , log(1 + ∆tk /t∗ )),                     hvk+1 ).
+                                                                                          vbk+1 = Pϕ (b                  (5)
+                                t∗
+The transition and projection are two-layer MLPs of width 256 and latent output width 128. Equation (5) is a learned
+discrete-time transition with an explicit interval feature, not a physically identified differential equation. Long gaps are
+subdivided at a maximum development-selected step; changing the substep must be reported because it can change a
+learned transition. The numerical branch uses its own transition of the same form.
+At future training times, a target encoder produces
+                                      v i,k = sg(Eθ̄ (Ii,k )),       θ̄ ← τ θ̄ + (1 − τ )θ.                              (6)
+Only the future image is encoded in this target; static metadata are excluded from the target encoder. Static visual
+appearance may still provide a shortcut, which is tested with same-frame and latent-persistence controls. The target
+is initialized from the online encoder before warm-up; the EMA coefficient is scheduled from 0.99 to 0.999 over
+training. During multi-step training, subsequent predicted states are fed back without future-image teacher forcing. On
+deployment, equation (6) has no access to unseen images, and the forecast does not require an image decoder.
+The JEPA auxiliary is a horizon-averaged prediction loss over available future image targets,
+                                             I
+                                                     vi,k+ℓ − v i,k+ℓ ∥22 /d
+                                    P
+                                      i,k,ℓ ri,k+ℓ ∥b
+                              LJ =            P         I
+                                                                             , d = 128,                                  (7)
+                                                 i,k,ℓ ri,k+ℓ + ϵ
+
+where ℓ is an observation-index offset with physical horizon ti,k+ℓ − ti,k , and group-balanced aggregation is applied
+before combining experiments. Eligible offsets match a fixed set of physical horizons within a prespecified acquisition
+tolerance. Targets are not interpolated across a held-out boundary. A target image may be used for a training loss; it
+may not enter the predictor, context controller, preprocessing fit, or adaptation prefix for that forecast.
+
+4.4   Numerical evidence and cross-reference mechanism
+
+A numerical GRU with state dimension 64 encodes past cell spread, count, quality masks, observation age, and the same
+permitted material/culture descriptors. It predicts the same future target as the visual branch. Both heads parameterize
+
+
+                                                                 6
+                                        CA-JEPA: Biomaterial Response Dynamics                         M ETHODOLOGY D RAFT
+
+
+
+Gaussian distributions on a fixed transformed scale
+              ye = log(y/s∗ ),         y | Ht ) = N (µr , σr2 ),
+                                   pr (e                           σr = σmin + softplus(ℓr ),       r ∈ {v, n},         (8)
+where s∗ is a positive training-set scale and σmin = 0.01 on the transformed scale. The primary endpoint is strictly
+positive when the set of nuclei outside the bead is nonempty. Each branch therefore induces a lognormal conditional
+distribution on that endpoint. Its suitability, tail behavior, and interval coverage must be checked rather than assumed.
+Raw-scale point forecasts use the inverse-transformed mixture median, computed numerically; an exponentiated
+Gaussian location is not described as a predictive mean. Calibration is performed on the declared scale and scored in
+micrometres after inversion. The probability of no cells outside the bead is output separately. For the scratch-area
+development task, the head uses a point mass at zero plus a lognormal density for positive areas; it does not silently
+apply a logarithm to a closed wound.
+For R available branches, an evidence gate produces
+                                                                                           R
+                                                                                           X
+                   πr = πmin + (1 − Rπmin ) softmaxr (Gω (cgate
+                                                           t    )),           pmix (e
+                                                                                    y) =         πr pr (e
+                                                                                                        y ).            (9)
+                                                                                           r=1
+
+With two available branches, πmin = 0.05; with one, its weight is one. Missing branches are excluded before
+normalization. If neither branch has usable prefix evidence, the model records a forecast failure; it does not normalize
+an empty mixture or drop the case from its failure-rate report. Gate inputs include prefix image quality, measurement
+age, missingness, known context, and detached branch forecast summaries. A disagreement feature is
+                                                   |µv (t + h) − µn (t + h)|
+                                        dt (h) = p                              .                                     (10)
+                                                  σv2 (t + h) + σn2 (t + h) + ϵ
+Its numerical value is a diagnostic, not a significance test: the branches share context and may have correlated errors. It
+is detached before use as a gate/controller feature so branches cannot manipulate this input through its gradient path.
+The mixture is trained by observed-outcome likelihood, and each learned branch also retains a fixed supervised anchor.
+There is no term forcing their predictions to coincide. Different information sets can legitimately support different
+conditional predictions. The cross-reference mechanism therefore asks which evidence is useful for the same assay
+target under the observed quality conditions. It does not infer protein binding from morphology or declare model
+consensus to be experimental truth.
+
+4.5   Protected objectives and anti-collapse safeguards
+
+Let Ai be the set of observed future primary labels for training trajectory i. The primary loss is the group-balanced
+negative log likelihood
+                       D                           E                    D      X                     E
+               Lobs = − log pmix (e yi,k+ℓ | Hi,k ) ,       Lbranch = |R1i |       − log pr (e
+                                                                                             yi,k+ℓ ) .           (11)
+                                                       A                                                       A
+                                                                                r∈Ri
+
+Here ⟨·⟩ first averages forecasts within fields, then fields within specimens, then specimens within independent
+groups. Availability masks are applied before each mean. If no primary label is present in a group, it contributes only
+eligible auxiliary losses; its absence is counted explicitly. For positive raw-scale biomaterial outcomes, the lognormal
+likelihood includes the Jacobian term log y when reporting raw-scale NLL; training on the log-scale density omits only
+a parameter-independent term. The scratch head uses a shared zero probability p0 from a separate sigmoid head on
+the available prefix states and the full hurdle likelihood: − log p0 when area is zero, and − log(1 − p0 ) − log f+ (y)
+when area is positive, where f+ is the positive lognormal mixture density. Branch anchors substitute their own positive
+density while sharing p0 . A valid zero-area label is never masked as missing.
+For online embeddings Z ∈ RB×d sampled across distinct training trajectories, define
+                                           d                                  
+                                        1X
+                                                              q
+                             Rvar (Z) =        max 0, γ − Var(Z·j ) + ϵ ,                                             (12)
+                                        d j=1
+                                                   1     X
+                                  Rcov (Z) =               Cov(Z)2jℓ .                                                (13)
+                                                d(d − 1)
+                                                           j̸=ℓ
+
+These penalties are evaluated on both augmentation views with γ = 1 and ϵ = 10−4 . A differentiable embedding batch
+contains at least 16 distinct trajectories when available; frames from one video are not presented as 16 independent
+
+
+                                                              7
+                                         CA-JEPA: Biomaterial Response Dynamics                          M ETHODOLOGY D RAFT
+
+
+
+samples. If the development corpus cannot support the representation batch, the latent width and training scope are
+reduced and the change is recorded. A detached memory buffer is not substituted for a differentiable variance penalty.
+The adaptive auxiliaries are: LJ from equation (7); same-observation augmentation invariance,
+                                              D                          E
+                                        LA = ∥Eθ (T1 I) − Eθ (T2 I)∥22 /d ;                                             (14)
+
+and a secondary morphology loss LM , the mean Huber error for future log(1 + Ni ) and binary cross-entropy for
+Ni > 0. Both morphology outputs are derived from the frozen annotation protocol, carry their own quality masks,
+and are assigned equal fixed contributions within LM . The target value Ni = 0 is valid even when the conditional
+spread outcome is undefined. Huber residuals are standardized by training-only scales and use transition value one.
+If this auxiliary is unavailable in a development resource, it is disabled explicitly; that run does not evaluate the full
+three-auxiliary system.
+All auxiliary losses are made comparable through training-only scales sj > 0 estimated during a fixed-weight warm-up,
+then frozen: Lej = Lj /sj . The scale is the median positive per-group loss with a fixed 10−6 floor. It is not recomputed
+on meta, calibration, or test outcomes. The complete objective is
+                                                                                X
+                       Ltrain = Lobs + βLbranch + γv Rvar + γc Rcov + Λ               λj (ci,t ; ψ)Lej,i .              (15)
+                                                                               j∈Ji
+
+
+The last term is averaged with the same group hierarchy. The observed-outcome coefficient is one; β, γv , γc , Λ are
+fixed by development selection and cannot be modified by the controller. Auxiliary weighting cannot make poor
+primary predictions disappear from the training anchor or the evaluation table. The event/count task retains a strictly
+positive auxiliary-weight floor and is always reported alongside the conditional primary score. This is a two-stream
+image–trajectory model: shared image-derived inputs do not provide independent biological modalities, although
+independently acquired modalities could be added in a subsequent study.
+
+4.6   Context-conditioned auxiliary weighting
+
+For the eligible auxiliary set Ji ⊆ {J, A, M } of size Ki , a two-layer controller of width 32 outputs
+                                                                  exp gψ,j (ci,t )
+                          λj (ci,t ; ψ) = λmin + (1 − Ki λmin ) P                      , j ∈ Ji ,                   (16)
+                                                                 ℓ∈Ji exp gψ,ℓ (ci,t )
+                                                                                       P
+with λmin = 0.05, Ki λmin < 1, and zero weights for ineligible objectives. Thus j λj = 1 within each eligible set
+and total auxiliary influence is controlled by the fixed Λ. Availability is determined by the data mask and annotation
+protocol, never by a model’s preference to avoid a difficult example. With no eligible auxiliary, that term is absent.
+The context vector comprises measured material/culture descriptors, image-quality summaries, time intervals, masks
+and observation ages, detached forecast disagreement, and errors from earlier prequential predictions whose outcomes
+have already been observed. A prequential residual is recorded from a prediction made before its label arrived. If such a
+residual is unavailable, it is masked. The controller does not receive the future target or the current future-target loss as
+a feature. Its parameters nevertheless learn from future labels in meta-training, just as ordinary training parameters
+learn from labels; the information boundary concerns the inputs available for each prediction.
+Equation (16) formalizes context-dependent learning emphasis. For example, a training prefix with weak visual detail
+may benefit from a different auxiliary allocation than a well-resolved prefix. Whether it does is an empirical question.
+A lower weighted auxiliary loss is not the selection criterion, and interpretation of a weight as biological importance is
+not justified.
+
+4.7   Bilevel optimization and information separation
+
+Let Θ include the online encoders, dynamics, outcome heads, and evidence gate, while ψ denotes the auxiliary
+controller and θ̄ the EMA target encoder. Independent experimental groups are assigned to inner-training data Dfit ,
+meta-training data Dmeta , model-selection data Dselect , interval-calibration data Dcal , and a protected test set Dtest .
+Meta-training labels are training information, not untouched validation evidence.
+For a sampled inner batch Bfit and a distinct meta batch Bmeta , form a differentiable one-step SGD look-ahead with
+α = 3 × 10−4 ,
+                                         Θ′ = Θ − α∇Θ Ltrain (Bfit ; Θ, ψ).                                    (17)
+
+
+                                                             8
+                                           CA-JEPA: Biomaterial Response Dynamics                              M ETHODOLOGY D RAFT
+
+
+ Table 2: Proposed training and inference procedure. This is an algorithm specification, not an executed experiment.
+
+Step     Operation
+1        Freeze the endpoint, experiment hierarchy, split manifest, eligibility masks, forecast cutoffs, and evaluation metrics. Fit
+         preprocessing using training groups only.
+2        Initialize the target encoder from the online CNN; warm up with fixed auxiliary weights and EMA updates, then estimate
+         and freeze auxiliary scales.
+3        Sample disjoint inner and meta experimental groups and causal prefixes. Encode the available image and numerical
+         streams.
+4        Roll out future latent states without future-image inputs. Compute outcome anchors, fixed collapse penalties, and eligible
+         auxiliary losses.
+5        Compute the differentiable look-ahead update; optimize the controller with the fixed meta score and weight regularization.
+6        Update online parameters using the revised auxiliary allocation; update the EMA target encoder. Log unweighted losses,
+         controller weights, and collapse diagnostics.
+7        Select hyperparameters/checkpoints on selection groups. Freeze parameters and, if supported, fit intervals on separate
+         calibration groups.
+8        On a new experiment, forecast from its available prefix. Optionally run the fixed past-only adaptation protocol, then
+         forecast the unseen suffix. Never revise an already scored forecast retrospectively.
+
+
+The fixed outer score is
+                           S(B; Θ′ ) = ⟨− log pmix (e
+                                                    y ; Θ′ ) + η |b
+                                                                  ymean − y|/s∗ ⟩B ,           η = 0.1,                        (18)
+with the same masks and group hierarchy asPthe primary score. It is not weighted by λ. For the biomaterial head,
+the mean has the analytic form ybmean = s∗ r πr exp(µr + σr2 /2); using it in the outer training surrogate avoids
+differentiating through a median solver. Primary MAE reporting still uses the exact mixture median. The scratch
+version includes its zero mass in the mean and full hurdle NLL. When the meta batch has no eligible primary targets,
+the controller update is skipped and the event is logged; an empty mean is not interpreted as zero error. Actual online
+parameter updates use AdamW, so the SGD look-ahead is an explicitly chosen meta-gradient surrogate.
+The controller update is
+                                          h                                     i
+                               ψ ← ψ − ζ∇ψ S(Bmeta ; Θ′ ) + ρ KL(λ(c; ψ)∥λ0 ) B ,                                              (19)
+                                                                                               fit
+
+
+where λ0 is uniform over eligible auxiliaries and ρ = 10−3 by default. The gradient flows through equation (17);
+detaching Θ′ would remove the intended meta-gradient. The online parameters are then updated on Bfit with the
+revised controller, and the EMA encoder is updated once. This is a truncated bilevel optimization method, not exact
+differentiation through the entire training trajectory.
+Partition roles are rotated only inside the development pool according to a frozen group-level cross-fitting schedule.
+Every development group can therefore contribute as an inner or meta example across training rounds, while each
+update preserves the group separation in equations (17)–(19). The selection, calibration, and final test partitions remain
+outside all gradient updates. Baselines receive the same total labeled development pool Dfit ∪ Dmeta , and identical
+model-selection access, so controller gains are not explained by additional labeled data. A separate role-matched static
+baseline uses the same inner-only updates to isolate the effect of bilevel learning from that of data allocation.
+
+4.8    Optional experiment-time adaptation
+
+The default confirmatory comparison first evaluates a frozen model. A separate arm permits adaptation of selected
+dynamics matrices through
+                         Wadapt = W0 + AB ⊤ ,             A ∈ Rdout ×ra ,     B ∈ Rdin ×ra ,         ra = 4.                   (20)
+The backbone, target encoder, primary head, evidence gate, and loss controller remain frozen. A starts at zero and B at
+a small fixed-seed random initialization, so the initial correction is zero without giving both factors zero gradients.
+Adapter parameters reset between independent experiments. Global parameters never accumulate updates from
+protected test groups.
+For a current observation cutoff t, construct adaptation windows whose input and target times are both at or before
+t, with every target strictly later than its window’s input cutoff. Reserve the final eligible prefix segment as a check
+segment; no future evaluation label is used. For a 72-hour forecast issued at 48 hours, for example, fit on observed
+earlier transitions and check a 24-to-48-hour prediction without supplying the 48-hour image to that prediction. Accept
+
+
+                                                                9
+                                        CA-JEPA: Biomaterial Response Dynamics                   M ETHODOLOGY D RAFT
+
+
+
+or reject the adapter, then assimilate the actual observations through 48 hours to forecast 72 hours. Up to five gradient
+steps minimize the fixed observed-outcome/branch losses plus κ∥AB ⊤ ∥2F , with no adaptive reweighting during this
+stage. After each step, rescale the correction if
+                               ∥AB ⊤ ∥F > εW max(∥W0 ∥F , 10−6 ),            εW = 0.02.                             (21)
+The adapter is retained only if the reserved-prefix fixed score improves; otherwise it is reset. When fewer than two
+disjoint training/check windows are available, adaptation is skipped. This acceptance rule is a heuristic against
+overfitting, not a guarantee of improvement on the next observation.
+If a later measurement arrives, it can inform a new forecast issued at that later time. It cannot correct the score of
+the earlier forecast. Nonadaptive comparators receive the identical extended prefix so improvement is attributable to
+parameter adaptation rather than simply observing more of the experiment. Report update counts, acceptance rates,
+prefix performance, next-horizon performance, and every negative-transfer case.
+
+4.9    Predictive uncertainty, calibration, and abstention
+
+Five independently initialized models form the planned ensemble [16]. Each yields a two-branch mixture; their equally
+weighted mixture is the final predictive distribution. For branch/ensemble component means µq and variances σq2 on the
+log scale, with weights wq ,            X                       X
+                                                          2
+                                  µ=        wq µq ,      σtot =     wq (σq2 + µ2q ) − µ2 .                        (22)
+                                        q                       q
+This decomposes dispersion for reporting but does not prove that component variance equals measurement noise or that
+between-model variance captures all epistemic uncertainty. Predictive quantiles are computed from the full mixture
+rather than substituting a Gaussian with matching moments. Negative log likelihood, interval coverage, interval width,
+and error-versus-uncertainty relationships are all evaluated.
+Where enough independent calibration groups exist, a split-conformal supplement uses one nonconformity score per
+independent group, taking the maximum standardized residual over its prespecified fields and horizons:
+                                                      |e
+                                                       yi (t + h) − µi (t + h)|
+                                        se = max                                   .                                (23)
+                                              (i,h)∈e max(σtot,i (t + h), σmin )
+
+For nominal coverage 1 − αc = 0.9 and ncal calibration groups, use order statistic ⌈(ncal + 1)(1 − αc )⌉. If this exceeds
+ncal , use an unbounded interval rather than quietly lowering the rank. A group with no defined primary endpoint has
+score zero under the maximum-over-empty-set convention for nonnegative scores; simultaneous coverage of that
+group’s empty target set is vacuous and its frequency is reported. The resulting log-scale band is transformed back
+through s∗ exp(·). This construction targets simultaneous coverage over defined endpoints in a registered observation
+set for an exchangeable future group; conditional coverage among cell-positive groups is not asserted. It does not
+provide guaranteed coverage for arbitrary unseen materials, altered observation schedules, or distribution shifts [17].
+The scratch development task uses its hurdle predictive intervals directly and reports empirical coverage; equation (23)
+is not applied to zero areas by taking an undefined logarithm.
+Calibration must execute the same prefix-adaptation protocol as deployment before computing residuals. Calibration
+labels never tune the model, controller, adapter rule, or abstention threshold. A support check combines distance from
+training context/embeddings, missingness, and branch disagreement. Thresholds are selected on model-selection
+groups. The system may mark a forecast unsupported, but evaluation reports both all-case performance and selective
+performance as a function of retained coverage. Difficult cases cannot disappear from the primary test score through
+abstention.
+
+4.10    Data sources and staged evaluation
+
+The study distinguishes three levels of evidence, summarized in Table 3. A public data citation establishes the existence
+of a resource, not that its bytes have already been downloaded, curated, or used in a training run for this work.
+Published TrAP endpoint images and statistical source tables are not presumed to form same-specimen videos. Before
+using any such material, sampling identities, destructive endpoints, licensing, and timestamp alignment must be verified.
+The primary proposed study should retain cell preparation, surface preparation, acquisition run, and loading-batch
+identifiers; randomize acquisition order where practicable; and record control groups that distinguish a formulation
+effect from a culture or imaging effect. No numeric specimen count is presented as already collected.
+The public dataset is too small to justify a large universal representation model or an overconfident estimate of rare
+failures. It is used for nested group-level development: hold out a full condition for exploratory shift evaluation,
+
+
+                                                           10
+                                          CA-JEPA: Biomaterial Response Dynamics                           M ETHODOLOGY D RAFT
+
+
+ Table 3: Planned evidence stages and the claims they can support. All stages remain unexecuted in this manuscript.
+
+Stage                     Resource and task                                     Permitted interpretation
+Engineering checks        Simulated sequences with known timing, labels,        Correct masking, updates, rollouts, and recovery of
+                          noise, and missingness; controlled constant/linear    specified toy behavior. No biological validity.
+                          trajectories.
+Public temporal devel-    Zaritsky et al. live scratch assays and wound         Feasibility of temporal-image prediction on the
+opment                    contours [20]; forecast normalized area.              particular small assay dataset. No TrAP claim.
+Biomaterial confirma-     A separately acquired paired longitudinal             Only the prespecified cell-spread forecast and
+tion                      HGF-TrAP assay with registered images, metadata,      supported condition/batch generalization. Data
+                          controls, and independent acquisition groups.         access has not been established.
+
+
+Table 4: Prespecified component comparisons. Except where a component is intentionally removed, data, prefix length,
+preprocessing, and scoring remain matched.
+
+Comparison                                     Question isolated
+Supervised CNN–GRU vs. fixed CNN-JEPA          Does future latent prediction add measured-outcome value?
+Same-frame vs. future-latent auxiliary         Is the gain temporal rather than stable appearance regularization?
+Fixed vs. context-dependent weights            Does the controller improve the protected forecast objective?
+Global learned weights vs. context weights     Is context conditioning useful beyond learning constants?
+Visual, numerical, fixed mixture, gated mix-   Do the additional evidence and gate improve scoring?
+ture
+No count auxiliary / no invariance auxiliary   Does each auxiliary help, and under what image quality?
+Frozen vs. adapted model with identical pre-   Are parameter updates useful beyond additional observations?
+fix
+No descriptor / shuffled training descriptor   Does useful material conditioning exist, or merely leakage?
+
+
+
+then select models and form inner/meta roles using only remaining complete experiments. With six conditions,
+condition-level uncertainty is necessarily coarse. Results from this benchmark will be labeled development evidence. If
+calibration-group counts are insufficient, calibrated-coverage claims are omitted rather than using frames as replacement
+calibration units.
+For a prospective confirmatory study, allocate independent groups before imaging: 60% to development, 15% to
+model selection, 10% to interval calibration, and 15% to protected testing, subject to sufficient groups per role. The
+development pool is cross-fitted between inner and meta roles. A condition-generalization study holds out whole
+formulation levels or combinations; a separate batch-generalization study holds out complete acquisition/preparation
+runs. These are distinct analyses. Where crossing those blocks leaves too few independent groups, the scope is reduced
+rather than relaxing leakage controls.
+Sample size is determined before confirmation using development estimates of paired group-level error variability and
+an assay-specific practically meaningful improvement δ. A paired normal approximation gives an initial planning
+value n ≈ (z0.975 + z0.80 )2 s2∆ /δ 2 , where s∆ is the standard deviation of paired experiment-level error differences.
+Cluster dependence, attrition, and the separate calibration requirement are then included by simulation. Neither δ nor
+the required n is known yet; claiming an arbitrary large sample from the number of frames would be misleading.
+
+4.11    Baselines, ablations, and fair comparisons
+
+The primary comparator for H1 is the identical CNN-JEPA trained with a tuned fixed auxiliary allocation and the same
+labels, metadata, prefixes, and parameter budget. It is accompanied by persistence, a prefix-fitted constant-rate forecast,
+a Gaussian process on numerical history and formulation features, a numerical GRU, a supervised CNN–GRU, and a
+spatiotemporal ConvLSTM-style predictor [23]. A CNN–GRU with fixed same-frame self-supervision but no future
+embedding objective tests whether the representation merely captures stable appearance. A current-latent persistence
+forecast is also included.
+Adaptive-weight comparators use GradNorm and uncertainty weighting on the same auxiliaries [9, 10], retaining the
+primary and anti-collapse anchors. A role-matched static model isolates meta-information access, while a data-matched
+static model trains on the full development label pool. Hyperparameter budgets and wall-clock/accelerator use are both
+reported: equal trials do not imply equal compute. Predictive improvements must be considered together with training
+and inference cost.
+
+
+                                                               11
+                                        CA-JEPA: Biomaterial Response Dynamics                    M ETHODOLOGY D RAFT
+
+
+
+Anti-collapse safeguards are not removed in the main model-selection sweep. A controlled diagnostic run may remove
+them solely to demonstrate and characterize collapse; it cannot be used to claim that representation variance proves
+biological content. The report includes latent variance, effective rank, same-time versus future-target errors, and
+endpoint performance jointly.
+
+4.12   Metrics, statistical analysis, and failure criteria
+
+For each independent experiment e, first average absolute error within fields and specimens, then across those specimens
+to obtain Ee . The primary metric is
+                                                                  E
+                                                               1 X
+                                               MAEgroup =             Ee ,                                           (24)
+                                                              E e=1
+
+in micrometres at the 48-hour target from the 24-hour prefix. Secondary metrics include 72-hour MAE, RMSE,
+negative log likelihood, zero-cell/count prediction scores, and trapezoid-weighted absolute error over the available
+forecast trajectory. Each endpoint reports its eligible label count and missingness. A high correlation or a low latent
+loss cannot replace these outcome errors.
+Paired group-level differences compare models evaluated on the same test experiments. Confidence intervals use a
+paired cluster bootstrap at the independently held-out preparation/acquisition unit, with 2,000 resamples when the
+number of units makes resampling informative. Beads, cells, crops, and frames are not bootstrap units for biological
+claims. With very few groups, all group errors and broad uncertainty are shown without presenting nominal significance
+as decisive. Five fixed training seeds are retained; seed variability is reported separately from between-experiment
+uncertainty and does not increase the biological sample size.
+The primary contrast, forecast horizon, and assay-specific δ are frozen before the protected test is opened. H1 is
+supported only if the paired interval favors CA-JEPA and the improvement reaches that prespecified practical threshold.
+Other contrasts are secondary, with multiplicity handling declared before analysis. Ranking candidate materials and
+reducing experimental cost are not primary claims; they would require a separate prospective decision study with a
+meaningful utility function.
+Robustness evaluation includes missing image blocks, delayed numerical observations, measured-like blur, descriptor
+missingness, and a batch or condition shift, using severities fixed on development groups. Missing-image corruptions
+are applied only to the inference input, while the reference endpoint remains unchanged and independently audited. If
+both streams are generated from the same corrupted segmentation, their errors are explicitly labeled correlated. A clean
+numerical branch is never supplied with inaccessible future labels.
+The model fails its intended contribution if a tuned simpler method matches it within uncertainty, if gains disappear after
+grouping experiments correctly, if the controller mainly exploits batch identity, or if low-rank adaptation increases error
+on new prefixes. Further failure modes include unstable long rollouts, poor zero-cell handling, interval undercoverage,
+and systematic errors for low-cell-count or boundary-truncated fields. Negative findings are retained; they determine
+whether to simplify the method or abandon the proposed use.
+
+4.13   Proposed implementation configuration and reproducibility
+
+Table 5 gives starting values sufficient to make the architecture concrete. They are development settings, not optimized
+empirical findings. Any revision is recorded before confirmatory evaluation. A common maximum of 20 configuration
+trials per model family is proposed, with both the trial count and actual compute disclosed. Configurations use the same
+group partitions and a fixed search seed.
+An implementation would retain the split manifest, immutable raw data references, preprocessing fits, segmentation
+version, package lockfile, full configuration, training logs, checkpoint hashes, issued predictions, and eligibility masks.
+The exact number of parameters, elapsed training time, accelerator memory, and inference latency would be measured
+from the eventual implementation; no unexecuted GPU-hour estimate is presented as a benchmark. Every test forecast
+should retain its issue time and input cutoff so leakage can be audited directly.
+Reproduction must include assertions that no group crosses a protected boundary, future frames cannot enter a prefix,
+controller features are available at cutoff, masked losses have correct denominators, EMA parameters receive no target
+gradients, and the meta-gradient remains nonzero on an analytic toy case. Adapter tests must confirm reset behavior and
+the update-norm bound. Probability checks verify normalized mixture weights, finite likelihoods, and correct inverse
+transformations. These are required checks for a future implementation; the present deliverable is the manuscript
+specification.
+
+
+                                                             12
+                                          CA-JEPA: Biomaterial Response Dynamics                       M ETHODOLOGY D RAFT
+
+
+                        Table 5: Initial development configuration. Values are proposed, not results.
+
+Component                                      Initial choice
+CNN / visual state                             Four residual stages (32, 64, 128, 256); two blocks per stage; group normalization;
+                                               128-dimensional state.
+Numerical / context models                     Numerical GRU width 64; metadata MLP width 64; controller and gate MLPs
+                                               width 32, two layers.
+Temporal transition                            Residual MLP width 256; 128-dimensional visual state; explicit elapsed-time
+                                               input.
+Optimization                                   AdamW, model learning rate 3 × 10−4 , controller 10−4 , weight decay 10−4 ,
+                                               gradient-norm cap 1.
+Schedule                                       Ten fixed-weight warm-up epochs; up to 100 joint epochs; selection-score patience
+                                               15; no test-driven stopping.
+Fixed objective terms                          β = 0.25, γv = 1, γc = 0.1, Λ = 1; development search may vary the latter three
+                                               over {0.1, 1, 10} with fixed budget.
+Adaptive weights / gate                        Three auxiliaries when available; λmin = 0.05, ρ = 10−3 ; evidence-gate floor
+                                               0.05.
+Fast adaptation                                Rank 4; learning rate 10−4 ; maximum five steps; penalty κ = 10−2 ; relative
+                                               update cap 0.02.
+Uncertainty / randomization                    Five members with seeds 11, 23, 37, 51, 71; 90% calibration target when
+                                               independent groups suffice.
+
+
+4.14   Interpretive limits of the methodology
+
+The proposed model is restricted to measured cellular image phenotypes under documented experimental conditions. It
+does not compute molecular binding energies, recover an unobserved release law, establish healing efficacy, or replace
+wet-laboratory validation. The numerical and image streams may share their measurement source; cross-reference is an
+internal reliability mechanism, not independent corroboration. Context-dependent weights are optimization parameters,
+not explanations of molecular importance.
+The immediate research decision is whether the two-stream predictor with a protected objective outperforms simpler
+forecasts on complete held-out experiments. Only after that test, and after obtaining appropriate biomaterial trajectories,
+would expansion to additional assays or decision-guided experimental selection be justified. The methods above are
+designed to make that decision possible, including a defensible negative or inconclusive outcome.
+
+References
+ [1] Anna Stejskalová, Nuria Oliva, Frances J. England, and Benjamin D. Almquist. Biologically inspired, cell-
+     selective release of aptamer-trapped growth factors by traction forces. Advanced Materials, 31(7):1806380, 2019.
+     doi: 10.1002/adma.201806380. URL https://pmc.ncbi.nlm.nih.gov/articles/PMC6375388/.
+ [2] Magdalene Y. Ho, Nuria Oliva, Christopher Basu, Marcos R. Rodriguez, Jose Antonio Duran-Mota, Divya M.
+     Gollapalli, Victor G. Szwarcberg, Mo Akhavani, Kyle P. Quinn, and Benjamin D. Almquist. Force-responsive
+     biomaterials drive tissue repair by harnessing endogenous growth factors. Nature Materials, 25(9):1646–1657,
+     2026. doi: 10.1038/s41563-026-02682-8. URL https://www.nature.com/articles/s41563-026-02682-8.
+ [3] Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun,
+     and Nicolas Ballas. Self-supervised learning from images with a joint-embedding predictive architecture. In
+     Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 15619–15629,
+     2023. URL https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_
+     Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html.
+ [4] Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mido Assran, and
+     Nicolas Ballas. Revisiting feature prediction for learning visual representations from video. Transactions on
+     Machine Learning Research, 2024. ISSN 2835-8856. URL https://openreview.net/forum?id=QaCCuDfBk2.
+ [5] Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, et al. V-JEPA 2: Self-supervised video models enable
+     understanding, prediction and planning. arXiv preprint arXiv:2506.09985, 2025. doi: 10.48550/arXiv.2506.09985.
+     URL https://arxiv.org/abs/2506.09985.
+ [6] Adrien Bardes, Jean Ponce, and Yann LeCun. MC-JEPA: A joint-embedding predictive architecture for self-
+     supervised learning of motion and content features. arXiv preprint arXiv:2307.12698, 2023. doi: 10.48550/arXiv.
+     2307.12698. URL https://arxiv.org/abs/2307.12698.
+
+
+                                                                13
+                                      CA-JEPA: Biomaterial Response Dynamics                 M ETHODOLOGY D RAFT
+
+
+
+ [7] Ali ElSheikh, Rui-Xi Wang, Weimin Wu, Yibo Wen, Payam Dibaeinia, Jennifer Yuntong Zhang, Jerry Yao-Chieh
+     Hu, Mei Knudson, Sudarshan Babu, Shao-Hua Sun, Aly A. Khan, and Han Liu. Cell-JEPA: Latent representation
+     learning for single-cell transcriptomics. arXiv preprint arXiv:2602.02093, 2026. doi: 10.48550/arXiv.2602.02093.
+     URL https://arxiv.org/abs/2602.02093.
+ [8] Domen Jemec and Bianca Lauro. BioJEPA-AC. Software, version 1.0.0, 2026. URL https://github.com/GPTomics/
+     biojepa. GPTomics; release date August 13, 2026; accessed November 18, 2026.
+ [9] Zhao Chen, Vijay Badrinarayanan, Chen-Yu Lee, and Andrew Rabinovich. GradNorm: Gradient normalization
+     for adaptive loss balancing in deep multitask networks. In Proceedings of the 35th International Conference
+     on Machine Learning, volume 80 of Proceedings of Machine Learning Research, pages 794–803, 2018. URL
+     https://proceedings.mlr.press/v80/chen18a.html.
+[10] Alex Kendall, Yarin Gal, and Roberto Cipolla. Multi-task learning using uncertainty to weigh losses for scene
+     geometry and semantics. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition,
+     pages 7482–7491, 2018. doi: 10.1109/CVPR.2018.00781. URL https://openaccess.thecvf.com/content_cvpr_
+     2018/html/Kendall_Multi-Task_Learning_Using_CVPR_2018_paper.html.
+[11] Mengye Ren, Wenyuan Zeng, Bin Yang, and Raquel Urtasun. Learning to reweight examples for robust deep
+     learning. In Proceedings of the 35th International Conference on Machine Learning, volume 80 of Proceedings of
+     Machine Learning Research, pages 4334–4343, 2018. URL https://proceedings.mlr.press/v80/ren18a.html.
+[12] Jun Shu, Qi Xie, Lixuan Yi, Qian Zhao, Sanping Zhou, Zongben Xu, and Deyu Meng. Meta-Weight-Net: Learning
+     an explicit mapping for sample weighting. In Advances in Neural Information Processing Systems, volume 32,
+     2019. URL https://proceedings.neurips.cc/paper/2019/hash/e58cc5ca94270acaceed13bc82dfedf7-Abstract.html.
+[13] Adrien Bardes, Jean Ponce, and Yann LeCun. VICReg: Variance-invariance-covariance regularization for self-
+     supervised learning. In International Conference on Learning Representations, 2022. URL https://arxiv.org/abs/
+     2105.04906.
+[14] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu
+     Chen. LoRA: Low-rank adaptation of large language models. In International Conference on Learning Represen-
+     tations, 2022. URL https://arxiv.org/abs/2106.09685.
+[15] Dequan Wang, Evan Shelhamer, Shaoteng Liu, Bruno A. Olshausen, and Trevor Darrell. Tent: Fully test-time
+     adaptation by entropy minimization. In International Conference on Learning Representations, 2021. URL
+     https://arxiv.org/abs/2006.10726.
+[16] Balaji Lakshminarayanan, Alexander Pritzel, and Charles Blundell. Simple and scalable predictive uncertainty
+     estimation using deep ensembles. In Advances in Neural Information Processing Systems, volume 30, 2017. URL
+     https://proceedings.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html.
+[17] Anastasios N. Angelopoulos and Stephen Bates. A gentle introduction to conformal prediction and distribution-
+     free uncertainty quantification. arXiv preprint arXiv:2107.07511, 2022. doi: 10.48550/arXiv.2107.07511. URL
+     https://arxiv.org/abs/2107.07511. Version 6, December 7, 2022.
+[18] Christopher Rackauckas, Yingbo Ma, Julius Martensen, Collin Warner, Kirill Zubov, Rohit Supekar, Dominic
+     Skinner, Ali Ramadhan, and Alan Edelman. Universal differential equations for scientific machine learning. arXiv
+     preprint arXiv:2001.04385, 2020. doi: 10.48550/arXiv.2001.04385. URL https://arxiv.org/abs/2001.04385.
+[19] Eugene Cheong, D. Christopher Radford, and Adam J. Gormley. Automated active learning to optimize hydrogel
+     drug release profiles. Journal of Controlled Release, 391:114602, 2026. doi: 10.1016/j.jconrel.2026.114602. URL
+     https://www.sciencedirect.com/science/article/pii/S0168365926000039.
+[20] Assaf Zaritsky, Sari Natan, Doron Kaplan, Eshel Ben-Jacob, and Ilan Tsarfaty. Live time-lapse dataset of in
+     vitro wound healing experiments. GigaScience, 4:8, 2015. doi: 10.1186/s13742-015-0049-6. URL https:
+     //link.springer.com/article/10.1186/s13742-015-0049-6. Associated data: doi:10.5524/100118.
+[21] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition.
+     In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 770–778, 2016.
+     URL https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_
+     2016_paper.html.
+[22] Yuxin Wu and Kaiming He. Group normalization. In Proceedings of the European Conference on Computer
+     Vision, pages 3–19, 2018. URL https://arxiv.org/abs/1803.08494.
+[23] Xingjian Shi, Zhourong Chen, Hao Wang, Dit-Yan Yeung, Wai-kin Wong, and Wang-chun Woo. Convolutional
+     LSTM network: A machine learning approach for precipitation nowcasting. In Advances in Neural Information
+     Processing Systems, volume 28, 2015. URL https://arxiv.org/abs/1506.04214.
+
+
+                                                        14
+

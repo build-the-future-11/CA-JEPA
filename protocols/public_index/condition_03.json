@@ -1,0 +1,43 @@
+{
+  "calibration": [
+    "DKWH7_L10",
+    "DKWH7_L15",
+    "SN29_L12"
+  ],
+  "fit": [
+    "DKWH7_L1",
+    "DKWH7_L3",
+    "DKWH7_L4",
+    "DKWH7_L6",
+    "SN29_L1",
+    "SN29_L10",
+    "SN29_L11",
+    "SN29_L6",
+    "SN29_L8",
+    "SN29_L9",
+    "SN77_L20",
+    "SN77_L30",
+    "SN77_L8"
+  ],
+  "meta": [
+    "DKWH7_L16",
+    "DKWH7_L18",
+    "DKWH7_L19",
+    "SN77_L1",
+    "SN77_L28",
+    "SN77_L29"
+  ],
+  "select": [
+    "DKWH7_L5",
+    "SN29_L5",
+    "SN77_L2"
+  ],
+  "test": [
+    "SN77_L33",
+    "SN77_L35",
+    "SN77_L36",
+    "SN77_L38",
+    "SN77_L40",
+    "SN77_L41"
+  ]
+}

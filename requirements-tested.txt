@@ -1,0 +1,9 @@
+# Versions used locally; Python 3.11, macOS arm64, CPU
+torch==2.2.2
+numpy==1.26.4
+scipy==1.17.0
+PyYAML==6.0.3
+Pillow==12.1.1
+tifffile==2026.1.28
+pytest==9.2.0
+matplotlib==3.11.2

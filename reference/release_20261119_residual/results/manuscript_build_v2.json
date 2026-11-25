@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "pdf": "output/pdf/CA_JEPA_Revised_v2.pdf",
+  "pdf_sha256": "600b89656ff8920c6be78c96e1f189933186ee4e232e5fbb77969bf4aa2f8076",
+  "pages": 30,
+  "compiler": "tectonic",
+  "observed_compile_exit_code": 0,
+  "compiler_log": "results/manuscript_compile_v2.log",
+  "warnings_detected": false,
+  "all_pages_rendered_and_visually_inspected": true,
+  "rendered_page_count": 30,
+  "inputs": [
+    {
+      "path": "manuscript/main.tex",
+      "sha256": "66a53906c81eabacf6db147161550d59ac67abea08196204631cc0949a7a2f76"
+    },
+    {
+      "path": "manuscript/results_generated.tex",
+      "sha256": "20d9c94793703ce4a008be2cbabcb129eb1c23c51014a0353c81e8a50bdb3160"
+    },
+    {
+      "path": "manuscript/continuation_methods.tex",
+      "sha256": "482e7ab45c3c914bde2766ed712a8f7352c4ceda2869d9ca2bc3acb5edc9f599"
+    },
+    {
+      "path": "manuscript/continuation_results.tex",
+      "sha256": "abbdbf3db203bf386e9d582c0ce526487474f401e7aa33792d0668fe4f8b9141"
+    },
+    {
+      "path": "manuscript/references.bib",
+      "sha256": "b6a878782bc544229e6b60c51e619e92cf58c37897b99c0220ad888d55144d8d"
+    },
+    {
+      "path": "output/figures/architecture.pdf",
+      "sha256": "7c26404b868fa8f1ddfcb5837dbb4528cc0e985b611596605572baf69f60c77a"
+    },
+    {
+      "path": "output/figures/public_source_qc.png",
+      "sha256": "c8bb819ff949a6ea961086161f90fe84b4d5b00dc538bf9d52856f128bc2aa04"
+    },
+    {
+      "path": "results/final_comparison/engineering_performance.pdf",
+      "sha256": "883201246fde199069a027c127a02b679f6eb7740ba498a1410b2fe315b94a6e"
+    },
+    {
+      "path": "results/final_comparison/public_performance.pdf",
+      "sha256": "a4b53fb1dc5d5c3d04b99612adcd974c9ca4e1a73a251aa75b822b52d16bd352"
+    },
+    {
+      "path": "results/continuation_20261119/comparison_v3.pdf",
+      "sha256": "2d52b5de618fad7d353f75206976f324d0bc87fc10c10e35fc73418a962d420b"
+    },
+    {
+      "path": "results/continuation_20261119/forecast_diagnostics_v3.pdf",
+      "sha256": "97feecc71737a1c201515fefccac4b8b5b12916dd05b2e61cfe3cf18757bebf0"
+    }
+  ],
+  "visual_qa_completed_at_utc": "2026-11-19T05:13:42.222655+00:00",
+  "visual_qa_notes": "All 30 pages inspected in rendered contact sheets; abstract, continuation tables, paired comparison plot, forecast diagnostics and source-image appendix inspected at full page size. No clipping, overlaps, missing glyphs or unresolved references observed. Section float barriers retain figures with their sections."
+}

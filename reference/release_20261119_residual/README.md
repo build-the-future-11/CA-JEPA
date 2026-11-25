@@ -1,0 +1,127 @@
+# CA-JEPA
+
+An auditable PyTorch implementation of context-adaptive joint embedding prediction for cellular image trajectories, with an editable research manuscript, actual run artifacts, and a public-data acquisition pipeline.
+
+**Status:** the core model, repository, tests, and controlled experiments are implemented. The public scratch-assay study is a development benchmark. There is no paired longitudinal biomaterial dataset, wet-laboratory validation, or supported healing claim. See the current [evidence report](docs/EXPERIMENT_COMPLETENESS.md) and [implementation scope](docs/IMPLEMENTATION.md) before interpreting any result.
+
+<!-- CONTINUATION_SUMMARY -->
+**256-pixel follow-up:** original CA MAE 0.1475; residual CA 0.0580; matched fixed 0.0683; numerical residual 0.0425; constant rate 0.0515. The numerical residual comparator has the lowest observed error in this comparison. The two declared matrices resolved 90 seed slots (79 completed, 11 numerical failures retained). All 92 software tests passed. Results reuse five test movies with eight eligible outcomes and remain exploratory.
+<!-- END_CONTINUATION_SUMMARY -->
+
+## Start here
+
+- Current revised paper: `output/pdf/CA_JEPA_Revised_v2.pdf`; previous release: `output/pdf/CA_JEPA_Revised.pdf`; editable source: `manuscript/main.tex`.
+- Original supplied paper: `reference/CA_JEPA_Methodology_original.pdf`.
+- Controlled five-seed results: `results/engineering_v1/REPORT.md`.
+- Public results: `results/public_v1/REPORT.md`; condition/prefix holdouts: `results/public_shifts/horizon_analysis.json`.
+- Consolidated comparisons with the repaired descriptor control: `results/final_comparison/`.
+- Actual full-capacity public training at 64 pixels: `results/public_full_capacity_v1/REPORT.md` (ten runs; see its warm-up-checkpoint limitation).
+- Full-resolution continuation protocol: [docs/CONTINUATION_PROTOCOL_20261119.md](docs/CONTINUATION_PROTOCOL_20261119.md); corrected comparison: `results/continuation_20261119/REPORT_v3.md`.
+- Final execution and limitation report: [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md).
+- Data audit and rights: [docs/DATA.md](docs/DATA.md).
+- Mathematical corrections: [docs/METHODOLOGY_REVIEW.md](docs/METHODOLOGY_REVIEW.md).
+- Reproduction rules and comparator definitions: [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+
+## Install and test
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m pytest -q
+```
+
+`requirements-tested.txt` records the actual local dependency versions. CI is configured in `.github/workflows/tests.yml`; local test receipts do not imply hosted CI has run. The supplied local `.venv` uses an existing machine PyTorch installation and is not intended to be copied to another computer.
+
+## Run experiments
+
+```sh
+.venv/bin/python -m ca_jepa.cli suite --config configs/engineering.yaml --output results/my_engineering_run
+.venv/bin/python scripts/summarize_suite.py results/my_engineering_run
+```
+
+Use a new output directory after any code, data, or configuration change. Existing result directories are evidence records. The CLI verifies dataset content and configuration hashes before resuming and does not overwrite failed runs. `source_snapshot` directories preserve the implementation used by important suites.
+
+The complete compact screening matrix contains 17 neural variants with five seeds, plus persistence, constant-rate and Gaussian-process comparators. It includes context/global/fixed weights, a role-matched control, fusion variants, supervised CNN-GRU/numerical-GRU/ConvLSTM, same-frame and latent-persistence controls, auxiliary/descriptor ablations, and protected gradient/log-barrier coefficient variants. Every trained model also receives input-corruption tests. The names `gradnorm` and `uncertainty` identify constrained variants described in the paper, not exact reproductions of the unrestricted original methods.
+
+## Public assay pipeline
+
+```sh
+.venv/bin/python scripts/fetch_public_data.py --help
+.venv/bin/python scripts/prepare_public_data.py --source data/public/source --output data/public/processed_index --clock index --image-size 64
+.venv/bin/python scripts/audit_public_protocol.py --dataset data/public/processed_index --output protocols/my_public_index --clock-unit acquisition_index --cutoff 12 --future-checkpoints 24 36
+.venv/bin/python -m ca_jepa.cli suite --config configs/public.yaml --dataset data/public/processed_index --output results/my_public_run
+.venv/bin/python scripts/summarize_suite.py results/my_public_run
+```
+
+All 31 source archives total approximately 3.18 GB. Retain source attribution and do not redistribute raw data under an invented repository license. Downloads include published byte-length checks and local SHA-256 receipts. Source checksums were not populated by the publisher; matching local hashes establish integrity relative to the recorded download, not an independent publisher checksum.
+
+**The public task uses acquisition indices, not verified common hours.** Original MDCK image-library timing/pixel metadata conflict with processed archive parameters. The index-based dataset preserves this uncertainty. The prefix ends at index 12, and targets are indices 24 and 36; the first acquired frame is index zero. Missing annotations are not treated as wound closure. Movie IDs are not confirmed independent biological preparations.
+
+## Prediction and adaptation
+
+```sh
+.venv/bin/python scripts/predict.py --help
+PYTHONPATH=results/public_full_capacity_v1/source_snapshot .venv/bin/python scripts/predict.py --checkpoint results/public_full_capacity_v1/ca_jepa/seed_11/checkpoint.pt --dataset data/public/processed_index --groups SN77_L1 --cutoff 12 --future-times 24 36 --clock-unit acquisition_index --output results/my_forecast.json
+PYTHONPATH=results/engineering_v1/source_snapshot .venv/bin/python scripts/run_adaptation.py --run results/engineering_v1
+```
+
+Predictions retain the issue cutoff, target time, group identity, masks, full predictive intervals and explicit failures. Use the retained source snapshot for an existing run when the working source has evolved; new runs use the current package. Adaptation uses earlier observed windows, checks a reserved prefix segment, projects low-rank corrections, and resets between groups. Its frozen comparator gets the identical extended prefix. Acceptance on the prefix does not guarantee an improved future forecast; negative transfer is reported.
+
+The inference `--clock-unit` labels the dataset coordinate supplied by the caller; it does not establish physical-time provenance. The bundled public example uses acquisition indices. Immutable prediction output paths must be new.
+
+## Full-resolution residual model
+
+The follow-up redecodes all 31 source archives at 256 pixels and preserves the original labels, clocks, masks and split roles. This is the paper's working resolution, not the camera's native resolution. The new residual model begins at the causal constant-rate forecast, then learns bounded corrections. It uses a learned stride-four image stem, a fixed component-median absolute-error score, gentler auxiliary coefficients, a normalization floor and a gradual auxiliary ramp. A separate study fine-tunes the original encoder at 256 pixels.
+
+The frozen 50-slot comparison includes five seeds each for the revised model, matched-role fixed weights, pooled fixed weights, a numerical residual model, and an unanchored CA control; an original-objective package ablation; matched 64-pixel controls; and the original-encoder fine-tunes. New fitting/meta random generators ensure identical fitting minibatches in the matched-role comparison. Checkpoint eligibility begins after controller updates. See the protocol for exact budgets and the source-amendment record.
+
+To reproduce the revised 256-pixel suite in a fresh output directory using its retained implementation:
+
+```sh
+PYTHONPATH=results/continuation_20261119/repair_v3/source_snapshot OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2 .venv/bin/python -m ca_jepa.cli suite --config configs/public_256_residual_v3.yaml --dataset data/public/processed_index_256 --split-manifest results/continuation_20261119/splits.json --output results/my_residual256
+.venv/bin/python scripts/summarize_suite.py results/my_residual256
+```
+
+The other corrected follow-up configurations are `public_256_original_aux_v3.yaml` and `public_64_residual_v3.yaml`; the latter requires `data/public/processed_index`. For the original-encoder fine-tune, use `public_256_legacy_finetune_v2.yaml` and its own `results/public_256_legacy_finetune_v2/source_snapshot`, because it predates the residual-source corrections. Its declared warm start uses the retained 64-pixel checkpoints and starts a new optimizer. Never rerun into a retained evidence directory after changing its source.
+
+`scripts/analyze_continuation.py --version v3` reconstructs exact seed mixtures and all declared paired contrasts for the retained continuation. `scripts/generate_continuation_results.py` refuses partial or stale analyses before generating manuscript tables. All follow-up results on this reused test set remain exploratory. Initial parity with the rate baseline is designed into the residual model and is not evidence that its image features or controller help. The original v2 residual attempts remain retained. A disabled outer mean score caused nonfinite meta-gradients despite having a zero coefficient; the v3 source omits disabled terms before evaluating them and reruns every residual slot, including fixed controls.
+
+## Longer training and shift studies
+
+```sh
+.venv/bin/python scripts/tune_primary.py results/engineering_v1 --output results/my_tuning
+.venv/bin/python scripts/run_public_shifts.py --dataset data/public/processed_index --protocol protocols/public_index_final/audit.json --config configs/public.yaml --output results/my_shifts
+```
+
+The tuning script uses four candidates per primary method and two search seeds, evaluates selection groups only during search, and then scores five final seeds. Failed candidates remain in the ledger. Because the initial screening results were already inspected, subsequent tuning remains exploratory. The shift runner evaluates six condition holdouts and three acquisition-name-prefix holdouts. Those prefixes are proxies, not validated batch labels.
+
+The original descriptor-shuffle arms accidentally consumed the model-initialization RNG and are invalidated for descriptor inference. Their replacements use an isolated permutation generator, the same five seeds and unchanged data/splits/budgets in `configs/engineering_descriptor_corrected_v2.yaml` and `configs/public_descriptor_corrected_v2.yaml`. Use the consolidated comparisons rather than the original shuffle scores. See [the complete invalidation record](docs/ABLATION_INVALIDATION.md).
+
+## Repository map
+
+| Component | Location |
+|---|---|
+| Residual CNN, dual recurrent states, dynamics, EMA, bounded gate/controller | `src/ca_jepa/model.py` |
+| Hierarchical masked losses, collapse penalties, frozen scales | `src/ca_jepa/losses.py` |
+| Differentiable bilevel update | `src/ca_jepa/meta.py` |
+| Resettable low-rank prefix adaptation | `src/ca_jepa/adaptation.py` |
+| Exact hurdle/lognormal mixture and ensemble evaluation | `src/ca_jepa/distributions.py` |
+| Trajectories, causal prefixes, masks, grouped splits, synthetic fixture | `src/ca_jepa/data.py` |
+| Training, baseline comparisons, receipts and command line | `src/ca_jepa/training.py`, `cli.py` |
+| Prequential ledger, radial endpoint, exact tiling, support-monitor utilities | `src/ca_jepa/contracts.py` |
+| Data acquisition, conversion, audits, inference and reports | `scripts/` |
+| Frozen starting configurations | `configs/` |
+
+The full-capacity architecture is configurable with `configs/full_model.yaml`. Actual 256-pixel training receipts are retained in the continuation suites; their limited update budgets do not establish convergence or biomaterial confirmation. Independent utility tests do not mean those utilities were integrated into an already trained model. The implementation and evidence matrix enumerate the remaining gaps.
+
+## Build the paper
+
+```sh
+.venv/bin/python scripts/update_continuation_summary.py
+.venv/bin/python scripts/generate_paper_results.py
+.venv/bin/python scripts/generate_continuation_results.py
+cd manuscript
+tectonic --keep-logs --outdir ../output/pdf main.tex
+```
+
+The result section is generated from retained JSON artifacts. Regenerate and inspect the rendered PDF before distribution. This workspace has not been pushed to a remote service or submitted to a journal.
