@@ -1,0 +1,28 @@
+# CA-JEPA evidence recovery queue
+
+Date: 25 November 2026.
+
+| Work item | Status | Evidence / next gate |
+|---|---|---|
+| Preserve exploratory source | Complete | Git baseline `0fca56d` |
+| External-data admission tooling | Complete | Git commit `4ce9d69`; canonical schema, checksum-safe download and leakage rejection |
+| HUVEC/SKOV-3 code archive | Complete | Published MD5 matched; 341 files inventoried |
+| HUVEC/SKOV-3 reference standard | Complete | 66,863,647 bytes and published MD5 matched; 980 files inventoried |
+| HUVEC/SKOV-3 metadata audit | Complete with limits | 1,363 images / 246 segmentation units; only 11 analysis units for 0/8/12→24 HUVEC forecasting |
+| HUVEC/SKOV-3 full image archive | In progress | 3,679,998,682-byte ranged transfer; admission requires final MD5 |
+| HUVEC/SKOV-3 canonical image/endpoint join | Blocked | Requires verified full archive |
+| WHAD companion repository audit | Complete with limits | Repository sample and commit audited; full archive has insufficient published grouping metadata |
+| WHAD 12.6 GB archive | Deferred | Wait for current transfer and storage reassessment; license/grouping gates remain |
+| Controlled 32-sequence cohort | User/institution action required | DTA request drafted; authorized identity/institution/governance required before sending |
+| Forecasting protocol | Drafted, not frozen | No powered untouched test cohort assigned |
+| Numerical comparator set | Implemented | Added nonlinear exponential and ridge-residual baselines; no new efficacy run yet |
+| Power analysis | Implemented, inputs absent | Requires practical margin and pilot SD at independent well/experiment level |
+| Software tests and coverage | Complete for current source | 139 tests; 84% branch-aware coverage; lint gate passed |
+| Dependency resolution | Complete | `uv.lock` resolves 95 packages; clean second-environment sync pending |
+| Historical safe-gate matrix | Unresolved locally | Must remain exploratory; do not substitute one-seed smoke evidence |
+| New model training | Paused by design | Starts only after data admission, split, endpoint and baseline protocol freeze |
+| Prospective biomaterial validation | External laboratory work required | Needs powered independent experiments, frozen model, blinded endpoints and later confirmation batch |
+
+The queue distinguishes work that can be completed in this repository from
+external authority, laboratory and data-access requirements. Blocked items are
+not reported as completed experiments.

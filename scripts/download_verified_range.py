@@ -10,6 +10,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -31,12 +32,12 @@ def parse_content_range(value: str) -> tuple[int, int, int]:
     return tuple(int(item) for item in match.groups())  # type: ignore[return-value]
 
 
-def fetch_range(url: str, start: int, end: int, total: int, attempts: int) -> bytes:
+def fetch_range(url: str, start: int, end: int, total: int, attempts: int, timeout: int) -> bytes:
     expected = end - start + 1
     for attempt in range(1, attempts + 1):
         request = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}", "User-Agent": "ca-jepa-dataset-audit/1.0"})
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
                 observed = parse_content_range(response.headers.get("Content-Range", ""))
                 if observed != (start, end, total):
                     raise RuntimeError(f"Unexpected range: requested {(start, end, total)}, received {observed}")
@@ -60,9 +61,11 @@ def main() -> None:
     parser.add_argument("--expected-sha256")
     parser.add_argument("--chunk-bytes", type=int, default=8 * 1024 * 1024)
     parser.add_argument("--attempts", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--timeout-seconds", type=int, default=300)
     args = parser.parse_args()
-    if args.expected_bytes <= 0 or args.chunk_bytes <= 0:
-        raise SystemExit("Expected size and chunk size must be positive")
+    if args.expected_bytes <= 0 or args.chunk_bytes <= 0 or args.workers <= 0 or args.timeout_seconds <= 0:
+        raise SystemExit("Expected size, chunk size, workers and timeout must be positive")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     partial = args.output.with_name(args.output.name + ".part")
@@ -83,13 +86,27 @@ def main() -> None:
 
     with partial.open("ab") as handle:
         while offset < args.expected_bytes:
-            end = min(offset + args.chunk_bytes, args.expected_bytes) - 1
-            payload = fetch_range(args.url, offset, end, args.expected_bytes, args.attempts)
-            handle.write(payload)
+            ranges=[]
+            batch_offset=offset
+            for _ in range(args.workers):
+                if batch_offset >= args.expected_bytes:
+                    break
+                end=min(batch_offset+args.chunk_bytes,args.expected_bytes)-1
+                ranges.append((batch_offset,end))
+                batch_offset=end+1
+            with ThreadPoolExecutor(max_workers=args.workers) as executor:
+                payloads=list(executor.map(
+                    lambda bounds: fetch_range(
+                        args.url,bounds[0],bounds[1],args.expected_bytes,args.attempts,args.timeout_seconds
+                    ),
+                    ranges,
+                ))
+            for payload in payloads:
+                handle.write(payload)
+                offset += len(payload)
+                print(json.dumps({"downloaded": offset, "expected": args.expected_bytes}),flush=True)
             handle.flush()
             os.fsync(handle.fileno())
-            offset += len(payload)
-            print(json.dumps({"downloaded": offset, "expected": args.expected_bytes}))
 
     checks = {
         "bytes": partial.stat().st_size == args.expected_bytes,

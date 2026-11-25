@@ -1,0 +1,24 @@
+{
+  "dataset_id": "whad_camad_repository_sample",
+  "extensions": {
+    ".png": 7,
+    ".tif": 7,
+    ".zip": 1
+  },
+  "file_count": 15,
+  "image_file_count": 14,
+  "limitations": [
+    "File names do not establish biological independence, treatment, time, or replicate identity.",
+    "This inventory is not an admission decision and does not create a training manifest."
+  ],
+  "source": "/Volumes/PRO-BLADE/Stanford-Ben/data/external/source/whad_camad_repository/data",
+  "source_bytes": 32460204,
+  "source_kind": "directory",
+  "source_sha256": null,
+  "status": "inventory_only",
+  "top_directories": {
+    "camad": 13,
+    "whad": 2
+  },
+  "uncompressed_bytes": 32460204
+}

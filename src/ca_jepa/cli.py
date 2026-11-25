@@ -14,7 +14,7 @@ import torch
 import yaml
 
 from .data import make_synthetic,save_trajectories,load_trajectories,split_groups,make_batch,select_groups
-from .baselines import persistence,constant_rate,GaussianProcessBaseline
+from .baselines import persistence,constant_rate,exponential_decay,GaussianProcessBaseline,RidgeResidualBaseline
 from .metrics import regression_metrics,paired_cluster_bootstrap
 from .training import METHODS,train_run,json_write
 
@@ -50,12 +50,21 @@ def run_baselines(trajectories,splits,cfg,out):
         metric=regression_metrics(gp.predict(selection),selection["target"],selection["target_mask"],selection["group_ids"])
         scores.append({"length_scale":length,"selection_mae":metric["mae"]})
         if best is None or metric["mae"]<best[0]:best=(metric["mae"],gp)
+    ridge_trials=[];best_ridge=None
+    for penalty in (.01,.1,1.,10.):
+        ridge=RidgeResidualBaseline(penalty=penalty).fit(fit)
+        metric=regression_metrics(ridge.predict(selection),selection["target"],selection["target_mask"],selection["group_ids"])
+        ridge_trials.append({"penalty":penalty,"selection_mae":metric["mae"]})
+        if best_ridge is None or metric["mae"]<best_ridge[0]:best_ridge=(metric["mae"],ridge)
     result={}
-    for name,prediction in (("persistence",persistence(test)),("constant_rate",constant_rate(test)),("gaussian_process",best[1].predict(test))):
+    for name,prediction in (("persistence",persistence(test)),("constant_rate",constant_rate(test)),
+                            ("exponential_decay",exponential_decay(test)),("ridge_residual",best_ridge[1].predict(test)),
+                            ("gaussian_process",best[1].predict(test))):
         if torch.is_tensor(prediction):prediction=prediction.numpy()
         result[name]=regression_metrics(prediction,test["target"],test["target_mask"],test["group_ids"],test["specimen_ids"],test["field_ids"])
         np.savez_compressed(out/f"{name}_predictions.npz",prediction=prediction,target=test["target"].numpy(),mask=test["target_mask"].numpy(),groups=np.asarray(test["group_ids"]))
     result["gp_selection_trials"]=scores
+    result["ridge_selection_trials"]=ridge_trials
     json_write(out/"baseline_results.json",result)
     return result
 

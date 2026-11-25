@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-25",
+  "dataset_id": "huvec_skov3_21779854",
+  "failures": [
+    {
+      "artifact": "reference_standard.corrupt-partial-20261125.zip",
+      "bytes": 96650302,
+      "md5": "275f63d47c12c3699ea92700051b737f",
+      "reason": "Direct transfer terminated before the ZIP central directory and did not match the published byte count or MD5."
+    },
+    {
+      "artifact": "reference_standard.corrupt-retry-20261125.zip",
+      "bytes": 107410494,
+      "md5": "dbb535050ae5c6d5bf411073af9201a3",
+      "reason": "curl retry/resume duplicated byte ranges; size exceeded the published object and MD5 failed."
+    },
+    {
+      "artifact": "reference_standard.corrupt-concurrent-20261125.zip.part",
+      "bytes": 108561470,
+      "md5": "7a58044c9b401a750d6c50e0ce2db397",
+      "reason": "Two yielded downloader sessions overlapped before session ownership was corrected; concurrent append invalidated the partial."
+    }
+  ],
+  "resolution": {
+    "artifact": "reference_standard.zip",
+    "bytes": 66863647,
+    "published_md5": "09cbba0b949402fa0def17f6c387b4bd",
+    "verified": true,
+    "method": "Single owned session; exact non-overlapping Content-Range requests; final size and MD5 gate."
+  },
+  "claim_boundary": "Failed transfers are infrastructure evidence only. No partial file was admitted as scientific data."
+}

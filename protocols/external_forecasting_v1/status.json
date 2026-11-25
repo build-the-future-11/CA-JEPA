@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "admission_blocked",
+  "drafted_date": "2026-11-25",
+  "development_corpus": [
+    "GigaDB:10.5524/100118",
+    "Zenodo:10.5281/zenodo.21779854"
+  ],
+  "locked_test": null,
+  "forecasting_authorized": false,
+  "blockers": [
+    "Full HUVEC/SKOV-3 image archive not yet checksum-verified",
+    "Image-to-endpoint join not yet verified",
+    "Independent experimental unit not yet resolved",
+    "WHAD archive not yet audited",
+    "No powered untouched external cohort assigned"
+  ]
+}

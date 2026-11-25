@@ -2,7 +2,7 @@
 
 Date: 25 November 2026.
 
-The current source passes 131 tests. Branch-aware coverage is 84% overall. This
+The current source passes 139 tests. Branch-aware coverage is 84% overall. This
 is a measured engineering property, not evidence that the model is biologically
 effective.
 
