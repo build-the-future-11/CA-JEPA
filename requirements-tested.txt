@@ -7,3 +7,6 @@ Pillow==12.1.1
 tifffile==2026.1.28
 pytest==9.2.0
 matplotlib==3.11.2
+coverage==7.17.5
+mypy==1.20.2
+ruff==0.17.6

@@ -1,0 +1,1 @@
+dataset_id,experiment_id,plate_id,well_id,field_id,movie_id,frame_id,cell_line,condition,treatment,timestamp_hours,image_path,image_sha256,pixel_size_um,wound_area,wound_mask_path,quality_flag,exclusion_reason,split

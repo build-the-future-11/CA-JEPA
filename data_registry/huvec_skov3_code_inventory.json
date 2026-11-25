@@ -1,0 +1,46 @@
+{
+  "dataset_id": "huvec_skov3_21779854_code",
+  "extensions": {
+    ".cff": 1,
+    ".csv": 130,
+    ".ijm": 2,
+    ".json": 70,
+    ".md": 9,
+    ".py": 122,
+    ".txt": 5,
+    ".xlsx": 1,
+    "[none]": 1
+  },
+  "file_count": 341,
+  "image_file_count": 0,
+  "limitations": [
+    "File names do not establish biological independence, treatment, time, or replicate identity.",
+    "This inventory is not an admission decision and does not create a training manifest."
+  ],
+  "source": "/Volumes/PRO-BLADE/Stanford-Ben/data/external/source/huvec_skov3_21779854/code.zip",
+  "source_bytes": 2764633,
+  "source_kind": "zip",
+  "source_sha256": "3f3582c8693bd5f64290eb93c353dcfd5547d99a689242877499174ac6ad52d0",
+  "status": "inventory_only",
+  "top_directories": {
+    "CITATION.cff": 1,
+    "LICENSE": 1,
+    "LICENSE-AGPL-3.0.txt": 1,
+    "LICENSE-CC-BY-4.0.txt": 1,
+    "README.md": 1,
+    "benchmark_classical.py": 1,
+    "data": 15,
+    "predict_example.py": 1,
+    "protocols": 3,
+    "requirements-analysis.txt": 1,
+    "requirements.txt": 1,
+    "stage1": 64,
+    "stage2": 7,
+    "stage3": 168,
+    "stage4": 49,
+    "unet_comparator": 19,
+    "verify_install.py": 1,
+    "webapp": 6
+  },
+  "uncompressed_bytes": 13279321
+}

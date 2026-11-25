@@ -1,0 +1,28 @@
+{
+  "dataset_id": "huvec_skov3_21779854_reference",
+  "extensions": {
+    ".csv": 233,
+    ".jpg": 10,
+    ".md": 4,
+    ".png": 374,
+    ".roi": 354,
+    ".tiff": 5
+  },
+  "file_count": 980,
+  "image_file_count": 389,
+  "limitations": [
+    "File names do not establish biological independence, treatment, time, or replicate identity.",
+    "This inventory is not an admission decision and does not create a training manifest."
+  ],
+  "source": "/Volumes/PRO-BLADE/Stanford-Ben/data/external/source/huvec_skov3_21779854/reference_standard.zip",
+  "source_bytes": 66863647,
+  "source_kind": "zip",
+  "source_sha256": "77b5c98f5cce4baabc3bfd6c15e89493d36dbf75c6c4e7b316f751f5c2194a53",
+  "status": "inventory_only",
+  "top_directories": {
+    "data": 2,
+    "protocols": 3,
+    "whst_output": 975
+  },
+  "uncompressed_bytes": 96824175
+}

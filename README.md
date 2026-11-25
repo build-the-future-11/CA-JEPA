@@ -20,6 +20,8 @@ An auditable PyTorch implementation of context-adaptive joint embedding predicti
 
 ## Start here
 
+- External-data admission and locked-evaluation plan: [docs/EXTERNAL_DATA_EXECUTION_PLAN.md](docs/EXTERNAL_DATA_EXECUTION_PLAN.md); candidate registry: `data_registry/DATASET_CATALOG.csv`.
+- Current test, coverage, lint and type-check status: [docs/CODE_QUALITY_STATUS.md](docs/CODE_QUALITY_STATUS.md).
 - Retained residual paper: `output/pdf/CA_JEPA_Revised_v2.pdf`; first release: `output/pdf/CA_JEPA_Revised.pdf`; editable source: `manuscript/main.tex`.
 - Original supplied paper: `reference/CA_JEPA_Methodology_original.pdf`.
 - Controlled five-seed results: `results/engineering_v1/REPORT.md`.
