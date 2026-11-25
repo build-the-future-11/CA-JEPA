@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "test_mae": {
+    "persistence": 0.3152186989784241,
+    "constant_rate": 0.05151770338416099,
+    "exponential_decay": 0.10475722253322602,
+    "ridge_residual": 0.09591896152615467,
+    "gaussian_process": 0.13211689777557878
+  }
+}

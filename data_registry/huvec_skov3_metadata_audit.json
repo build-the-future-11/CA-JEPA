@@ -1,7 +1,7 @@
 {
   "admission": {
     "forecasting_admitted": false,
-    "reason": "Forecasting split, image-to-endpoint join, and independent-unit interpretation are not frozen; full image archive is not locally verified.",
+    "reason": "Forecasting split and independent-unit interpretation are not frozen; this metadata-only audit does not inspect the image archive or exact endpoint join.",
     "segmentation_split_integrity": true
   },
   "reference_endpoint": {

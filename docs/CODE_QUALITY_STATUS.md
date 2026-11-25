@@ -2,7 +2,7 @@
 
 Date: 25 November 2026.
 
-The current source passes 139 tests. Branch-aware coverage is 84% overall. This
+The current source passes 145 tests. Branch-aware coverage is 85% overall. This
 is a measured engineering property, not evidence that the model is biologically
 effective.
 
@@ -27,4 +27,6 @@ effective.
 - Hosted CI is configured but has not been observed on a remote repository.
 - `uv.lock` now freezes dependency resolution; a clean-install verification on a
   second environment remains outstanding.
-- The complete 3.7 GB external image archive has not been downloaded or audited.
+- The complete 3.7 GB HUVEC/SKOV-3 archive is checksum- and ZIP-verified. Its
+  1,363-image segmentation manifest passes the admission validator; 11 of 187
+  public endpoint rows fail the exact image join and remain rejected.

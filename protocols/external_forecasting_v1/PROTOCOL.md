@@ -16,11 +16,12 @@ test movies cannot be reused as confirmatory evidence.
 ## Public-data feasibility tasks
 
 The HUVEC/SKOV-3 v2 deposit is assigned to pipeline development and endpoint
-validation. Its audited supervised table currently supports only:
+validation. Requiring every input and target timepoint to join to an immutable
+deposited image leaves only:
 
-- HUVEC 0/8/12 to 24 hours: 17 series across 11 documented analysis units.
-- HUVEC 0/8 to 12 hours: 29 series across 19 analysis units.
-- SKOV-3 0/24 to 48 hours: 8 series across 8 analysis units.
+- HUVEC 0/8/12 to 24 hours: 15 series across 11 documented analysis units.
+- HUVEC 0/8 to 12 hours: 25 series across 17 analysis units.
+- SKOV-3 0/24 to 48 hours: 6 series across 6 analysis units.
 - SKOV-3 0/24/48 to 72 hours: no eligible analyzable series.
 
 These counts are too small for a strong confirmatory model comparison. They may
@@ -97,10 +98,10 @@ paired model differences, never from frames, fields, horizons or random seeds.
 
 ## Blocking admissions
 
-1. Verify the full 3.7 GB HUVEC/SKOV-3 image archive and exact endpoint join.
-2. Resolve the independent-unit interpretation.
-3. Audit WHAD's 12.6 GB archive and grouping before assigning it a role.
-4. Obtain controlled-access dataset authorization if it is to be the locked test.
-5. Conduct power analysis at the true well/experiment level.
+1. Resolve the independent-unit interpretation; archive and exact join checks are
+   complete, with 11 endpoint rejections retained.
+2. Audit WHAD's 12.6 GB archive and grouping before assigning it a role.
+3. Obtain controlled-access dataset authorization if it is to be the locked test.
+4. Conduct power analysis at the true well/experiment level.
 
 Only after those items resolve can this document become a frozen protocol.

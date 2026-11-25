@@ -19,14 +19,32 @@
       "bytes": 108561470,
       "md5": "7a58044c9b401a750d6c50e0ce2db397",
       "reason": "Two yielded downloader sessions overlapped before session ownership was corrected; concurrent append invalidated the partial."
+    },
+    {
+      "artifact": "dataset.zip.part",
+      "reason": "Two ranged-transfer sessions stopped at exact range boundaries after external-volume I/O errors; the partial was resumed at lower concurrency and then serially. No failed partial was admitted."
+    },
+    {
+      "artifact": "dataset.zip redundant second image-hash pass",
+      "reason": "A redundant post-admission rehash stopped with OSError [Errno 6] Device not configured. The prior complete image-hash pass, exact published MD5, archive SHA-256 and full ZIP integrity test remain the admitted evidence."
     }
   ],
-  "resolution": {
-    "artifact": "reference_standard.zip",
-    "bytes": 66863647,
-    "published_md5": "09cbba0b949402fa0def17f6c387b4bd",
-    "verified": true,
-    "method": "Single owned session; exact non-overlapping Content-Range requests; final size and MD5 gate."
-  },
+  "resolutions": [
+    {
+      "artifact": "reference_standard.zip",
+      "bytes": 66863647,
+      "published_md5": "09cbba0b949402fa0def17f6c387b4bd",
+      "verified": true,
+      "method": "Single owned session; exact non-overlapping Content-Range requests; final size and MD5 gate."
+    },
+    {
+      "artifact": "dataset.zip",
+      "bytes": 3679998682,
+      "published_md5": "eae5de694812ef393128644bf9124840",
+      "sha256": "cb0989c39048bbdf9a52ea7e0bb173f12d35e08989b3676630ff0eed04bbdcd9",
+      "verified": true,
+      "method": "Exact non-overlapping ranged requests with resume; final byte count and MD5 gate; full unzip integrity test; complete first-pass content hashing of all 1,363 images."
+    }
+  ],
   "claim_boundary": "Failed transfers are infrastructure evidence only. No partial file was admitted as scientific data."
 }

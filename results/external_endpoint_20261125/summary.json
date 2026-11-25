@@ -1,0 +1,303 @@
+{
+  "status": "complete",
+  "tasks": {
+    "huvec_0_8_12_to_24": {
+      "analysis_units": 11,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 20261125,
+      "metrics": {
+        "exponential_nonincreasing": {
+          "bootstrap_95_interval": [
+            1.8718718890626747,
+            4.160349814651442
+          ],
+          "cluster_balanced_mae": 2.969260851881884,
+          "difference_bootstrap_95_interval": [
+            -1.7217730159768276,
+            1.0826707872181442
+          ],
+          "difference_vs_linear": -0.23501512214409026,
+          "units_better_than_linear": 3,
+          "units_tied_with_linear": 0
+        },
+        "linear": {
+          "bootstrap_95_interval": [
+            1.1280462662337676,
+            5.648264935064934
+          ],
+          "cluster_balanced_mae": 3.204275974025975,
+          "difference_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "difference_vs_linear": 0.0,
+          "units_better_than_linear": 0,
+          "units_tied_with_linear": 11
+        },
+        "linear_nonincreasing": {
+          "bootstrap_95_interval": [
+            1.121071428571429,
+            5.6452532467532475
+          ],
+          "cluster_balanced_mae": 3.204275974025975,
+          "difference_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "difference_vs_linear": 0.0,
+          "units_better_than_linear": 0,
+          "units_tied_with_linear": 11
+        },
+        "persistence": {
+          "bootstrap_95_interval": [
+            4.296332954545455,
+            6.150289772727273
+          ],
+          "cluster_balanced_mae": 5.239227272727273,
+          "difference_bootstrap_95_interval": [
+            -0.7927415584415589,
+            4.419623133116882
+          ],
+          "difference_vs_linear": 2.0349512987012983,
+          "units_better_than_linear": 2,
+          "units_tied_with_linear": 0
+        },
+        "ridge_residual": {
+          "bootstrap_95_interval": [
+            0.33783789597971325,
+            1.5263380763897842
+          ],
+          "cluster_balanced_mae": 0.8763911111381504,
+          "difference_bootstrap_95_interval": [
+            -4.7006428462983525,
+            -0.17932415946784092
+          ],
+          "difference_vs_linear": -2.3278848628878244,
+          "units_better_than_linear": 6,
+          "units_tied_with_linear": 2
+        }
+      },
+      "ridge_outer_selected_penalties": {
+        "LUIS RAW||PEP+GB||A3": 0.1,
+        "LUIS RAW||PEP+MET3||A6": 0.1,
+        "LUIS RAW||PEP||E1": 0.01,
+        "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1": 0.1,
+        "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2": 0.1,
+        "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3": 0.1,
+        "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1": 0.1,
+        "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4": 0.1,
+        "Originais (1)||None||A1": 0.1,
+        "Originais (1)||None||A5": 0.01,
+        "originais||None||D1": 0.1
+      },
+      "ridge_penalty_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "series": 15,
+      "task": "huvec_0_8_12_to_24"
+    },
+    "huvec_0_8_to_12": {
+      "analysis_units": 17,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 20261125,
+      "metrics": {
+        "exponential_nonincreasing": {
+          "bootstrap_95_interval": [
+            1.3331921492112568,
+            2.939008881797273
+          ],
+          "cluster_balanced_mae": 2.1075669760710305,
+          "difference_bootstrap_95_interval": [
+            -1.8344113501320214,
+            0.006220537752188127
+          ],
+          "difference_vs_linear": -0.8494918474583818,
+          "units_better_than_linear": 12,
+          "units_tied_with_linear": 0
+        },
+        "linear": {
+          "bootstrap_95_interval": [
+            1.765600367647059,
+            4.38488125
+          ],
+          "cluster_balanced_mae": 2.957058823529412,
+          "difference_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "difference_vs_linear": 0.0,
+          "units_better_than_linear": 0,
+          "units_tied_with_linear": 17
+        },
+        "linear_nonincreasing": {
+          "bootstrap_95_interval": [
+            1.7638205882352946,
+            4.3758301470588234
+          ],
+          "cluster_balanced_mae": 2.9262352941176477,
+          "difference_bootstrap_95_interval": [
+            -0.09247058823529365,
+            0.0
+          ],
+          "difference_vs_linear": -0.030823529411764552,
+          "units_better_than_linear": 1,
+          "units_tied_with_linear": 16
+        },
+        "persistence": {
+          "bootstrap_95_interval": [
+            1.8871919117647056,
+            3.9092977941176463
+          ],
+          "cluster_balanced_mae": 2.8350294117647055,
+          "difference_bootstrap_95_interval": [
+            -2.0402378676470594,
+            1.4672919117647043
+          ],
+          "difference_vs_linear": -0.1220294117647066,
+          "units_better_than_linear": 7,
+          "units_tied_with_linear": 0
+        },
+        "ridge_residual": {
+          "bootstrap_95_interval": [
+            1.2336333992756507,
+            2.8689034294891145
+          ],
+          "cluster_balanced_mae": 2.028031911685591,
+          "difference_bootstrap_95_interval": [
+            -2.0333445639084595,
+            0.06672540945601695
+          ],
+          "difference_vs_linear": -0.929026911843822,
+          "units_better_than_linear": 12,
+          "units_tied_with_linear": 0
+        }
+      },
+      "ridge_outer_selected_penalties": {
+        "Controle||None||B1": 1.0,
+        "LUIS RAW||PEP+GB||A3": 1.0,
+        "LUIS RAW||PEP+MET3||A6": 1.0,
+        "LUIS RAW||PEP||E1": 1.0,
+        "LUIS RAW||PET||C5": 1.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4": 1.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n1 - RAW||PET + NEB 1uM||C5": 1.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1": 10.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2": 10.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3": 1.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1": 1.0,
+        "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4": 1.0,
+        "Originais (1)||None||A1": 1.0,
+        "Originais (1)||None||A5": 1.0,
+        "Originais (1)||None||B5": 1.0,
+        "Originais (1)||None||D1": 1.0,
+        "originais||None||D1": 1.0
+      },
+      "ridge_penalty_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "series": 25,
+      "task": "huvec_0_8_to_12"
+    },
+    "skov3_0_24_to_48": {
+      "analysis_units": 6,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 20261125,
+      "metrics": {
+        "exponential_nonincreasing": {
+          "bootstrap_95_interval": [
+            1.659588239397502,
+            6.975655482455696
+          ],
+          "cluster_balanced_mae": 4.290737605472782,
+          "difference_bootstrap_95_interval": [
+            -4.340772690602349,
+            4.301073364443695
+          ],
+          "difference_vs_linear": 0.1014042721394488,
+          "units_better_than_linear": 2,
+          "units_tied_with_linear": 1
+        },
+        "linear": {
+          "bootstrap_95_interval": [
+            0.488833333333333,
+            8.679166666666667
+          ],
+          "cluster_balanced_mae": 4.189333333333334,
+          "difference_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "difference_vs_linear": 0.0,
+          "units_better_than_linear": 0,
+          "units_tied_with_linear": 6
+        },
+        "linear_nonincreasing": {
+          "bootstrap_95_interval": [
+            0.488833333333333,
+            8.9345
+          ],
+          "cluster_balanced_mae": 4.189333333333334,
+          "difference_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "difference_vs_linear": 0.0,
+          "units_better_than_linear": 0,
+          "units_tied_with_linear": 6
+        },
+        "persistence": {
+          "bootstrap_95_interval": [
+            3.662333333333333,
+            13.287833333333333
+          ],
+          "cluster_balanced_mae": 8.3195,
+          "difference_bootstrap_95_interval": [
+            -2.8665,
+            11.155999999999999
+          ],
+          "difference_vs_linear": 4.130166666666667,
+          "units_better_than_linear": 1,
+          "units_tied_with_linear": 1
+        },
+        "ridge_residual": {
+          "bootstrap_95_interval": [
+            1.7868602539545353,
+            10.313922803107477
+          ],
+          "cluster_balanced_mae": 5.801975768408386,
+          "difference_bootstrap_95_interval": [
+            -0.4920043055892463,
+            3.333398631001766
+          ],
+          "difference_vs_linear": 1.6126424350750523,
+          "units_better_than_linear": 1,
+          "units_tied_with_linear": 1
+        }
+      },
+      "ridge_outer_selected_penalties": {
+        "P1|CT|F8": 100.0,
+        "P1|PTX|F2": 100.0,
+        "P1|PTX|F9": 100.0,
+        "P2|CARBO+GEO|F8": 100.0,
+        "P2|CARBO|F9": 100.0,
+        "P2|CT|F9": 100.0
+      },
+      "ridge_penalty_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "series": 6,
+      "task": "skov3_0_24_to_48"
+    }
+  }
+}

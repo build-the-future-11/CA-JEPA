@@ -17,11 +17,11 @@ serve as confirmatory evidence because it has been repeatedly examined.
 |---|---|---|
 | GigaDB 100118 | Historical development and reproducibility | Already used; never a new external test |
 | WHAD/CAMAD | External-validation candidate | Metadata only; 12.6 GB archive not yet downloaded or audited |
-| HUVEC/SKOV-3 21779854 | Segmentation and representation candidate | v2 metadata verified: acquisition-unit splits; 3.7 GB CC BY 4.0 image archive; code and 66.9 MB reference standard pending local audit |
+| HUVEC/SKOV-3 21779854 | Segmentation and endpoint-pipeline development | Full v2 archive, code and reference standard checksum-verified; segmentation manifest admitted; 11/187 endpoint rows fail exact image linkage |
 | BBBC019v2 | Segmentation/domain-shift stress test | Metadata only; heterogeneous images are not assumed longitudinal |
 | Controlled 21031330 | Potential locked external test | DTA and institutional access required |
 
-The machine currently has about 56 GiB free on the project volume. Downloading
+The machine currently has about 47 GiB free on the project volume. Downloading
 and extracting WHAD could require more than 25 GB, so admission begins with the
 archive inventory and may require additional storage before extraction.
 
@@ -51,10 +51,11 @@ archive inventory and may require additional storage before extraction.
 
 ## Next executable work
 
-1. Download the smaller annotated HUVEC/SKOV-3 record after checking its actual
-   archive size and available space.
-2. Inventory it and construct a documentation-backed manifest.
-3. Inspect WHAD remotely; download only after confirming storage headroom.
-4. Build the segmentation benchmark and predeclare its acceptance thresholds.
-5. Freeze the forecasting protocol, then rerun simple numerical baselines before
-   any further CA-JEPA tuning.
+1. Preserve the admitted HUVEC/SKOV-3 segmentation manifest and the 11 explicit
+   endpoint-join rejections.
+2. Predeclare segmentation acceptance thresholds before fitting on this public
+   development cohort.
+3. Resolve the biological parent of `analysis_unit`; do not infer it from names.
+4. Inspect WHAD remotely; download only after confirming storage headroom and an
+   authoritative grouping map.
+5. Assign a powered untouched cohort before freezing the forecasting protocol.

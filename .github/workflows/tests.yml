@@ -11,7 +11,7 @@ jobs:
       - run: python -m pip install -e '.[dev]'
       - name: Static admission checks
         run: |
-          ruff check src/ca_jepa/external_data.py scripts/audit_huvec_skov3_metadata.py scripts/download_verified_range.py scripts/inventory_external_archive.py scripts/validate_external_manifest.py tests/test_external_data.py tests/test_external_metadata_audit.py tests/test_verified_download.py
+          ruff check src/ca_jepa/external_benchmark.py src/ca_jepa/external_data.py scripts/audit_huvec_skov3_metadata.py scripts/benchmark_external_endpoint.py scripts/build_huvec_skov3_admission.py scripts/download_verified_range.py scripts/evaluate_baselines.py scripts/inventory_external_archive.py scripts/validate_external_manifest.py tests/test_external_benchmark.py tests/test_external_data.py tests/test_external_metadata_audit.py tests/test_huvec_skov3_admission.py tests/test_verified_download.py
           mypy src/ca_jepa/external_data.py
       - name: Tests with branch coverage
         run: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q

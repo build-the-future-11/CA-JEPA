@@ -14,6 +14,12 @@ data/external/extracted/
 data/public/
 output/
 results/
+!results/
+results/*
+!results/baseline_protocol_20261125/
+!results/baseline_protocol_20261125/**
+!results/external_endpoint_20261125/
+!results/external_endpoint_20261125/**
 work/
 *.pt
 data/public/source/*.tar.gz

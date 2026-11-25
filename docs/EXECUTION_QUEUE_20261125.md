@@ -9,13 +9,14 @@ Date: 25 November 2026.
 | HUVEC/SKOV-3 code archive | Complete | Published MD5 matched; 341 files inventoried |
 | HUVEC/SKOV-3 reference standard | Complete | 66,863,647 bytes and published MD5 matched; 980 files inventoried |
 | HUVEC/SKOV-3 metadata audit | Complete with limits | 1,363 images / 246 segmentation units; only 11 analysis units for 0/8/12→24 HUVEC forecasting |
-| HUVEC/SKOV-3 full image archive | In progress | 3,679,998,682-byte ranged transfer; admission requires final MD5 |
-| HUVEC/SKOV-3 canonical image/endpoint join | Blocked | Requires verified full archive |
+| HUVEC/SKOV-3 full image archive | Complete | 3,679,998,682 bytes; published MD5 matched; full ZIP test passed; 1,363 images and labels |
+| HUVEC/SKOV-3 segmentation manifest | Complete for development | 1,363 content-hashed rows; no missing image/label, duplicate content or cross-split super-key |
+| HUVEC/SKOV-3 canonical image/endpoint join | Complete with exclusions | 176/187 rows joined; 11 rejected explicitly; fully linked 0/8/12→24 cohort is 15 series / 11 analysis units |
 | WHAD companion repository audit | Complete with limits | Repository sample and commit audited; full archive has insufficient published grouping metadata |
 | WHAD 12.6 GB archive | Deferred | Wait for current transfer and storage reassessment; license/grouping gates remain |
 | Controlled 32-sequence cohort | User/institution action required | DTA request drafted; authorized identity/institution/governance required before sending |
 | Forecasting protocol | Drafted, not frozen | No powered untouched test cohort assigned |
-| Numerical comparator set | Implemented | Added nonlinear exponential and ridge-residual baselines; no new efficacy run yet |
+| Numerical comparator set | Complete on development split | Constant rate 0.051518 remains best; ridge residual 0.095919 and exponential 0.104757; negative results retained |
 | Power analysis | Implemented, inputs absent | Requires practical margin and pilot SD at independent well/experiment level |
 | Software tests and coverage | Complete for current source | 139 tests; 84% branch-aware coverage; lint gate passed |
 | Dependency resolution | Complete | `uv.lock` resolves 95 packages; clean second-environment sync pending |

@@ -1,0 +1,40 @@
+{
+  "benchmark_source_sha256": "6b0810fb9b5d3ef1438b6d2c48a466ca7ec59bb4ec1885df32ea72d83108327d",
+  "bootstrap_repetitions": 10000,
+  "claim_boundary": "Public, previously inspected development evidence; not confirmatory and not proof of biological independence or image utility.",
+  "endpoint_join": "data_registry/huvec_skov3_endpoint_join.csv",
+  "endpoint_join_sha256": "1724c964b89c352f26f8fb7a8cdfca1229ad5a613e5b735dc01f015bbbbd0ef8",
+  "module_source_sha256": "92e51112ad5615f2ffb1b66e20f936b9ba203cbef24b2ca23935e94150a5884d",
+  "seed": 20261125,
+  "status": "executed_public_development_benchmark",
+  "tasks": [
+    {
+      "cell_line": "HUVEC",
+      "name": "huvec_0_8_to_12",
+      "prefix_times": [
+        0.0,
+        8.0
+      ],
+      "target_time": 12.0
+    },
+    {
+      "cell_line": "HUVEC",
+      "name": "huvec_0_8_12_to_24",
+      "prefix_times": [
+        0.0,
+        8.0,
+        12.0
+      ],
+      "target_time": 24.0
+    },
+    {
+      "cell_line": "SKOV-3",
+      "name": "skov3_0_24_to_48",
+      "prefix_times": [
+        0.0,
+        24.0
+      ],
+      "target_time": 48.0
+    }
+  ]
+}

@@ -80,7 +80,10 @@ def audit(mapping: list[dict[str, str]], closure: list[dict[str, str]]) -> dict[
         "admission": {
             "segmentation_split_integrity": not leaking,
             "forecasting_admitted": False,
-            "reason": "Forecasting split, image-to-endpoint join, and independent-unit interpretation are not frozen; full image archive is not locally verified.",
+            "reason": (
+                "Forecasting split and independent-unit interpretation are not frozen; "
+                "this metadata-only audit does not inspect the image archive or exact endpoint join."
+            ),
         },
     }
 
@@ -124,7 +127,7 @@ def main() -> None:
         "",
         "## Blocking work",
         "",
-        "- Verify the 3.7 GB image archive and join every endpoint row to immutable image content.",
+        "- Run the separate full-image admission builder and preserve any endpoint rows it cannot link.",
         "- Determine whether `analysis_unit` represents a well, acquisition field, or a lower-level technical replicate from source documentation.",
         "- Freeze a forecasting-specific group split; the deposited segmentation split must not be assumed valid for forecasting.",
         "- Check overlap with GigaDB/BBBC images and ensure no final-test unit enters segmentation or representation training.",

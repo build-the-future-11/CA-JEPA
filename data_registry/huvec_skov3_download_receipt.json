@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-25",
+  "dataset_id": "huvec_skov3_21779854_v2",
+  "record": "https://zenodo.org/records/21779854",
+  "artifacts": [
+    {
+      "name": "code.zip",
+      "bytes": 2764633,
+      "published_md5": "67588ed60886b5925a98c08f85b204e9",
+      "sha256": "3f3582c8693bd5f64290eb93c353dcfd5547d99a689242877499174ac6ad52d0",
+      "verified": true
+    },
+    {
+      "name": "reference_standard.zip",
+      "bytes": 66863647,
+      "published_md5": "09cbba0b949402fa0def17f6c387b4bd",
+      "sha256": "77b5c98f5cce4baabc3bfd6c15e89493d36dbf75c6c4e7b316f751f5c2194a53",
+      "verified": true
+    },
+    {
+      "name": "dataset.zip",
+      "bytes": 3679998682,
+      "published_md5": "eae5de694812ef393128644bf9124840",
+      "sha256": "cb0989c39048bbdf9a52ea7e0bb173f12d35e08989b3676630ff0eed04bbdcd9",
+      "zip_integrity": "passed",
+      "verified": true
+    }
+  ],
+  "claim_boundary": "Checksum and ZIP verification establish file integrity only; scientific forecasting admission is separately blocked."
+}

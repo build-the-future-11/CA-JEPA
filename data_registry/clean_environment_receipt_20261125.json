@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-25",
+  "environment": "/tmp/ca-jepa-clean-20261125",
+  "python": "3.11.15",
+  "installer": "uv sync --frozen --all-extras --active",
+  "uv_lock_sha256": "9bf9c29e86b98f67977d1ba892d8e9faa87cfa65757e6a42414d8efce7b4a5cb",
+  "key_versions": {
+    "torch": "2.15.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "tests": {
+    "passed": 142,
+    "failed": 0,
+    "branch_coverage_percent": 84,
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q"
+  },
+  "scope": "Clean locked-environment verification before the external endpoint benchmark module was added; the final working environment suite is recorded separately in docs/CODE_QUALITY_STATUS.md."
+}
