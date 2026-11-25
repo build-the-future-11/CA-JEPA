@@ -1,0 +1,46 @@
+\section{External public feasibility and image-descriptor ablation}
+\label{sec:external-results}
+
+We additionally audited the public HUVEC/SKOV-3 v2 deposit as a development
+resource. The 3,679,998,682-byte archive matches its published MD5 and passes a
+complete ZIP integrity test. A canonical manifest binds 1,363 images to SHA-256
+digests and to the deposited acquisition-unit split. Of 187 rows in the
+supervised endpoint table, 176 join through the corrected measurement and blind
+triage tables to an immutable image; 155 of 163 rows marked analyzable join.
+Eleven rejected rows remain in the admission ledger rather than being imputed.
+
+We evaluated only tasks for which every required input and target time point is
+analyzable and image-linked. Each outer fold holds out all series belonging to
+one deposited \texttt{analysis\_unit}. The numerical residual arm selects its
+ridge penalty using a second leave-one-unit-out loop within the outer training
+units. Errors are averaged within unit and then across units. The image ablation
+adds 25 deterministic descriptors per prefix image---intensity quantiles,
+gradient summaries, and a $4\times4$ thumbnail---to the same numerical feature
+map. Image bytes are verified against the canonical digest, and no target-time
+image is used.
+
+\begin{table}[ht]
+\centering\small
+\caption{External public development results. MAE is in wound-area percentage
+points. Intervals on the final column are descriptive 95\% cluster bootstraps
+of the image-minus-numerical paired unit errors.}
+\label{tab:external-development}
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth}rrrrY@{}}
+\toprule
+Task & Series & Units & Linear & Numerical ridge & Image $-$ numerical \\
+\midrule
+HUVEC 0/8$\rightarrow$12 h & 25 & 17 & 2.9571 & 2.0280 & $+1.7809$ [0.8016, 2.9044] \\
+HUVEC 0/8/12$\rightarrow$24 h & 15 & 11 & 3.2043 & 0.8764 & $+2.7260$ [1.1865, 4.3493] \\
+SKOV-3 0/24$\rightarrow$48 h & 6 & 6 & 4.1893 & 5.8020 & $+1.4218$ [$-0.7287$, 3.5067] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The numerical residual improves both HUVEC tasks but does not transfer to the
+six-unit SKOV-3 task. The tested image descriptors worsen both HUVEC scores and
+are directionally worse but inconclusive on SKOV-3. This is a negative result
+for the declared image features, not a result for every learned representation.
+The outcomes and deposited test partition were already inspected in the source
+study, and the biological independence of \texttt{analysis\_unit} is not fully
+documented. We therefore treat the entire analysis as public development
+evidence, not external confirmation.

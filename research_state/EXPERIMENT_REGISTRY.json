@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-25",
+  "studies": [
+    {
+      "id": "historical-audited-matrices-20261119",
+      "designation": "development",
+      "status": "VERIFIED_WITH_RETAINED_FAILURES",
+      "revision_basis": "release audit dated 2026-11-19",
+      "scope": "421 verified training receipts across synthetic/public/continuation/Fourier matrices",
+      "result": "Numerical residual strongest in the main retained comparison; Fourier result negative",
+      "evidence": ["output/integrity_audit.json", "docs/FINAL_REPORT.md"],
+      "limitations": ["reused five-movie test set", "eight eligible outcomes", "biological independence unverified"]
+    },
+    {
+      "id": "baseline-protocol-20261125",
+      "designation": "development",
+      "status": "COMPLETE",
+      "revision_basis": "protocol and source hashes in result directory",
+      "command": ".venv/bin/python scripts/evaluate_baselines.py --config configs/public_256_residual_v3.yaml --dataset data/public/processed_index_256 --split-manifest results/continuation_20261119/splits.json --output results/baseline_protocol_20261125",
+      "result": "Constant rate 0.051518 MAE; ridge 0.095919; exponential 0.104757; GP 0.132117; persistence 0.315219",
+      "evidence": ["results/baseline_protocol_20261125"]
+    },
+    {
+      "id": "external-endpoint-numerical-20261125",
+      "designation": "public development",
+      "status": "COMPLETE_MIXED",
+      "revision_basis": "source and endpoint hashes in protocol.json",
+      "command": ".venv/bin/python scripts/benchmark_external_endpoint.py data_registry/huvec_skov3_endpoint_join.csv --output results/external_endpoint_20261125 --bootstrap-repetitions 10000 --seed 20261125",
+      "result": "Nested ridge improves HUVEC tasks and is worse than linear on SKOV-3",
+      "evidence": ["results/external_endpoint_20261125"]
+    },
+    {
+      "id": "external-endpoint-image-ablation-v2-20261125",
+      "designation": "public development ablation",
+      "status": "COMPLETE_NEGATIVE",
+      "revision_basis": "source, endpoint and image-feature hashes in protocol.json",
+      "command": ".venv/bin/python scripts/benchmark_external_endpoint.py data_registry/huvec_skov3_endpoint_join.csv --image-features data_registry/huvec_skov3_image_features.json --output results/external_endpoint_image_ablation_v2_20261125 --bootstrap-repetitions 10000 --seed 20261125",
+      "result": "Image descriptors worsen all three observed task scores versus numerical ridge",
+      "evidence": ["results/external_endpoint_image_ablation_v2_20261125", "docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md"]
+    }
+  ]
+}

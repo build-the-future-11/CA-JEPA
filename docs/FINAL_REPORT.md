@@ -1,5 +1,22 @@
 # Final execution and findings
 
+## 25 November 2026 external-evidence addendum
+
+The complete HUVEC/SKOV-3 v2 public archive is now checksum- and ZIP-verified.
+All 1,363 images are content-hashed in an admissible segmentation-development
+manifest. The supervised endpoint joins to immutable images for 176/187 rows;
+the other 11 remain explicit rejections.
+
+Nested leave-one-analysis-unit-out development benchmarks use 17 HUVEC units for
+0/8→12, 11 HUVEC units for 0/8/12→24 and six SKOV-3 units for 0/24→48. Numerical
+ridge improves the two HUVEC tasks but not SKOV-3. Adding deterministic,
+SHA-verified prefix-image descriptors worsens all three observed scores. This is
+mixed numerical evidence and a negative image-feature ablation. It does not
+establish biological independence, image utility, prospective performance or a
+confirmatory contribution. Full details and raw predictions are retained in
+`docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md` and the corresponding result
+directories.
+
 Date: 19 November 2026.
 
 ## Fourier integration
@@ -8,7 +25,7 @@ Fixed-band Fourier CA-JEPA scores 0.058039 group MAE and learned-band Fourier CA
 
 The frozen 25-slot comparison completed 25 runs and retained 0 failures. The raw and numerical replay checks, exact distributions, all eight evaluation conditions, paired movie contrasts, uncertainty and encoder diagnostics are retained under `results/fourier_20261119/`. The current source passes 117 tests. This does not establish multi-wavelength or biological validity.
 
-Current deliverables: `output/pdf/CA_JEPA_Revised_v3.pdf` and `output/CA_JEPA_Research_Repository_v3.zip`. Earlier releases remain unchanged.
+Current deliverables: `output/pdf/CA_JEPA_Revised_v4.pdf` and `output/CA_JEPA_Research_Repository_v4.zip`. Earlier releases remain unchanged.
 
 ### What the Fourier diagnostics show
 

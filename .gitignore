@@ -20,6 +20,8 @@ results/*
 !results/baseline_protocol_20261125/**
 !results/external_endpoint_20261125/
 !results/external_endpoint_20261125/**
+!results/external_endpoint_image_ablation_v2_20261125/
+!results/external_endpoint_image_ablation_v2_20261125/**
 work/
 *.pt
 data/public/source/*.tar.gz

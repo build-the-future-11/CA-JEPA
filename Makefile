@@ -17,7 +17,7 @@ paper:
 	$(PYTHON) scripts/generate_fourier_results.py
 	$(PYTHON) scripts/update_fourier_summary.py
 	cd manuscript && tectonic --keep-logs --outdir ../output/pdf main.tex
-	cp output/pdf/main.pdf output/pdf/CA_JEPA_Revised_v3.pdf
+	cp output/pdf/main.pdf output/pdf/CA_JEPA_Revised_v4.pdf
 audit:
 	$(PYTHON) scripts/audit_repository.py
 package:

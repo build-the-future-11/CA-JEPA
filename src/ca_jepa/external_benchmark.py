@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Callable, Iterable, Mapping
 
 import numpy as np
 
@@ -29,6 +29,7 @@ class ForecastCase:
     prefix_values: tuple[float, ...]
     target_time: float
     target: float
+    prefix_image_ids: tuple[str, ...] = ()
 
 
 TASKS = (
@@ -59,6 +60,7 @@ def build_cases(rows: Iterable[Mapping[str, str]], task: ForecastTask) -> list[F
     cases = []
     for series_key, series_rows in sorted(by_series.items()):
         values: dict[float, float] = {}
+        image_ids: dict[float, str] = {}
         units = {str(row.get("analysis_unit", "")) for row in series_rows}
         if len(units) != 1 or "" in units:
             continue
@@ -74,6 +76,7 @@ def build_cases(rows: Iterable[Mapping[str, str]], task: ForecastTask) -> list[F
                 valid = False
                 break
             values[timestamp] = value
+            image_ids[timestamp] = str(row.get("image_sha256", ""))
         if not valid or not required <= set(values):
             continue
         cases.append(
@@ -86,6 +89,7 @@ def build_cases(rows: Iterable[Mapping[str, str]], task: ForecastTask) -> list[F
                 prefix_values=tuple(values[time] for time in task.prefix_times),
                 target_time=task.target_time,
                 target=values[task.target_time],
+                prefix_image_ids=tuple(image_ids[time] for time in task.prefix_times),
             )
         )
     return cases
@@ -133,10 +137,35 @@ def ridge_features(case: ForecastCase) -> np.ndarray:
     )
 
 
-def _fit_ridge(cases: list[ForecastCase], penalty: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def image_ridge_features(case: ForecastCase, image_features: Mapping[str, np.ndarray]) -> np.ndarray:
+    if len(case.prefix_image_ids) != len(case.prefix_times) or not all(case.prefix_image_ids):
+        raise ValueError("Forecast case lacks a prefix image identity")
+    vectors = []
+    expected_shape = None
+    for image_id in case.prefix_image_ids:
+        if image_id not in image_features:
+            raise ValueError(f"Missing image features for {image_id}")
+        vector = np.asarray(image_features[image_id], dtype=float)
+        if vector.ndim != 1 or not np.isfinite(vector).all():
+            raise ValueError("Image features must be finite vectors")
+        expected_shape = vector.shape if expected_shape is None else expected_shape
+        if vector.shape != expected_shape:
+            raise ValueError("Image feature dimensions are inconsistent")
+        vectors.append(vector)
+    return np.concatenate([ridge_features(case), *vectors, vectors[-1] - vectors[0]])
+
+
+FeatureFunction = Callable[[ForecastCase], np.ndarray]
+
+
+def _fit_ridge(
+    cases: list[ForecastCase],
+    penalty: float,
+    feature_function: FeatureFunction = ridge_features,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     if not cases or penalty <= 0:
         raise ValueError("Ridge fitting requires cases and a positive penalty")
-    features = np.stack([ridge_features(case) for case in cases])
+    features = np.stack([feature_function(case) for case in cases])
     center = features.mean(axis=0)
     scale = np.maximum(features.std(axis=0), 1e-6)
     design = np.column_stack([np.ones(len(cases)), (features - center) / scale])
@@ -151,9 +180,10 @@ def _fit_ridge(cases: list[ForecastCase], penalty: float) -> tuple[np.ndarray, n
 def _predict_ridge(
     cases: list[ForecastCase],
     model: tuple[np.ndarray, np.ndarray, np.ndarray],
+    feature_function: FeatureFunction = ridge_features,
 ) -> np.ndarray:
     center, scale, coefficients = model
-    features = np.stack([ridge_features(case) for case in cases])
+    features = np.stack([feature_function(case) for case in cases])
     design = np.column_stack([np.ones(len(cases)), (features - center) / scale])
     base = np.asarray([curve_predictions(case)["linear"] for case in cases])
     return np.clip(base + design @ coefficients, 0.0, 100.0)
@@ -168,7 +198,10 @@ def cluster_balanced_mae(cases: list[ForecastCase], predictions: np.ndarray) -> 
     return float(np.mean([np.mean(errors) for errors in by_unit.values()]))
 
 
-def nested_ridge_predictions(cases: list[ForecastCase]) -> tuple[np.ndarray, dict[str, float]]:
+def nested_ridge_predictions(
+    cases: list[ForecastCase],
+    feature_function: FeatureFunction = ridge_features,
+) -> tuple[np.ndarray, dict[str, float]]:
     units = sorted({case.analysis_unit for case in cases})
     if len(units) < 3:
         raise ValueError("Nested group validation requires at least three analysis units")
@@ -185,14 +218,16 @@ def nested_ridge_predictions(cases: list[ForecastCase]) -> tuple[np.ndarray, dic
             for inner_unit in inner_units:
                 inner_train = [case for case in train if case.analysis_unit != inner_unit]
                 inner_test = [case for case in train if case.analysis_unit == inner_unit]
-                model = _fit_ridge(inner_train, penalty)
+                model = _fit_ridge(inner_train, penalty, feature_function)
                 fold_cases.extend(inner_test)
-                fold_predictions.extend(_predict_ridge(inner_test, model).tolist())
+                fold_predictions.extend(_predict_ridge(inner_test, model, feature_function).tolist())
             scores[penalty] = cluster_balanced_mae(fold_cases, np.asarray(fold_predictions))
         penalty = min(RIDGE_PENALTIES, key=lambda value: (scores[value], -value))
         selected[outer_unit] = penalty
-        model = _fit_ridge(train, penalty)
-        predictions[test_indices] = _predict_ridge([cases[index] for index in test_indices], model)
+        model = _fit_ridge(train, penalty, feature_function)
+        predictions[test_indices] = _predict_ridge(
+            [cases[index] for index in test_indices], model, feature_function
+        )
     if not np.isfinite(predictions).all():
         raise RuntimeError("Nested ridge left nonfinite predictions")
     return predictions, selected
@@ -217,6 +252,7 @@ def evaluate_task(
     cases: list[ForecastCase],
     bootstrap_repetitions: int = 10_000,
     seed: int = 20_261_125,
+    image_features: Mapping[str, np.ndarray] | None = None,
 ) -> tuple[dict[str, object], list[dict[str, object]]]:
     if not cases:
         raise ValueError("No eligible forecast cases")
@@ -225,18 +261,30 @@ def evaluate_task(
         for method in METHODS
         if method != "ridge_residual"
     }
-    predictions["ridge_residual"], selected = nested_ridge_predictions(cases)
+    predictions["ridge_residual"], selected_numerical = nested_ridge_predictions(cases)
+    selected_by_method = {"ridge_residual": selected_numerical}
+    methods = list(METHODS)
+    if image_features is not None:
+        def feature_function(case: ForecastCase) -> np.ndarray:
+            return image_ridge_features(case, image_features)
+
+        predictions["image_ridge_residual"], selected_image = nested_ridge_predictions(cases, feature_function)
+        selected_by_method["image_ridge_residual"] = selected_image
+        methods.append("image_ridge_residual")
     rng = np.random.default_rng(seed)
     unit_errors = {method: _unit_errors(cases, values) for method, values in predictions.items()}
     reference = unit_errors["linear"]
+    ridge_reference = unit_errors["ridge_residual"]
     metrics = {}
-    for method in METHODS:
+    for method in methods:
         errors = unit_errors[method]
         ordered_units = sorted(errors)
         values = np.asarray([errors[unit] for unit in ordered_units])
         low, high = bootstrap_interval(values, rng, bootstrap_repetitions)
         differences = np.asarray([errors[unit] - reference[unit] for unit in ordered_units])
         diff_low, diff_high = bootstrap_interval(differences, rng, bootstrap_repetitions)
+        ridge_differences = np.asarray([errors[unit] - ridge_reference[unit] for unit in ordered_units])
+        ridge_diff_low, ridge_diff_high = bootstrap_interval(ridge_differences, rng, bootstrap_repetitions)
         metrics[method] = {
             "cluster_balanced_mae": float(values.mean()),
             "bootstrap_95_interval": [low, high],
@@ -244,10 +292,12 @@ def evaluate_task(
             "difference_bootstrap_95_interval": [diff_low, diff_high],
             "units_better_than_linear": int(np.sum(differences < 0)),
             "units_tied_with_linear": int(np.sum(np.isclose(differences, 0.0))),
+            "difference_vs_ridge_residual": float(ridge_differences.mean()),
+            "difference_vs_ridge_bootstrap_95_interval": [ridge_diff_low, ridge_diff_high],
         }
     rows = []
     for index, case in enumerate(cases):
-        for method in METHODS:
+        for method in methods:
             prediction = float(predictions[method][index])
             rows.append(
                 {
@@ -259,7 +309,7 @@ def evaluate_task(
                     "prediction_area_pct": prediction,
                     "target_area_pct": case.target,
                     "absolute_error_pp": abs(prediction - case.target),
-                    "selected_ridge_penalty": selected.get(case.analysis_unit, "") if method == "ridge_residual" else "",
+                    "selected_ridge_penalty": selected_by_method.get(method, {}).get(case.analysis_unit, ""),
                 }
             )
     result = {
@@ -269,7 +319,8 @@ def evaluate_task(
         "bootstrap_repetitions": bootstrap_repetitions,
         "bootstrap_seed": seed,
         "ridge_penalty_grid": list(RIDGE_PENALTIES),
-        "ridge_outer_selected_penalties": selected,
+        "ridge_outer_selected_penalties": selected_by_method,
+        "methods": methods,
         "metrics": metrics,
     }
     return result, rows

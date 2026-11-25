@@ -1,0 +1,277 @@
+task,cell_line,analysis_unit,series_key,method,prediction_area_pct,target_area_pct,absolute_error_pp,selected_ridge_penalty
+huvec_0_8_to_12,HUVEC,Controle||None||B1,Controle||None||B1||c1,persistence,17.395,16.091,1.3039999999999985,
+huvec_0_8_to_12,HUVEC,Controle||None||B1,Controle||None||B1||c1,linear,15.129000000000001,16.091,0.9619999999999997,
+huvec_0_8_to_12,HUVEC,Controle||None||B1,Controle||None||B1||c1,linear_nonincreasing,15.129000000000001,16.091,0.9619999999999997,
+huvec_0_8_to_12,HUVEC,Controle||None||B1,Controle||None||B1||c1,exponential_nonincreasing,15.493410968022978,16.091,0.597589031977023,
+huvec_0_8_to_12,HUVEC,Controle||None||B1,Controle||None||B1||c1,ridge_residual,15.252065256037605,16.091,0.8389347439623958,1.0
+huvec_0_8_to_12,HUVEC,Controle||None||B1,Controle||None||B1||c1,image_ridge_residual,12.31890953532588,16.091,3.772090464674122,1.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,persistence,11.959,3.685,8.274,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,linear,7.497,3.685,3.812,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,linear_nonincreasing,7.497,3.685,3.812,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,exponential_nonincreasing,9.049943142001977,3.685,5.364943142001977,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,ridge_residual,9.471320528602703,3.685,5.786320528602703,1.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,image_ridge_residual,9.770243586631636,3.685,6.085243586631636,100.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,persistence,20.233,15.2,5.033000000000001,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,linear,18.854000000000003,15.2,3.6540000000000035,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,linear_nonincreasing,18.854000000000003,15.2,3.6540000000000035,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,exponential_nonincreasing,18.980667941039876,15.2,3.7806679410398765,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,ridge_residual,18.876342790314787,15.2,3.676342790314788,1.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,image_ridge_residual,20.082516655502655,15.2,4.882516655502656,10.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,persistence,10.63,7.306,3.3240000000000007,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,linear,4.479000000000001,7.306,2.826999999999999,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,linear_nonincreasing,4.479000000000001,7.306,2.826999999999999,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,exponential_nonincreasing,7.2373391066828034,7.306,0.0686608933171966,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,ridge_residual,7.740874924587167,7.306,0.4348749245871666,1.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,image_ridge_residual,5.324497513918815,7.306,1.981502486081185,100.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c2,persistence,7.165,4.643,2.5220000000000002,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c2,linear,0.0,4.643,4.643,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c2,linear_nonincreasing,0.0,4.643,4.643,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c2,exponential_nonincreasing,4.129324966248624,4.643,0.513675033751376,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c2,ridge_residual,3.8561208986027853,4.643,0.7868791013972145,1.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c2,image_ridge_residual,0.0,4.643,4.643,100.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PET||C5,LUIS RAW||PET||C5||c1,persistence,14.907,13.709,1.1980000000000004,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PET||C5,LUIS RAW||PET||C5||c1,linear,11.855999999999998,13.709,1.8530000000000015,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PET||C5,LUIS RAW||PET||C5||c1,linear_nonincreasing,11.855999999999998,13.709,1.8530000000000015,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PET||C5,LUIS RAW||PET||C5||c1,exponential_nonincreasing,12.556907222219536,13.709,1.1520927777804637,
+huvec_0_8_to_12,HUVEC,LUIS RAW||PET||C5,LUIS RAW||PET||C5||c1,ridge_residual,12.450102879750498,13.709,1.258897120249502,1.0
+huvec_0_8_to_12,HUVEC,LUIS RAW||PET||C5,LUIS RAW||PET||C5||c1,image_ridge_residual,11.364139957087598,13.709,2.3448600429124014,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4||c2,persistence,13.269,6.337,6.932,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4||c2,linear,8.412,6.337,2.075000000000001,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4||c2,linear_nonincreasing,8.412,6.337,2.075000000000001,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4||c2,exponential_nonincreasing,10.082167984405102,6.337,3.745167984405102,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4||c2,ridge_residual,10.93324052535684,6.337,4.596240525356841,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4,Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4||c2,image_ridge_residual,19.394232120555206,6.337,13.057232120555206,0.1
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c1,persistence,9.225,5.043,4.1819999999999995,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c1,linear,3.6229999999999993,5.043,1.4200000000000008,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c1,linear_nonincreasing,3.6229999999999993,5.043,1.4200000000000008,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c1,exponential_nonincreasing,6.199062256740955,5.043,1.156062256740955,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c1,ridge_residual,6.23763579071171,5.043,1.1946357907117102,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c1,image_ridge_residual,7.4288375864123655,5.043,2.3858375864123653,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c2,persistence,60.516,64.035,3.5189999999999984,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c2,linear,58.49099999999999,64.035,5.544000000000004,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c2,linear_nonincreasing,58.49099999999999,64.035,5.544000000000004,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c2,exponential_nonincreasing,58.58728602865664,64.035,5.4477139713433544,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c2,ridge_residual,60.95257763200912,64.035,3.0824223679908798,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5,Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5||c2,image_ridge_residual,61.06094036489258,64.035,2.974059635107416,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,persistence,13.46,13.178,0.28200000000000003,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,linear,3.995000000000001,13.178,9.183,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,linear_nonincreasing,3.995000000000001,13.178,9.183,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,exponential_nonincreasing,8.676850354947094,13.178,4.501149645052907,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,ridge_residual,9.167001538992839,13.178,4.010998461007162,10.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,image_ridge_residual,6.872065221904745,13.178,6.3059347780952555,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,persistence,15.523,14.74,0.7829999999999995,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,linear,4.157999999999998,14.74,10.582000000000003,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,linear_nonincreasing,4.157999999999998,14.74,10.582000000000003,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,exponential_nonincreasing,9.888507069629334,14.74,4.851492930370666,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,ridge_residual,10.574680392080605,14.74,4.165319607919395,10.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,image_ridge_residual,5.9863301564419364,14.74,8.753669843558065,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,persistence,20.112,19.337,0.7749999999999986,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,linear,19.2135,19.337,0.12349999999999994,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,linear_nonincreasing,19.2135,19.337,0.12349999999999994,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,exponential_nonincreasing,19.269551776492648,19.337,0.06744822350735191,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,ridge_residual,18.07817588673307,19.337,1.258824113266929,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,image_ridge_residual,17.87984285708442,19.337,1.4571571429155803,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,persistence,21.778,21.005,0.7729999999999997,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,linear,20.447,21.005,0.5579999999999998,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,linear_nonincreasing,20.447,21.005,0.5579999999999998,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,exponential_nonincreasing,20.557788293132553,21.005,0.4472117068674457,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,ridge_residual,19.987833953775624,21.005,1.017166046224375,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,image_ridge_residual,14.298655559803915,21.005,6.706344440196084,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c1,persistence,12.321,11.288,1.0329999999999995,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c1,linear,10.466,11.288,0.822000000000001,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c1,linear_nonincreasing,10.466,11.288,0.822000000000001,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c1,exponential_nonincreasing,10.801613375409122,11.288,0.4863866245908781,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c1,ridge_residual,9.112214639681266,11.288,2.1757853603187343,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c1,image_ridge_residual,11.74303012339069,11.288,0.4550301233906904,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,persistence,13.773,14.031,0.2580000000000009,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,linear,11.7145,14.031,2.3165000000000013,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,linear_nonincreasing,11.7145,14.031,2.3165000000000013,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,exponential_nonincreasing,12.084749434603676,14.031,1.9462505653963245,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,ridge_residual,10.788200236726295,14.031,3.2427997632737053,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,image_ridge_residual,12.94368826202857,14.031,1.0873117379714312,100.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,persistence,20.237,17.683,2.5539999999999985,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,linear,20.499,17.683,2.815999999999999,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,linear_nonincreasing,19.975,17.683,2.2920000000000016,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,exponential_nonincreasing,19.973281678368146,17.683,2.290281678368146,
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,ridge_residual,18.719954086421712,17.683,1.0369540864217122,1.0
+huvec_0_8_to_12,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,image_ridge_residual,21.02022010599445,17.683,3.337220105994451,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,persistence,7.571,4.298,3.2729999999999997,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,linear,3.671999999999999,4.298,0.6260000000000012,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,linear_nonincreasing,3.671999999999999,4.298,0.6260000000000012,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,exponential_nonincreasing,5.3138226319201065,4.298,1.0158226319201065,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,ridge_residual,4.214797132933154,4.298,0.08320286706684588,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,image_ridge_residual,4.791881003294756,4.298,0.4938810032947556,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,persistence,8.658,4.953,3.704999999999999,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,linear,4.514999999999999,4.953,0.4380000000000015,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,linear_nonincreasing,4.514999999999999,4.953,0.4380000000000015,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,exponential_nonincreasing,6.1889702217375655,4.953,1.2359702217375652,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,ridge_residual,5.464867217187583,4.953,0.5118672171875831,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,image_ridge_residual,7.322869398753259,4.953,2.3698693987532584,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,persistence,5.378,2.367,3.011,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,linear,1.0585000000000004,2.367,1.3084999999999996,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,linear_nonincreasing,1.0585000000000004,2.367,1.3084999999999996,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,exponential_nonincreasing,3.33122245584173,2.367,0.96422245584173,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,ridge_residual,1.504561044675136,2.367,0.8624389553248639,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,image_ridge_residual,2.8066172054914142,2.367,0.43961720549141425,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,persistence,6.311,2.662,3.649,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,linear,1.6210000000000004,2.662,1.0409999999999995,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,linear_nonincreasing,1.6210000000000004,2.662,1.0409999999999995,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,exponential_nonincreasing,4.002413363589353,2.662,1.3404133635893531,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,ridge_residual,2.6200069250179903,2.662,0.04199307498200966,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,image_ridge_residual,3.240269864495948,2.662,0.5782698644959479,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c1,persistence,8.297,5.994,2.303000000000001,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c1,linear,4.082500000000001,5.994,1.9114999999999984,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c1,linear_nonincreasing,4.082500000000001,5.994,1.9114999999999984,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c1,exponential_nonincreasing,5.843668619089861,5.994,0.15033138091013853,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c1,ridge_residual,4.91498657938913,5.994,1.0790134206108695,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c1,image_ridge_residual,5.732292788126295,5.994,0.2617072118737047,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c2,persistence,17.072,15.976,1.0959999999999983,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c2,linear,14.447499999999998,15.976,1.5285000000000029,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c2,linear_nonincreasing,14.447499999999998,15.976,1.5285000000000029,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c2,exponential_nonincreasing,14.930342783068037,15.976,1.0456572169319642,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c2,ridge_residual,14.862992307728499,15.976,1.113007692271502,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||B5,Originais (1)||None||B5||c2,image_ridge_residual,15.74268956054583,15.976,0.2333104394541703,100.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||D1,Originais (1)||None||D1||c2,persistence,11.721,8.949,2.7720000000000002,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||D1,Originais (1)||None||D1||c2,linear,9.7035,8.949,0.7545000000000002,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||D1,Originais (1)||None||D1||c2,linear_nonincreasing,9.7035,8.949,0.7545000000000002,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||D1,Originais (1)||None||D1||c2,exponential_nonincreasing,10.10936813310162,8.949,1.1603681331016205,
+huvec_0_8_to_12,HUVEC,Originais (1)||None||D1,Originais (1)||None||D1||c2,ridge_residual,8.867831382284754,8.949,0.08116861771524597,1.0
+huvec_0_8_to_12,HUVEC,Originais (1)||None||D1,Originais (1)||None||D1||c2,image_ridge_residual,10.662095720038295,8.949,1.7130957200382948,100.0
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c1,persistence,10.416,8.311,2.1050000000000004,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c1,linear,6.3635,8.311,1.9474999999999998,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c1,linear_nonincreasing,6.3635,8.311,1.9474999999999998,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c1,exponential_nonincreasing,7.811226591357644,8.311,0.49977340864235575,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c1,ridge_residual,7.380276428550099,8.311,0.9307235714499011,1.0
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c1,image_ridge_residual,6.843630129461734,8.311,1.467369870538266,100.0
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c2,persistence,11.646,9.047,2.599,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c2,linear,6.945000000000004,9.047,2.1019999999999968,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c2,linear_nonincreasing,6.945000000000004,9.047,2.1019999999999968,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c2,exponential_nonincreasing,8.662829296868622,9.047,0.38417070313137813,
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c2,ridge_residual,8.811902232453708,9.047,0.23509776754629286,1.0
+huvec_0_8_to_12,HUVEC,originais||None||D1,originais||None||D1||c2,image_ridge_residual,7.582205978821098,9.047,1.4647940211789026,100.0
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,persistence,3.685,0.0,3.685,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,linear,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,linear_nonincreasing,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,exponential_nonincreasing,0.9556832626900501,0.0,0.9556832626900501,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,ridge_residual,0.0,0.0,0.0,0.1
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+GB||A3,LUIS RAW||PEP+GB||A3||c2,image_ridge_residual,2.4617134621874484,0.0,2.4617134621874484,10.0
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,persistence,15.2,8.389,6.811,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,linear,8.975000000000003,8.389,0.5860000000000039,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,linear_nonincreasing,8.975000000000003,8.389,0.5860000000000039,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,exponential_nonincreasing,11.052809839830594,8.389,2.663809839830595,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,ridge_residual,7.1803003002482235,8.389,1.2086996997517758,0.1
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP+MET3||A6,LUIS RAW||PEP+MET3||A6||c2,image_ridge_residual,6.964494342778629,8.389,1.4245056572213706,0.1
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,persistence,7.306,0.0,7.306,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,linear,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,linear_nonincreasing,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,exponential_nonincreasing,2.318247782322164,0.0,2.318247782322164,
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,ridge_residual,3.4643252829247126,0.0,3.4643252829247126,0.01
+huvec_0_8_12_to_24,HUVEC,LUIS RAW||PEP||E1,LUIS RAW||PEP||E1||c1,image_ridge_residual,2.5751223129026126,0.0,2.5751223129026126,10.0
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,persistence,13.178,8.89,4.288,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,linear,0.0,8.89,8.89,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,linear_nonincreasing,0.0,8.89,8.89,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,exponential_nonincreasing,4.482370063040797,8.89,4.407629936959204,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,ridge_residual,8.613643074084232,8.89,0.27635692591576877,0.1
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1,Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1,image_ridge_residual,3.637575483387357,8.89,5.252424516612644,0.01
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,persistence,14.74,11.548,3.192,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,linear,0.0,11.548,11.548,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,linear_nonincreasing,0.0,11.548,11.548,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,exponential_nonincreasing,4.786624856079006,11.548,6.761375143920994,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,ridge_residual,9.863252179609793,11.548,1.684747820390207,0.1
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PEP||A2,Migração (PET e PEP) n2 - RAW||PEP||A2||c2,image_ridge_residual,1.8415933399341058,11.548,9.706406660065895,0.01
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,persistence,19.337,13.598,5.738999999999999,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,linear,16.712071428571434,13.598,3.1140714285714335,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,linear_nonincreasing,16.712071428571434,13.598,3.1140714285714335,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,exponential_nonincreasing,17.04140069938889,13.598,3.4434006993888904,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,ridge_residual,13.484842598703814,13.598,0.11315740129618668,0.1
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1,image_ridge_residual,16.578864225852723,13.598,2.980864225852722,1.0
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,persistence,21.005,13.352,7.652999999999999,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,linear,17.33085714285714,13.352,3.978857142857141,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,linear_nonincreasing,17.33085714285714,13.352,3.978857142857141,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,exponential_nonincreasing,17.887045594061473,13.352,4.535045594061472,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,ridge_residual,15.406702769754503,13.352,2.0547027697545026,0.1
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3,Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2,image_ridge_residual,20.2469413995751,13.352,6.894941399575099,1.0
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,persistence,14.031,7.524,6.507000000000001,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,linear,9.179214285714288,7.524,1.6552142857142877,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,linear_nonincreasing,9.179214285714288,7.524,1.6552142857142877,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,exponential_nonincreasing,10.32223237245079,7.524,2.79823237245079,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,ridge_residual,7.784266949221359,7.524,0.26026694922135896,0.1
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D1,Migração (PET e PEP) n3 - RAW||None||D1||c2,image_ridge_residual,2.8930971465839868,7.524,4.630902853416013,0.01
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,persistence,17.683,11.097,6.586,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,linear,16.85985714285714,11.097,5.762857142857142,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,linear_nonincreasing,16.85985714285714,11.097,5.762857142857142,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,exponential_nonincreasing,16.90093361994223,11.097,5.80393361994223,
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,ridge_residual,11.080570686173138,11.097,0.016429313826861858,0.1
+huvec_0_8_12_to_24,HUVEC,Migração (PET e PEP) n3 - RAW||None||D4,Migração (PET e PEP) n3 - RAW||None||D4||c1,image_ridge_residual,16.528787198725134,11.097,5.431787198725134,100.0
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,persistence,4.298,0.0,4.298,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,linear,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,linear_nonincreasing,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,exponential_nonincreasing,1.3163636898652769,0.0,1.3163636898652769,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,ridge_residual,0.03470505231179111,0.0,0.03470505231179111,0.1
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c1,image_ridge_residual,0.0,0.0,0.0,10.0
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,persistence,4.953,0.0,4.953,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,linear,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,linear_nonincreasing,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,exponential_nonincreasing,1.5928867378345153,0.0,1.5928867378345153,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,ridge_residual,0.5267307497995299,0.0,0.5267307497995299,0.1
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A1,Originais (1)||None||A1||c2,image_ridge_residual,3.336846759020087,0.0,3.336846759020087,10.0
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,persistence,2.367,0.0,2.367,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,linear,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,linear_nonincreasing,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,exponential_nonincreasing,0.46274647786334433,0.0,0.46274647786334433,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,ridge_residual,0.0,0.0,0.0,0.01
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c1,image_ridge_residual,0.5018747834644721,0.0,0.5018747834644721,1.0
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,persistence,2.662,0.0,2.662,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,linear,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,linear_nonincreasing,0.0,0.0,0.0,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,exponential_nonincreasing,0.5378620465010827,0.0,0.5378620465010827,
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,ridge_residual,0.0,0.0,0.0,0.01
+huvec_0_8_12_to_24,HUVEC,Originais (1)||None||A5,Originais (1)||None||A5||c2,image_ridge_residual,0.3469545215552279,0.0,0.3469545215552279,1.0
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c1,persistence,8.311,2.157,6.154,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c1,linear,0.0,2.157,2.157,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c1,linear_nonincreasing,0.0,2.157,2.157,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c1,exponential_nonincreasing,3.6316077410953267,2.157,1.4746077410953267,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c1,ridge_residual,1.4281042667530344,2.157,0.7288957332469657,0.1
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c1,image_ridge_residual,3.088412329676969,2.157,0.9314123296769692,0.01
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c2,persistence,9.047,4.36,4.687,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c2,linear,0.0,4.36,4.36,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c2,linear_nonincreasing,0.0,4.36,4.36,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c2,exponential_nonincreasing,3.8169981614405057,4.36,0.5430018385594946,
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c2,ridge_residual,2.3592392454310374,4.36,2.000760754568963,0.1
+huvec_0_8_12_to_24,HUVEC,originais||None||D1,originais||None||D1||c2,image_ridge_residual,3.0663990059363697,4.36,1.2936009940636306,0.01
+skov3_0_24_to_48,SKOV-3,P1|CT|F8,P1|CT|F8,persistence,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P1|CT|F8,P1|CT|F8,linear,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P1|CT|F8,P1|CT|F8,linear_nonincreasing,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P1|CT|F8,P1|CT|F8,exponential_nonincreasing,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P1|CT|F8,P1|CT|F8,ridge_residual,2.9498648798853457,0.0,2.9498648798853457,100.0
+skov3_0_24_to_48,SKOV-3,P1|CT|F8,P1|CT|F8,image_ridge_residual,6.071554587137528,0.0,6.071554587137528,100.0
+skov3_0_24_to_48,SKOV-3,P1|PTX|F2,P1|PTX|F2,persistence,15.352,6.301,9.051,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F2,P1|PTX|F2,linear,3.368000000000002,6.301,2.932999999999998,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F2,P1|PTX|F2,linear_nonincreasing,3.368000000000002,6.301,2.932999999999998,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F2,P1|PTX|F2,exponential_nonincreasing,8.621740516032318,6.301,2.320740516032318,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F2,P1|PTX|F2,ridge_residual,6.543149408782736,6.301,0.24214940878273605,100.0
+skov3_0_24_to_48,SKOV-3,P1|PTX|F2,P1|PTX|F2,image_ridge_residual,1.3938149504029116,6.301,4.907185049597088,100.0
+skov3_0_24_to_48,SKOV-3,P1|PTX|F9,P1|PTX|F9,persistence,34.063,20.838,13.225000000000001,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F9,P1|PTX|F9,linear,28.105000000000004,20.838,7.267000000000003,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F9,P1|PTX|F9,linear_nonincreasing,28.105000000000004,20.838,7.267000000000003,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F9,P1|PTX|F9,exponential_nonincreasing,28.991978414158115,20.838,8.153978414158114,
+skov3_0_24_to_48,SKOV-3,P1|PTX|F9,P1|PTX|F9,ridge_residual,32.793010878528555,20.838,11.955010878528554,100.0
+skov3_0_24_to_48,SKOV-3,P1|PTX|F9,P1|PTX|F9,image_ridge_residual,32.171838609209345,20.838,11.333838609209344,100.0
+skov3_0_24_to_48,SKOV-3,P2|CARBO+GEO|F8,P2|CARBO+GEO|F8,persistence,18.308,14.936,3.372,
+skov3_0_24_to_48,SKOV-3,P2|CARBO+GEO|F8,P2|CARBO+GEO|F8,linear,0.0,14.936,14.936,
+skov3_0_24_to_48,SKOV-3,P2|CARBO+GEO|F8,P2|CARBO+GEO|F8,linear_nonincreasing,0.0,14.936,14.936,
+skov3_0_24_to_48,SKOV-3,P2|CARBO+GEO|F8,P2|CARBO+GEO|F8,exponential_nonincreasing,9.073710194972657,14.936,5.862289805027343,
+skov3_0_24_to_48,SKOV-3,P2|CARBO+GEO|F8,P2|CARBO+GEO|F8,ridge_residual,0.0,14.936,14.936,100.0
+skov3_0_24_to_48,SKOV-3,P2|CARBO+GEO|F8,P2|CARBO+GEO|F8,image_ridge_residual,0.0,14.936,14.936,100.0
+skov3_0_24_to_48,SKOV-3,P2|CARBO|F9,P2|CARBO|F9,persistence,18.34,0.0,18.34,
+skov3_0_24_to_48,SKOV-3,P2|CARBO|F9,P2|CARBO|F9,linear,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P2|CARBO|F9,P2|CARBO|F9,linear_nonincreasing,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P2|CARBO|F9,P2|CARBO|F9,exponential_nonincreasing,8.505641386505468,0.0,8.505641386505468,
+skov3_0_24_to_48,SKOV-3,P2|CARBO|F9,P2|CARBO|F9,ridge_residual,2.1706610602309624,0.0,2.1706610602309624,100.0
+skov3_0_24_to_48,SKOV-3,P2|CARBO|F9,P2|CARBO|F9,image_ridge_residual,6.094269224919945,0.0,6.094269224919945,100.0
+skov3_0_24_to_48,SKOV-3,P2|CT|F9,P2|CT|F9,persistence,5.929,0.0,5.929,
+skov3_0_24_to_48,SKOV-3,P2|CT|F9,P2|CT|F9,linear,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P2|CT|F9,P2|CT|F9,linear_nonincreasing,0.0,0.0,0.0,
+skov3_0_24_to_48,SKOV-3,P2|CT|F9,P2|CT|F9,exponential_nonincreasing,0.90177551111345,0.0,0.90177551111345,
+skov3_0_24_to_48,SKOV-3,P2|CT|F9,P2|CT|F9,ridge_residual,2.5581683830227155,0.0,2.5581683830227155,100.0
+skov3_0_24_to_48,SKOV-3,P2|CT|F9,P2|CT|F9,image_ridge_residual,0.0,0.0,0.0,0.01

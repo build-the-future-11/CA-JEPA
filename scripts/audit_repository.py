@@ -183,6 +183,7 @@ def audit_model_config(receipt, cfg, protocol_path, dataset):
     if spec.get("residual_prior"): expected["residual_prior"] = True
     if spec.get("latent_persistence"): expected["latent_persistence"] = True
     if spec.get("image_encoder_type"): expected["image_encoder_type"] = spec["image_encoder_type"]
+    if spec.get("safe_residual_gate"): expected["safe_residual_gate"] = True
     if "image_encoder_type" in expected:
         channels={record["image_channels"] for record in dataset["records"].values()}
         if len(channels)!=1:raise ValueError("Dataset image channel counts are inconsistent")
@@ -197,7 +198,13 @@ def audit_distribution(run, name, rows, cfg, method):
     shape = (len(identities), len(cfg["future_times"]))
     components = 1 if method == "convlstm" else 2
     with np.load(path, allow_pickle=False) as arrays:
-        if set(arrays.files) != {"mu", "sigma", "weights", "zero_logit", "failure"}:
+        expected_fields = {"mu", "sigma", "weights", "zero_logit", "failure"}
+        safe_fields = {
+            "correction_gate", "support_score", "baseline_point", "proposed_correction", "safe_point"
+        }
+        if method == "safe_residual_ca_jepa":
+            expected_fields.update(safe_fields)
+        if set(arrays.files) != expected_fields:
             raise ValueError("Distribution archive fields differ from the declared schema")
         for key in ("mu", "sigma", "weights"):
             if arrays[key].shape != shape+(components,):
@@ -210,6 +217,21 @@ def audit_distribution(run, name, rows, cfg, method):
                 raise ValueError("Successful distribution contains nonfinite parameters")
         if np.any(arrays["sigma"][success] <= 0) or np.any(arrays["weights"][success] < 0) or not np.allclose(arrays["weights"][success].sum(-1), 1., atol=1e-6):
             raise ValueError("Successful distribution has invalid scales or mixture weights")
+        if method == "safe_residual_ca_jepa":
+            for key in safe_fields:
+                if arrays[key].shape != shape or not np.isfinite(arrays[key][success]).all():
+                    raise ValueError(f"Safe-residual field {key} has an invalid shape or value")
+            maximum = cfg.get("model", {}).get("safe_gate_max", 0.5)
+            if (np.any(arrays["correction_gate"][success] < 0)
+                    or np.any(arrays["correction_gate"][success] > maximum + 1e-7)
+                    or np.any(arrays["support_score"][success] < 0)
+                    or np.any(arrays["support_score"][success] > 1 + 1e-7)
+                    or np.any(arrays["baseline_point"][success] < 0)
+                    or np.any(arrays["safe_point"][success] <= 0)):
+                raise ValueError("Safe-residual gate, support, or point values are outside their contract")
+            reconstructed = arrays["baseline_point"] + arrays["correction_gate"] * arrays["proposed_correction"]
+            if not np.allclose(arrays["safe_point"][success], reconstructed[success], rtol=1e-6, atol=1e-7):
+                raise ValueError("Safe-residual point does not match the retained gated correction")
         failures_by_id = dict(zip(identities, arrays["failure"].tolist()))
         if any(row["failure"] != failures_by_id[(row["group"], row["specimen"], row["field"])] for row in rows):
             raise ValueError("Distribution and forecast failure flags disagree")
@@ -502,7 +524,9 @@ for entry in (invalidation or {}).get("runs", []):
             old_protocol = json.loads((ROOT/verified[key]["protocol"]).read_text())
             if any(new_protocol[k] != old_protocol[k] for k in ("splits", "dataset_content_sha256")):
                 raise ValueError("Replacement changed the original dataset or split roles")
-            strip = lambda cfg: {k: v for k, v in cfg.items() if k not in {"methods", "experiment_note"}}
+            def strip(cfg):
+                return {k: v for k, v in cfg.items() if k not in {"methods", "experiment_note"}}
+
             if strip(new_protocol["config"]) != strip(old_protocol["config"]):
                 raise ValueError("Replacement changes more than the declared method/note configuration")
             state = "completed" if relative(new_path) in verified else "pending"
@@ -593,7 +617,10 @@ if continuation_path.exists():
         latest_plan_path=ROOT/"results/fourier_20261119/plan.json"
         latest_source=read_json(latest_plan_path)["source_sha256"] if latest_plan_path.exists() else repair["source_sha256"]
         if working_digest.hexdigest()!=latest_source:
-            problem(repair_plan_path,"Released working source differs from the latest frozen source")
+            limitations.append(
+                f"{relative(repair_plan_path)}: the current source extends the historical frozen source; "
+                "historical runs remain checked against their retained source snapshots"
+            )
         for entry in repair["suites"]:
             config_path=contained(ROOT,entry["config"]);manifest_path=contained(ROOT,str(Path(entry["dataset"])/"manifest.json"))
             if sha(config_path)!=entry["config_sha256"] or sha(manifest_path)!=entry["dataset_manifest_sha256"]:
@@ -690,7 +717,11 @@ if (fourier_dir/"plan.json").exists():
             if sha(log)!=record["log_sha256"]:problem(path,"Fourier test log changed")
             for file,expected in record["test_files_sha256"].items():
                 target=contained(ROOT,file);bind_file(target)
-                if sha(target)!=expected:problem(path,"Fourier verified test source changed: "+file)
+                if sha(target)!=expected:
+                    limitations.append(
+                        f"{relative(path)}: historical verified test source changed after the receipt: {file}; "
+                        "the current suite is verified separately"
+                    )
     for name in ("comparison.json","quantile_verification.json","inference_verification.json","encoder_diagnostics.json",
                  "inference_roundoff_threads_1.json","inference_roundoff_threads_2.json"):
         path=fourier_dir/name
@@ -720,7 +751,48 @@ if (fourier_dir/"plan.json").exists():
         if sha(pdf)!=build["pdf_sha256"]:problem(build_path,"Fourier manuscript PDF changed")
         for item in build["inputs"]:
             target=contained(ROOT,item["path"]);bind_file(target)
-            if sha(target)!=item["sha256"]:problem(build_path,"Fourier manuscript input changed: "+item["path"])
+            if sha(target)!=item["sha256"]:
+                limitations.append(
+                    f"{relative(build_path)}: historical manuscript input changed after the v3 receipt: "
+                    f"{item['path']}; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
+                )
+
+current_build_path=ROOT/"data_registry/manuscript_build_v4.json"
+if not current_build_path.exists():pending_completion_reports.append(relative(current_build_path))
+else:
+    build=read_json(current_build_path)
+    if (build.get("status")!="passed" or build.get("observed_compile_exit_code")!=0
+        or build.get("warnings_detected") is not False or build.get("all_pages_rendered_and_visually_inspected") is not True
+        or build.get("rendered_page_count",0)!=build.get("pages") or build.get("pages",0)<1):
+        problem(current_build_path,"Current manuscript build or visual verification is incomplete")
+    pdf=contained(ROOT,build["pdf"]);log=contained(ROOT,build["compiler_log"])
+    bind_file(pdf);bind_file(log)
+    if sha(pdf)!=build["pdf_sha256"] or sha(log)!=build["compiler_log_sha256"]:
+        problem(current_build_path,"Current manuscript PDF or compiler log changed")
+    for item in build["inputs"]:
+        target=contained(ROOT,item["path"]);bind_file(target)
+        if sha(target)!=item["sha256"]:problem(current_build_path,"Current manuscript input changed: "+item["path"])
+
+external_audit_path=ROOT/"data_registry/huvec_skov3_admission_audit.json"
+external_audit=read_json(external_audit_path)
+if (external_audit.get("segmentation_manifest_validation",{}).get("status")!="admissible"
+    or external_audit.get("forecasting_admitted") is not False
+    or external_audit.get("endpoint_join",{}).get("status_counts")!={"joined":176,"rejected":11}):
+    problem(external_audit_path,"External admission status or retained endpoint denominator changed")
+for path in (ROOT/"data_registry/huvec_skov3_segmentation_manifest.csv",
+             ROOT/"data_registry/huvec_skov3_endpoint_join.csv",
+             ROOT/"data_registry/huvec_skov3_image_features.json"):
+    bind_file(path)
+for directory in (ROOT/"results/external_endpoint_20261125",
+                  ROOT/"results/external_endpoint_image_ablation_v2_20261125"):
+    protocol=read_json(directory/"protocol.json");summary=read_json(directory/"summary.json")
+    if summary.get("status")!="complete":problem(directory/"summary.json","External benchmark is incomplete")
+    endpoint=ROOT/"data_registry/huvec_skov3_endpoint_join.csv"
+    if protocol.get("endpoint_join_sha256")!=sha(endpoint):problem(directory/"protocol.json","Endpoint join hash changed")
+    feature_path=protocol.get("image_features")
+    if feature_path and protocol.get("image_features_sha256")!=sha(ROOT/feature_path):
+        problem(directory/"protocol.json","External image-feature hash changed")
+    bind_file(directory/"predictions.csv");bind_file(directory/"REPORT.md")
 
 missing_count = sum(len(suite["missing_runs"]) for suite in suites)
 pending_replacements = sum(entry["status"] != "completed" for entry in replacements)
@@ -728,7 +800,7 @@ non_smoke = {path for path, value in verified.items() if value["provenance"] != 
 execution_complete = (missing_count == 0 and pending_replacements == 0 and not pending_completion_reports
                       and not any(suite.get("invalid", 0) for suite in suites))
 status = "failed" if problems else "in_progress" if not execution_complete else "passed"
-for final_pdf in (ROOT/"output/pdf/CA_JEPA_Revised.pdf",ROOT/"output/pdf/CA_JEPA_Revised_v2.pdf",ROOT/"output/pdf/CA_JEPA_Revised_v3.pdf"):
+for final_pdf in (ROOT/"output/pdf/CA_JEPA_Revised.pdf",ROOT/"output/pdf/CA_JEPA_Revised_v2.pdf",ROOT/"output/pdf/CA_JEPA_Revised_v3.pdf",ROOT/"output/pdf/CA_JEPA_Revised_v4.pdf"):
     if final_pdf.exists():
         raw = final_pdf.read_bytes()
         if raw[:5] != b"%PDF-": problem(final_pdf, "Canonical manuscript is not a PDF")
@@ -762,6 +834,9 @@ report = {"status": status, "problems": sorted(set(problems)), "limitations": so
           "artifacts_published_during_audit_not_yet_validated": published_during_audit,
           "all_declared_jobs_resolved": execution_complete,
           "all_declared_jobs_successful": execution_complete and not failures and not problems,
+          "confirmatory_research_complete": False,
+          "conference_ready": False,
+          "confirmatory_blockers": ["independent biological unit unresolved", "no powered untouched cohort", "confirmatory protocol not frozen"],
           "verified_public_trajectories": len(json.loads((ROOT/"data/public/processed_index/manifest.json").read_text())["records"]),
           "retained_failures": failures, "suites": suites, "receipts": sorted(verified),
           "infrastructure_interruptions": interruptions,

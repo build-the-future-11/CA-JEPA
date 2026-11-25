@@ -29,6 +29,12 @@ be used to verify data joins, segmentation, simple baselines, failure behavior
 and cross-cell-line transport. They must not be described as an adequately
 powered biological validation.
 
+The executed group-held-out development benchmark is mixed: a numerical ridge
+residual improves both HUVEC tasks but is worse than linear extrapolation on the
+six-unit SKOV-3 task. A deterministic prefix-image descriptor ablation is worse
+than the numerical ridge on all three tasks. These inspected results may guide
+development but cannot be used as the future confirmatory decision rule.
+
 ## Candidate primary endpoint
 
 Normalized wound-gap area at one prespecified future horizon, evaluated at the

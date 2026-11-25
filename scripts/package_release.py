@@ -8,7 +8,7 @@ import zipfile
 import argparse
 
 root = Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('--output',default='output/CA_JEPA_Research_Repository_v3.zip');parser.add_argument('--pdf',default='output/pdf/CA_JEPA_Revised_v3.pdf');parser.add_argument('--receipt',default='output/package_receipt_v3.json');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--output',default='output/CA_JEPA_Research_Repository_v4.zip');parser.add_argument('--pdf',default='output/pdf/CA_JEPA_Revised_v4.pdf');parser.add_argument('--receipt',default='output/package_receipt_v4.json');args=parser.parse_args()
 destination = root / args.output
 temporary = destination.with_suffix(".zip.tmp")
 
@@ -43,7 +43,7 @@ if not canonical_pdf.is_file() or str(canonical_pdf.relative_to(root)) not in in
     raise RuntimeError("The canonical final PDF must exist and be included in the final audit")
 
 included = []
-folders = ["src", "scripts", "tests", "configs", "docs", "manuscript", "protocols", "results", "reference", "experiments", ".github"]
+folders = ["src", "scripts", "tests", "configs", "docs", "manuscript", "protocols", "results", "reference", "experiments", "data_registry", "research_state", ".github"]
 for folder in folders:
     for path in (root / folder).rglob("*"):
         if not path.is_file() or any(p in {"__pycache__", ".pytest_cache"} for p in path.parts):
@@ -53,11 +53,13 @@ for folder in folders:
         if folder == "manuscript" and path.suffix in {".pdf", ".log"}:
             continue
         included.append(path)
-for name in ["README.md", "pyproject.toml", "requirements-tested.txt", "Makefile", ".gitignore"]:
+for name in ["README.md", "pyproject.toml", "requirements-tested.txt", "uv.lock", "Makefile", ".gitignore"]:
     included.append(root / name)
 included.extend([audit_path, canonical_pdf])
 included.append(root/'output/pdf/CA_JEPA_Revised.pdf')
 included.append(root/'output/pdf/CA_JEPA_Revised_v2.pdf')
+included.append(root/'output/pdf/CA_JEPA_Revised_v3.pdf')
+included.append(root/'output/pdf/main.log')
 for folder in [*(root / 'data/public').glob('processed_index*'), root / "output/figures"]:
     included.extend(p for p in folder.rglob("*") if p.is_file())
 source = root / "data/public/source"

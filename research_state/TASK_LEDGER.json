@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-25",
+  "branch": "codex/ca-jepa",
+  "tasks": [
+    {
+      "id": "engineering-core",
+      "status": "VERIFIED",
+      "acceptance": "Full test suite, branch coverage gate, lint, focused typing, clean locked install",
+      "evidence": ["docs/CODE_QUALITY_STATUS.md", "data_registry/clean_environment_receipt_20261125.json"],
+      "next_action": "Maintain gates when source changes"
+    },
+    {
+      "id": "giga-development-matrices",
+      "status": "VERIFIED",
+      "acceptance": "Declared historical matrices resolved with failures retained and repository audit passed",
+      "evidence": ["output/integrity_audit.json", "docs/FINAL_REPORT.md"],
+      "next_action": "Do not reopen reused test outcomes for model selection"
+    },
+    {
+      "id": "numerical-baseline-expansion",
+      "status": "EXECUTED",
+      "acceptance": "Persistence, linear/rate, GP, exponential and ridge results retained on frozen development split",
+      "evidence": ["results/baseline_protocol_20261125", "docs/BASELINE_AUDIT_20261125.md"],
+      "next_action": "Carry strongest numerical model into any future frozen protocol"
+    },
+    {
+      "id": "huvec-skov-admission",
+      "status": "VERIFIED",
+      "acceptance": "Published checksum, ZIP integrity, image hashes, split leakage gate and exact endpoint join",
+      "evidence": ["data_registry/huvec_skov3_admission_audit.json", "docs/HUVEC_SKOV3_AUDIT.md"],
+      "next_action": "Preserve 11 rejected endpoint rows; do not impute"
+    },
+    {
+      "id": "external-endpoint-benchmark",
+      "status": "EXECUTED",
+      "acceptance": "Nested analysis-unit-held-out numerical and image-descriptor comparisons with raw predictions",
+      "evidence": ["results/external_endpoint_20261125", "results/external_endpoint_image_ablation_v2_20261125", "docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md"],
+      "next_action": "Treat as development-only mixed/negative evidence"
+    },
+    {
+      "id": "independent-unit-resolution",
+      "status": "BLOCKED",
+      "acceptance": "Documentation establishes the highest independent biological parent",
+      "evidence": ["docs/HUVEC_SKOV3_AUDIT.md"],
+      "next_action": "Obtain authoritative experimental metadata or exclude the dataset from inference"
+    },
+    {
+      "id": "locked-confirmatory-cohort",
+      "status": "BLOCKED",
+      "acceptance": "Authorized, powered, untouched longitudinal cohort assigned",
+      "evidence": ["protocols/external_forecasting_v1/status.json", "docs/CONTROLLED_DATA_REQUEST_DRAFT.md"],
+      "next_action": "User/institution supplies identity, affiliation, governance and DTA authority"
+    },
+    {
+      "id": "confirmatory-protocol",
+      "status": "BLOCKED",
+      "acceptance": "Final code/data/model/endpoint/margin/statistics frozen before outcomes",
+      "evidence": ["protocols/external_forecasting_v1/PROTOCOL.md"],
+      "next_action": "Resolve independent unit, practical margin and pilot SD"
+    },
+    {
+      "id": "conference-release",
+      "status": "BLOCKED",
+      "acceptance": "Evidence-matched paper, current venue compliance, author facts and audited release archive",
+      "evidence": ["output/pdf/CA_JEPA_Revised_v4.pdf", "output/package_receipt_v4.json"],
+      "next_action": "Complete confirmatory evidence or explicitly target a negative-development/benchmark paper"
+    }
+  ]
+}

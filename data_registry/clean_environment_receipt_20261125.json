@@ -10,10 +10,10 @@
     "scipy": "1.17.1"
   },
   "tests": {
-    "passed": 142,
+    "passed": 148,
     "failed": 0,
-    "branch_coverage_percent": 84,
+    "branch_coverage_percent": 85,
     "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q"
   },
-  "scope": "Clean locked-environment verification before the external endpoint benchmark module was added; the final working environment suite is recorded separately in docs/CODE_QUALITY_STATUS.md."
+  "scope": "Clean locked-environment verification of the current repository, including external endpoint and image-feature benchmark modules."
 }

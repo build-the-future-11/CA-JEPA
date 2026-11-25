@@ -12,6 +12,8 @@ Date: 25 November 2026.
 | HUVEC/SKOV-3 full image archive | Complete | 3,679,998,682 bytes; published MD5 matched; full ZIP test passed; 1,363 images and labels |
 | HUVEC/SKOV-3 segmentation manifest | Complete for development | 1,363 content-hashed rows; no missing image/label, duplicate content or cross-split super-key |
 | HUVEC/SKOV-3 canonical image/endpoint join | Complete with exclusions | 176/187 rows joined; 11 rejected explicitly; fully linked 0/8/12→24 cohort is 15 series / 11 analysis units |
+| HUVEC/SKOV-3 numerical development benchmark | Complete, mixed | Nested group-held-out ridge improves both HUVEC tasks but is worse than linear on six-unit SKOV-3 |
+| HUVEC/SKOV-3 image-descriptor ablation | Complete, negative | Image + numerical ridge is worse than numerical ridge on all three observed tasks; target-time images were never used |
 | WHAD companion repository audit | Complete with limits | Repository sample and commit audited; full archive has insufficient published grouping metadata |
 | WHAD 12.6 GB archive | Deferred | Wait for current transfer and storage reassessment; license/grouping gates remain |
 | Controlled 32-sequence cohort | User/institution action required | DTA request drafted; authorized identity/institution/governance required before sending |

@@ -2,7 +2,7 @@
 
 Date: 25 November 2026.
 
-The current source passes 145 tests. Branch-aware coverage is 85% overall. This
+The current source passes 148 tests. Branch-aware coverage is 85% overall. This
 is a measured engineering property, not evidence that the model is biologically
 effective.
 
@@ -18,15 +18,17 @@ effective.
 
 ## Remaining engineering gaps
 
-- The historical command-line orchestration layer has 31% direct coverage; its
+- The historical command-line orchestration layer has 29% direct coverage; its
   content hashing and command routing are tested, while long experiment execution
   remains exercised through lower-level integration tests and retained receipts.
 - Historical scripts use compact formatting and are not yet globally lint-clean;
   broad mechanical rewrites are avoided because they could obscure scientific
   provenance.
 - Hosted CI is configured but has not been observed on a remote repository.
-- `uv.lock` now freezes dependency resolution; a clean-install verification on a
-  second environment remains outstanding.
+- `uv.lock` freezes dependency resolution. A second environment created with
+  `uv sync --frozen --all-extras --active` passes all 148 tests at 85% branch
+  coverage; the machine-readable receipt is in
+  `data_registry/clean_environment_receipt_20261125.json`.
 - The complete 3.7 GB HUVEC/SKOV-3 archive is checksum- and ZIP-verified. Its
   1,363-image segmentation manifest passes the admission validator; 11 of 187
   public endpoint rows fail the exact image join and remain rejected.

@@ -63,6 +63,16 @@ These are feasibility counts, not independent-sample or power claims. The
 outcomes and deposited test partition are public and have already influenced the
 source study, so this cohort is development evidence.
 
+## Executed development benchmark
+
+Nested leave-one-analysis-unit-out evaluation finds a mixed numerical result and
+a negative image-descriptor ablation. Numerical ridge improves the HUVEC
+0/8/12→24 task from 3.2043 to 0.8764 area-percentage-point MAE, but is worse than
+linear extrapolation on SKOV-3 (5.8020 versus 4.1893). Adding SHA-verified prefix
+image descriptors worsens all three observed task scores; see
+`docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md`. These findings do not remove the
+independence or confirmatory-cohort blockers.
+
 ## Blocking work
 
 - Resolve what biological parent is independent across deposited

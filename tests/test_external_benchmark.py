@@ -55,5 +55,20 @@ def test_nested_benchmark_is_deterministic_and_group_safe():
     assert first == second
     assert first["analysis_units"] == first["series"] == 5
     assert len(predictions) == 5 * 5
-    selected = first["ridge_outer_selected_penalties"]
+    selected = first["ridge_outer_selected_penalties"]["ridge_residual"]
     assert set(selected) == {case.analysis_unit for case in cases}
+
+
+def test_image_ablation_adds_a_separate_nested_model():
+    cases = []
+    features = {}
+    for index in range(5):
+        item = case(f"unit-{index}", float(index))
+        image_ids = (f"image-{index}-0", f"image-{index}-1")
+        item = ForecastCase(**{**item.__dict__, "prefix_image_ids": image_ids})
+        cases.append(item)
+        features[image_ids[0]] = [0.1 * index, 0.2]
+        features[image_ids[1]] = [0.1 * index, 0.3]
+    result, predictions = evaluate_task(cases, bootstrap_repetitions=200, seed=7, image_features=features)
+    assert "image_ridge_residual" in result["methods"]
+    assert len(predictions) == 5 * 6

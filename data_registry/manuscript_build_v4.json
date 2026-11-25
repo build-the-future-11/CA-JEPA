@@ -1,0 +1,79 @@
+{
+  "all_pages_rendered_and_visually_inspected": true,
+  "compiler": "tectonic",
+  "compiler_log": "output/pdf/main.log",
+  "compiler_log_sha256": "82974e4fafa54e44ee41597e64ea908875e2cc31417df7d7ac45451a92ee9519",
+  "inputs": [
+    {
+      "path": "data_registry/huvec_skov3_admission_audit.json",
+      "sha256": "9bad7a727d6c32dfbee751f730cb9f567c8c5d4583c5fd44251d9fd167324c03"
+    },
+    {
+      "path": "manuscript/continuation_methods.tex",
+      "sha256": "482e7ab45c3c914bde2766ed712a8f7352c4ceda2869d9ca2bc3acb5edc9f599"
+    },
+    {
+      "path": "manuscript/continuation_results.tex",
+      "sha256": "abbdbf3db203bf386e9d582c0ce526487474f401e7aa33792d0668fe4f8b9141"
+    },
+    {
+      "path": "manuscript/external_results.tex",
+      "sha256": "52155073d9441435489276e6bfa5c45c945a956038821d5ea318880dc7e13ec9"
+    },
+    {
+      "path": "manuscript/fourier_interpretation.tex",
+      "sha256": "59257c867590525b3181693db20cc9d797d578442204104e1f7884ed623629a0"
+    },
+    {
+      "path": "manuscript/fourier_methods.tex",
+      "sha256": "4a9cdd4db2c15a1d3c3ff27c8ba91896d5d237bef9ea867e5196b03e7e148713"
+    },
+    {
+      "path": "manuscript/fourier_results.tex",
+      "sha256": "c61dffac2ae84373024702b15afa2ac6611c7bccd4ec3eba30cabfa57f423c75"
+    },
+    {
+      "path": "manuscript/main.tex",
+      "sha256": "8b3e1a583e34dd096bcd1a48bcd92f704316d15b83d724a4dbb02793d394ed06"
+    },
+    {
+      "path": "manuscript/references.bib",
+      "sha256": "ecbe60844b0d5ff828b26fe15246a8aab1c3a3c6ec98a19917d898aa64c537aa"
+    },
+    {
+      "path": "manuscript/results_generated.tex",
+      "sha256": "20d9c94793703ce4a008be2cbabcb129eb1c23c51014a0353c81e8a50bdb3160"
+    },
+    {
+      "path": "output/figures/architecture.pdf",
+      "sha256": "7c26404b868fa8f1ddfcb5837dbb4528cc0e985b611596605572baf69f60c77a"
+    },
+    {
+      "path": "output/figures/public_source_qc.png",
+      "sha256": "c8bb819ff949a6ea961086161f90fe84b4d5b00dc538bf9d52856f128bc2aa04"
+    },
+    {
+      "path": "results/external_endpoint_image_ablation_v2_20261125/summary.json",
+      "sha256": "3cd425d41523b03e697ba702d2e9bcd1aa9d3784f347e044dab99078f7dcd079"
+    },
+    {
+      "path": "results/final_comparison/engineering_performance.pdf",
+      "sha256": "883201246fde199069a027c127a02b679f6eb7740ba498a1410b2fe315b94a6e"
+    },
+    {
+      "path": "results/final_comparison/public_performance.pdf",
+      "sha256": "a4b53fb1dc5d5c3d04b99612adcd974c9ca4e1a73a251aa75b822b52d16bd352"
+    }
+  ],
+  "observed_compile_exit_code": 0,
+  "pages": 38,
+  "pdf": "output/pdf/CA_JEPA_Revised_v4.pdf",
+  "pdf_bytes": 921341,
+  "pdf_sha256": "c93f7c0316a09b519aeb5dbb8ac91dc1b992ba9f86a7543c0a0e67d7d7d9601e",
+  "rendered_page_count": 38,
+  "status": "passed",
+  "visual_qa_completed_at_utc": "2026-11-25T17:04:20.089857+00:00",
+  "visual_qa_notes": "All 38 pages inspected in five contact sheets; pages 1, 32 and conclusion inspected full-size. No clipping, overlap, missing glyphs, unresolved references, or unreadable table content observed.",
+  "warning_matches": [],
+  "warnings_detected": false
+}

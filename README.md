@@ -1,9 +1,9 @@
 # CA-JEPA
 
 <!-- FOURIER_SUMMARY_START -->
-**Fourier integration, 256 pixels:** Fixed-band Fourier CA-JEPA scores 0.058039 group MAE and learned-band Fourier CA-JEPA 0.058039, compared with 0.058000 for raw-image CA-JEPA, 0.058040 for the composition control and 0.042538 for numerical residual. Numerical residual has the lowest observed error among these five arms. Neither Fourier variant improves observed MAE over raw-image CA-JEPA. The frozen matrix resolved 25 slots: 25 completed and 0 failed. All 117 software tests passed. These exploratory results use five previously examined test movies, eight eligible outcomes and one grayscale channel.
+**Fourier integration, 256 pixels:** Fixed-band Fourier CA-JEPA scores 0.058039 group MAE and learned-band Fourier CA-JEPA 0.058039, compared with 0.058000 for raw-image CA-JEPA, 0.058040 for the composition control and 0.042538 for numerical residual. Numerical residual has the lowest observed error among these five arms. Neither Fourier variant improves observed MAE over raw-image CA-JEPA. The frozen matrix resolved 25 slots: 25 completed and 0 failed. All 148 software tests passed. These exploratory results use five previously examined test movies, eight eligible outcomes and one grayscale channel.
 
-- Current paper: `output/pdf/CA_JEPA_Revised_v3.pdf`; complete archive: `output/CA_JEPA_Research_Repository_v3.zip`.
+- Current paper: `output/pdf/CA_JEPA_Revised_v4.pdf`; complete archive: `output/CA_JEPA_Research_Repository_v4.zip`.
 - Results: [Fourier report](results/fourier_20261119/REPORT.md), `results/fourier_20261119/comparison.json`, and retained runs in `results/public_256_fourier_v1/`.
 - Model: `src/ca_jepa/spectral.py`; protocol: [Fourier comparison](docs/FOURIER_PROTOCOL_20261119.md); configuration: `configs/public_256_fourier_v1.yaml`.
 - Reproduce into a fresh directory with `make fourier FOURIER_OUT=results/my_fourier_run`. The numerical baseline uses its established pooled supervised training; the four image arms have matched fitting roles and schedules.
@@ -21,6 +21,7 @@ An auditable PyTorch implementation of context-adaptive joint embedding predicti
 ## Start here
 
 - External-data admission and locked-evaluation plan: [docs/EXTERNAL_DATA_EXECUTION_PLAN.md](docs/EXTERNAL_DATA_EXECUTION_PLAN.md); candidate registry: `data_registry/DATASET_CATALOG.csv`.
+- Executed external endpoint benchmark and negative image ablation: [docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md](docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md).
 - Current test, coverage, lint and type-check status: [docs/CODE_QUALITY_STATUS.md](docs/CODE_QUALITY_STATUS.md).
 - Retained residual paper: `output/pdf/CA_JEPA_Revised_v2.pdf`; first release: `output/pdf/CA_JEPA_Revised.pdf`; editable source: `manuscript/main.tex`.
 - Original supplied paper: `reference/CA_JEPA_Methodology_original.pdf`.
@@ -136,4 +137,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/diagnose_fouri
 make paper
 ```
 
-The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v3.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. This workspace has not been pushed to a remote service or submitted to a journal.
+The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. This workspace has not been pushed to a remote service or submitted to a journal.
