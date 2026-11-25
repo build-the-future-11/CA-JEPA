@@ -29,9 +29,9 @@ Status: **not admitted**.
 - The GitHub code is MIT licensed. The data license must be verified from the
   Zenodo record/archive before any redistribution or derived release; a catalog
   report alone is not treated as the controlling license text.
-- A 12.6 GB download plus extraction is deferred while the 3.68 GB
-  HUVEC/SKOV-3 transfer and audit are in progress and the project volume has
-  limited free space.
+- A 12.6 GB download plus extraction remains deferred. The 3.68 GB
+  HUVEC/SKOV-3 transfer and audit are complete, but the project volume is at
+  roughly 96% capacity and WHAD's grouping/license gates remain unresolved.
 
 ## Admission requirements
 

@@ -26,6 +26,12 @@ confirmation.
 
 ## Operational facts
 
+- The final local integrity audit passes with 8,889 bound artifacts and 422
+  verified training receipts; all declared jobs are resolved and failed trials
+  remain retained.
+- The 38-page v4 paper and the 9,854-file v4 repository archive were built and
+  verified locally. Their exact hashes are recorded in
+  `data_registry/manuscript_build_v4.json` and `output/package_receipt_v4.json`.
 - No Git remote is configured; nothing was pushed.
 - Nothing was uploaded or sent to “Percy”; no authorized destination was supplied.
 - No paper was submitted or released publicly.
