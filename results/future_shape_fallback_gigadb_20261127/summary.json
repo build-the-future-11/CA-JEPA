@@ -1,0 +1,54 @@
+{
+  "status": "complete_reused_development_diagnostic",
+  "eligible_forecasts_across_repeats": 235,
+  "movies": 28,
+  "metrics": {
+    "numerical": {
+      "shape_mae": 0.1155056330798108,
+      "threshold_iou": 0.28667587058133276,
+      "coarse_area_mae": 0.0561339460090471
+    },
+    "learned_image": {
+      "shape_mae": 0.08748885108115638,
+      "threshold_iou": 0.4109188288737161,
+      "coarse_area_mae": 0.03755175373264226
+    },
+    "exponential_fallback": {
+      "shape_mae": 0.05255068854993512,
+      "threshold_iou": 0.6137860428390062,
+      "coarse_area_mae": 0.03220394185420187
+    },
+    "linear_fallback": {
+      "shape_mae": 0.05449389614571339,
+      "threshold_iou": 0.5801549673871103,
+      "coarse_area_mae": 0.031065390624705917
+    }
+  },
+  "comparisons": {
+    "exponential_fallback_minus_numerical": {
+      "mean_difference": -0.06295494452987568,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.08432250977434141,
+        -0.04308525715359534
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 3.725290298461914e-07,
+      "analysis_units_improved": 24,
+      "analysis_units_harmed": 4,
+      "analysis_units_tied": 0
+    },
+    "linear_fallback_minus_numerical": {
+      "mean_difference": -0.061011736934097414,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.08284646186690138,
+        -0.039868035427399
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 3.0659139156341553e-06,
+      "analysis_units_improved": 25,
+      "analysis_units_harmed": 3,
+      "analysis_units_tied": 0
+    }
+  },
+  "protected_confirmation": false,
+  "claim_supported": false,
+  "interpretation": "The fixed causal fallback was checked against retained outer-fold predictions on reused GigaDB data. Together with the HUVEC diagnostic this measures robustness, not independent confirmation."
+}

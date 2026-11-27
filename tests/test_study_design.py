@@ -8,6 +8,16 @@ def test_paired_power_increases_with_units_and_effect():
     assert paired_t_power(20, .8) > paired_t_power(20, .4)
 
 
+def test_large_effect_power_remains_finite_and_matches_tail_symmetry():
+    from scipy.stats import nct, t
+    import math
+    # Regression for a NaN in nct.cdf at negative t and large positive ncp.
+    assert paired_t_power(32, 2.) == pytest.approx(1., abs=1e-12)
+    critical=t.ppf(.975,19);noncentrality=.5*math.sqrt(20)
+    direct=nct.cdf(-critical,19,noncentrality)+nct.sf(critical,19,noncentrality)
+    assert paired_t_power(20,.5)==pytest.approx(direct,abs=1e-12)
+
+
 def test_sample_size_meets_target_and_inflates_attrition():
     result = paired_sample_size(.05, .10, power=.8, attrition=.2)
     complete = result["required_complete_independent_units"]

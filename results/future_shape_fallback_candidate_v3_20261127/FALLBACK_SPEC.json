@@ -1,0 +1,14 @@
+{
+  "name": "causal_exponential_shape_fallback_v1",
+  "created_utc": "2026-11-27T08:45:59.424210+00:00",
+  "implementation": "ca_jepa.image_residual.causal_shape_fallback",
+  "mode": "exponential",
+  "inputs": [
+    "At least two causal coarse wound-occupancy masks",
+    "Matched nonnegative wound-area measurements",
+    "Strictly increasing prefix times and a future target time"
+  ],
+  "algorithm": "Keep the last observed coarse wound support and multiply its occupancy by min(1, last_area/previous_area) raised to horizon/prefix_interval; clip to [0,1]",
+  "fitted_parameters": 0,
+  "default_policy": "Use this fallback only as a frozen coarse-shape development candidate. Retain the learned anatomy kernel as experimental and the numerical comparator as the conservative transfer default until an untouched independent cohort supports broader use."
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.01,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.08854747990909452
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.01,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.08517138996041021
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.01,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.09359269324994202
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.01,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.0913869420669645
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.01,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.1025974677286088
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.01,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.09614074174015676
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.1,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.08934684140146402
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.1,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.08488799838257018
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.1,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.09375040797674489
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.1,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.0902975455016629
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.1,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10266627437943124
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 0.1,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.09543769532992025
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 1.0,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.09271410061763063
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 1.0,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.0889698333150642
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 1.0,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.09634307138843386
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 1.0,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.09224472693007035
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 1.0,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10321774952590929
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 1.0,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.09648032492241132
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 10.0,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.10383326887719822
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 10.0,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.10515424101502001
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 10.0,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.10424160422300206
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 10.0,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.10395531078918512
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 10.0,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10540714683059735
+  },
+  {
+    "arm": "anatomy_shape",
+    "penalty": 10.0,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.10271992609938391
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.01,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.08882646774245773
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.01,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.08578008675795473
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.01,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.09361204944838217
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.01,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.09120426277073218
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.01,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10183555326112897
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.01,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.09637926981466477
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.1,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.08958735020858564
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.1,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.08577543304395745
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.1,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.09380105277882454
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.1,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.09035521350265546
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.1,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10189147043300374
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 0.1,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.09570258571114207
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 1.0,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.09279996514006536
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 1.0,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.08920375236959086
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 1.0,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.09617513769936675
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 1.0,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.09155979504424602
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 1.0,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10243030800859522
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 1.0,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.095329501130265
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 10.0,
+    "image_weight": 0.25,
+    "scale": 0.5,
+    "validation_mae": 0.10384570445608826
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 10.0,
+    "image_weight": 0.25,
+    "scale": 2.0,
+    "validation_mae": 0.10531130341844276
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 10.0,
+    "image_weight": 1.0,
+    "scale": 0.5,
+    "validation_mae": 0.10432624621024734
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 10.0,
+    "image_weight": 1.0,
+    "scale": 2.0,
+    "validation_mae": 0.10413745192603177
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 10.0,
+    "image_weight": 4.0,
+    "scale": 0.5,
+    "validation_mae": 0.10538723977335226
+  },
+  {
+    "arm": "anatomy_edge",
+    "penalty": 10.0,
+    "image_weight": 4.0,
+    "scale": 2.0,
+    "validation_mae": 0.10225634869051299
+  }
+]

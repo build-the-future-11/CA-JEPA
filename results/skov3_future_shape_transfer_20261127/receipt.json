@@ -1,0 +1,14 @@
+{
+  "status": "complete_skov3_no_retuning_transfer_check",
+  "protocol_sha256": "a9f02ebb9fe7312803248e6077e25091b192ab4dc37c07bb449c02db1dc44212",
+  "artifacts": {
+    "evaluate_skov3_future_shape.py": "605a89e8715dc509e27516db916ec93c482b209f3ca67b439044b683ad0d5b92",
+    "mask_bindings.json": "ac521b6314285349d973c957da793cb5261299f8f724214e7afb57d4b21293a3",
+    "predictions.npz": "801ee5b4b32d35c6ad6a468f5dbd78f4587e7b59a0f4787c8204d97ccd0d7b4b",
+    "protocol.json": "a9f02ebb9fe7312803248e6077e25091b192ab4dc37c07bb449c02db1dc44212",
+    "series.json": "24cd3a62286bf8ba0fc9c716f862e64672fe20746894a13799c22ab3842b484e",
+    "summary.json": "4c5147506ad5d690368d09940b4db15ac26a73d566398e6873b77e66c6e9b197"
+  },
+  "reference_standard_sha256": "77b5c98f5cce4baabc3bfd6c15e89493d36dbf75c6c4e7b316f751f5c2194a53",
+  "claim_boundary": "Cannot establish protected independent confirmation or a biological/clinical claim"
+}

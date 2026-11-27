@@ -1,0 +1,11 @@
+# Source attribution for the local review bundle
+
+The software license does not relicense source data. This is a local review artifact, not a public redistribution announcement.
+
+**Wound-assay source and derivatives.** A. Zaritsky, S. Natan, D. Kaplan, E. Ben-Jacob, and I. Tsarfaty (2015), *Live time-lapse dataset of in vitro wound healing experiments*, GigaScience 4:8, https://doi.org/10.1186/s13742-015-0049-6. Supporting data: https://doi.org/10.5524/100118. Original Cell Image Library attribution includes Assaf Zaritsky and Doron Kaplan; relevant source image records include https://www.cellimagelibrary.org/images/43406 and https://www.cellimagelibrary.org/images/44501. The GigaScience article declares CC0 for associated data except where otherwise stated; original CIL records include CC BY 3.0 terms. GigaDB does not supply a per-file license in all metadata. Preserve this attribution and resolve the per-file caveat before external redistribution. Original Matlab source is not relicensed by this package.
+
+The included 256-pixel arrays are derivatives: image intensity divided by the original integer range, bilinear image resizing, and ROI zero-pixel counts divided by initial area. Missing labels remain masked. Feature caches are derived from causal prefixes. Transformation code, source URLs, original archive hashes, processed hashes, and acquisition metadata conflicts are retained. No verified physical clock or biological-parent map is added.
+
+**QPI representation source.** T. Vicar, J. Chmelik, R. Jakubicek, L. Chmelikova, J. Gumulec, J. Balvan, I. Provaznik, and R. Kolar (2021), *Annotated quantitative phase microscopy cell dataset of various adherent cell lines for segmentation purposes*, version 2, https://doi.org/10.5281/zenodo.5153251. Source license: CC BY 4.0. The project used an admitted 496-field mirror pinned at commit `ed89d1d0e2761e3fe650593fd4a87a937cfeb981`, with masking/resize reconstruction training. The resulting encoder and causal wound-image descriptors are supplied. The mirror's raw images are not included; manifests and split records document the admitted subset.
+
+Other screened datasets, correspondence, access agreements, credentials, and restricted files are not included. Neither an unanswered inquiry nor an archive download authorizes claims about biological independence or model efficacy.

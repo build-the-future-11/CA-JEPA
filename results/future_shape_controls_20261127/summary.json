@@ -1,0 +1,235 @@
+{
+  "status": "passed",
+  "forecasts_reproduced": 235,
+  "maximum_absolute_reproduction_error": 0.0,
+  "metrics": {
+    "numerical": {
+      "shape_mae": 0.1155056330798108,
+      "threshold_iou": 0.28667587058133276
+    },
+    "image": {
+      "shape_mae": 0.08748885108115638,
+      "threshold_iou": 0.4109188288737161
+    },
+    "mean_image": {
+      "shape_mae": 0.12649370292295664,
+      "threshold_iou": 0.16965645862074433
+    },
+    "shuffled_image": {
+      "shape_mae": 0.12916898155804993,
+      "threshold_iou": 0.19649356149004366
+    },
+    "static_image": {
+      "shape_mae": 0.09162054225751595,
+      "threshold_iou": 0.403300779264595
+    }
+  },
+  "image_minus_numerical_shape_mae": -0.02801678199865441,
+  "descriptive_movie_bootstrap_interval95": [
+    -0.038811139799102494,
+    -0.01769361447430209
+  ],
+  "paired_sign_flip_pvalue_one_sided": 2.999970000299997e-05,
+  "movies_improved": 24,
+  "movies_harmed": 4,
+  "per_movie_mae": {
+    "0": {
+      "numerical": 0.05020253737910492,
+      "image": 0.048262394379507585,
+      "mean_image": 0.09544149809830017,
+      "shuffled_image": 0.10778833724981247,
+      "static_image": 0.04978295187177771
+    },
+    "1": {
+      "numerical": 0.22647808262532942,
+      "image": 0.23761012608361226,
+      "mean_image": 0.29931631731905717,
+      "shuffled_image": 0.3333010069752943,
+      "static_image": 0.24372966638500201
+    },
+    "2": {
+      "numerical": 0.12526206024930692,
+      "image": 0.07974547527035056,
+      "mean_image": 0.16042896072176943,
+      "shuffled_image": 0.21911591255307733,
+      "static_image": 0.08013476962970678
+    },
+    "3": {
+      "numerical": 0.1021232636360008,
+      "image": 0.062321959764513754,
+      "mean_image": 0.12619379666289113,
+      "shuffled_image": 0.1385778208545295,
+      "static_image": 0.06338843153440751
+    },
+    "4": {
+      "numerical": 0.08483555784081895,
+      "image": 0.0539286695010609,
+      "mean_image": 0.14507955867666872,
+      "shuffled_image": 0.06277787791224242,
+      "static_image": 0.06718742452616719
+    },
+    "5": {
+      "numerical": 0.12957298200899653,
+      "image": 0.07449725169591206,
+      "mean_image": 0.15381892087383736,
+      "shuffled_image": 0.10992492518522405,
+      "static_image": 0.08709914920722384
+    },
+    "6": {
+      "numerical": 0.07667021607734567,
+      "image": 0.06846831982803944,
+      "mean_image": 0.11256558962950614,
+      "shuffled_image": 0.16655639375837458,
+      "static_image": 0.06611043131785758
+    },
+    "7": {
+      "numerical": 0.0694314292002201,
+      "image": 0.05234372515202322,
+      "mean_image": 0.08328310648918462,
+      "shuffled_image": 0.04328502029987378,
+      "static_image": 0.06392501231702034
+    },
+    "8": {
+      "numerical": 0.16813305481319213,
+      "image": 0.09960779880542699,
+      "mean_image": 0.13348121047438558,
+      "shuffled_image": 0.11145416365165964,
+      "static_image": 0.11163160842281657
+    },
+    "9": {
+      "numerical": 0.12253410698161367,
+      "image": 0.14765063513944077,
+      "mean_image": 0.18691229883025207,
+      "shuffled_image": 0.13172762499322385,
+      "static_image": 0.14598715476891053
+    },
+    "10": {
+      "numerical": 0.09898799151322125,
+      "image": 0.05383505039987163,
+      "mean_image": 0.09812352866752011,
+      "shuffled_image": 0.16857845763579227,
+      "static_image": 0.05130993843939746
+    },
+    "12": {
+      "numerical": 0.06861111913278965,
+      "image": 0.08010119812225833,
+      "mean_image": 0.06536114757853248,
+      "shuffled_image": 0.09052396304912305,
+      "static_image": 0.09033714940028711
+    },
+    "13": {
+      "numerical": 0.11638356147058837,
+      "image": 0.09470577509455311,
+      "mean_image": 0.109411594915835,
+      "shuffled_image": 0.12400688033964816,
+      "static_image": 0.09474129803135423
+    },
+    "14": {
+      "numerical": 0.1736950011998045,
+      "image": 0.143030049654112,
+      "mean_image": 0.16628838533998666,
+      "shuffled_image": 0.22703045256141982,
+      "static_image": 0.14786301260201185
+    },
+    "15": {
+      "numerical": 0.08921035820569571,
+      "image": 0.07179690329219904,
+      "mean_image": 0.0907302971019748,
+      "shuffled_image": 0.08112156620021074,
+      "static_image": 0.07078702020253776
+    },
+    "18": {
+      "numerical": 0.05284707418509148,
+      "image": 0.049304951126189565,
+      "mean_image": 0.05786848574091863,
+      "shuffled_image": 0.07834737320896766,
+      "static_image": 0.04467108845064821
+    },
+    "19": {
+      "numerical": 0.056821886082300474,
+      "image": 0.0371259108851172,
+      "mean_image": 0.05569043695881411,
+      "shuffled_image": 0.09128835693427002,
+      "static_image": 0.04002223528136438
+    },
+    "20": {
+      "numerical": 0.24200736559068897,
+      "image": 0.21880451310747367,
+      "mean_image": 0.2999615748694596,
+      "shuffled_image": 0.2475829901247164,
+      "static_image": 0.22901205472517122
+    },
+    "21": {
+      "numerical": 0.10296751951456948,
+      "image": 0.06090406632103729,
+      "mean_image": 0.08552850679056592,
+      "shuffled_image": 0.09050081591426942,
+      "static_image": 0.06199387262192595
+    },
+    "22": {
+      "numerical": 0.10022697538935163,
+      "image": 0.07581633858782773,
+      "mean_image": 0.0973759507936391,
+      "shuffled_image": 0.10085907128623514,
+      "static_image": 0.07640301816587211
+    },
+    "23": {
+      "numerical": 0.12247498102374096,
+      "image": 0.091938305001882,
+      "mean_image": 0.12433591880844452,
+      "shuffled_image": 0.12357141700172411,
+      "static_image": 0.11602542002852642
+    },
+    "24": {
+      "numerical": 0.17020328688953507,
+      "image": 0.1060233858315814,
+      "mean_image": 0.21025309169159864,
+      "shuffled_image": 0.20210202137311506,
+      "static_image": 0.1107006738518895
+    },
+    "25": {
+      "numerical": 0.10620902568921398,
+      "image": 0.0513369603476886,
+      "mean_image": 0.12283092394576844,
+      "shuffled_image": 0.10250218125204713,
+      "static_image": 0.04066038694469
+    },
+    "26": {
+      "numerical": 0.1647865454759032,
+      "image": 0.10864109917842457,
+      "mean_image": 0.14354121866993358,
+      "shuffled_image": 0.12469944757395819,
+      "static_image": 0.1096710786082286
+    },
+    "27": {
+      "numerical": 0.07332835784730123,
+      "image": 0.04220211086351451,
+      "mean_image": 0.04598077612409682,
+      "shuffled_image": 0.06578578316063668,
+      "static_image": 0.053129538792784856
+    },
+    "28": {
+      "numerical": 0.030192074822653535,
+      "image": 0.043223461504568864,
+      "mean_image": 0.035870600335787095,
+      "shuffled_image": 0.05365061784946269,
+      "static_image": 0.04116381957491107
+    },
+    "29": {
+      "numerical": 0.26967818652847775,
+      "image": 0.16340625086860405,
+      "mean_image": 0.19782572973086465,
+      "shuffled_image": 0.1604560263830316,
+      "static_image": 0.175282819388543
+    },
+    "30": {
+      "numerical": 0.04028312486184636,
+      "image": 0.03305514446558806,
+      "mean_image": 0.03832425600319413,
+      "shuffled_image": 0.05961497834345695,
+      "static_image": 0.0326241581194127
+    }
+  },
+  "claim_supported": false,
+  "interpretation": "Real prefix anatomy improves the future coarse-shape development endpoint relative to the numerical model and retained interventions. Acquisition movies are not verified independent biological units; the endpoint and result require untouched biological confirmation."
+}

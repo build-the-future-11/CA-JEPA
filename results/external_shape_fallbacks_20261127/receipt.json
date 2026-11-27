@@ -1,0 +1,12 @@
+{
+  "status": "complete_post_failure_exploratory_diagnostic",
+  "protocol_sha256": "bc86748da5fddc366628e4b1d0e2125336ebd6e9948d75b56e3832521df98b53",
+  "artifacts": {
+    "diagnose_external_shape_fallbacks.py": "4fac6372ccd8fb8238feab0851818c6eb7ca1d8d0a4569c08c77d565c2cbc1f7",
+    "predictions.npz": "8162948a392288dc9dc8f2eec0fb7896c350e3f7bd837952f844fb25b01fff3b",
+    "protocol.json": "bc86748da5fddc366628e4b1d0e2125336ebd6e9948d75b56e3832521df98b53",
+    "rules.json": "5cbd75bf682369a87b54b86fa982ac4188aade27b551bdad12a4447e829c5317",
+    "summary.json": "328334c9c1c6b8b07b91d244e05e5d46f1a1cc90e98abe55dee5ebffcb9faa5e"
+  },
+  "claim_boundary": "Mechanism development after observing failure on this cohort; cannot rescue the failed frozen candidate, establish independent validation, or support a biological/clinical claim"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "series_key": "LUIS RAW||PEP+GB||A3||c2",
+    "analysis_unit": "LUIS RAW||PEP+GB||A3",
+    "late_ratio": 0.30813613178359395,
+    "exponential_factor": 0.029256871142520298,
+    "late_linear_factor": 0.0,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "LUIS RAW||PEP+MET3||A6||c2",
+    "analysis_unit": "LUIS RAW||PEP+MET3||A6",
+    "late_ratio": 0.7512479612514209,
+    "exponential_factor": 0.42398444072174807,
+    "late_linear_factor": 0.00664473684210497,
+    "global_linear_factor": 0.5904605263157896
+  },
+  {
+    "series_key": "LUIS RAW||PEP||E1||c1",
+    "analysis_unit": "LUIS RAW||PEP||E1",
+    "late_ratio": 0.6873000940733772,
+    "exponential_factor": 0.3246677939325281,
+    "late_linear_factor": 0.0,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1",
+    "late_ratio": 0.9790490341753343,
+    "exponential_factor": 0.9384547351538196,
+    "late_linear_factor": 0.9358020943997571,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2||c2",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2",
+    "late_ratio": 0.9495587193197191,
+    "exponential_factor": 0.8561807874488301,
+    "late_linear_factor": 0.8406377204884669,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3",
+    "late_ratio": 0.9614657915672237,
+    "exponential_factor": 0.8887948114837444,
+    "late_linear_factor": 0.8797641826550139,
+    "global_linear_factor": 0.8642535775234749
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3",
+    "late_ratio": 0.9645054642299569,
+    "exponential_factor": 0.8972512606791709,
+    "late_linear_factor": 0.8895977148298024,
+    "global_linear_factor": 0.8250824633590634
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1||c2",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1",
+    "late_ratio": 1.0,
+    "exponential_factor": 1.0,
+    "late_linear_factor": 1.055163566388711,
+    "global_linear_factor": 0.6542095563904414
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4||c1",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4",
+    "late_ratio": 0.8737955230518358,
+    "exponential_factor": 0.6671591485196593,
+    "late_linear_factor": 0.566702482610417,
+    "global_linear_factor": 0.9534500448372526
+  },
+  {
+    "series_key": "Originais (1)||None||A1||c1",
+    "analysis_unit": "Originais (1)||None||A1",
+    "late_ratio": 0.5676925108968432,
+    "exponential_factor": 0.18295298299010726,
+    "late_linear_factor": 0.0,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "Originais (1)||None||A1||c2",
+    "analysis_unit": "Originais (1)||None||A1",
+    "late_ratio": 0.5720720720720721,
+    "exponential_factor": 0.1872199994004231,
+    "late_linear_factor": 0.0,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "Originais (1)||None||A5||c1",
+    "analysis_unit": "Originais (1)||None||A5",
+    "late_ratio": 0.44012644105615467,
+    "exponential_factor": 0.0852574580707258,
+    "late_linear_factor": 0.0,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "Originais (1)||None||A5||c2",
+    "analysis_unit": "Originais (1)||None||A5",
+    "late_ratio": 0.42180320076057676,
+    "exponential_factor": 0.07504635663722248,
+    "late_linear_factor": 0.0,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "originais||None||D1||c1",
+    "analysis_unit": "originais||None||D1",
+    "late_ratio": 0.7979070660522273,
+    "exponential_factor": 0.5079920705464694,
+    "late_linear_factor": 0.24016363855131737,
+    "global_linear_factor": 0.0
+  },
+  {
+    "series_key": "originais||None||D1||c2",
+    "analysis_unit": "originais||None||D1",
+    "late_ratio": 0.7768332474669415,
+    "exponential_factor": 0.4687954777920059,
+    "late_linear_factor": 0.13816734829225158,
+    "global_linear_factor": 0.0
+  }
+]

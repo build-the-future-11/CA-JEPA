@@ -1,0 +1,7 @@
+{
+  "status": "receipt_self_reference_repaired",
+  "original_receipt_sha256": "eb03ec6c9950ceb18f19ff35789ac916be87cee19db763f8c40d77513b23979f",
+  "invalid_self_reference_target_sha256": "b5cdc0374a74a823c60b7eabad8d06280ae531ebfb343c746fbe624eb52647db",
+  "scientific_artifacts_changed": false,
+  "repair": "Removed receipt.json from its own artifact inventory and retained the invalid receipt verbatim."
+}

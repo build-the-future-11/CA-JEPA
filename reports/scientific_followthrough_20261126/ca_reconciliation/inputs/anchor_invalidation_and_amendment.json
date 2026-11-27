@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-11-26T04:20:27.013334+00:00",
+  "reason": "Image availability entered learned numerical anchor through numerical feature index 3 and image-derived context, despite exclusion from zero-head availability inputs. Pixel invariance test was insufficient.",
+  "repair": "Set image-availability numerical feature to zero and exclude image-derived context from numerical GRU/dynamics for learned_numerical_anchor models only; test raw-pixel, availability, context, and future-context invariance.",
+  "unchanged_evidence": [
+    "evolved_safe_ca_jepa",
+    "safe_residual_ca_jepa",
+    "residual_numerical",
+    "cnn_gru",
+    "convlstm",
+    "microscopy_pretraining"
+  ],
+  "invalidated_runs": [
+    {
+      "run": "matrix/bounded_static_ca_jepa/seed_11",
+      "completed_receipt": true,
+      "status": "INVALID_FOR_IMAGE_INDEPENDENT_ANCHOR_CLAIM"
+    },
+    {
+      "run": "matrix/bounded_static_ca_jepa/seed_23",
+      "completed_receipt": false,
+      "status": "INVALID_FOR_IMAGE_INDEPENDENT_ANCHOR_CLAIM"
+    },
+    {
+      "run": "matrix/bounded_numerical/seed_11",
+      "completed_receipt": true,
+      "status": "INVALID_FOR_IMAGE_INDEPENDENT_ANCHOR_CLAIM"
+    },
+    {
+      "run": "matrix/bounded_numerical/seed_23",
+      "completed_receipt": false,
+      "status": "INVALID_FOR_IMAGE_INDEPENDENT_ANCHOR_CLAIM"
+    },
+    {
+      "run": "transfer_frozen/bounded_temporal_ca_jepa/seed_11",
+      "completed_receipt": true,
+      "status": "INVALID_FOR_IMAGE_INDEPENDENT_ANCHOR_CLAIM"
+    },
+    {
+      "run": "transfer_frozen/bounded_temporal_ca_jepa/seed_23",
+      "completed_receipt": false,
+      "status": "INVALID_FOR_IMAGE_INDEPENDENT_ANCHOR_CLAIM"
+    }
+  ],
+  "corrected_matrix": "matrix_repaired_v2",
+  "corrected_transfers": [
+    "transfer_frozen_v2",
+    "transfer_finetuned_v2"
+  ],
+  "budget": "Same seeds, epochs, steps, splits, data, optimizer and model capacity. Corrected methods use two CPU threads; legacy matrix uses four.",
+  "total_valid_planned_runs": 50,
+  "legacy_methods_to_finish": [
+    "evolved_safe_ca_jepa",
+    "safe_residual_ca_jepa",
+    "residual_numerical",
+    "cnn_gru",
+    "convlstm"
+  ],
+  "primary_hypothesis": "Unchanged; no development-test ranking used to choose the repair."
+}

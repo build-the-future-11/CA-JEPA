@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-27T04:37:07.847740+00:00",
+  "status": "frozen_before_external_shape_scoring",
+  "task": "Frozen GigaDB future-shape candidate transferred to deposited HUVEC 0/8/12-to-24 data",
+  "cohort": "huvec_prefix_0_8_12_target_24",
+  "candidate_policy": "No model fitting, hyperparameter selection, recalibration, or endpoint exclusion on HUVEC outcomes",
+  "reference_mask_policy": "Match the deposited endpoint area to the deposited reference-standard mask by source MD5 prefix; prefer corrected, completion, validation, baseline-recovery, then unchanged automatic masks",
+  "primary_comparison": "Image-plus-numerical frozen model minus matched frozen numerical model, analysis-unit-balanced shape MAE",
+  "practical_margin": -0.01,
+  "secondary_metrics": [
+    "thresholded 8x8 IoU",
+    "coarse predicted-area MAE"
+  ],
+  "controls": [
+    "first-prefix-mask repeated over time",
+    "GigaDB training-mean anatomy",
+    "cross-unit shuffled anatomy"
+  ],
+  "uncertainty": "Descriptive analysis-unit bootstrap interval and exact paired sign-flip test",
+  "known_status": "Retrospective external transfer check only: this public HUVEC/SKOV-3 deposit was previously used for scalar-area development, the series share 11 acquisition units, and no blinded outcome custodian exists",
+  "claim_boundary": "Cannot establish protected independent confirmation or a biological/clinical claim",
+  "inputs": {
+    "candidate_receipt_sha256": "f8ca702f73017488b6792773b5c26b6e0b112ee02519137f93239cc81befe6e5",
+    "image_model_sha256": "2a3f94490b4c087c52c6a0471015e8f84a3a78b354237f701af989c865ae1476",
+    "numerical_model_sha256": "c4e2caf8e5419e51062acb9207e8137d798972871fa2f9fdb279177aba4658c5",
+    "target_shape_anchor_sha256": "33812d1244d5cd221c28f050e8a15ce76dae13bfbe02a8dd03ed53c3c1eafc04",
+    "reference_standard_sha256": "77b5c98f5cce4baabc3bfd6c15e89493d36dbf75c6c4e7b316f751f5c2194a53",
+    "endpoint_join_sha256": "1724c964b89c352f26f8fb7a8cdfca1229ad5a613e5b735dc01f015bbbbd0ef8",
+    "admission_audit_sha256": "9bad7a727d6c32dfbee751f730cb9f567c8c5d4583c5fd44251d9fd167324c03"
+  }
+}

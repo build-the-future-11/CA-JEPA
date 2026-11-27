@@ -1,0 +1,46 @@
+{
+  "utc": "2026-11-27T03:40:03.895093+00:00",
+  "choices": {
+    "numerical": {
+      "arm": "numerical",
+      "penalty": 10.0,
+      "image_weight": 0.0,
+      "scale": 2.0,
+      "validation_mae": 0.10530754770196445
+    },
+    "image": {
+      "arm": "anatomy_edge",
+      "penalty": 0.1,
+      "image_weight": 4.0,
+      "scale": 2.0,
+      "validation_mae": 0.09458854712038749
+    }
+  },
+  "test_used_for_selection": false,
+  "train_movies": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    12,
+    13,
+    19,
+    21,
+    23,
+    24,
+    25,
+    26,
+    30
+  ],
+  "selection_movies": [
+    4,
+    9,
+    29
+  ],
+  "checkpoint_sha256": {
+    "numerical": "637b9962b7e9496a40ab5a80c4848fb6bf7d93e5811e5bdd633b21a7b852c4b6",
+    "image": "9503f390b1e4f8c83eca393b31bb1a164a7c4740fad5f4847c84f58400cbd38e"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "template_not_executed",
+  "candidate": "causal_exponential_shape_fallback_v1",
+  "primary_estimand": "Mean per-parent shape-MAE difference: fallback minus frozen numerical comparator",
+  "success_threshold": "Upper two-sided 95% confidence bound below -0.01",
+  "minimum_complete_independent_parents": 67,
+  "target_recruitment_at_15_percent_attrition": 79,
+  "grouping": "Authoritative biological parent; all fields/replicates from a parent remain together",
+  "exclusions": "Only frozen technical exclusions adjudicated without outcome access",
+  "secondary_metrics": [
+    "8x8 thresholded IoU",
+    "coarse-area MAE"
+  ],
+  "mandatory_reporting": [
+    "all failures",
+    "missingness",
+    "exclusions",
+    "unit-level paired errors"
+  ]
+}

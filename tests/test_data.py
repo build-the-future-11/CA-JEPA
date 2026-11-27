@@ -2,7 +2,7 @@ import copy
 import numpy as np
 import pytest
 import torch
-from ca_jepa.data import *
+from ca_jepa.data import make_synthetic, make_batch, split_groups, assert_disjoint_groups, save_trajectories, load_trajectories, corrupt_prefix
 
 
 def test_future_inputs_cannot_change_prefix():

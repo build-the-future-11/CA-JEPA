@@ -1,5 +1,13 @@
 # Data specification and provenance
 
+**26 November 2026 update:** this document retains historical protocol details.
+The statements below about absent 256px training and equal-length-only batching
+describe the original release, not the current implementation. Multiple retained
+256px studies now exist; current batching supports padded irregular prefixes.
+See [the current execution record](EVOLUTION_EXECUTION_20261126.md) for new
+microscopy pretraining, biological admission contracts and ongoing experiments.
+Historical physical-clock and biological-independence limitations still apply.
+
 The implementation distinguishes simulated engineering fixtures, public scratch-assay development data, and the intended biomaterial study. Only the first two have executable loaders. No longitudinal HGF-TrAP biomaterial cohort is included.
 
 ## Public source and rights
@@ -56,3 +64,11 @@ Five original public `shuffled_descriptor` runs are invalid for the intended abl
 The observed shift results do not establish a broad CA-JEPA benefit: the constant-rate baseline has substantially lower primary error, and performance against fixed JEPA changes with the holdout axis. Late reference-label missingness and the empty DA3 + HGF secondary horizon remain visible in `results/public_shifts/horizon_analysis.json`. The public corpus supplies no compatible count/event labels, so the three-auxiliary biomaterial method and zero-cell discrimination remain unevaluated here.
 
 Full-capacity training, 128/256/512-pixel comparative efficacy, reconciliation of physical acquisition times, independently verified preparation-level generalization, a prospective paired biomaterial cohort, and a blinded segmentation/endpoint audit remain absent. The completed software checks and compact public experiments do not replace them.
+
+The 26 November provenance recheck retains the original data note's description
+of 31 experiments and 4–6 independent replicates per condition, with movie names
+listed in Table 2. The current forecasting manifest does not separately resolve
+preparation/day/plate/well relationships; this operational limitation should not
+be described as the source lacking any replication statement. The outcomes
+remain repeatedly examined development data. See
+`data_registry/gigadb_rights_recheck_20261126.json`.

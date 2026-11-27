@@ -1,0 +1,15 @@
+{
+  "selection_mae": {
+    "persistence": 0.41053761045138043,
+    "constant_rate": 0.21284647782643637,
+    "exponential_decay": 0.25201664368311566,
+    "ridge_residual": 0.1397497016868117,
+    "gaussian_process": 0.15918610537003386
+  },
+  "selection_groups": [
+    "DKWH7_L6",
+    "DKWH7_L18",
+    "SN77_L41"
+  ],
+  "test_used_for_selection": false
+}

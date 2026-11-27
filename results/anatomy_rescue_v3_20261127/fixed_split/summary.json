@@ -1,0 +1,148 @@
+{
+  "choices": {
+    "numerical": {
+      "arm": "numerical",
+      "penalty": 10.0,
+      "image_weight": 0.0,
+      "scale": 2.0,
+      "validation_mae": 0.10530754770196445
+    },
+    "image": {
+      "arm": "anatomy_edge",
+      "penalty": 0.1,
+      "image_weight": 4.0,
+      "scale": 2.0,
+      "validation_mae": 0.09458854712038749
+    }
+  },
+  "roles": {
+    "select": {
+      "movie_mae": {
+        "retained_numerical_mixture": 0.10786145593090302,
+        "numerical_clean": 0.10530754770196445,
+        "image_clean": 0.09458854712038749,
+        "image_image_mean": 0.10816316392190595,
+        "image_image_shuffled": 0.1111256629114437,
+        "image_first_frame_repeated": 0.09726732414891825
+      },
+      "image_minus_retained_numerical": {
+        "mean_difference": -0.013272908810515524,
+        "descriptive_interval95": [
+          -0.036130824454941646,
+          -0.0001892232996045795
+        ],
+        "movies_harmed": 0,
+        "movies": 3,
+        "worst_movie_regret": -0.0001892232996045795,
+        "movie_differences": {
+          "4": -0.0034986786770003497,
+          "9": -0.0001892232996045795,
+          "29": -0.036130824454941646
+        }
+      },
+      "image_minus_matched_numerical": {
+        "mean_difference": -0.010719000581576979,
+        "descriptive_interval95": [
+          -0.03333259800334093,
+          0.006657691309461589
+        ],
+        "movies_harmed": 1,
+        "movies": 3,
+        "worst_movie_regret": 0.006657691309461589,
+        "movie_differences": {
+          "4": -0.005482095050851593,
+          "9": 0.006657691309461589,
+          "29": -0.03333259800334093
+        }
+      }
+    },
+    "calibration": {
+      "movie_mae": {
+        "retained_numerical_mixture": 0.08176356816541436,
+        "numerical_clean": 0.08067470871330207,
+        "image_clean": 0.08518945936814006,
+        "image_image_mean": 0.08952922829403745,
+        "image_image_shuffled": 0.10117724448592744,
+        "image_first_frame_repeated": 0.08458140191087196
+      },
+      "image_minus_retained_numerical": {
+        "mean_difference": 0.0034258912027257003,
+        "descriptive_interval95": [
+          -0.013773175458149262,
+          0.030518837313887538
+        ],
+        "movies_harmed": 1,
+        "movies": 5,
+        "worst_movie_regret": 0.055502397982994,
+        "movie_differences": {
+          "5": -0.008286219114310323,
+          "10": -0.003740641947437451,
+          "20": 0.055502397982994,
+          "22": -0.006956503689772159,
+          "28": -0.019389577217845566
+        }
+      },
+      "image_minus_matched_numerical": {
+        "mean_difference": 0.004514750654837997,
+        "descriptive_interval95": [
+          -0.009130976404156641,
+          0.026278066240219604
+        ],
+        "movies_harmed": 2,
+        "movies": 5,
+        "worst_movie_regret": 0.04656080872192331,
+        "movie_differences": {
+          "5": -0.01015539574947158,
+          "10": 0.0018633007847996819,
+          "20": 0.04656080872192331,
+          "22": -0.006045830444282807,
+          "28": -0.009649130038778618
+        }
+      }
+    },
+    "test": {
+      "movie_mae": {
+        "retained_numerical_mixture": 0.043994827955086205,
+        "numerical_clean": 0.043190407683848575,
+        "image_clean": 0.07169207618683059,
+        "image_image_mean": 0.052210239926202974,
+        "image_image_shuffled": 0.04295126652439413,
+        "image_first_frame_repeated": 0.07281077243042408
+      },
+      "image_minus_retained_numerical": {
+        "mean_difference": 0.027697248231744392,
+        "descriptive_interval95": [
+          0.00932198555641649,
+          0.05320496488962232
+        ],
+        "movies_harmed": 5,
+        "movies": 5,
+        "worst_movie_regret": 0.07576118643216267,
+        "movie_differences": {
+          "6": 0.03244081276094546,
+          "14": 0.07576118643216267,
+          "15": 0.013958556149145207,
+          "18": 0.010025233425790536,
+          "27": 0.006300452390678085
+        }
+      },
+      "image_minus_matched_numerical": {
+        "mean_difference": 0.028501668502982025,
+        "descriptive_interval95": [
+          0.009407593107913012,
+          0.05263302726583545
+        ],
+        "movies_harmed": 5,
+        "movies": 5,
+        "worst_movie_regret": 0.07255052091384628,
+        "movie_differences": {
+          "6": 0.038289213833035074,
+          "14": 0.07255052091384628,
+          "15": 0.007224359754603338,
+          "18": 0.016299249996492446,
+          "27": 0.00814499801693297
+        }
+      }
+    }
+  }
+}

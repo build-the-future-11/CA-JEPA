@@ -1,0 +1,24 @@
+{
+  "status": "verified_arxiv_submission_package_not_submitted",
+  "pdf": "/Volumes/PRO-BLADE/Stanford-Ben/output/pdf/CA_JEPA_Image_Shape_Audit_arXiv_20261127.pdf",
+  "pdf_sha256": "b56297d8188510b5c3622d9f6a83da6a31d1672e76589df3067aa06d04c2e762",
+  "pdf_bytes": 152267,
+  "source_archive": "/Volumes/PRO-BLADE/Stanford-Ben/output/arxiv/CA_JEPA_Image_Shape_Audit_arXiv_20261127_source.tar.gz",
+  "source_archive_sha256": "a64482f2bc8b170668b6ae917fc0e0fe4bba7151296a0ceaac323e60ab0c41b4",
+  "source_archive_bytes": 68004,
+  "source_files": {
+    "main.tex": "d36cd01f68b2bac2c704fc947b562146ab246e8a7cae3cbac67dc61038c895a8",
+    "generated/conditions.tex": "720167129f2aa08dd984cbf7c173d35ee7cebf0cf5cc543acd37565d6acfaa16",
+    "generated/contrasts.png": "30df4ab09766b0d8ad5747db55aa14bb337eb6e3a5384f316ea9982d8c8626ea",
+    "generated/future_shape.tex": "8295169a1190f94fa3c5752eff3956ac42dc839c5d05fc09d759ac5f7b05470f",
+    "generated/historical.tex": "f502e7c3e070ad74b84f1568f5b1f4e14ffe1fae53f3d5572aa476d8b5206d1c",
+    "generated/horizons.tex": "1b362d7970270d98267141313c46f7ca9c1ccc5ef6404f77b648347b21be762f",
+    "generated/interventions.tex": "cedb860e41c8df98cfaf26bd44a3d468515bb5f416aca81c59c50b03b4d7c46c",
+    "generated/leave_one_out.tex": "d1d5742a584bb7441147da90e00b5913eae1ef0a8d3026f6303417495f59d9c8",
+    "generated/nested.tex": "da190949059553e2911c44179d6f0d033989092d079fe9d232cb6930cbed9066",
+    "generated/series.tex": "ac3fd6debeea26dffd80c767456f1dabb0e16dbc29c048a1422f62039e01a4ec"
+  },
+  "source_members_verified": 11,
+  "submission_notes_sha256": "8f3ab2b5c693a1f715263b07b24365ac92bd0a60062728c42be36ea16c1525f2",
+  "scope": "Local arXiv-ready PDF and TeX source package; no upload, endorsement, moderation, or submission is implied."
+}

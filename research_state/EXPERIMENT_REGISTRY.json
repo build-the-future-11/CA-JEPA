@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-25",
+  "updated": "2026-11-26",
   "studies": [
     {
       "id": "historical-audited-matrices-20261119",
@@ -9,8 +9,15 @@
       "revision_basis": "release audit dated 2026-11-19",
       "scope": "421 verified training receipts across synthetic/public/continuation/Fourier matrices",
       "result": "Numerical residual strongest in the main retained comparison; Fourier result negative",
-      "evidence": ["output/integrity_audit.json", "docs/FINAL_REPORT.md"],
-      "limitations": ["reused five-movie test set", "eight eligible outcomes", "biological independence unverified"]
+      "evidence": [
+        "output/integrity_audit.json",
+        "docs/FINAL_REPORT.md"
+      ],
+      "limitations": [
+        "reused five-movie test set",
+        "eight eligible outcomes",
+        "biological independence unverified"
+      ]
     },
     {
       "id": "baseline-protocol-20261125",
@@ -19,7 +26,9 @@
       "revision_basis": "protocol and source hashes in result directory",
       "command": ".venv/bin/python scripts/evaluate_baselines.py --config configs/public_256_residual_v3.yaml --dataset data/public/processed_index_256 --split-manifest results/continuation_20261119/splits.json --output results/baseline_protocol_20261125",
       "result": "Constant rate 0.051518 MAE; ridge 0.095919; exponential 0.104757; GP 0.132117; persistence 0.315219",
-      "evidence": ["results/baseline_protocol_20261125"]
+      "evidence": [
+        "results/baseline_protocol_20261125"
+      ]
     },
     {
       "id": "external-endpoint-numerical-20261125",
@@ -28,7 +37,9 @@
       "revision_basis": "source and endpoint hashes in protocol.json",
       "command": ".venv/bin/python scripts/benchmark_external_endpoint.py data_registry/huvec_skov3_endpoint_join.csv --output results/external_endpoint_20261125 --bootstrap-repetitions 10000 --seed 20261125",
       "result": "Nested ridge improves HUVEC tasks and is worse than linear on SKOV-3",
-      "evidence": ["results/external_endpoint_20261125"]
+      "evidence": [
+        "results/external_endpoint_20261125"
+      ]
     },
     {
       "id": "external-endpoint-image-ablation-v2-20261125",
@@ -37,7 +48,136 @@
       "revision_basis": "source, endpoint and image-feature hashes in protocol.json",
       "command": ".venv/bin/python scripts/benchmark_external_endpoint.py data_registry/huvec_skov3_endpoint_join.csv --image-features data_registry/huvec_skov3_image_features.json --output results/external_endpoint_image_ablation_v2_20261125 --bootstrap-repetitions 10000 --seed 20261125",
       "result": "Image descriptors worsen all three observed task scores versus numerical ridge",
-      "evidence": ["results/external_endpoint_image_ablation_v2_20261125", "docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md"]
+      "evidence": [
+        "results/external_endpoint_image_ablation_v2_20261125",
+        "docs/EXTERNAL_ENDPOINT_ABLATION_20261125.md"
+      ]
+    },
+    {
+      "id": "evolution-matched-20261126",
+      "designation": "historical public development",
+      "status": "COMPLETE_DEVELOPMENT_ONLY",
+      "scope": "25 unaffected legacy runs plus 15 corrected bounded runs; invalidated original bounded attempts retained",
+      "evidence": [
+        "results/evolution_20261126/anchor_invalidation_and_amendment.json",
+        "results/evolution_20261126/campaign_summary.json",
+        "results/evolution_20261126/final_verification.json",
+        "results/evolution_20261126/RESULTS.md"
+      ],
+      "limitations": [
+        "reused development outcomes",
+        "unverified biological parents",
+        "acquisition-index clock"
+      ],
+      "completed_valid_runs": 40,
+      "result": "40/40 valid matched-matrix runs complete. Selected bounded image mean seed MAE 0.047442 versus numerical 0.047781; descriptive difference interval crosses zero. Numerical remains default."
+    },
+    {
+      "id": "microscopy-pretraining-20261126",
+      "designation": "representation development only",
+      "status": "COMPLETE_REPRESENTATION_ONLY",
+      "scope": "496 verified QPI images in source acquisition-separated train/validation groups; no source test images",
+      "evidence": [
+        "data/external/hf_qpi_20261126/admitted_receipt.json",
+        "results/evolution_20261126/microscopy_pretraining"
+      ],
+      "limitations": [
+        "masked thumbnail reconstruction does not establish forecasting efficacy"
+      ],
+      "result": "20 epochs; best validation thumbnail reconstruction MSE 0.016378927; ten forecasting transfer runs completed separately without establishing forecasting benefit"
+    },
+    {
+      "id": "nested-numerical-20261126",
+      "designation": "historical public development",
+      "status": "COMPLETE",
+      "scope": "Nested leave-acquisition-out evaluation on 31 GigaDB movies",
+      "evidence": [
+        "results/evolution_20261126/nested_numerical"
+      ],
+      "limitations": [
+        "acquisition is not verified biological unit",
+        "all outcomes previously development-exposed"
+      ]
+    },
+    {
+      "id": "microscopy-transfer-20261126",
+      "designation": "historical public development",
+      "status": "COMPLETE_DEVELOPMENT_ONLY",
+      "scope": "10 corrected bounded temporal transfer runs; original anchor-contaminated attempt retained",
+      "evidence": [
+        "results/evolution_20261126/transfer_frozen_v2",
+        "results/evolution_20261126/transfer_finetuned_v2",
+        "results/evolution_20261126/trained_bound_audit.json"
+      ],
+      "limitations": [
+        "Same reused GigaDB outcomes",
+        "Source and CPU-thread differences from scratch arm disclosed in transfer_plan.json",
+        "One shared pretraining initialization; no replication across pretraining seeds"
+      ],
+      "completed_valid_runs": 10,
+      "result": "10/10 forecast transfer runs complete. Frozen mean seed MAE 0.048546; fine-tuned 0.047122. Scratch image initialization selected by selection MAE; no reliable transfer advantage established."
+    },
+    {
+      "id": "image-spatial-kernel-rescue-20261126",
+      "designation": "post-hoc historical public development",
+      "status": "COMPLETE_NO_RELIABLE_IMAGE_GAIN",
+      "result": "8132 closed-form fits;52 retained models. Historical numerical gain1.83%; image generalization negative.",
+      "evidence": [
+        "results/image_rescue_20261126/receipt.json",
+        "results/image_improvement_20261126/REPORT.md"
+      ],
+      "limitations": [
+        "Repeated historical outcomes",
+        "Biological parent hierarchy unresolved",
+        "Point forecasts without calibrated intervals"
+      ]
+    },
+    {
+      "id": "motion-residual-v2-20261126",
+      "designation": "post-hoc historical public development",
+      "status": "COMPLETE_NO_RELIABLE_IMAGE_GAIN",
+      "result": "40 corrected neural fits. Historical image MAE0.043831 versus anchor0.043995; grouped image0.128071 versus numerical0.118044.",
+      "evidence": [
+        "results/motion_rescue_v2_20261126/receipt.json",
+        "results/image_improvement_20261126/REPORT.md"
+      ],
+      "limitations": [
+        "Repeated historical outcomes",
+        "Biological parent hierarchy unresolved",
+        "Point forecasts without calibrated intervals"
+      ]
+    },
+    {
+      "id": "pixel-residual-v2-20261126",
+      "designation": "post-hoc historical public development",
+      "status": "COMPLETE_NO_RELIABLE_IMAGE_GAIN",
+      "result": "20 corrected neural fits. Historical image MAE0.044081; grouped image0.120461 versus numerical0.103868.",
+      "evidence": [
+        "results/pixel_rescue_v2_20261126/receipt.json",
+        "results/image_improvement_20261126/REPORT.md"
+      ],
+      "limitations": [
+        "Repeated historical outcomes",
+        "Biological parent hierarchy unresolved",
+        "Point forecasts without calibrated intervals"
+      ]
+    },
+    {
+      "id": "preprint-completion-20261126",
+      "designation": "exploratory development and same-host reproduction",
+      "status": "COMPLETE_LOCAL_REVIEW_EXTERNAL_VALIDATION_PENDING",
+      "new_kernel_system_fits": 486,
+      "neural_reproduction_fits": 60,
+      "kernel_reproduction_fits": 8132,
+      "new_biological_units": 0,
+      "result": "Series sensitivity image MAE 0.110415 vs numerical 0.113695; mean-image intervention 0.109963. No reliable image-content advantage or default promotion.",
+      "evidence": [
+        "docs/PREPRINT_COMPLETION_20261126.md",
+        "results/preprint_completion_20261126/refit_parity.json",
+        "results/series_sensitivity_20261126/receipt.json",
+        "output/pdf/CA_JEPA_Incremental_Image_Audit_20261126.pdf"
+      ]
     }
-  ]
+  ],
+  "updated_utc": "2026-11-26T14:19:55.370121+00:00"
 }

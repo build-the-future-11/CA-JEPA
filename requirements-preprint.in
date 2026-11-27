@@ -1,0 +1,13 @@
+# Observed Nov 26 CPU experiment runtime; separate from historical requirements-tested.txt.
+torch==2.15.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-image==0.26.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+Pillow==13.0.0
+tifffile==2026.3.3
+pytest==9.2.0
+reportlab==5.1.1
+pypdf==7.1.1
+ruff==0.17.6

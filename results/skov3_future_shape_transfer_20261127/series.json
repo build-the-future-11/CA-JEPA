@@ -1,0 +1,56 @@
+[
+  {
+    "series_key": "P1|CT|F8",
+    "analysis_unit": "P1|CT|F8",
+    "area_percent_0_24_48": [
+      36.461,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "series_key": "P1|PTX|F2",
+    "analysis_unit": "P1|PTX|F2",
+    "area_percent_0_24_48": [
+      27.336,
+      15.352,
+      6.301
+    ]
+  },
+  {
+    "series_key": "P1|PTX|F9",
+    "analysis_unit": "P1|PTX|F9",
+    "area_percent_0_24_48": [
+      40.021,
+      34.063,
+      20.838
+    ]
+  },
+  {
+    "series_key": "P2|CARBO+GEO|F8",
+    "analysis_unit": "P2|CARBO+GEO|F8",
+    "area_percent_0_24_48": [
+      36.94,
+      18.308,
+      14.936
+    ]
+  },
+  {
+    "series_key": "P2|CARBO|F9",
+    "analysis_unit": "P2|CARBO|F9",
+    "area_percent_0_24_48": [
+      39.545,
+      18.34,
+      0.0
+    ]
+  },
+  {
+    "series_key": "P2|CT|F9",
+    "analysis_unit": "P2|CT|F9",
+    "area_percent_0_24_48": [
+      38.982,
+      5.929,
+      0.0
+    ]
+  }
+]

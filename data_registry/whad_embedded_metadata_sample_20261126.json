@@ -1,0 +1,36 @@
+{
+  "status": "preliminary_pending_full_archive_audit",
+  "samples": [
+    {
+      "member": "whad/images/MCF10A/exp1/part_I/C61/P1/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos1027_t00_ch00.tif",
+      "shape": [
+        1440,
+        1920
+      ],
+      "dtype": "uint8",
+      "metadata": {
+        "XResolution": "(4294967295, 194951)",
+        "YResolution": "(4294967295, 194951)",
+        "ResolutionUnit": "3"
+      },
+      "ome": null,
+      "imagej": null
+    },
+    {
+      "member": "whad/images/MCF7/exp3/part_I/24hrs_Mark_and_Find_001_LacZ_pos001_t00_ch00.tif",
+      "shape": [
+        1440,
+        1920
+      ],
+      "dtype": "uint8",
+      "metadata": {
+        "XResolution": "(4294967295, 194951)",
+        "YResolution": "(4294967295, 194951)",
+        "ResolutionUnit": "3"
+      },
+      "ome": null,
+      "imagej": null
+    }
+  ],
+  "claim_boundary": "Two sample headers; does not establish cohort-wide clock or parent identity"
+}

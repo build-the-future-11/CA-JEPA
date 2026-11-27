@@ -1,0 +1,72 @@
+{
+  "status": "complete_skov3_no_retuning_transfer_check",
+  "series": 6,
+  "analysis_units": 6,
+  "cell_line": "SKOV-3",
+  "metrics": {
+    "fallback": {
+      "shape_mae": 0.08248047008257568,
+      "threshold_iou": 0.5533333333333333,
+      "coarse_area_mae": 0.042933107439667356
+    },
+    "frozen_numerical": {
+      "shape_mae": 0.06884900779161265,
+      "threshold_iou": 0.5,
+      "coarse_area_mae": 0.05269808351105019
+    },
+    "last_prefix_shape": {
+      "shape_mae": 0.12522379557291666,
+      "threshold_iou": 0.2946532634032634,
+      "coarse_area_mae": 0.08327738444010417
+    }
+  },
+  "comparison": {
+    "fallback_minus_frozen_numerical": {
+      "mean_difference": 0.013631462290963027,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.011151362338601674,
+        0.041696562100505236
+      ],
+      "paired_sign_flip_pvalue_one_sided": 0.78125,
+      "paired_sign_flip_method": "exact",
+      "analysis_units_improved": 3,
+      "analysis_units_harmed": 3,
+      "analysis_units_tied": 0
+    }
+  },
+  "per_analysis_unit_shape_mae": {
+    "P1|CT|F8": {
+      "fallback": 0.0,
+      "frozen_numerical": 0.004622136393120894,
+      "last_prefix_shape": 0.0
+    },
+    "P1|PTX|F2": {
+      "fallback": 0.05093631627164043,
+      "frozen_numerical": 0.07838916064856416,
+      "last_prefix_shape": 0.0980987548828125
+    },
+    "P1|PTX|F9": {
+      "fallback": 0.21147816501866307,
+      "frozen_numerical": 0.16539212958395574,
+      "last_prefix_shape": 0.2384796142578125
+    },
+    "P2|CARBO+GEO|F8": {
+      "fallback": 0.13827490855631597,
+      "frozen_numerical": 0.14374592118415652,
+      "last_prefix_shape": 0.171875
+    },
+    "P2|CARBO|F9": {
+      "fallback": 0.085188733143215,
+      "frozen_numerical": 0.015501677805298405,
+      "last_prefix_shape": 0.183685302734375
+    },
+    "P2|CT|F9": {
+      "fallback": 0.009004697505619582,
+      "frozen_numerical": 0.005443021134580159,
+      "last_prefix_shape": 0.0592041015625
+    }
+  },
+  "protected_confirmation": false,
+  "claim_supported": false,
+  "interpretation": "The frozen causal fallback did not improve relative to the frozen numerical comparator in the six-unit SKOV-3 transfer check. The tiny retrospective cohort is development evidence only."
+}

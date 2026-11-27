@@ -1,0 +1,16 @@
+{
+  "before": {
+    "src/ca_jepa/confirmation.py": "29af7a2f55ef2075eb0180fe74b3b2d602fde73d8ae4eff2d95f2da297dd93ab",
+    "tests/test_confirmation.py": "1f8a53894a39668ddf149ab099f5fa1129ecb385b824ded374f844af3de8af75"
+  },
+  "after": {
+    "src/ca_jepa/confirmation.py": "6c594b1b76dff0f898744b18cbd4bfc89084d6c6119c92c2491e23fa8ec34665",
+    "tests/test_confirmation.py": "374dd131fa79685a555fbc61d98fc8e8f6ce3be74172154847d558a8daf68092",
+    "src/ca_jepa/confirmation_guard.py": "02c3a6cd9144dcafeafcf588edee34b5b6cc743e9328e30ab9dff84013b435e2",
+    "tests/test_confirmation_guard_stdlib.py": "24450299ea783e443a6e2b3a5d46d6732c954070ac6cb0de1aa2ea67b1efecf2"
+  },
+  "five_stdlib_guard_tests_passed": true,
+  "numerical_integration_tested": false,
+  "legacy_consumption_markers_found": 0,
+  "scientific_runs": 0
+}

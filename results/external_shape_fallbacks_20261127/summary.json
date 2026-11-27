@@ -1,0 +1,131 @@
+{
+  "status": "complete_post_failure_exploratory_diagnostic",
+  "series": 15,
+  "analysis_units": 11,
+  "metrics": {
+    "last_prefix_shape": {
+      "shape_mae": 0.07680719549005682,
+      "threshold_iou": 0.390530870644507,
+      "coarse_area_mae": 0.052382035688920456
+    },
+    "exponential_scaled_last": {
+      "shape_mae": 0.050642903150094454,
+      "threshold_iou": 0.5935876623376622,
+      "coarse_area_mae": 0.020833546537808383
+    },
+    "late_linear_scaled_last": {
+      "shape_mae": 0.04525105750943852,
+      "threshold_iou": 0.5660624098124099,
+      "coarse_area_mae": 0.02453788402673249
+    },
+    "global_linear_scaled_last": {
+      "shape_mae": 0.05261787981347974,
+      "threshold_iou": 0.49337121212121215,
+      "coarse_area_mae": 0.031978444011189926
+    },
+    "late_pixel_velocity": {
+      "shape_mae": 0.08305705677379262,
+      "threshold_iou": 0.39453627180899903,
+      "coarse_area_mae": 0.03593791614879261
+    },
+    "global_pixel_linear": {
+      "shape_mae": 0.07367622078239144,
+      "threshold_iou": 0.5099587912087912,
+      "coarse_area_mae": 0.03626067917068285
+    },
+    "frozen_numerical": {
+      "shape_mae": 0.07571800638458578,
+      "threshold_iou": 0.36363636363636365,
+      "coarse_area_mae": 0.028197118560157854
+    },
+    "exponential_numerical_ensemble": {
+      "shape_mae": 0.05412450281901078,
+      "threshold_iou": 0.38672438672438675,
+      "coarse_area_mae": 0.01546754490031886
+    }
+  },
+  "comparisons": {
+    "last_prefix_shape_minus_frozen_numerical": {
+      "mean_difference": 0.0010891891054710403,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.03128562174768543,
+        0.03083679637332043
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.525390625,
+      "analysis_units_improved": 4,
+      "analysis_units_harmed": 7,
+      "analysis_units_tied": 0
+    },
+    "exponential_scaled_last_minus_frozen_numerical": {
+      "mean_difference": -0.025075103234491337,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.05228050455543832,
+        -0.0017211956551665259
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.0625,
+      "analysis_units_improved": 7,
+      "analysis_units_harmed": 4,
+      "analysis_units_tied": 0
+    },
+    "late_linear_scaled_last_minus_frozen_numerical": {
+      "mean_difference": -0.030466948875147247,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.055423821218069366,
+        -0.009112415226742438
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.00341796875,
+      "analysis_units_improved": 10,
+      "analysis_units_harmed": 1,
+      "analysis_units_tied": 0
+    },
+    "global_linear_scaled_last_minus_frozen_numerical": {
+      "mean_difference": -0.02310012657110604,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.04477454313515615,
+        -0.004218386535880515
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.02880859375,
+      "analysis_units_improved": 10,
+      "analysis_units_harmed": 1,
+      "analysis_units_tied": 0
+    },
+    "late_pixel_velocity_minus_frozen_numerical": {
+      "mean_difference": 0.007339050389206836,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.02032281354559224,
+        0.03598631115101771
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.68408203125,
+      "analysis_units_improved": 4,
+      "analysis_units_harmed": 7,
+      "analysis_units_tied": 0
+    },
+    "global_pixel_linear_minus_frozen_numerical": {
+      "mean_difference": -0.0020417856021943404,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.030132603324919686,
+        0.02962360885438213
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.45263671875,
+      "analysis_units_improved": 6,
+      "analysis_units_harmed": 5,
+      "analysis_units_tied": 0
+    },
+    "exponential_numerical_ensemble_minus_frozen_numerical": {
+      "mean_difference": -0.02159350356557499,
+      "descriptive_unit_bootstrap_interval95": [
+        -0.03859933154830051,
+        -0.005992772290864225
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.0166015625,
+      "analysis_units_improved": 8,
+      "analysis_units_harmed": 3,
+      "analysis_units_tied": 0
+    }
+  },
+  "primary_fallback_improved": true,
+  "primary_fallback_cleared_0_01_margin": true,
+  "protected_confirmation": false,
+  "claim_supported": false,
+  "interpretation": "A deterministic causal prefix-shape fallback improved on the previously examined HUVEC cohort. This is post-failure development evidence only; the original frozen learned-image transfer remains a negative result."
+}

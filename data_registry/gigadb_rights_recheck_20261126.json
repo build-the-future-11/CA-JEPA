@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-26T08:14:03.880282+00:00",
+  "article": "https://academic.oup.com/gigascience/article/4/1/s13742-015-0049-6/2707535",
+  "article_data_rights": "Article states CC0 for associated data except where otherwise noted; this is distinct from the article CC BY4.0 and original Matlab code GPLv3.",
+  "source_image_example": "https://www.cellimagelibrary.org/images/43406",
+  "source_image_license": "https://creativecommons.org/licenses/by/3.0/",
+  "attribution": "A. Zaritsky, S. Natan, D. Kaplan, E. Ben-Jacob, I. Tsarfaty (2015); original CIL source attribution retained.",
+  "grouping_evidence": "The data note describes 31 experiments with 4\u20136 independent replicates per condition and Table2 names the GigaDB movies. This author description is retained. The current forecasting manifest does not separately resolve shared preparation/day/plate/well relationships. Reuse of these historical development outcomes prevents confirmation regardless.",
+  "package_policy": "Retain original source attribution and the per-file caveat in docs/DATA.md; raw data not redistributed in model bundle."
+}

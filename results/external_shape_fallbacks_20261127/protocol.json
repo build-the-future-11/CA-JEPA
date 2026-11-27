@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-27T04:39:01.892405+00:00",
+  "status": "frozen_after_learned_transfer_failure_before_fallback_scoring",
+  "scope": "Post-failure exploratory mechanism diagnostic on the same 15 HUVEC series and 11 acquisition units",
+  "failure_trigger": "Frozen GigaDB anatomy model shape MAE 0.094036 versus frozen numerical 0.075718",
+  "primary_fallback": "exponential_scaled_last: retain the 12-hour coarse wound location and scale its occupancy by the nonincreasing 8-to-12-hour area ratio projected across the 12-to-24-hour interval",
+  "secondary_rules": [
+    "last_prefix_shape",
+    "late_linear_scaled_last",
+    "global_linear_scaled_last",
+    "late_pixel_velocity",
+    "global_pixel_linear",
+    "equal_weight_exponential_and_frozen_numerical"
+  ],
+  "selection_policy": "No rule is selected or fitted from 24-hour outcomes; all named rules are reported",
+  "primary_metric": "Analysis-unit-balanced 8x8 shape occupancy MAE",
+  "comparison": "Each causal fallback minus the previously frozen numerical transfer prediction",
+  "claim_boundary": "Mechanism development after observing failure on this cohort; cannot rescue the failed frozen candidate, establish independent validation, or support a biological/clinical claim",
+  "inputs": {
+    "external_receipt_sha256": "cd17c4d97d7b14ce333ded510f3e5452541d6a252ac2c98e943cf5ddc961f053",
+    "external_summary_sha256": "b9b8eb1cceb23e0ce412798cd9aff3a3d566ea48cb4cef1ea6c607fe118aa07b",
+    "reference_standard_sha256": "77b5c98f5cce4baabc3bfd6c15e89493d36dbf75c6c4e7b316f751f5c2194a53"
+  }
+}

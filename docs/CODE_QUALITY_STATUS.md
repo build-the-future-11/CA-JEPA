@@ -1,10 +1,34 @@
 # Code quality status
 
-Date: 25 November 2026.
+Date: 26 November 2026.
 
-The current source passes 148 tests. Branch-aware coverage is 85% overall. This
-is a measured engineering property, not evidence that the model is biologically
-effective.
+The preprint completion pass independently installed 35 hash-locked packages in
+a fresh environment on the same host. All **190 tests pass (137.83 seconds)**;
+60 neural refits and 8,132 kernel-system refits exactly reproduce every saved
+forecast. Feature rebuilding is also exact. All 118 selected neural/kernel
+checkpoints replay. See `results/preprint_completion_20261126/` for runtime,
+test, replay, refit and feature-parity receipts. New audit/reproduction/package
+scripts pass scoped Ruff checks. Coverage was not remeasured and no external
+machine or hosted-CI execution is implied. The older statements below retain
+their historical scope.
+
+The subsequent image-model investigation passes **190 tests in 14.56 seconds**.
+All 60 corrected neural checkpoints reproduce saved predictions after reloading.
+See `results/image_improvement_20261126/verification.json` and `tests_final.log`.
+The original zero-gradient regression failure and affected attempts are preserved
+in `gradient_amendment.json`; both neural studies were rerun after correction.
+Coverage and clean-machine reproduction were not refreshed for this follow-up.
+
+The final evolution suite passed **183 tests in 25.44 seconds**. Ruff passed for
+current source, tests and the relevant execution/audit scripts; the final diff
+whitespace check passed. The test log is
+`results/evolution_20261126/tests_delivery_20261126_root.log`.
+All 25 corrected checkpoint contract audits and both exported-model comparisons
+passed. These are engineering checks, not biological efficacy evidence.
+
+The prior 25 November source passed 148 tests with 85% branch-aware coverage.
+That coverage and clean-environment receipt are historical; coverage and a fresh
+independent environment were not rerun for the current 183-test source.
 
 ## Enforced for new external-data work
 

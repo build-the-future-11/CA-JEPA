@@ -1,9 +1,47 @@
 # CA-JEPA
 
+**Current arXiv package and future-shape result (27 November):** the frozen
+parameter-free causal fallback is favorable on reused GigaDB (0.052551 versus
+0.115506 numerical) and retrospective HUVEC (0.050643 versus 0.075718), but its
+subsequent no-retuning SKOV-3 check is negative (0.082480 versus 0.068849).
+The learned-image HUVEC transfer is also negative (0.094036). The result is
+therefore mixed and development-only; numerical remains the conservative
+transfer default. The 13-page paper and verified TeX source package are under
+`output/pdf/` and `output/arxiv/`; see
+`results/future_shape_fallback_candidate_v3_20261127/MODEL_CARD.json` and
+`research_state/HANDOFF.md`. No arXiv upload has occurred.
+
+**Current author-review paper and reproduction package (26 November):**
+[11-page image-utility audit](output/pdf/CA_JEPA_Incremental_Image_Audit_20261126.pdf),
+[completion ledger](docs/PREPRINT_COMPLETION_20261126.md), and
+[reproduction instructions](docs/PREPRINT_REPRODUCTION_20261126.md).
+Fresh hash-locked dependencies reproduced all 60 corrected neural fits and
+8,132 kernel solves, with identical saved predictions and rebuilt feature arrays.
+The new three-series kernel sensitivity favors the image arm, but training-mean
+image replacement improves further; the overall evidence remains mixed/negative.
+The paper is a local author-review draft, not a submitted or independently validated preprint.
+
+**Image-model follow-up completed:** three new model families and 60 corrected neural
+fits were evaluated. The corrected motion candidate has a small historical-test
+gain (0.043831 versus 0.043995 MAE), but loses in grouped evaluation; no reliable
+image advantage is established. A numerical residual candidate reaches 0.043190.
+See the [diagnosis and full experiment report](results/image_improvement_20261126/REPORT.md).
+
+**26 November development campaign completed:** all 50 valid forecast runs,
+183 local tests, 25 corrected-checkpoint audits and both exported-model checks
+passed. The selection-chosen image model does not establish a reliable advantage
+over numerical forecasting; numerical inference remains the package default.
+See the [completed execution report](docs/EVOLUTION_EXECUTION_20261126.md),
+[all results](results/evolution_20261126/RESULTS.md),
+[verified model ZIP](results/evolution_20261126/CA_JEPA_Development_Model_20261126_RECOVERED.zip)
+and [verification receipt](results/evolution_20261126/final_verification.json).
+Independent biological confirmation and the full external-data roadmap remain
+incomplete. The historical studies below retain their original scope.
+
 <!-- FOURIER_SUMMARY_START -->
 **Fourier integration, 256 pixels:** Fixed-band Fourier CA-JEPA scores 0.058039 group MAE and learned-band Fourier CA-JEPA 0.058039, compared with 0.058000 for raw-image CA-JEPA, 0.058040 for the composition control and 0.042538 for numerical residual. Numerical residual has the lowest observed error among these five arms. Neither Fourier variant improves observed MAE over raw-image CA-JEPA. The frozen matrix resolved 25 slots: 25 completed and 0 failed. All 148 software tests passed. These exploratory results use five previously examined test movies, eight eligible outcomes and one grayscale channel.
 
-- Current paper: `output/pdf/CA_JEPA_Revised_v4.pdf`; complete archive: `output/CA_JEPA_Research_Repository_v4.zip`.
+- Historical Fourier paper: `output/pdf/CA_JEPA_Revised_v4.pdf`; retained archive: `output/CA_JEPA_Research_Repository_v4.zip`.
 - Results: [Fourier report](results/fourier_20261119/REPORT.md), `results/fourier_20261119/comparison.json`, and retained runs in `results/public_256_fourier_v1/`.
 - Model: `src/ca_jepa/spectral.py`; protocol: [Fourier comparison](docs/FOURIER_PROTOCOL_20261119.md); configuration: `configs/public_256_fourier_v1.yaml`.
 - Reproduce into a fresh directory with `make fourier FOURIER_OUT=results/my_fourier_run`. The numerical baseline uses its established pooled supervised training; the four image arms have matched fitting roles and schedules.
@@ -39,11 +77,11 @@ An auditable PyTorch implementation of context-adaptive joint embedding predicti
 
 ```sh
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m pip install -e '.[dev,research]'
 .venv/bin/python -m pytest -q
 ```
 
-`requirements-tested.txt` records the actual local dependency versions. CI is configured in `.github/workflows/tests.yml`; local test receipts do not imply hosted CI has run. The supplied local `.venv` uses an existing machine PyTorch installation and is not intended to be copied to another computer.
+`requirements-tested.txt` records older dependency versions. The November 26 investigation uses `requirements-preprint.in` and the hash-locked `requirements-preprint.lock`; see the reproduction guide for the freshly tested environment. CI is configured in `.github/workflows/tests.yml`; local test receipts do not imply hosted CI has run. Do not copy the local `.venv` to another computer.
 
 ## Run experiments
 

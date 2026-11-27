@@ -1,0 +1,13 @@
+{
+  "article_doi": "10.1109/IEEEDATA.2024.3481394",
+  "publisher_article": "https://ieeexplore.ieee.org/document/10720536",
+  "supplement_urls": [
+    "https://ieeexplore.ieee.org/ielx8/10347231/10551438/10720536/supp2-3481394.xlsx?arnumber=10720536",
+    "https://ieeexplore.ieee.org/ielx8/10347231/10551438/10720536/supp3-3481394.xlsx?arnumber=10720536"
+  ],
+  "url_provenance": "Actual publisher Supplemental Items links observed in browser",
+  "http_download_status": 418,
+  "download_verified": false,
+  "browser_download_status": "Timed out without verified downloaded file",
+  "admission": "No experiment/well independence inferred from archive path names"
+}

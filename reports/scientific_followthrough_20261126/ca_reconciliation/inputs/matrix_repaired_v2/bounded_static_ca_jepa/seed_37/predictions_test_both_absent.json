@@ -1,0 +1,102 @@
+[
+  {
+    "group": "DKWH7_L3",
+    "specimen": "DKWH7_L3",
+    "field": "DKWH7_L3",
+    "cutoff": 12.0,
+    "target_time": 24.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.4589977264404297
+  },
+  {
+    "group": "DKWH7_L3",
+    "specimen": "DKWH7_L3",
+    "field": "DKWH7_L3",
+    "cutoff": 12.0,
+    "target_time": 36.0,
+    "eligible": false,
+    "failure": true,
+    "target": null
+  },
+  {
+    "group": "SN29_L5",
+    "specimen": "SN29_L5",
+    "field": "SN29_L5",
+    "cutoff": 12.0,
+    "target_time": 24.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.7280585169792175
+  },
+  {
+    "group": "SN29_L5",
+    "specimen": "SN29_L5",
+    "field": "SN29_L5",
+    "cutoff": 12.0,
+    "target_time": 36.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.5744680762290955
+  },
+  {
+    "group": "SN29_L6",
+    "specimen": "SN29_L6",
+    "field": "SN29_L6",
+    "cutoff": 12.0,
+    "target_time": 24.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.4906666576862335
+  },
+  {
+    "group": "SN29_L6",
+    "specimen": "SN29_L6",
+    "field": "SN29_L6",
+    "cutoff": 12.0,
+    "target_time": 36.0,
+    "eligible": false,
+    "failure": true,
+    "target": null
+  },
+  {
+    "group": "SN77_L1",
+    "specimen": "SN77_L1",
+    "field": "SN77_L1",
+    "cutoff": 12.0,
+    "target_time": 24.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.5571174621582031
+  },
+  {
+    "group": "SN77_L1",
+    "specimen": "SN77_L1",
+    "field": "SN77_L1",
+    "cutoff": 12.0,
+    "target_time": 36.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.26847895979881287
+  },
+  {
+    "group": "SN77_L38",
+    "specimen": "SN77_L38",
+    "field": "SN77_L38",
+    "cutoff": 12.0,
+    "target_time": 24.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.31176289916038513
+  },
+  {
+    "group": "SN77_L38",
+    "specimen": "SN77_L38",
+    "field": "SN77_L38",
+    "cutoff": 12.0,
+    "target_time": 36.0,
+    "eligible": true,
+    "failure": true,
+    "target": 0.040941573679447174
+  }
+]

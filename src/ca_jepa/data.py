@@ -153,7 +153,8 @@ def make_batch(trajectories, cutoff=2.0, future_times=(5.0,8.0,10.0), device="cp
     current image mask. Context contains the current image availability flag.
     Future tensors are separate training/evaluation targets, never predictor input.
     Missing values are forward-filled with an explicit mask and age; no lookahead.
-    All trajectories in a batch must have identical prefix length and image shape.
+    Irregular prefixes are padded with unavailable observations at the cutoff.
+    Image channels and spatial dimensions must match across trajectories.
     """
     if not trajectories: raise ValueError("Empty trajectory batch")
     requested=np.asarray(future_times,dtype=np.float32)
@@ -163,7 +164,7 @@ def make_batch(trajectories, cutoff=2.0, future_times=(5.0,8.0,10.0), device="cp
     for tr in trajectories:
         tr.validate(); keep=np.flatnonzero(tr.times<=cutoff)
         if len(keep)==0: raise ValueError("No observed clock positions at cutoff")
-        n=len(keep); observed=tr.target_mask[keep].astype(bool)
+        observed=tr.target_mask[keep].astype(bool)
         last=0.; last_time=None; features=[]
         for idx, valid in zip(keep,observed):
             if valid: last=float(tr.target[idx]); last_time=float(tr.times[idx])
@@ -183,8 +184,19 @@ def make_batch(trajectories, cutoff=2.0, future_times=(5.0,8.0,10.0), device="cp
                 if tr.count is not None and tr.count_mask[idx]: count[j]=tr.count[idx]; cmask[j]=True
         prefix_images=np.where(tr.image_mask[keep,None,None,None],tr.images[keep],0)
         rows.append(dict(images=prefix_images,image_mask=tr.image_mask[keep],numerical=np.asarray(features,np.float32),numerical_mask=observed,times=tr.times[keep],metadata=tr.metadata,context=tr.image_mask[keep,None].astype(np.float32),future_times=requested,target=target,target_mask=target_mask,future_images=images,future_image_mask=imask,count=count,count_mask=cmask))
-    shapes={tuple(r["images"].shape) for r in rows}
-    if len(shapes)!=1: raise ValueError("Batch requires a common prefix clock grid and image shape")
+    shapes={tuple(r["images"].shape[1:]) for r in rows}
+    if len(shapes)!=1: raise ValueError("Batch requires a common image shape")
+    longest=max(len(r["times"]) for r in rows)
+    for row in rows:
+        row["clock_mask"]=np.ones(len(row["times"]),dtype=bool)
+        missing=longest-len(row["times"])
+        if not missing:continue
+        for key in ("images", "image_mask", "numerical", "numerical_mask", "times", "context", "clock_mask"):
+            value=row[key]
+            padding=np.zeros((missing,*value.shape[1:]),dtype=value.dtype)
+            if key=="times":padding[:]=cutoff
+            if key=="context":padding[:]=value[-1]
+            row[key]=np.concatenate([value,padding])
     batch={key:torch.as_tensor(np.stack([r[key] for r in rows]),device=device) for key in rows[0]}
     batch["cutoff"]=torch.full((len(trajectories),),float(cutoff),device=device)
     batch.update(group_ids=[tr.experiment_id for tr in trajectories],specimen_ids=[tr.specimen_id for tr in trajectories],field_ids=[tr.field_id for tr in trajectories],issue_time=float(cutoff),source=[tr.source for tr in trajectories])

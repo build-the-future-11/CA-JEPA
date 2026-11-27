@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-11-27T05:07:38.347102+00:00",
+  "status": "frozen_before_fixed_fallback_scoring",
+  "scope": "Post-HUVEC-fallback retrospective diagnostic on reused GigaDB development movies",
+  "rules": [
+    "exponential: last valid prefix coarse shape scaled by the nonincreasing interpolated 8-to-12 area ratio",
+    "linear: last valid prefix coarse shape scaled by the corresponding nonincreasing linear area trend"
+  ],
+  "comparison": "Fixed rules versus retained repeated outer-fold numerical and learned-anatomy predictions",
+  "fitting": "No fitting, tuning, or target-based rule selection",
+  "claim_boundary": "Reused development data only; cannot provide confirmation or independent replication",
+  "inputs": {
+    "study_receipt_sha256": "bcec3fdb68181bc25f2fae9ffe758c607894b9a52fba5d40cf2650b56aedf2e8",
+    "anatomy_receipt_sha256": "95764c2ce09f93fa1f350c8097120f68a79bfba7acd4e587c6670b33c39c3a95",
+    "anatomy_features_sha256": "8f78002038fc9a0e56dba2b041a7b97f889457f3702a4a5c84e42a8eca86637a"
+  }
+}

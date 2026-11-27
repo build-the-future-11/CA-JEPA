@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,array}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\emergencystretch}{3em}
+\title{Auditing Image and Shape Information\\in Small-Cohort Wound Forecasting}
+\author{Ryan Gomez\\\small\texttt{ryangomez.hs@gmail.com}}
+\date{27 November 2026\\\small arXiv submission package; not submitted}
+\begin{document}
+\maketitle
+\begin{abstract}
+Microscopy records spatial structure that an area trajectory discards, but extra information and model capacity need not improve forecasting in small cohorts. We audit two endpoints in public scratch-assay data: normalized future wound area and future 8-by-8 wound-gap occupancy. For area, three repaired image families fail to beat their matched numerical controls in acquisition-grouped evaluation; a favorable filename-series sensitivity is weakened because replacing images with training-mean descriptors improves further. For shape, a nested acquisition-held-out anatomy kernel improves MAE from 0.115506 to 0.087489 on 28 GigaDB movies, but its frozen transfer to 15 HUVEC series is negative (0.094036 versus 0.075718 numerical). We preserve that failure, then declare a parameter-free causal fallback that retains the last observed wound support and projects its occupancy with a nonincreasing area ratio. The fallback reaches MAE 0.052551 on GigaDB and 0.050643 on HUVEC, but a subsequent no-retuning check on six SKOV-3 units is negative (0.082480 versus 0.068849 numerical). Thus spatial shape is predictive in some development settings, while learned and deterministic transfer remain domain-dependent. We retain failed attempts, bind forecast-level artifacts, and provide reproducible source and result packages. These are exploratory results on reused outcomes, not independent biological validation, a calibrated clinical predictor, or evidence for universal image utility.
+\end{abstract}
+
+\section{Question and contribution}
+An image model should justify its additional information and complexity against a numerical model with access to the same observed trajectory. For wound closure, this comparison is especially important: recent area and its slope already provide a compact account of progression. Spatial appearance may add information about local movement or heterogeneity, but additional model capacity can also increase variance when there are few independent training units.
+
+The public dataset of Zaritsky et al. contains live scratch-assay acquisitions from MDCK and DA3 cell lines under several conditions \cite{zaritsky,gigadb}. We use its published ROI-derived area as a forecasting endpoint. This is different from acquiring a new biological cohort or validating an intervention. The implemented project was initially developed under the name CA-JEPA; earlier versions explored joint-embedding and adaptive-loss mechanisms. I-JEPA predicts latent representations of image regions \cite{ijepa}; the masked-thumbnail pretraining and direct residual models examined here are not reproductions of I-JEPA, and their results should not be attributed to that architecture.
+
+The contribution is an auditable empirical investigation of incremental image utility under explicit information and grouping constraints. It has four parts: a diagnosis of mechanisms restricting the original image correction; executed area-model repairs with numerical and image-intervention controls; a separately declared coarse future-shape endpoint; and frozen cross-dataset checks that preserve both favorable and unfavorable transfer. We do not claim a new state-of-the-art architecture, universal image benefit, or a general negative result for microscopy. The study is deliberately framed around the evidence it can support.
+
+\section{Data, target, and information available at prediction}
+\subsection{Endpoint and clock}
+All 31 retained source acquisitions are represented by 256-by-256 grayscale frames, ROI-derived targets, availability masks, condition labels, and source digests. The original integer image range is used for intensity scaling; future images do not fit a normalization transform. The target at index $t$ is the number of zero-valued pixels in the published cellular ROI divided by that count in the initial frame. This is a normalized unoccupied-area endpoint, not a newly adjudicated clinical wound measurement. Missing ROI annotations are masked rather than filled with zero or interpolated as outcomes.
+
+The issued prefix includes observations through acquisition index 12, with targets at indices 24 and 36. These are target coordinates, respectively 12 and 24 steps beyond the cutoff. Physical time is not pooled across movies because the MDCK source-library record and processed archive parameters disagree on timing and pixel calibration. All reported MAEs are dimensionless fractions of initial wound area, not hours, square micrometers, or percentage errors.
+
+There are 28 acquisitions with at least one eligible target, totaling 47 original-window outcomes. Three acquisitions have neither target annotated. They remain in the source inventory but contribute no endpoint to this forecast evaluation. The historical split contains 18 fitting/meta acquisitions, three selection acquisitions, five calibration acquisitions, and five test acquisitions. Only 15 of the 18 fitting/meta acquisitions have fixed-horizon labels. The test subset contains five acquisitions and eight outcomes; the selection subset covers only two of six training-condition labels. Four test acquisitions are controls from conditions absent in selection. This distribution mismatch limits interpretation of checkpoint selection.
+
+\subsection{What constitutes a group}
+The source authors describe replicate experiments, but our forecasting manifest does not resolve shared preparation, day, plate, or well relationships. We therefore use the term \emph{acquisition} or \emph{movie}, and do not equate 28 movie IDs with 28 independently verified biological preparations. All frames, windows, and horizons from a movie stay together in fitting, selection, and evaluation. Grouped evaluation reduces obvious within-movie leakage; it cannot repair an unknown higher-level dependence structure. Blocking should follow the intended generalization setting and dependence structure \cite{roberts}.
+
+As an additional sensitivity analysis, we group filenames by the prefix before \texttt{\_L}: \texttt{DKWH7}, \texttt{SN29}, and \texttt{SN77}. These three series are an explicit conservative grouping hypothesis, not an authoritative biological mapping. They are confounded with cell line and treatment availability. We show all three held-out series and avoid a confidence interval based on treating them as many independent acquisitions.
+
+\subsection{Additional training windows and external representation data}
+The neural follow-ups augment fitting with causal windows starting at indices 0, 6, 12, through 48, each using a prefix of length 12 and targets at offsets 24 and 36. A window requires at least three available images and three numerical observations, a last numerical observation at relative index 10 or later, and first-prefix area at least 0.05 of the acquisition baseline. Non-original windows require an eligible future training target. Each window's areas are divided by its first available prefix area. These rules yield 153 windows across the corpus; fixed-split fitting uses 88 windows and 161 eligible observations from 15 movies. Window augmentation increases training observations, not independent sample size. Selection and evaluation use only the original window.
+
+The frozen image encoder was pretrained using 496 admitted QPI fields from a pinned mirror of the dataset of Vicar et al. \cite{qpi}. The split is 448 training and 48 validation fields, with one declared pretraining seed. Its objective reconstructs a 16-by-16 thumbnail from an independently masked 256-pixel image, using 40\% masking for 20 epochs. The selected checkpoint is epoch 19. This is reconstruction pretraining with no wound-forecast labels; it does not establish segmentation accuracy, biological independence of fields, or foundation-model performance. The encoder is frozen in kernel and motion studies. Pixel-model training does not use its features.
+
+\subsection{Retrospective HUVEC and SKOV-3 transfer data}
+The external reference-standard archive of Mariotto et al. contains supervised wound masks and measurements from HUVEC and SKOV-3 acquisitions \cite{mariotto}. The full deposit reports 1,363 retained brightfield frames grouped into 246 acquisition units. Our shape transfer uses only series for which the deposited endpoint table, image mapping, and reference mask all join at every required time: 15 HUVEC series from 11 acquisition units at 0, 8, 12, and 24 hours, and six SKOV-3 series from six units at 0, 24, and 48 hours. The deposited mask area must reproduce the tabulated reference area within 0.002 percentage points; corrected masks take precedence over completion, validation, recovered-baseline, and unchanged automatic masks.
+
+These cohorts are external to GigaDB but not protected confirmation data. The public deposit had already been examined in earlier scalar-area development, the forecasting subsets are small, acquisition units are not certified biological parents, and no blinded outcome custodian separated model freezing from all prior access. We call these retrospective transfer checks. HUVEC outcomes were first used to test the frozen learned shape candidate; after that failure, a separate fallback protocol was written before scoring fallback rules. The fallback was then frozen before the six-unit SKOV-3 check. This sequence matters: HUVEC fallback evidence is post-failure development, whereas SKOV-3 is a no-retuning transfer check of that frozen rule.
+
+\section{Models and executed repairs}
+\subsection{The retained numerical anchor and original diagnosis}
+For the historical split, the anchor $a(x)$ is the exact median of the equally weighted five-seed predictive mixture from the previously retained bounded numerical model. It is not the arithmetic average of member medians, and its error is not the mean of member errors. The same immutable anchor is provided to both residual arms. Fitting residuals against this learned teacher uses its in-sample development predictions; an out-of-fold teacher was not fitted. This can create a residual-distribution mismatch and is an additional limitation of the historical comparison. Grouped evaluations instead use an untrained causal least-squares extrapolation of the observed prefix, clipped nonnegative, so a previously trained teacher cannot leak overlapping movie outcomes into these evaluations.
+
+The preceding 50-run development campaign supplied five corrected temporal fits for the diagnosis. Across their 700 fitting updates, all recorded gradients exceeded the clipping threshold of one; the median unclipped norm was 13.75. The median image-correction gate was 0.007517. Across 110 eligible selection, calibration, and test predictions repeated over seeds, median absolute correction was 0.001409 and maximum correction was 0.002262, far below the permitted 0.125. Five false-closed predictions were one calibration acquisition and horizon repeated across five seeds. They are not five independent biological failures. These observations show restricted image influence and a hard closure mechanism; they do not identify a single causal explanation for generalization error.
+
+\subsection{Direct bounded residual prediction}
+All new models produce a point forecast
+\begin{equation}
+ \widehat y=\max\{0,a(x)+r(x,z)\},\qquad |r(x,z)|\leq 0.25,
+\end{equation}
+where $x$ is numerical prefix information and $z$ is the causal image representation. The image arm also observes $x$; its comparator removes image input. The bound is a deterministic constraint on the correction, not a bound on prediction error or a no-harm guarantee. New point forecasts do not inherit calibrated probability intervals from the teacher.
+
+The first neural implementation applied nonnegative projection inside its loss. A regression test exposed zero derivative for \texttt{clamp\_min} at exactly zero in the experiment runtime. Both neural studies were rerun with smooth-L1 loss on the \emph{unprojected} forecast and an explicit nonnegative projection at inference. This allows corrective gradients when a zero anchor is wrong. The first 60 neural attempts remain retained as superseded evidence; primary tables use the 60 corrected fits. Changing the loss is documented as a development amendment, not concealed as an unchanged preregistered protocol.
+
+\subsection{Kernel residuals}
+Numerical features include interpolated prefix areas at indices 0--12, adjacent changes, metadata, target coordinate, latest area, full-prefix and late slopes, slope change, and causal extrapolations. Interpolation applies only within observed predictor histories. Image candidates are spatial intensity/variance/edge descriptors, global QPI features, and 4-by-4 QPI feature maps. Their temporal representation concatenates first and latest appearance, signed difference, and full-prefix and late slopes.
+
+Training-only numerical standardization and scalar image normalization define kernels
+\begin{align}
+ K_n(u,v)&=\exp[-d_n(u,v)/s]+0.25(1+u^\top v/p),\\
+ K_i(u,v)&=K_n(u,v)\exp[-d_i(u,v)/s],\qquad K=K_n+\gamma K_i.
+\end{align}
+Here distances are squared distances divided by their feature dimension, $p$ is numerical dimension, and $s$ is kernel scale. For residual targets $e=y-a(x)$ and diagonal weights $W$ giving each movie equal total weight (rescaled to mean weight one), the dual coefficients are
+\begin{equation}
+ \alpha=W^{1/2}(W^{1/2}KW^{1/2}+\lambda I)^{-1}W^{1/2}e.
+\end{equation}
+Predicted residuals $K_*\alpha$ are clipped to $[-0.25,0.25]$. The numerical arm has $\gamma=0$. Penalties are $0.01,0.1,1,10$; scales are $0.5,2$; image weights are $0.25,1,4$. Image family and hyperparameters are selected using only the designated inner validation data. All transforms are refitted inside each inner fold. The original kernel study executed 8,132 small linear-system fits and retained 52 selected models. The new series sensitivity adds 486 such fits and six selected models; these counts are not neural training jobs.
+
+\subsection{Coarse future-shape models and causal fallback}
+For the shape endpoint, each future reference mask is resized with nearest-neighbor sampling and averaged into an 8-by-8 occupancy grid. Prefix anatomy features concatenate an 8-by-8 wound grid with normalized area, boundary extent, centroid, spread, width, and height. First and latest values, their change, and full-prefix and late slopes form a 360-dimensional causal descriptor. A multi-output version of the same group-balanced residual kernel predicts 64 occupancies with corrections bounded to one. Numerical and anatomy models use identical inner selection grids; the target-shape mean is recomputed inside every training fold. Five outer acquisition folds are repeated with seeds 11, 23, 37, 51, and 71.
+
+The all-development learned anatomy candidate is frozen after nested evaluation. Its HUVEC transfer is tested without fitting, recalibration, or threshold selection. After that transfer fails, we declare the deterministic fallback
+\begin{equation}
+ \widehat M_T=\operatorname{clip}_{[0,1]}\!\left(M_{t_2}\,
+ \min\!\left\{1,\frac{A_{t_2}}{A_{t_1}}\right\}^{(T-t_2)/(t_2-t_1)}\right),
+ \label{eq:fallback}
+\end{equation}
+where $M_{t_2}$ is the last observed coarse wound occupancy and $A_{t_1},A_{t_2}$ are the last two nonnegative area observations. The rule has no fitted parameters, never reads a future mask, and cannot create support outside the last observed wound. It encodes a nonincreasing exponential area prior, not a mechanistic cell-migration law. A linear projection, pixelwise velocity, last-mask, and ensemble rules are retained as secondary post-failure diagnostics; only Equation~\ref{eq:fallback}, declared primary before fallback scoring, is packaged. It is frozen before SKOV-3 scoring.
+
+\subsection{Motion-assisted and pixel models}
+The motion model combines training-only PCA (up to 16 dimensions) of frozen QPI spatial-temporal features with optical-flow descriptors. Iterative Lucas--Kanade flow is computed at 96 pixels with radius five, five warps, Gaussian integration, and prefiltering \cite{ilk}. A spatial-median translation is removed. Descriptors summarize the last two adjacent available image pairs and their difference. They estimate image displacement per acquisition step, not validated cell trajectories or physical migration velocity. Numerical and image branches are two-layer width-32 MLPs; their concatenation passes through a width-32 fusion head with $0.25\tanh$ output. The numerical control has the same numerical branch and a width-32 head, with no image branch.
+
+The pixel model consumes a 128-pixel four-channel stack of first, latest, previous, and latest-minus-previous prefix images. Convolution widths are 8, 16, 32, and 32, with group normalization and GELU, then a 4-by-4 spatial pool and width-32 projection. It shares the numerical branch design and adds an image-only auxiliary head for observed prefix area. Forecast loss has smooth-L1 parameter 0.02; the auxiliary loss has parameter 0.05 and weight 0.1. Horizontal and vertical reflections apply to the full image stack. Numerical controls receive the same sampled movie/window/horizon schedule.
+
+Motion training uses full-batch movie-balanced loss, AdamW learning rate 0.001, weight decay 0.001, and a 400-epoch cap. Checkpoint eligibility begins at zero-based epoch 20 with patience 60. Pixel training uses AdamW learning rate 0.0005, the same weight decay, four batch-four updates per epoch, a 150-epoch cap, eligibility at epoch 10, and patience 40. Both clip gradient norm at five. Checkpoints minimize movie-balanced selection MAE. The comparison matches access, selection rule, and declared family-specific update caps; image and numerical arms do not have identical parameter count, selected epoch, runtime, or effective regularization. No equality of computational cost is claimed.
+
+\section{Evaluation and estimands}
+The primary point-error estimand averages eligible horizons within each movie, then movies equally. For multiple declared seeds or repeated partitions, absolute errors are averaged within each movie before the across-movie mean:
+\begin{equation}
+ L=\frac{1}{G}\sum_g\frac{1}{R_g}\sum_r\frac{1}{|H_g|}\sum_{h\in H_g}|y_{gh}-\widehat y_{ghr}|.
+\end{equation}
+We separately record the error of an arithmetic point ensemble; neither is interchangeable with the exact predictive-mixture median used by the retained teacher. Five declared historical seeds are 11, 23, 37, 51, and 71. No test score chooses a seed.
+
+The kernel evaluation uses five outer acquisition folds repeated five times, with four-fold inner tuning. Motion uses five outer folds and three fitting seeds per arm; pixel uses the same outer acquisition partitions with one seed per arm. For the neural models, a fixed grouped quarter of outer-training movies selects checkpoints, and the remainder supplies all training windows. Thus all 28 eligible acquisitions are evaluated outside fitting. Compare image and numerical models \emph{within} each design: different seed counts, anchors, selection, and training regimes prevent interpreting the rows as a common model leaderboard. Every outcome had already been development-exposed; outer exclusion does not undo prior adaptive research choices.
+
+Paired contrasts subtract numerical error from image error, so negative values favor images. We give harmed-movie counts and descriptive 95\% percentile intervals from 20,000 resamples of movie-level differences using seed 20261126. These intervals hold trained models fixed. They do not account for unknown biological dependence, overlapping training folds, model refitting, repeated tuning, or multiplicity. They are not confirmatory confidence statements. Leave-one-movie-out summaries are deletion sensitivities of saved errors, not refitted cross-validation.
+
+Inference-time interventions replace image features with training means (motion uses zero standardized features), shuffle whole-movie image representations, or repeat the first frame with zero temporal changes. Pixel ``mean'' intervention is actually a zero image stack; we label it mean/zero in tables. These interventions can move inputs off the training distribution and do not prove a causal biological mechanism. They test whether the fitted model's use of the actual image content is consistent with a claimed predictive advantage.
+
+For future shape, the primary metric is absolute 8-by-8 occupancy error averaged within each acquisition unit and then across units. Thresholded intersection-over-union at occupancy 0.5 and coarse-area MAE are secondary. GigaDB comparisons use retained nested outer-fold forecasts. HUVEC and SKOV-3 comparisons apply frozen candidates once. Unit-level paired differences receive descriptive percentile bootstrap intervals; exact sign-flip enumeration is used for 11 or fewer units, while the 28-movie GigaDB diagnostic uses 100,000 sign draws. These diagnostics do not turn reused acquisitions into independent biological replicates. The prospective practical margin is a 0.01 reduction in shape MAE, but no present cohort is treated as the powered confirmatory sample.
+
+\section{Results}
+\subsection{Small historical gains do not settle image value}
+\begin{table}[htbp]\centering
+\input{generated/historical.tex}
+\caption{Historical development subset: five movies, eight outcomes. All neural rows average all five declared seed errors; kernel models are deterministic. Lower is better. The historical teacher row is the error of its exact predictive-mixture median.}\label{tab:historical}
+\end{table}
+The new numerical kernel improves historical MAE from 0.043995 to 0.043190 (1.83\% observed reduction). Its difference from the retained teacher is $-0.000804$, with descriptive interval $[-0.005218,0.003609]$, and two movies are harmed. The corrected motion image candidate improves to 0.043831 (0.37\%), a difference of $-0.000163$ with interval $[-0.001875,0.001888]$; it also harms two movies. Its arithmetic point-ensemble error equals 0.043831 at reported precision. The spatial image kernel is worse, and the pixel image candidate is nearly equal to the teacher. Selecting the most favorable row after observing these outcomes would be another development decision. The retained numerical default is therefore unchanged.
+
+\subsection{Acquisition-grouped comparisons and interventions}
+\begin{table}[htbp]\centering\small
+\input{generated/nested.tex}
+\caption{Acquisition-grouped development evaluation: 28 movies and 47 outcomes. $\Delta$ is image minus numerical MAE within each design. Intervals are descriptive, conditional on saved fits.}\label{tab:nested}
+\end{table}
+All three image arms have larger average error than their numerical controls in this evaluation (Table~\ref{tab:nested}). The harmed fractions are 16/28, 14/28, and 19/28. Removing any single movie from the saved paired averages leaves each mean difference positive (Appendix~\ref{sec:sensitivity}). This direction is therefore not solely the result of one movie, although uncertainty remains wide and deletion does not resolve the dependence assumptions.
+
+\begin{table}[htbp]\centering
+\input{generated/interventions.tex}
+\caption{Image-model MAE under inference interventions in acquisition-grouped evaluation. Mean/zero uses a training-mean representation for kernel/motion and a zero stack for CNN. Shuffling and static replacement preserve numerical predictors.}\label{tab:interventions}
+\end{table}
+Training-mean or zero replacement and image shuffling all reduce average error relative to the clean image input in these grouped runs. The strongest example is the motion model: mean replacement changes MAE from 0.128071 to 0.112367. Such a model can benefit from its learned parameters without benefiting from the actual image supplied at inference. These results argue against interpreting an image-arm improvement alone as evidence of incremental image information.
+
+\subsection{Filename-series sensitivity gives mixed evidence}
+\begin{table}[htbp]\centering
+\input{generated/series.tex}
+\caption{New three-series kernel sensitivity with series-disjoint outer evaluation and two-series inner tuning. Series names are filename hypotheses, not certified biological groups.}\label{tab:series}
+\end{table}
+The series sensitivity reverses the kernel ordering: movie-weighted image MAE is 0.110415 versus numerical MAE 0.113695, a 2.89\% observed reduction. Error is reduced in SN29 and SN77, with a small increase in DKWH7. Equal-series weighting gives the same direction. However, training-mean image replacement improves further to 0.109963; shuffling gives 0.111644. This mixed intervention pattern, only three unverified groups, and confounding of series with conditions prevent a strong image-content or out-of-domain generalization claim. The favorable result is retained rather than omitted because it complicates the primary interpretation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{generated/contrasts.png}
+\caption{Paired error differences. Left: one point per acquisition, with mean and descriptive resampling interval; the display does not imply biological independence. Right: all three held-out filename-series contrasts, without an inferential interval. Negative values favor the image arm.}\label{fig:contrasts}
+\end{figure}
+
+\subsection{Future shape reveals useful signal but non-universal transfer}
+\begin{table}[htbp]\centering
+{\footnotesize\input{generated/future_shape.tex}}
+\caption{Coarse future-shape results. $\Delta$ is candidate minus frozen numerical shape MAE; negative values favor the candidate. GigaDB is reused development data. HUVEC fallback scoring follows the learned-transfer failure, whereas SKOV-3 is a subsequent no-retuning check of the frozen fallback.}\label{tab:shape}
+\end{table}
+
+The future-shape endpoint changes the GigaDB conclusion. Repeated acquisition-held-out anatomy forecasts reduce MAE from 0.115506 to 0.087489 (24.3\%) and increase thresholded IoU from 0.286676 to 0.410919. The mean unit-level difference is $-0.028017$, with descriptive movie bootstrap interval $[-0.038811,-0.017694]$; 24 of 28 movies improve. Real anatomy also beats training-mean, shuffled, and static-prefix interventions. This supports spatial information for this endpoint within the reused GigaDB development corpus.
+
+The frozen learned candidate does not transfer favorably to HUVEC: shape MAE is 0.094036 versus 0.075718 numerical, with seven of 11 acquisition units harmed. The learned-image failure remains the primary transfer result for that candidate. The separately declared exponential fallback then improves HUVEC MAE to 0.050643. Its difference from numerical is $-0.025075$, the descriptive 11-unit bootstrap interval is $[-0.052281,-0.001721]$, and seven units improve; the exact one-sided sign-flip diagnostic is 0.0625. On GigaDB the same fixed rule reaches 0.052551 MAE and improves 24 of 28 movies. These favorable results motivate freezing the rule, but HUVEC is post-failure development rather than confirmation.
+
+The final SKOV-3 check prevents a universal fallback claim. Without retuning, fallback MAE is 0.082480 versus 0.068849 numerical, with three of six units improved and three harmed. The paired difference is $+0.013631$, descriptive interval $[-0.011151,0.041697]$, and exact one-sided sign-flip diagnostic 0.78125. Its IoU is higher (0.553333 versus 0.500000), illustrating that threshold overlap and soft occupancy MAE can disagree. Across the three domains, spatial shape is useful but the preferred predictor remains domain-dependent.
+
+\section{Interpretation and limits}
+The results support a narrower, endpoint-dependent conclusion. The implemented raw-image pathways do not establish reliable incremental value for normalized future area, but causal prefix anatomy contains useful information for coarse future shape in GigaDB. Neither finding transfers universally: the learned shape model loses on HUVEC, the deterministic fallback helps HUVEC but loses on SKOV-3, and the available transfer cohorts are tiny. These results do not establish equivalence of image and numerical models, or prove that images contain no forecast information. Small samples, condition and cell-line heterogeneity, limited selection coverage, possible shared biological parents, one pretraining initialization, and repeated outcome exposure all restrict inference.
+
+The intervention findings also distinguish architecture from information. Changing a residual function, its normalization, or regularization can alter predictions even when the image input is replaced with its mean. The new series result could reflect such effects as well as distribution shift. A definitive attribution would require larger source-admitted cohorts, explicit biological grouping, and a prospectively locked comparison including capacity and optimization controls.
+
+Additional limitations are measurement and missingness. Published ROI complements are accepted as development labels without a new independent reannotation campaign. The HUVEC/SKOV-3 deposit supplies a supervised reference standard, but that does not certify our forecasting groups as independent biological parents. Missing target horizons change the contributing set; the horizon tables are not a paired trend analysis. Conditional inclusion of eligible training windows cannot supply evidence about forecasts after annotation loss. The new heads and fallback produce point estimates only. The earlier five-group calibration pool cannot provide a finite distribution-free 90\% simultaneous group interval using the standard finite-sample order statistic; it is not a route to a clinical coverage claim \cite{conformal}.
+
+There is no paired biomaterial cohort, intervention-effect estimate, cell-migration validation, animal healing validation, or clinical evaluation here. The controlled cohort, WHAD biological mapping and annotation semantics, and porcine image/endpoints remain separate admission tasks. Their access requests and download audits do not constitute additional completed forecasting experiments. This paper also does not recast earlier descriptor, Fourier, or compact-model studies as independent replications of these outcomes.
+
+\section{Reproducibility, data access, and release status}
+Frozen study folders retain protocols, feature hashes, source snapshots, checkpoint-selection histories, selected weights, predictions, and superseded runs. The evidence audit recomputes main tables from forecast rows rather than copying summary values. The current Python 3.11 environment passes 195 tests. All 60 corrected neural refits and 8,132 kernel-system refits reproduce 3,460 saved clean/intervention forecast rows exactly; rebuilt kernel, motion, and pixel feature arrays also match exactly. All 235 repeated future-shape forecasts replay with zero maximum error. The external reference archive is bound by SHA-256, every selected mask is linked by source MD5 prefix and content hash, and the GigaDB, HUVEC, and SKOV-3 shape packages retain protocols written before their respective scoring stages. The repository integrity audit passes with zero problems, 485 verified training receipts, and no missing declared runs. These checks use the same host and supplied upstream weights. Original versions and failed/superseded attempts remain available. Reproduction is distinguished from external replication; tests and hash checks do not establish efficacy.
+
+The review supplement contains causal feature caches, the QPI encoder, numerical teacher weights, processed development arrays, and source attribution needed for local replay and rebuilding from the supplied processed data. The raw acquisition archives are referenced by their original source records and hashes. QPI reconstruction training data are separately source-accessible; their raw mirror download is not included in the supplement. Retained teacher weights support forecast replay, but the supplement does not claim to rerun the entire earlier project history from a blank machine. A new source-admitted cohort requires new preparation, group verification, and evaluation; cached inference is not a generic clinical service.
+
+This is a local arXiv submission package, not an uploaded or accepted preprint. Data retain their source terms: the GigaScience article states CC0 for associated data except where otherwise noted, and relevant original Cell Image Library attribution must be preserved; the QPI and HUVEC/SKOV-3 reference-standard sources use CC BY 4.0. Software licensing does not relicense source images. Public repository redistribution details and author declarations remain to be finalized by the author. AI assistance was used for software implementation, experiment orchestration, analysis, and manuscript drafting. Human author approval and independent methodological review are not claimed to have occurred.
+
+\section{Conclusion}
+Repairing suppressed or blocked image corrections enabled actual model development, but it did not establish a reliable image advantage for future area. A separate spatial endpoint shows that prefix anatomy can materially improve future-shape forecasts in GigaDB, yet the learned model fails on HUVEC and the fixed fallback fails on SKOV-3. The defensible contribution is therefore not a universal winner. It is the measured endpoint- and domain-dependence, the retained negative transfers, and a reproducible distinction between model capacity, image content, shape priors, and evaluation grouping. Stronger efficacy claims require new evidence with authoritative biological units and a locked analysis.
+
+\begin{thebibliography}{9}
+\bibitem{zaritsky} A. Zaritsky, S. Natan, D. Kaplan, E. Ben-Jacob, and I. Tsarfaty. Live time-lapse dataset of in vitro wound healing experiments. \emph{GigaScience} 4:8, 2015. \href{https://doi.org/10.1186/s13742-015-0049-6}{doi:10.1186/s13742-015-0049-6}.
+\bibitem{gigadb} A. Zaritsky et al. Supporting material for: Live time-lapse dataset of in vitro wound healing experiments. \emph{GigaScience Database}, 2015. \href{https://doi.org/10.5524/100118}{doi:10.5524/100118}.
+\bibitem{ijepa} M. Assran et al. Self-supervised learning from images with a joint-embedding predictive architecture. \emph{CVPR}, pp. 15619--15629, 2023. \url{https://arxiv.org/abs/2301.08243}.
+\bibitem{roberts} D. R. Roberts et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. \emph{Ecography} 40:913--929, 2017. \href{https://doi.org/10.1111/ecog.02881}{doi:10.1111/ecog.02881}.
+\bibitem{qpi} T. Vicar et al. Annotated quantitative phase microscopy cell dataset of various adherent cell lines for segmentation purposes. \emph{Zenodo}, version 2, 2021. \href{https://doi.org/10.5281/zenodo.5153251}{doi:10.5281/zenodo.5153251}.
+\bibitem{mariotto} N. Mariotto et al. Deep learning instance segmentation for wound healing assays: annotated image dataset, trained models, and analysis pipeline. \emph{Zenodo}, version 2.0.0, 2026. \href{https://doi.org/10.5281/zenodo.21779854}{doi:10.5281/zenodo.21779854}.
+\bibitem{ilk} G. Le Besnerais and F. Champagnat. Dense optical flow by iterative local window registration. \emph{ICIP}, pp. I-137--I-140, 2005. \href{https://doi.org/10.1109/ICIP.2005.1529706}{doi:10.1109/ICIP.2005.1529706}. Implementation: scikit-image 0.26, \url{https://scikit-image.org/docs/stable/api/skimage.registration.html}.
+\bibitem{conformal} A. N. Angelopoulos and S. Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. 2022. \url{https://arxiv.org/abs/2107.07511v6}.
+\end{thebibliography}
+
+\clearpage\appendix
+\section{Stratified and deletion sensitivities}\label{sec:sensitivity}
+These summaries describe the saved out-of-fold forecasts. They are not additional fitted experiments and were not used to choose a model. Condition subgroups are small, and comparing many strata is exploratory. No significance claim is based on a favorable stratum.
+
+\begin{table}[htbp]\centering
+\input{generated/conditions.tex}
+\caption{Acquisition-grouped image-minus-numerical MAE by condition. Each movie has equal weight within its condition.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\input{generated/horizons.tex}
+\caption{Acquisition-grouped MAE by target index. Available movies differ between horizons; these rows do not describe a paired change with horizon.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\input{generated/leave_one_out.tex}
+\caption{Range of saved mean image-minus-numerical contrasts after deleting one movie at a time. Models are not refitted.}
+\end{table}
+
+\section{Experiment accounting and reproducibility levels}
+The preceding evolution campaign resolved 50 valid runs across ten arms and five seeds; earlier invalid attempts remain excluded with reasons. This manuscript's original area-kernel study executes 8,132 closed-form systems and retains 52 models. The corrected motion study has 40 neural fits (ten historical, 30 grouped); the corrected pixel study has 20 (ten historical, ten grouped). The initial 40 motion and 20 pixel attempts are superseded by the gradient amendment. The three-series sensitivity adds 486 closed-form systems and six retained models. The nested shape study executes 25 outer folds and retains 235 forecast rows across repeats; its final learned candidates and the deterministic fallback are packaged separately. HUVEC and SKOV-3 transfer checks add no fitting jobs. Reproduction reruns are counted separately and never added to the scientific sample size or seed count.
+
+The supplement distinguishes (i) regenerating tables from predictions, (ii) reloading weights and replaying predictions from verified caches, (iii) refitting the corrected studies from those caches in a fresh package environment, and (iv) rebuilding features from processed source arrays and supplied upstream weights. Raw-source reacquisition and independent biological replication are different tasks. Exact statuses, prediction tolerances, dependency locks, and content hashes accompany each completed check. Original artifacts remain unchanged even if current working documentation is updated.
+
+\section{Prospective evidence still required}
+Before any confirmatory comparison, the dataset owner must establish experimental parentage and endpoint semantics. The retained shape protocol fixes a 0.01 practical MAE margin and, using the development dispersion only as a planning proxy, calls for 67 complete authoritative biological parents or 79 recruited at 15\% attrition. A new protocol must also fix the target clock, missingness handling, primary estimand, comparator tuning budget, model-selection rules, image interventions, and calibration/test grouping before outcome inspection. The held-out cohort must remain untouched until these choices are frozen. This is a proposed next study, not an experiment performed in the current paper.
+\end{document}

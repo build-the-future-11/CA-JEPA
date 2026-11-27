@@ -1,0 +1,141 @@
+{
+  "status": "complete_external_retrospective_transfer_check",
+  "series": 15,
+  "analysis_units": 11,
+  "cell_line": "HUVEC",
+  "metrics": {
+    "image": {
+      "shape_mae": 0.094035811813368,
+      "threshold_iou": 0.36363636363636365,
+      "coarse_area_mae": 0.03219197456215807
+    },
+    "numerical": {
+      "shape_mae": 0.07571800638458578,
+      "threshold_iou": 0.36363636363636365,
+      "coarse_area_mae": 0.028197118560157854
+    },
+    "static_image": {
+      "shape_mae": 0.09096866072046503,
+      "threshold_iou": 0.36363636363636365,
+      "coarse_area_mae": 0.030765409759599485
+    },
+    "mean_image": {
+      "shape_mae": 0.08890220735759907,
+      "threshold_iou": 0.36363636363636365,
+      "coarse_area_mae": 0.027758110271801948
+    },
+    "shuffled_image": {
+      "shape_mae": 0.09366475237340746,
+      "threshold_iou": 0.36363636363636365,
+      "coarse_area_mae": 0.03296960184369229
+    }
+  },
+  "comparisons": {
+    "image_minus_numerical": {
+      "mean_difference": 0.0183178054287822,
+      "descriptive_unit_bootstrap_interval95": [
+        0.002167324578082808,
+        0.03382389815281977
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.97021484375,
+      "analysis_units_improved": 4,
+      "analysis_units_harmed": 7,
+      "analysis_units_tied": 0
+    },
+    "image_minus_static_image": {
+      "mean_difference": 0.0030671510929029494,
+      "descriptive_unit_bootstrap_interval95": [
+        0.001751520165437349,
+        0.004224520427773159
+      ],
+      "exact_paired_sign_flip_pvalue_one_sided": 0.99853515625,
+      "analysis_units_improved": 1,
+      "analysis_units_harmed": 10,
+      "analysis_units_tied": 0
+    }
+  },
+  "practical_margin_met": false,
+  "shuffled_unit_derangement_shift": 2,
+  "per_analysis_unit_shape_mae": {
+    "LUIS RAW||PEP+GB||A3": {
+      "image": 0.05532327282713628,
+      "numerical": 0.005974581746431198,
+      "static_image": 0.0499148456916386,
+      "mean_image": 0.025837892854891874,
+      "shuffled_image": 0.0451660595772882
+    },
+    "LUIS RAW||PEP+MET3||A6": {
+      "image": 0.12263435958807288,
+      "numerical": 0.10740192030057029,
+      "static_image": 0.11808796084129862,
+      "mean_image": 0.11225184689714161,
+      "shuffled_image": 0.12276289508481833
+    },
+    "LUIS RAW||PEP||E1": {
+      "image": 0.062148451725431306,
+      "numerical": 0.009828223909778512,
+      "static_image": 0.059801300657733224,
+      "mean_image": 0.037115042002705885,
+      "shuffled_image": 0.06490815795778322
+    },
+    "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1": {
+      "image": 0.11219024378506678,
+      "numerical": 0.09221348363030277,
+      "static_image": 0.10818478203930443,
+      "mean_image": 0.1064945876391151,
+      "shuffled_image": 0.10885853264408601
+    },
+    "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2": {
+      "image": 0.1165835192624805,
+      "numerical": 0.11862517105891596,
+      "static_image": 0.11253675236737028,
+      "mean_image": 0.1260430772558363,
+      "shuffled_image": 0.11672795898140012
+    },
+    "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3": {
+      "image": 0.15364326332442008,
+      "numerical": 0.1706844339215592,
+      "static_image": 0.1505113629700367,
+      "mean_image": 0.17206007624441372,
+      "shuffled_image": 0.1601371136153314
+    },
+    "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1": {
+      "image": 0.10711233940902054,
+      "numerical": 0.11588329886200152,
+      "static_image": 0.10864979938537134,
+      "mean_image": 0.12326220706488042,
+      "shuffled_image": 0.10752381597928665
+    },
+    "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4": {
+      "image": 0.12841687419610348,
+      "numerical": 0.15402719180563795,
+      "static_image": 0.12797065034250307,
+      "mean_image": 0.1494384771999065,
+      "shuffled_image": 0.1311550903051074
+    },
+    "Originais (1)||None||A1": {
+      "image": 0.055101320071880476,
+      "numerical": 0.007946522240882277,
+      "static_image": 0.04967459206430528,
+      "mean_image": 0.03337212371214869,
+      "shuffled_image": 0.051222884120713914
+    },
+    "Originais (1)||None||A5": {
+      "image": 0.04771661201085503,
+      "numerical": 0.006291972824680309,
+      "static_image": 0.04323137109361182,
+      "mean_image": 0.026514206440944356,
+      "shuffled_image": 0.04945164295979038
+    },
+    "originais||None||D1": {
+      "image": 0.07352367374658043,
+      "numerical": 0.04402126992968358,
+      "static_image": 0.072091850471942,
+      "mean_image": 0.06553474362160554,
+      "shuffled_image": 0.07239812488187625
+    }
+  },
+  "protected_confirmation": false,
+  "claim_supported": false,
+  "interpretation": "The frozen cross-dataset image model did not clear the predeclared 0.01 shape-MAE transfer margin. This remains retrospective development evidence because the public cohort was previously examined, has only 11 acquisition units, and lacks authoritative biological-parent independence and blinded outcome custody."
+}

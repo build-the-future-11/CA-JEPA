@@ -51,6 +51,11 @@ class ModelConfig:
     safe_gate_max: float = 0.5
     safe_gate_bias: float = -4.0
     safe_disagreement_scale: float = 3.0
+    temporal_delta_fusion: bool = False
+    temporal_delta_max: float = 0.5
+    temporal_rate_normalization: bool = False
+    exact_safe_median: bool = False
+    learned_numerical_anchor: bool = False
 
     @classmethod
     def compact(cls, **kwargs):
@@ -77,8 +82,16 @@ class ModelConfig:
             raise ValueError("Invalid Fourier pooling/padding")
         if not 0 < self.safe_gate_max <= 1 or self.safe_disagreement_scale <= 0:
             raise ValueError("Invalid safe residual gate configuration")
+        if not 0 < self.temporal_delta_max <= 1:
+            raise ValueError("Invalid temporal-delta fusion limit")
         if self.safe_residual_gate and not self.residual_prior:
             raise ValueError("The safe residual gate requires a causal residual prior")
+        if self.temporal_delta_fusion and not self.safe_residual_gate:
+            raise ValueError("Temporal-delta fusion is reserved for the safe residual model")
+        if (self.exact_safe_median or self.learned_numerical_anchor) and not self.safe_residual_gate:
+            raise ValueError("Exact/learned anchors require safe residual gating")
+        if self.temporal_rate_normalization and not self.temporal_delta_fusion:
+            raise ValueError("Temporal rates require temporal fusion")
 
 
 def bounded_simplex(logits: Tensor, available: Tensor, floor: float) -> Tensor:
@@ -206,6 +219,16 @@ class CAJEPA(nn.Module):
                                   nn.Linear(c.controller_hidden, 2))
         self.controller = nn.Sequential(nn.Linear(self.controller_feature_dim, c.controller_hidden), nn.GELU(),
                                         nn.Linear(c.controller_hidden, 3))
+        self.delta_projection = None
+        self.delta_gate_logit = None
+        if c.temporal_delta_fusion:
+            # The temporal pathway uses the same visual encoder on causal
+            # frame-to-frame changes. A zero-initialized projection makes the
+            # evolved model exactly inherit the static-image model at issue
+            # time; temporal evidence must earn influence during development.
+            self.delta_projection = nn.Linear(c.latent_dim, c.latent_dim, bias=False)
+            nn.init.zeros_(self.delta_projection.weight)
+            self.delta_gate_logit = nn.Parameter(torch.tensor(-4.0))
         self.register_buffer("auxiliary_scales", torch.ones(3))
         if c.residual_prior:
             # Start at the same causal rate forecast, then learn bounded corrections.
@@ -260,8 +283,10 @@ class CAJEPA(nn.Module):
         future = batch["future_times"].to(images)
         image_mask = batch["image_mask"].bool()
         numerical_mask = batch["numerical_mask"].bool()
+        clock_count = batch.get("clock_mask", torch.ones_like(image_mask)).sum(1).clamp_min(1)
+        image_fraction = image_mask.float().sum(1)/clock_count
+        numerical_fraction = numerical_mask.float().sum(1)/clock_count
         cutoff = batch.get("cutoff", times.max(1).values).to(images).reshape(b)
-        actual = image_mask | numerical_mask
         if (times > cutoff[:, None]).any() or (future <= cutoff[:, None]).any():
             raise ValueError("Prediction input/target violates the prefix cutoff")
         if (times[:, 1:] < times[:, :-1]).any() or (future[:, 1:] <= future[:, :-1]).any():
@@ -269,6 +294,15 @@ class CAJEPA(nn.Module):
         metadata = torch.nan_to_num(batch["metadata"].to(images))
         context = torch.nan_to_num(batch.get("context", images.new_zeros(b, t, c.context_dim)).to(images))
         numerical = torch.nan_to_num(batch["numerical"].to(images))
+        # Canonical numerical feature 3 and the current context carry image
+        # availability. A genuinely image-independent numerical anchor must
+        # exclude those paths, not merely exclude visual pixels and zero-head
+        # availability. Preserve legacy models and their retained experiments.
+        numerical_context = context
+        if c.learned_numerical_anchor:
+            numerical = numerical.clone()
+            if numerical.shape[-1] > 3:numerical[..., 3] = 0
+            numerical_context = torch.zeros_like(context)
         rate_prior = None
         if c.residual_prior:
             if "raw_numerical" not in batch:
@@ -278,6 +312,21 @@ class CAJEPA(nn.Module):
         clean = torch.nan_to_num(images) * image_mask[..., None, None, None]
         embeddings = self.encoder(clean.flatten(0, 1)).reshape(b, t, -1)
         embeddings = embeddings * image_mask[..., None]
+        temporal_delta_gate = images.new_tensor(0.)
+        if c.temporal_delta_fusion:
+            pair_mask = image_mask[:, 1:] & image_mask[:, :-1]
+            delta_images = images.new_zeros(clean.shape)
+            delta_images[:, 1:] = (clean[:, 1:] - clean[:, :-1]).abs()
+            if c.temporal_rate_normalization:
+                intervals = (times[:, 1:] - times[:, :-1]) / c.time_unit
+                pair_mask = pair_mask & (intervals > 0)
+                delta_images[:, 1:] /= intervals.clamp_min(1e-6)[..., None, None, None]
+                delta_images = delta_images.clamp(0, 1)
+            delta_embeddings = self.encoder(delta_images.flatten(0, 1)).reshape(b, t, -1)
+            delta_embeddings = delta_embeddings * torch.cat(
+                [pair_mask.new_zeros(b, 1), pair_mask], 1)[..., None]
+            temporal_delta_gate = c.temporal_delta_max * torch.sigmoid(self.delta_gate_logit)
+            embeddings = embeddings + temporal_delta_gate * self.delta_projection(delta_embeddings)
         meta_input = metadata if c.metadata_dim else images.new_zeros(b, 1)
         meta = self.metadata_encoder(meta_input)
         hv, hn = images.new_zeros(b, c.latent_dim), images.new_zeros(b, c.numerical_hidden)
@@ -288,7 +337,8 @@ class CAJEPA(nn.Module):
             elapsed_n = torch.log1p((times[:, k] - previous_numerical_time).clamp_min(0) / c.time_unit)[:, None]
             cond = torch.cat([meta, context[:, k]], -1)
             new_v = self.visual_gru(torch.cat([embeddings[:, k], cond, image_mask[:, k, None].to(images), elapsed_v], -1), hv)
-            new_n = self.numerical_gru(torch.cat([numerical[:, k], cond, numerical_mask[:, k, None].to(images), elapsed_n], -1), hn)
+            numerical_cond = torch.cat([meta, numerical_context[:, k]], -1)
+            new_n = self.numerical_gru(torch.cat([numerical[:, k], numerical_cond, numerical_mask[:, k, None].to(images), elapsed_n], -1), hn)
             hv = torch.where(image_mask[:, k, None], new_v, hv)
             hn = torch.where(numerical_mask[:, k, None], new_n, hn)
             previous_visual_time = torch.where(image_mask[:, k], times[:, k], previous_visual_time)
@@ -296,7 +346,8 @@ class CAJEPA(nn.Module):
         conditioning_at_cutoff = torch.cat([meta, context[:, -1]], -1)
         if not c.latent_persistence:
             hv = self.visual_dynamics(hv, conditioning_at_cutoff, (cutoff - previous_visual_time).clamp_min(0))
-        hn = self.numerical_dynamics(hn, conditioning_at_cutoff, (cutoff - previous_numerical_time).clamp_min(0))
+        numerical_conditioning = torch.cat([meta, numerical_context[:, -1]], -1)
+        hn = self.numerical_dynamics(hn, numerical_conditioning, (cutoff - previous_numerical_time).clamp_min(0))
         last_visual_index = (torch.arange(t, device=images.device)[None, :] * image_mask).amax(1)
         first_visual_index = image_mask.float().argmax(1)
         persisted_latent = embeddings[torch.arange(b, device=images.device), last_visual_index]
@@ -308,8 +359,8 @@ class CAJEPA(nn.Module):
         def age(mask):
             last = times.masked_fill(~mask, -torch.inf).max(1).values
             return torch.log1p(torch.where(mask.any(1), cutoff - last, cutoff - times[:, 0]).clamp_min(0) / c.time_unit)
-        base_features = torch.cat([metadata, context[:, -1], image_mask.float().mean(1, keepdim=True),
-                                   numerical_mask.float().mean(1, keepdim=True), age(image_mask)[:, None],
+        base_features = torch.cat([metadata, context[:, -1], image_fraction[:, None],
+                                   numerical_fraction[:, None], age(image_mask)[:, None],
                                    age(numerical_mask)[:, None],
                                    torch.log1p((cutoff - times[:, 0]).clamp_min(0) / c.time_unit)[:, None]], -1)
         if c.safe_residual_gate:
@@ -336,11 +387,16 @@ class CAJEPA(nn.Module):
             dt = future[:, k] - previous_time
             if not c.latent_persistence:
                 hv = self.visual_dynamics(hv, cond, dt)
-            hn = self.numerical_dynamics(hn, cond, dt)
+            numerical_cond = torch.cat([meta, torch.zeros_like(cx) if c.learned_numerical_anchor else cx], -1)
+            hn = self.numerical_dynamics(hn, numerical_cond, dt)
             heads = torch.stack([self.visual_head(hv), self.numerical_head(hn)], -2)
             mu, sigma = heads[..., 0], c.sigma_min + F.softplus(heads[..., 1])
             visual_zero_available = available[:, 0, None] if not c.safe_residual_gate else torch.zeros_like(available[:, 0, None])
             zero_input = torch.cat([hv * visual_zero_available, hn * available[:, 1, None], available.to(images)], -1)
+            if c.learned_numerical_anchor:
+                # The numerical anchor must not depend on image availability.
+                numerical_available = torch.stack([torch.zeros_like(available[:, 0]), available[:, 1]], -1)
+                zero_input = torch.cat([torch.zeros_like(hv), hn, numerical_available.to(images)], -1)
             zero_logit = self.zero_head(zero_input).squeeze(-1)
             baseline_point = images.new_zeros(b)
             proposed_correction = images.new_zeros(b)
@@ -360,6 +416,8 @@ class CAJEPA(nn.Module):
                 centered_mu = (point/c.outcome_scale).log()-sigma*zq[:, None]
                 mu = torch.where(usable_prior[:, None], centered_mu, mu)
                 baseline_point = anchor
+                if c.learned_numerical_anchor:
+                    baseline_point = torch.where(p0 < .5, point[:, 1], torch.zeros_like(anchor))
             disagreement = (mu[:, 0] - mu[:, 1]).abs() / (sigma.square().sum(-1) + 1e-8).sqrt()
             features = torch.cat([base_features, mu.detach(), sigma.detach(), disagreement.detach()[:, None]], -1)
             logits = self.gate(features.detach()) if c.gate_mode == "learned" else torch.zeros_like(mu)
@@ -371,11 +429,18 @@ class CAJEPA(nn.Module):
                 disagreement = (mu[:, 0] - mu[:, 1]).abs() / (sigma.square().sum(-1) + 1e-8).sqrt()
                 features = torch.cat([base_features, mu.detach(), sigma.detach(), disagreement.detach()[:, None]], -1)
                 logits = self.gate(features.detach())
-                support_score = (image_mask.float().mean(1) * torch.exp(-disagreement.detach()/c.safe_disagreement_scale)).clamp(0, 1)
+                support_score = (image_fraction * torch.exp(-disagreement.detach()/c.safe_disagreement_scale)).clamp(0, 1)
                 correction_gate = c.safe_gate_max * torch.sigmoid(logits[:, 0]-logits[:, 1]) * support_score
-                correction_gate = torch.where(image_mask.any(1) & numerical_mask.any(1), correction_gate, torch.zeros_like(correction_gate))
+                correction_gate = torch.where(available[:, 0] & numerical_mask.any(1), correction_gate, torch.zeros_like(correction_gate))
                 weights = torch.stack([correction_gate, 1-correction_gate], -1)
                 safe_point = baseline_point + correction_gate * proposed_correction
+                if c.exact_safe_median:
+                    # Two components share the declared median, so their mixture
+                    # has that same median. A mixture weight alone does not bound
+                    # its quantile by gate * correction. Closed numerical anchors
+                    # remain closed; images cannot override the numerical hurdle.
+                    safe_point = torch.where(p0 < .5, safe_point, torch.zeros_like(safe_point))
+                    mu = (safe_point.clamp_min(1e-6*c.outcome_scale)[:, None]/c.outcome_scale).log()-sigma*zq[:, None]
             else:
                 weights = bounded_simplex(logits, available, c.gate_floor)
             morphology = self.morphology_head(hv)
@@ -394,7 +459,8 @@ class CAJEPA(nn.Module):
         if c.safe_residual_gate:
             # Without the numerical fallback there is no safe forecast to amend.
             failure = ~numerical_mask.any(1)
-        result.update(embeddings=embeddings, available=available, failure=failure)
+        result.update(embeddings=embeddings, available=available, failure=failure,
+                      temporal_delta_gate=temporal_delta_gate)
         return result
 
 

@@ -1,0 +1,1378 @@
+{
+  "status": "PASS_RETAINED_RECONCILIATION_ONLY",
+  "inputs": [
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "bytes": 10285,
+      "sha256": "adc37b4c5f35a38d09180ad6138ca985d08fdb89856fe98e7ccc594e298498b9"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_256_legacy_finetune_v2.yaml",
+      "bytes": 478,
+      "sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_256_residual_v2.yaml",
+      "bytes": 724,
+      "sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_256_original_aux_v2.yaml",
+      "bytes": 507,
+      "sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_64_residual_v2.yaml",
+      "bytes": 671,
+      "sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "bytes": 6686,
+      "sha256": "d9d8e81fc954cc6b5a9716741a7a4f1fd3cbec624034db63355e66bbe41517bf"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_256_residual_v3.yaml",
+      "bytes": 724,
+      "sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_256_original_aux_v3.yaml",
+      "bytes": 507,
+      "sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/configs/public_64_residual_v3.yaml",
+      "bytes": 671,
+      "sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/results/external_endpoint_image_ablation_v2_20261125/predictions.csv",
+      "bytes": 38871,
+      "sha256": "41561ae9a5ca092f1e9592e1dc04b3382b3ac096dea359dc765bb6d7e21a78df"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/results/external_endpoint_image_ablation_v2_20261125/summary.json",
+      "bytes": 16855,
+      "sha256": "3cd425d41523b03e697ba702d2e9bcd1aa9d3784f347e044dab99078f7dcd079"
+    },
+    {
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben/docs/FINAL_REPORT.md",
+      "bytes": 10503,
+      "sha256": "7a333e656ce6c1f816d7421c2b0ca1fd6dfe669e950cdff4260a7cd425bfb9ab"
+    }
+  ],
+  "declared_slots": 90,
+  "counts": {
+    "LEDGER_COMPLETE": 79,
+    "NUMERICAL_FAILURE": 11
+  },
+  "slots": [
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "ca_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "ca_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "ca_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "fixed_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "fixed_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "fixed_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "fixed_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "method": "fixed_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "0df81e8860d81264470defe95ff2a9ef5b1529c86bb06349ce98d233a0592397"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 23,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 23,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 71,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 71,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_fixed_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_numerical",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_numerical",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_numerical",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_numerical",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "residual_numerical",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "ca_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "ca_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "method": "ca_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_original_aux_v2",
+      "method": "residual_ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v2",
+      "method": "residual_ca_jepa",
+      "seed": 23,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 23,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v2",
+      "method": "residual_ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v2",
+      "method": "residual_ca_jepa",
+      "seed": 51,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 51,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v2",
+      "method": "residual_ca_jepa",
+      "seed": 71,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 71,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 23,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 23,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 51,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 51,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_ca_jepa",
+      "seed": 71,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 71,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "method": "residual_fixed_role_matched",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_fixed_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_numerical",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_numerical",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_numerical",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_numerical",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "residual_numerical",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "ca_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "ca_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "method": "ca_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "060c64ac6ef1ed8dcbe55d1f6fac0ae0a6db1663d3cc609059a7709a7f6c7b35"
+    },
+    {
+      "suite": "public_256_original_aux_v3",
+      "method": "residual_ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v3",
+      "method": "residual_ca_jepa",
+      "seed": 23,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 23,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v3",
+      "method": "residual_ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v3",
+      "method": "residual_ca_jepa",
+      "seed": 51,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 51,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_256_original_aux_v3",
+      "method": "residual_ca_jepa",
+      "seed": 71,
+      "status": "NUMERICAL_FAILURE",
+      "failure": {
+        "method": "residual_ca_jepa",
+        "seed": 71,
+        "type": "RuntimeError",
+        "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+      },
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "5313e792b6e6a26771a15f3abf605513501e72eab280b4df3b315696720c3d96"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_ca_jepa",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 11,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 23,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 37,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 51,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "method": "residual_fixed_role_matched",
+      "seed": 71,
+      "status": "LEDGER_COMPLETE",
+      "failure": null,
+      "ledger": "/Volumes/PRO-BLADE/Stanford-Ben/results/continuation_20261119/repair_v3/execution_ledger.json",
+      "config_sha256": "95369c0d4c2b9f06e0a7cbb56501dcff379d4bb02154e3f924c4f7f2cb213f25"
+    }
+  ],
+  "suite_summaries": [
+    {
+      "suite": "public_256_legacy_finetune_v2",
+      "methods": {
+        "ca_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.15432396757874894,
+          "seed_sd": 0.022441752176284538,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.03750933665595796,
+            "SN29_L5": 0.2897691477559141,
+            "SN29_L6": 0.09815407883463866,
+            "SN77_L1": 0.11307869879855985,
+            "SN77_L38": 0.23310857584867412
+          },
+          "seconds": 1568.5263907499902
+        },
+        "fixed_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.1709458353862885,
+          "seed_sd": 0.03882007029285558,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.03945284956187846,
+            "SN29_L5": 0.3039764314272384,
+            "SN29_L6": 0.097344148711544,
+            "SN77_L1": 0.12112224472499451,
+            "SN77_L38": 0.29283350250578716
+          },
+          "seconds": 286.8644460420037
+        }
+      },
+      "completed": 10,
+      "declared": 10
+    },
+    {
+      "suite": "public_256_residual_v2",
+      "methods": {
+        "residual_ca_jepa": {
+          "seeds": 3,
+          "mean_seed_mae": 0.05459047348091741,
+          "seed_sd": 0.002859011132372431,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.07332576021720676,
+            "SN29_L5": 0.02772517675502356,
+            "SN29_L6": 0.011725802576022367,
+            "SN77_L1": 0.130370401124381,
+            "SN77_L38": 0.029805226731953353
+          },
+          "seconds": 610.6089164590012
+        },
+        "residual_fixed_role_matched": {
+          "seeds": 5,
+          "mean_seed_mae": 0.07082176705454994,
+          "seed_sd": 0.016499806108398442,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.080628803902737,
+            "SN29_L5": 0.03727236953996595,
+            "SN29_L6": 0.0252428514359452,
+            "SN77_L1": 0.1696653676213165,
+            "SN77_L38": 0.041299442772785036
+          },
+          "seconds": 238.7123575000005
+        },
+        "residual_fixed_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.06369498899664977,
+          "seed_sd": 0.011541544248363131,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.06200146426056876,
+            "SN29_L5": 0.030892477228765425,
+            "SN29_L6": 0.024301678665072768,
+            "SN77_L1": 0.1490054487418518,
+            "SN77_L38": 0.0522738760869901
+          },
+          "seconds": 285.6517330419956
+        },
+        "residual_numerical": {
+          "seeds": 5,
+          "mean_seed_mae": 0.04550304701672497,
+          "seed_sd": 0.006754192332342983,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.02247453002618951,
+            "SN29_L5": 0.01736892926575545,
+            "SN29_L6": 0.018947830427711598,
+            "SN77_L1": 0.11477407931191348,
+            "SN77_L38": 0.05394986605205483
+          },
+          "seconds": 259.03922474999854
+        },
+        "ca_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.15741919808144475,
+          "seed_sd": 0.03828343386753978,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.047600994486711054,
+            "SN29_L5": 0.28772421995574404,
+            "SN29_L6": 0.06409883858362476,
+            "SN77_L1": 0.09701510887304336,
+            "SN77_L38": 0.2906568285081005
+          },
+          "seconds": 452.2380379580136
+        }
+      },
+      "completed": 23,
+      "declared": 25
+    },
+    {
+      "suite": "public_256_original_aux_v2",
+      "methods": {
+        "residual_ca_jepa": {
+          "seeds": 2,
+          "mean_seed_mae": 0.050968624978613215,
+          "seed_sd": 0.005766319434398705,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.0701168529534836,
+            "SN29_L5": 0.0277735866115906,
+            "SN29_L6": 0.007640124368871459,
+            "SN77_L1": 0.11128045333371848,
+            "SN77_L38": 0.03803210762540193
+          },
+          "seconds": 520.8475775830011
+        }
+      },
+      "completed": 2,
+      "declared": 5
+    },
+    {
+      "suite": "public_64_residual_v2",
+      "methods": {
+        "residual_ca_jepa": {
+          "seeds": 2,
+          "mean_seed_mae": 0.05459688789833237,
+          "seed_sd": 0.006616733708980916,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.0681196302885125,
+            "SN29_L5": 0.02428691500542507,
+            "SN29_L6": 0.006877452368742043,
+            "SN77_L1": 0.13748863767989858,
+            "SN77_L38": 0.03621180414908365
+          },
+          "seconds": 84.07021012500627
+        },
+        "residual_fixed_role_matched": {
+          "seeds": 5,
+          "mean_seed_mae": 0.061325734988588024,
+          "seed_sd": 0.009881121480982644,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.07443576308297968,
+            "SN29_L5": 0.03277371112775668,
+            "SN29_L6": 0.01674357497441279,
+            "SN77_L1": 0.14558058867005724,
+            "SN77_L38": 0.03709503708773371
+          },
+          "seconds": 56.350329082000826
+        }
+      },
+      "completed": 7,
+      "declared": 10
+    },
+    {
+      "suite": "public_256_residual_v3",
+      "methods": {
+        "residual_ca_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.06237300313386775,
+          "seed_sd": 0.012235461345211394,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.07267345011555063,
+            "SN29_L5": 0.031067048931658882,
+            "SN29_L6": 0.014446264240603668,
+            "SN77_L1": 0.1559529702691001,
+            "SN77_L38": 0.037725282112425505
+          },
+          "seconds": 959.4384101649921
+        },
+        "residual_fixed_role_matched": {
+          "seeds": 5,
+          "mean_seed_mae": 0.07082176705454994,
+          "seed_sd": 0.016499806108398442,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.080628803902737,
+            "SN29_L5": 0.03727236953996595,
+            "SN29_L6": 0.0252428514359452,
+            "SN77_L1": 0.1696653676213165,
+            "SN77_L38": 0.041299442772785036
+          },
+          "seconds": 171.70030437499372
+        },
+        "residual_fixed_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.06369498899664977,
+          "seed_sd": 0.011541544248363131,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.06200146426056876,
+            "SN29_L5": 0.030892477228765425,
+            "SN29_L6": 0.024301678665072768,
+            "SN77_L1": 0.1490054487418518,
+            "SN77_L38": 0.0522738760869901
+          },
+          "seconds": 174.98842999999033
+        },
+        "residual_numerical": {
+          "seeds": 5,
+          "mean_seed_mae": 0.04550304701672497,
+          "seed_sd": 0.006754192332342983,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.02247453002618951,
+            "SN29_L5": 0.01736892926575545,
+            "SN29_L6": 0.018947830427711598,
+            "SN77_L1": 0.11477407931191348,
+            "SN77_L38": 0.05394986605205483
+          },
+          "seconds": 187.31112554200809
+        },
+        "ca_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.15741919808144475,
+          "seed_sd": 0.03828343386753978,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.047600994486711054,
+            "SN29_L5": 0.28772421995574404,
+            "SN29_L6": 0.06409883858362476,
+            "SN77_L1": 0.09701510887304336,
+            "SN77_L38": 0.2906568285081005
+          },
+          "seconds": 436.27882312599104
+        }
+      },
+      "completed": 25,
+      "declared": 25
+    },
+    {
+      "suite": "public_256_original_aux_v3",
+      "methods": {
+        "residual_ca_jepa": {
+          "seeds": 2,
+          "mean_seed_mae": 0.050968624978613215,
+          "seed_sd": 0.005766319434398705,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.0701168529534836,
+            "SN29_L5": 0.0277735866115906,
+            "SN29_L6": 0.007640124368871459,
+            "SN77_L1": 0.11128045333371848,
+            "SN77_L38": 0.03803210762540193
+          },
+          "seconds": 347.3484213759948
+        }
+      },
+      "completed": 2,
+      "declared": 5
+    },
+    {
+      "suite": "public_64_residual_v3",
+      "methods": {
+        "residual_ca_jepa": {
+          "seeds": 5,
+          "mean_seed_mae": 0.06224719184391112,
+          "seed_sd": 0.01002297426425387,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.067726769990273,
+            "SN29_L5": 0.02813468036759482,
+            "SN29_L6": 0.016929904341770684,
+            "SN77_L1": 0.15066148023858777,
+            "SN77_L38": 0.04778312428132935
+          },
+          "seconds": 200.92077424999297
+        },
+        "residual_fixed_role_matched": {
+          "seeds": 5,
+          "mean_seed_mae": 0.061325734988588024,
+          "seed_sd": 0.009881121480982644,
+          "group_mae_averaged_over_seeds": {
+            "DKWH7_L3": 0.07443576308297968,
+            "SN29_L5": 0.03277371112775668,
+            "SN29_L6": 0.01674357497441279,
+            "SN77_L1": 0.14558058867005724,
+            "SN77_L38": 0.03709503708773371
+          },
+          "seconds": 55.525332207005704
+        }
+      },
+      "completed": 10,
+      "declared": 10
+    }
+  ],
+  "external_recomputed_metrics": [
+    {
+      "task": "huvec_0_8_12_to_24",
+      "method": "persistence",
+      "units": 11,
+      "series": 15,
+      "cluster_balanced_mae_pp": 5.239227272727273,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "huvec_0_8_12_to_24",
+      "method": "linear",
+      "units": 11,
+      "series": 15,
+      "cluster_balanced_mae_pp": 3.2042759740259745,
+      "absolute_difference_from_retained": 4.440892098500626e-16
+    },
+    {
+      "task": "huvec_0_8_12_to_24",
+      "method": "linear_nonincreasing",
+      "units": 11,
+      "series": 15,
+      "cluster_balanced_mae_pp": 3.2042759740259745,
+      "absolute_difference_from_retained": 4.440892098500626e-16
+    },
+    {
+      "task": "huvec_0_8_12_to_24",
+      "method": "exponential_nonincreasing",
+      "units": 11,
+      "series": 15,
+      "cluster_balanced_mae_pp": 2.9692608518818844,
+      "absolute_difference_from_retained": 4.440892098500626e-16
+    },
+    {
+      "task": "huvec_0_8_12_to_24",
+      "method": "ridge_residual",
+      "units": 11,
+      "series": 15,
+      "cluster_balanced_mae_pp": 0.8763911111381504,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "huvec_0_8_12_to_24",
+      "method": "image_ridge_residual",
+      "units": 11,
+      "series": 15,
+      "cluster_balanced_mae_pp": 3.602373651612293,
+      "absolute_difference_from_retained": 4.440892098500626e-16
+    },
+    {
+      "task": "huvec_0_8_to_12",
+      "method": "persistence",
+      "units": 17,
+      "series": 25,
+      "cluster_balanced_mae_pp": 2.8350294117647055,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "huvec_0_8_to_12",
+      "method": "linear",
+      "units": 17,
+      "series": 25,
+      "cluster_balanced_mae_pp": 2.957058823529412,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "huvec_0_8_to_12",
+      "method": "linear_nonincreasing",
+      "units": 17,
+      "series": 25,
+      "cluster_balanced_mae_pp": 2.9262352941176477,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "huvec_0_8_to_12",
+      "method": "exponential_nonincreasing",
+      "units": 17,
+      "series": 25,
+      "cluster_balanced_mae_pp": 2.1075669760710305,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "huvec_0_8_to_12",
+      "method": "ridge_residual",
+      "units": 17,
+      "series": 25,
+      "cluster_balanced_mae_pp": 2.0280319116855905,
+      "absolute_difference_from_retained": 4.440892098500626e-16
+    },
+    {
+      "task": "huvec_0_8_to_12",
+      "method": "image_ridge_residual",
+      "units": 17,
+      "series": 25,
+      "cluster_balanced_mae_pp": 3.8089055530317455,
+      "absolute_difference_from_retained": 4.440892098500626e-16
+    },
+    {
+      "task": "skov3_0_24_to_48",
+      "method": "persistence",
+      "units": 6,
+      "series": 6,
+      "cluster_balanced_mae_pp": 8.3195,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "skov3_0_24_to_48",
+      "method": "linear",
+      "units": 6,
+      "series": 6,
+      "cluster_balanced_mae_pp": 4.189333333333334,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "skov3_0_24_to_48",
+      "method": "linear_nonincreasing",
+      "units": 6,
+      "series": 6,
+      "cluster_balanced_mae_pp": 4.189333333333334,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "skov3_0_24_to_48",
+      "method": "exponential_nonincreasing",
+      "units": 6,
+      "series": 6,
+      "cluster_balanced_mae_pp": 4.290737605472782,
+      "absolute_difference_from_retained": 0.0
+    },
+    {
+      "task": "skov3_0_24_to_48",
+      "method": "ridge_residual",
+      "units": 6,
+      "series": 6,
+      "cluster_balanced_mae_pp": 5.8019757684083855,
+      "absolute_difference_from_retained": 8.881784197001252e-16
+    },
+    {
+      "task": "skov3_0_24_to_48",
+      "method": "image_ridge_residual",
+      "units": 6,
+      "series": 6,
+      "cluster_balanced_mae_pp": 7.223807911810651,
+      "absolute_difference_from_retained": 8.881784197001252e-16
+    }
+  ],
+  "external_rows": 276,
+  "same_series_and_targets_across_methods": true,
+  "new_training": false,
+  "bootstrap_recomputed": false,
+  "limitations": [
+    "Slot completion comes from retained ledgers, not a new tensor replay.",
+    "Reused v3 baseline results are not new independent fits.",
+    "Three tasks overlap in cohorts; they are not three independent replications.",
+    "The 90 slots are one historical continuation, not the current portfolio total."
+  ]
+}

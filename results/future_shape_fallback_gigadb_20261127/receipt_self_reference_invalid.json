@@ -1,0 +1,12 @@
+{
+  "status": "complete_reused_development_diagnostic",
+  "protocol_sha256": "c3e6db6abf0cec928b1a54e57216c4d4cacf6c3db1cd7fe891bac5dde655b9fe",
+  "artifacts": {
+    "audit_future_shape_fallback_gigadb.py": "740d09a17268da621d16fa4e9f92d10042cbd741751a04e61780445a6c04c6bf",
+    "predictions.npz": "b45766f1665816fa7fdcb2c03407e205df9310f42999fe8481320e3f6899fb6a",
+    "protocol.json": "c3e6db6abf0cec928b1a54e57216c4d4cacf6c3db1cd7fe891bac5dde655b9fe",
+    "receipt.json": "b5cdc0374a74a823c60b7eabad8d06280ae531ebfb343c746fbe624eb52647db",
+    "summary.json": "e94cc5f7175204b1adde7ec9e3bbaaf847cd1853f3fb748261c3c882a3ead35a"
+  },
+  "claim_boundary": "Reused development data only; cannot provide confirmation or independent replication"
+}

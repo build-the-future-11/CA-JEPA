@@ -1,0 +1,11 @@
+{
+  "created_from_frozen_study": "results/future_shape_benchmark_20261127",
+  "study_protocol_sha256": "b53582b9c52dfe293c6ac3e0ee0a80d7c19b2f3e2b2a631a840da637bd71bdf7",
+  "interventions": [
+    "training-fold mean anatomy",
+    "heldout-movie derangement",
+    "first-prefix-frame repetition"
+  ],
+  "uncertainty": "Movie-level descriptive bootstrap and paired sign-flip test across 28 reused acquisition movies",
+  "scope": "Development control audit; not independent biological confirmation"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "verified_development_candidate_package",
+  "reload_maximum_absolute_error": 0.0,
+  "study_protocol_sha256": "b53582b9c52dfe293c6ac3e0ee0a80d7c19b2f3e2b2a631a840da637bd71bdf7",
+  "control_summary_sha256": "4071c0aab755d9d4ec48a7b524b31dedcc80732f4691ba2abf299305c7e30000",
+  "artifacts": {
+    "MODEL_CARD.json": "9e1947870476092be5f0e00e3bd172cd0c470abfc3d859779ee41a74e262e1f1",
+    "development_predictions_image.npy": "2f2c896d9719464eaef3f4ae55109572a4e9bc19466c08e85f36fe8fd3b951a3",
+    "development_predictions_numerical.npy": "8a3b1d402c52c77824537e27534920d3a1e75d3d086aa91529fa8a3eb7766274",
+    "finalize_future_shape_candidate.py": "5044db85c2bc65085accf399c7b544582999a200c2b5a207a1a15fe8204eb40e",
+    "image_model.npz": "2a3f94490b4c087c52c6a0471015e8f84a3a78b354237f701af989c865ae1476",
+    "image_residual.py": "e25d3396643d179de2d9e08e4aa01a2959872a5f1beabeeeb6a1f30b9e83887b",
+    "numerical_model.npz": "c4e2caf8e5419e51062acb9207e8137d798972871fa2f9fdb279177aba4658c5",
+    "prepare_anatomy_rescue.py": "c70fe1fc1164a14f708c918497fd5f2af7e3b26e7e56e39572bc57ac64cc4275",
+    "selection.json": "43cdb582018e280384da45958ca854e59f994a4be383a97e40d2130f597b8f23",
+    "target_shape_anchor.npy": "33812d1244d5cd221c28f050e8a15ce76dae13bfbe02a8dd03ed53c3c1eafc04"
+  },
+  "claim_boundary": "All-development candidate fit for untouched external confirmation; not new efficacy evidence."
+}

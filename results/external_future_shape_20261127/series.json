@@ -1,0 +1,152 @@
+[
+  {
+    "series_key": "LUIS RAW||PEP+GB||A3||c2",
+    "analysis_unit": "LUIS RAW||PEP+GB||A3",
+    "area_percent_0_8_12_24": [
+      20.883,
+      11.959,
+      3.685,
+      0.0
+    ]
+  },
+  {
+    "series_key": "LUIS RAW||PEP+MET3||A6||c2",
+    "analysis_unit": "LUIS RAW||PEP+MET3||A6",
+    "area_percent_0_8_12_24": [
+      22.991,
+      20.233,
+      15.2,
+      8.389
+    ]
+  },
+  {
+    "series_key": "LUIS RAW||PEP||E1||c1",
+    "analysis_unit": "LUIS RAW||PEP||E1",
+    "area_percent_0_8_12_24": [
+      22.932,
+      10.63,
+      7.306,
+      0.0
+    ]
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1||c1",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1",
+    "area_percent_0_8_12_24": [
+      32.39,
+      13.46,
+      13.178,
+      8.89
+    ]
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2||c2",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PEP||A2",
+    "area_percent_0_8_12_24": [
+      38.253,
+      15.523,
+      14.74,
+      11.548
+    ]
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c1",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3",
+    "area_percent_0_8_12_24": [
+      21.909,
+      20.112,
+      19.337,
+      13.598
+    ]
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3||c2",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n2 - RAW||PET + NEB 5uM||D3",
+    "area_percent_0_8_12_24": [
+      24.44,
+      21.778,
+      21.005,
+      13.352
+    ]
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1||c2",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D1",
+    "area_percent_0_8_12_24": [
+      17.89,
+      13.773,
+      14.031,
+      7.524
+    ]
+  },
+  {
+    "series_key": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4||c1",
+    "analysis_unit": "Migra\u00e7\u00e3o (PET e PEP) n3 - RAW||None||D4",
+    "area_percent_0_8_12_24": [
+      19.713,
+      20.237,
+      17.683,
+      11.097
+    ]
+  },
+  {
+    "series_key": "Originais (1)||None||A1||c1",
+    "analysis_unit": "Originais (1)||None||A1",
+    "area_percent_0_8_12_24": [
+      15.369,
+      7.571,
+      4.298,
+      0.0
+    ]
+  },
+  {
+    "series_key": "Originais (1)||None||A1||c2",
+    "analysis_unit": "Originais (1)||None||A1",
+    "area_percent_0_8_12_24": [
+      16.944,
+      8.658,
+      4.953,
+      0.0
+    ]
+  },
+  {
+    "series_key": "Originais (1)||None||A5||c1",
+    "analysis_unit": "Originais (1)||None||A5",
+    "area_percent_0_8_12_24": [
+      14.017,
+      5.378,
+      2.367,
+      0.0
+    ]
+  },
+  {
+    "series_key": "Originais (1)||None||A5||c2",
+    "analysis_unit": "Originais (1)||None||A5",
+    "area_percent_0_8_12_24": [
+      15.691,
+      6.311,
+      2.662,
+      0.0
+    ]
+  },
+  {
+    "series_key": "originais||None||D1||c1",
+    "analysis_unit": "originais||None||D1",
+    "area_percent_0_8_12_24": [
+      18.521,
+      10.416,
+      8.311,
+      2.157
+    ]
+  },
+  {
+    "series_key": "originais||None||D1||c2",
+    "analysis_unit": "originais||None||D1",
+    "area_percent_0_8_12_24": [
+      21.048,
+      11.646,
+      9.047,
+      4.36
+    ]
+  }
+]

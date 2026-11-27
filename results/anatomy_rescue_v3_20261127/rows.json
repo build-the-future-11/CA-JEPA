@@ -1,0 +1,498 @@
+[
+  {
+    "group": "DKWH7_L1",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 0,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.5515409111976624
+  },
+  {
+    "group": "DKWH7_L1",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 0,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.28374069929122925
+  },
+  {
+    "group": "DKWH7_L10",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 1,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.8432432413101196
+  },
+  {
+    "group": "DKWH7_L10",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 1,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.787714958190918
+  },
+  {
+    "group": "DKWH7_L15",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 2,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.7800387740135193
+  },
+  {
+    "group": "DKWH7_L15",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 2,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.6647287011146545
+  },
+  {
+    "group": "DKWH7_L16",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 3,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.706695020198822
+  },
+  {
+    "group": "DKWH7_L16",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 3,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.4824654757976532
+  },
+  {
+    "group": "DKWH7_L18",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 4,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.5841836929321289
+  },
+  {
+    "group": "DKWH7_L18",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 4,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.21811224520206451
+  },
+  {
+    "group": "DKWH7_L19",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 5,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.6724764108657837
+  },
+  {
+    "group": "DKWH7_L19",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 5,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.0
+  },
+  {
+    "group": "DKWH7_L3",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 6,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.4589977264404297
+  },
+  {
+    "group": "DKWH7_L3",
+    "condition": "MDCK_cell-line_Control",
+    "group_index": 6,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "DKWH7_L4",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 7,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.24328146874904633
+  },
+  {
+    "group": "DKWH7_L4",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 7,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "DKWH7_L5",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 8,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.290950745344162
+  },
+  {
+    "group": "DKWH7_L5",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 8,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "DKWH7_L6",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 9,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.4306049942970276
+  },
+  {
+    "group": "DKWH7_L6",
+    "condition": "MDCK_cell-line_+HGF/SF",
+    "group_index": 9,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L1",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 10,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.7185821533203125
+  },
+  {
+    "group": "SN29_L1",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 10,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.5370569229125977
+  },
+  {
+    "group": "SN29_L10",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 11,
+    "target_time": 24.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L10",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 11,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L11",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 12,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.18969380855560303
+  },
+  {
+    "group": "SN29_L11",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 12,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L12",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 13,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.45476973056793213
+  },
+  {
+    "group": "SN29_L12",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 13,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L5",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 14,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.7280585169792175
+  },
+  {
+    "group": "SN29_L5",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 14,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.5744680762290955
+  },
+  {
+    "group": "SN29_L6",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 15,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.4906666576862335
+  },
+  {
+    "group": "SN29_L6",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 15,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L8",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 16,
+    "target_time": 24.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L8",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 16,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L9",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 17,
+    "target_time": 24.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN29_L9",
+    "condition": "DA3_cell-line_+HGF/SF",
+    "group_index": 17,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN77_L1",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 18,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.5571174621582031
+  },
+  {
+    "group": "SN77_L1",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 18,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.26847895979881287
+  },
+  {
+    "group": "SN77_L2",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 19,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.39691540598869324
+  },
+  {
+    "group": "SN77_L2",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 19,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.14971739053726196
+  },
+  {
+    "group": "SN77_L20",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 20,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.8105463981628418
+  },
+  {
+    "group": "SN77_L20",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 20,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.7579183578491211
+  },
+  {
+    "group": "SN77_L28",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 21,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.6222373843193054
+  },
+  {
+    "group": "SN77_L28",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 21,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.5524523258209229
+  },
+  {
+    "group": "SN77_L29",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 22,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.4602847099304199
+  },
+  {
+    "group": "SN77_L29",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 22,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.320620596408844
+  },
+  {
+    "group": "SN77_L30",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 23,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.6639037728309631
+  },
+  {
+    "group": "SN77_L30",
+    "condition": "DA3_cell-line_PHA",
+    "group_index": 23,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.5923352837562561
+  },
+  {
+    "group": "SN77_L33",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 24,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.8291076421737671
+  },
+  {
+    "group": "SN77_L33",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 24,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.7464674115180969
+  },
+  {
+    "group": "SN77_L35",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 25,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.6952441334724426
+  },
+  {
+    "group": "SN77_L35",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 25,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.6103504300117493
+  },
+  {
+    "group": "SN77_L36",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 26,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.6650435328483582
+  },
+  {
+    "group": "SN77_L36",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 26,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN77_L38",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 27,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.31176289916038513
+  },
+  {
+    "group": "SN77_L38",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 27,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.040941573679447174
+  },
+  {
+    "group": "SN77_L40",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 28,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.06599579751491547
+  },
+  {
+    "group": "SN77_L40",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 28,
+    "target_time": 36.0,
+    "eligible": false,
+    "target": null
+  },
+  {
+    "group": "SN77_L41",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 29,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.6018795967102051
+  },
+  {
+    "group": "SN77_L41",
+    "condition": "DA3_cell-line_PHA+HGF/SF",
+    "group_index": 29,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.33359116315841675
+  },
+  {
+    "group": "SN77_L8",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 30,
+    "target_time": 24.0,
+    "eligible": true,
+    "target": 0.13318684697151184
+  },
+  {
+    "group": "SN77_L8",
+    "condition": "DA3_cell-line_Control",
+    "group_index": 30,
+    "target_time": 36.0,
+    "eligible": true,
+    "target": 0.08983929455280304
+  }
+]

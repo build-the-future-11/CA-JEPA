@@ -1,0 +1,84 @@
+{
+  "status": "frozen_development_candidate_with_mixed_transfer_requires_independent_confirmation",
+  "task": "Forecast future 8x8 wound-gap occupancy from causal prefix masks and areas",
+  "candidate": "causal_exponential_shape_fallback_v1",
+  "evidence": {
+    "gigadb_reused_development": {
+      "movies": 28,
+      "fallback_shape_mae": 0.05255068854993512,
+      "numerical_shape_mae": 0.1155056330798108,
+      "learned_image_shape_mae": 0.08748885108115638,
+      "fallback_minus_numerical": {
+        "mean_difference": -0.06295494452987568,
+        "descriptive_unit_bootstrap_interval95": [
+          -0.08432250977434141,
+          -0.04308525715359534
+        ],
+        "exact_paired_sign_flip_pvalue_one_sided": 3.725290298461914e-07,
+        "analysis_units_improved": 24,
+        "analysis_units_harmed": 4,
+        "analysis_units_tied": 0
+      }
+    },
+    "huvec_retrospective_external_transfer": {
+      "series": 15,
+      "acquisition_units": 11,
+      "fallback_shape_mae": 0.050642903150094454,
+      "numerical_shape_mae": 0.07571800638458578,
+      "fallback_minus_numerical": {
+        "mean_difference": -0.025075103234491337,
+        "descriptive_unit_bootstrap_interval95": [
+          -0.05228050455543832,
+          -0.0017211956551665259
+        ],
+        "exact_paired_sign_flip_pvalue_one_sided": 0.0625,
+        "analysis_units_improved": 7,
+        "analysis_units_harmed": 4,
+        "analysis_units_tied": 0
+      }
+    },
+    "failed_learned_transfer_retained": {
+      "learned_image_shape_mae": 0.094035811813368,
+      "numerical_shape_mae": 0.07571800638458578,
+      "result": "negative"
+    },
+    "skov3_no_retuning_transfer": {
+      "series": 6,
+      "acquisition_units": 6,
+      "fallback_shape_mae": 0.08248047008257568,
+      "numerical_shape_mae": 0.06884900779161265,
+      "fallback_minus_numerical": {
+        "mean_difference": 0.013631462290963027,
+        "descriptive_unit_bootstrap_interval95": [
+          -0.011151362338601674,
+          0.041696562100505236
+        ],
+        "paired_sign_flip_pvalue_one_sided": 0.78125,
+        "paired_sign_flip_method": "exact",
+        "analysis_units_improved": 3,
+        "analysis_units_harmed": 3,
+        "analysis_units_tied": 0
+      },
+      "result": "negative"
+    }
+  },
+  "required_confirmation": {
+    "practical_shape_mae_margin": 0.01,
+    "complete_authoritative_independent_parents": 67,
+    "recruited_at_15_percent_attrition": 79,
+    "requirements": [
+      "Frozen code and endpoint before outcome access",
+      "Authoritative biological-parent grouping",
+      "Blinded external outcome custody",
+      "Report every included and excluded unit plus all failures"
+    ]
+  },
+  "limitations": [
+    "GigaDB movies are reused development acquisitions with unresolved biological parentage.",
+    "HUVEC is retrospective and was previously examined for scalar-area development.",
+    "Only 11 HUVEC acquisition units were available; they are not confirmed independent biological parents.",
+    "The no-retuning SKOV-3 check has only six units and favors the numerical comparator.",
+    "The rule requires prefix masks and does not include an automated segmenter.",
+    "No clinical, biological-treatment, or scalar-area superiority claim follows."
+  ]
+}

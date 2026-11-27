@@ -1,7 +1,6 @@
 """Training-only feature fits; availability indicators and observation ages stay explicit."""
 from dataclasses import dataclass, asdict
 import numpy as np
-import torch
 
 
 @dataclass

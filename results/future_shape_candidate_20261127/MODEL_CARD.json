@@ -1,0 +1,50 @@
+{
+  "status": "development_candidate_ready_for_external_confirmation",
+  "task": "Predict future 8x8 wound-gap occupancy from causal numerical history and published prefix ROI anatomy",
+  "image_feature_arm": "anatomy_shape",
+  "target_shape": [
+    8,
+    8
+  ],
+  "development_movies": 28,
+  "development_rows": 47,
+  "development_evidence": {
+    "numerical": {
+      "shape_mae": 0.1155056330798108,
+      "threshold_iou": 0.28667587058133276
+    },
+    "image": {
+      "shape_mae": 0.08748885108115638,
+      "threshold_iou": 0.4109188288737161
+    },
+    "mean_image": {
+      "shape_mae": 0.12649370292295664,
+      "threshold_iou": 0.16965645862074433
+    },
+    "shuffled_image": {
+      "shape_mae": 0.12916898155804993,
+      "threshold_iou": 0.19649356149004366
+    },
+    "static_image": {
+      "shape_mae": 0.09162054225751595,
+      "threshold_iou": 0.403300779264595
+    }
+  },
+  "required_confirmation": {
+    "practical_margin": 0.01,
+    "complete_independent_parents": 67,
+    "recruited_independent_parents_at_15_percent_attrition": 79
+  },
+  "not_for": [
+    "clinical use",
+    "scalar-area superiority claim",
+    "unsegmented image-only deployment",
+    "confirmation without authoritative biological parents and external outcome custody"
+  ],
+  "limitations": [
+    "All fitted rows come from 28 outcome-bearing historical acquisition movies.",
+    "Biological parentage is unresolved and repeated folds are not independent replication.",
+    "Prefix ROI masks are required; the package does not include an automated segmenter.",
+    "Final all-development fit is for future confirmation and has no remaining internal test set."
+  ]
+}

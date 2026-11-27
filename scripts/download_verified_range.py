@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -34,18 +35,34 @@ def parse_content_range(value: str) -> tuple[int, int, int]:
 
 def fetch_range(url: str, start: int, end: int, total: int, attempts: int, timeout: int) -> bytes:
     expected = end - start + 1
+    received = bytearray()
     for attempt in range(1, attempts + 1):
-        request = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}", "User-Agent": "ca-jepa-dataset-audit/1.0"})
+        next_start = start + len(received)
+        request = urllib.request.Request(url, headers={"Range": f"bytes={next_start}-{end}", "User-Agent": "ca-jepa-dataset-audit/1.0"})
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 observed = parse_content_range(response.headers.get("Content-Range", ""))
-                if observed != (start, end, total):
-                    raise RuntimeError(f"Unexpected range: requested {(start, end, total)}, received {observed}")
-                payload = response.read()
-                if len(payload) != expected:
-                    raise RuntimeError(f"Short range: expected {expected} bytes, received {len(payload)}")
-                return payload
-        except (OSError, RuntimeError, urllib.error.URLError) as error:
+                if observed != (next_start, end, total):
+                    raise RuntimeError(f"Unexpected range: requested {(next_start, end, total)}, received {observed}")
+                try:payload = response.read()
+                except http.client.IncompleteRead as error:payload = error.partial
+                if not 0 < len(payload) <= expected-len(received):raise RuntimeError("Invalid range payload length")
+                # Header-verified bytes from an interrupted body are a prefix of
+                # this range. Request only the remainder; the final archive
+                # digest still has to match the publisher before admission.
+                received.extend(payload)
+                if len(received) == expected:return bytes(received)
+                raise RuntimeError("Interrupted range prefix retained; requesting remainder")
+        except urllib.error.HTTPError as error:
+            if error.code in {401,403,404,410,416}:
+                raise RuntimeError(f"HTTP {error.code}; request requires access or source correction") from error
+            if attempt == attempts:raise RuntimeError(f"HTTP {error.code}; retry budget exhausted") from error
+            if error.code == 429:
+                delay=float(error.headers.get('Retry-After','60'))
+                if not 0 <= delay <= 300:raise RuntimeError('Server requests a longer pause; resume later') from error
+                time.sleep(delay)
+            else:time.sleep(min(2**attempt,30))
+        except (OSError, RuntimeError, urllib.error.URLError, http.client.IncompleteRead) as error:
             if attempt == attempts:
                 raise RuntimeError(f"Range {start}-{end} failed after {attempts} attempts") from error
             time.sleep(min(2**attempt, 10))

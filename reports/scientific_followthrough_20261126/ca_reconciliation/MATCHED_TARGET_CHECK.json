@@ -1,0 +1,20 @@
+{
+  "status": "PASS_EXACT_MATCHED_CASES_AND_TARGETS",
+  "verified_runs": 26,
+  "condition_tables_checked": 260,
+  "roles": {
+    "select": {
+      "rows": 6,
+      "eligible": 5
+    },
+    "calibration": {
+      "rows": 10,
+      "eligible": 9
+    },
+    "test": {
+      "rows": 10,
+      "eligible": 8
+    }
+  },
+  "reconciliation_sha256": "58a909cd2936de8ca24ce31413fadb1e06cb2d921ae38a3744a5540f87bb01e9"
+}

@@ -1,4 +1,5 @@
 import copy
+import dataclasses
 import numpy as np
 import pytest
 import torch
@@ -134,6 +135,24 @@ def test_safe_gate_loss_terms_are_finite_and_differentiable():
     assert all(torch.isfinite(bundle[name]) for name in ('objective','do_no_harm','gate_supervision','gate_activation'))
     bundle['objective'].backward()
     assert any(p.grad is not None and p.grad.abs().sum()>0 for p in model.gate.parameters())
+
+
+def test_evolved_temporal_path_starts_as_safe_model_and_learns_from_change():
+    data=make_synthetic(n_groups=4,n_frames=11,image_size=16)
+    raw=make_batch(data,2.,[5.,8.,10.]);scaler=Standardizer.fit(raw);batch=scaler.transform(raw)
+    base_cfg=ModelConfig.compact(metadata_dim=3,context_dim=1,residual_prior=True,
+                                 safe_residual_gate=True,stem_stride=2)
+    torch.manual_seed(731);base=CAJEPA(base_cfg)
+    torch.manual_seed(731);evolved=CAJEPA(dataclasses.replace(base_cfg,temporal_delta_fusion=True))
+    base_output=base(batch);evolved_output=evolved(batch)
+    assert torch.equal(base_output['mu'],evolved_output['mu'])
+    assert torch.equal(base_output['weights'],evolved_output['weights'])
+    assert 0 < evolved_output['temporal_delta_gate'] < base_cfg.temporal_delta_max
+    cfg=LossConfig(point_weight=1.,do_no_harm_weight=1.,gate_supervision_weight=.25)
+    loss_bundle(evolved,batch,config=cfg)['objective'].backward()
+    assert evolved.delta_projection.weight.grad is not None
+    assert torch.isfinite(evolved.delta_projection.weight.grad).all()
+    assert evolved.delta_projection.weight.grad.abs().sum()>0
 
 
 def test_selection_requires_post_warmup_updates(tmp_path):

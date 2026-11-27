@@ -1,0 +1,14 @@
+{
+  "status": "complete_external_retrospective_transfer_check",
+  "protocol_sha256": "80c624a07efc10b71c34b134f28ac9b99575ad92466f0d561761635fe4acb95b",
+  "artifacts": {
+    "evaluate_external_future_shape.py": "bd1fcaa9648c83443b12add0ca86261a5cf58a266d49aa7b9016b86c26c6443b",
+    "mask_bindings.json": "7473a3fe80c880ec91ad0adfd0f88439a656f868382b6e4f437ad24a9265736b",
+    "predictions.npz": "b0657239205429ca032f6c2eb8d570cfd978acd92650d6d1d9f8782e1734f78e",
+    "protocol.json": "80c624a07efc10b71c34b134f28ac9b99575ad92466f0d561761635fe4acb95b",
+    "series.json": "9ceb0dfdd859f1c6c7a4b37005892aa87339b67894efd0a36c4cf47e009ae1b3",
+    "summary.json": "b9b8eb1cceb23e0ce412798cd9aff3a3d566ea48cb4cef1ea6c607fe118aa07b"
+  },
+  "reference_standard_sha256": "77b5c98f5cce4baabc3bfd6c15e89493d36dbf75c6c4e7b316f751f5c2194a53",
+  "claim_boundary": "The frozen cross-dataset image model did not clear the predeclared 0.01 shape-MAE transfer margin. This remains retrospective development evidence because the public cohort was previously examined, has only 11 acquisition units, and lacks authoritative biological-parent independence and blinded outcome custody."
+}

@@ -1,0 +1,147 @@
+{
+  "created_utc": "2026-11-26T13:51:49.509356+00:00",
+  "status": "frozen_before_anatomy_model_fitting",
+  "scope": "Exploratory development on reused GigaDB acquisitions; no independent confirmation",
+  "cutoff": 12,
+  "future_times": [
+    24,
+    36
+  ],
+  "clock": "acquisition_index",
+  "motivation": [
+    "Tiny serial gates suppress image and temporal influence",
+    "Spatial global pooling and absolute frame differences discard useful geometry/sign",
+    "Hard numerical hurdle cannot be overridden by images",
+    "NLL-trained model is selected by point MAE; every retained temporal fitting step was gradient-clipped"
+  ],
+  "mechanisms": [
+    "Prefix-only published wound ROI geometry at the same times used by observed numerical history",
+    "Coarse wound shape, boundary extent, centroid/spread and boundary-region raw-image intensity/gradient summaries",
+    "Matched numerical residual kernel with identical nested tuning and correction bound"
+  ],
+  "arms": [
+    "numerical",
+    "anatomy_shape",
+    "anatomy_edge"
+  ],
+  "penalties": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "image_weights": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "kernel_scales": [
+    0.5,
+    2.0
+  ],
+  "correction_bound": 0.25,
+  "fitting": "Group-balanced kernel ridge on residuals; all transforms fitted within each training fold; penalty selected by movie-balanced MAE",
+  "fixed_split": {
+    "fit": [
+      "SN29_L10",
+      "SN77_L30",
+      "DKWH7_L16",
+      "SN77_L35",
+      "SN77_L28",
+      "SN29_L12",
+      "SN29_L11",
+      "DKWH7_L15",
+      "SN29_L8",
+      "SN77_L36",
+      "SN77_L33",
+      "SN77_L8"
+    ],
+    "meta": [
+      "DKWH7_L4",
+      "DKWH7_L10",
+      "SN77_L2",
+      "DKWH7_L1",
+      "SN29_L9",
+      "DKWH7_L5"
+    ],
+    "select": [
+      "DKWH7_L6",
+      "DKWH7_L18",
+      "SN77_L41"
+    ],
+    "calibration": [
+      "SN77_L40",
+      "DKWH7_L19",
+      "SN77_L20",
+      "SN77_L29",
+      "SN29_L1"
+    ],
+    "test": [
+      "SN29_L5",
+      "SN29_L6",
+      "SN77_L38",
+      "DKWH7_L3",
+      "SN77_L1"
+    ]
+  },
+  "fixed_split_selection": "Train fit+meta (18 movies); choose penalty/kernel/image arm on selection (3 movies); report calibration and historical test only after selection is frozen",
+  "fixed_split_anchor": "Exact five-seed mixture median of the retained bounded numerical model; each original member hash verified",
+  "nested_evaluation": "Five outer folds repeated with seeds11,23,37,51,71; inner four-fold group CV. Select image family and hyperparameters only inside each outer training set. Both horizons stay together.",
+  "nested_anchor": "Causal all-prefix linear least-squares extrapolation, clamped nonnegative; no legacy learned weights in nested CV",
+  "nested_comparators": [
+    "linear anchor",
+    "matched numerical residual kernel",
+    "selected image residual kernel"
+  ],
+  "primary_metric": "Mean absolute error averaged within movie, then across movies; average repeated-fold prediction errors within movie before descriptive bootstrap",
+  "interventions": [
+    "Training-fold mean anatomical descriptor",
+    "Donor-movie descriptor shuffling",
+    "First-prefix-frame anatomy repeated across time"
+  ],
+  "gain_rule": "Report image-minus-matched-numerical paired errors, harmed movies and descriptive bootstrap; fixed historical test also compared with retained exact numerical mixture. No default promotion based on one favorable metric.",
+  "limits": [
+    "Movie IDs remain development units with unresolved biological parentage.",
+    "Manual/published prefix ROIs may not be available in an image-only deployment.",
+    "Wound-area history and ROI geometry are related measurements; gains would not isolate raw-image information.",
+    "No physical-time, external-laboratory or confirmation claim."
+  ],
+  "source_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+  "qpi_encoder_sha256": "deeb3b4cbbea7a3c01486f78fe8eb5568081a18638be9e4747b7c3fe65ad0e34",
+  "prepare_script_sha256": "c70fe1fc1164a14f708c918497fd5f2af7e3b26e7e56e39572bc57ac64cc4275",
+  "anatomy_availability": "Uses published prefix ROI masks already needed to observe numerical wound-area history; does not assume future masks or automated segmentation.",
+  "base_protocol_sha256": "d39e992f75a40cdabeded988cfcb40af74c2920450f910e533992672f7b06b20",
+  "raw_archive_sha256": {
+    "data/public/source/DKWH7_L1.tar.gz": "8e636244f3c012b10c4fe1dd016f95105d73cf943db18b13c3f291bcd103a968",
+    "data/public/source/DKWH7_L10.tar.gz": "54c8c1308a34d0aa2668d3a68f2bc4bec75e22fb47ef900d76dc5f507ca7c602",
+    "data/public/source/DKWH7_L15.tar.gz": "46cbd4aa31bd2afa1945563c8be7fb9d61350e2cfa4f8b81ee04d331304638fa",
+    "data/public/source/DKWH7_L16.tar.gz": "c0363a4030e3bb1f0a9dbced278cde771712f6850f1578f425bb3552436e4b05",
+    "data/public/source/DKWH7_L18.tar.gz": "bf7ea41260af2eb99bed747482da2f06a2689aeb6e3f3b3c39b42735ca1eadb9",
+    "data/public/source/DKWH7_L19.tar.gz": "b7b1a7c5ef7529bfe3e37737eb98736ba1a3aa4daab2c6aa9e9117963af2add6",
+    "data/public/source/DKWH7_L3.tar.gz": "e3b8cdf92f91fbb5f6e066114d577339db2f65d9a9131e625b996a8b56e8dc5f",
+    "data/public/source/DKWH7_L4.tar.gz": "914849abde5643751c96496009161d55dd3926a390fc13ab4a45e44c5d3c7310",
+    "data/public/source/DKWH7_L5.tar.gz": "c92572f639c395d6eacacc704c3646a2326fb2a2c0c5541b5771aa4f2a42190f",
+    "data/public/source/DKWH7_L6.tar.gz": "0b9ab87dad922c51ebf34215446627cf0a31531374094b14212ff91eb25fd812",
+    "data/public/source/SN29_L1.tar.gz": "48b422e2064f827e586133609d985f3790b7efff6a0efc496673573f60bb2e01",
+    "data/public/source/SN29_L10.tar.gz": "2b6b11907e5577e7aab3fe84c8a700823771a94dcd34d6d6df4738ff046374eb",
+    "data/public/source/SN29_L11.tar.gz": "660c17020aaaae348928c41e0c25a81fcbe650828917295f124b118e7d5a04dd",
+    "data/public/source/SN29_L12.tar.gz": "7b282e55e1e49219a0bb1533d8f981abcc78a77adaa69eca945c3b68a162cca0",
+    "data/public/source/SN29_L5.tar.gz": "b58f597cb4cb940a79b31f34cb60b0e8d4ddd57113f718d4768b37b360311359",
+    "data/public/source/SN29_L6.tar.gz": "20a49bb348eaa97db6b502b68d823f63d89fe72d5daa62a890bcc3e17194650f",
+    "data/public/source/SN29_L8.tar.gz": "0c73371637168aad887676ed6da8f0a86118df7b7487d880d4a3667695a6c069",
+    "data/public/source/SN29_L9.tar.gz": "d55abe8029c38193328b19bb5d7f7b9e574291f07bc9d8bda903904e6f687fdd",
+    "data/public/source/SN77_L1.tar.gz": "08560014050d7a2c341212c2abdb4d75d69cd1b4c7ce4f784bfb6b671ef8216d",
+    "data/public/source/SN77_L2.tar.gz": "7adf7f758c544b615c0a3f72dc9f54631b1e9aac5713723bb9e98be944fdf1b4",
+    "data/public/source/SN77_L20.tar.gz": "7ba3c9fe9e95636337b1df582c949423a8a6ae602a8a5a3cae866ab017f21f0d",
+    "data/public/source/SN77_L28.tar.gz": "a0ecff9767959593c8a8aca4f2091774e203eca4ad2a0cbea736b250ce6763b1",
+    "data/public/source/SN77_L29.tar.gz": "97aa00bec2929ec5036c86642a56a2bea0ec10dfb22bd397aaa5a68431f805c9",
+    "data/public/source/SN77_L30.tar.gz": "6ee2dd76a762294fb8bcb86e00a363dbad61d05d21bff4f2949cdc195b107261",
+    "data/public/source/SN77_L33.tar.gz": "5dc01ca15ae9d93734354f532620948683a06c3bce2a3d8dce232ca72cc14f0b",
+    "data/public/source/SN77_L35.tar.gz": "dc81254438b7772f70cc5d0737a10ad77d2e8161dcbf0c7883e45473c2547865",
+    "data/public/source/SN77_L36.tar.gz": "963653e559961a6ad999f8a943d175c0e9e14d8aaeb050fc4677e19192e2a18e",
+    "data/public/source/SN77_L38.tar.gz": "68ec593af75a3b3a9bb18eabe2f49f4903c5ff10cfa6db3e8b34b1dbcbd6442e",
+    "data/public/source/SN77_L40.tar.gz": "6c581dbe4a2b23a71d7db3df889b4c2eeb3ec1ef807385b67b2c17291becffb3",
+    "data/public/source/SN77_L41.tar.gz": "030d2fac6a67045034f597584f5282489cc387ea66c3302e515d9427418351f6",
+    "data/public/source/SN77_L8.tar.gz": "598cc284d6d0c1e7ce6f7c6ba1469ec8ee11e09a6a56309cdb468cfe2a1dfe54"
+  }
+}

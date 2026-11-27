@@ -17,7 +17,11 @@ def paired_t_power(independent_units: int, standardized_effect: float, alpha: fl
     degrees = independent_units - 1
     critical = t.ppf(1 - alpha / 2, degrees)
     noncentrality = standardized_effect * math.sqrt(independent_units)
-    return float(nct.cdf(-critical, degrees, noncentrality) + nct.sf(critical, degrees, noncentrality))
+    # Symmetry expresses both tails as survival functions. Some SciPy versions
+    # return NaN for the negative-tail CDF at large positive noncentrality.
+    result = float(nct.sf(critical, degrees, -noncentrality) + nct.sf(critical, degrees, noncentrality))
+    if not math.isfinite(result):raise ArithmeticError("Nonfinite noncentral-t power calculation")
+    return min(1., max(0., result))
 
 
 def paired_sample_size(

@@ -1,4 +1,4 @@
-.PHONY: test engineering public full-public fourier paper audit package
+.PHONY: test engineering public full-public fourier paper audit package preprint replay-preprint
 PYTHON ?= .venv/bin/python
 OUT ?= results/reproduced_engineering
 FOURIER_OUT ?= results/reproduced_fourier
@@ -22,3 +22,11 @@ audit:
 	$(PYTHON) scripts/audit_repository.py
 package:
 	$(PYTHON) scripts/package_release.py
+preprint:
+	$(PYTHON) scripts/audit_preprint_evidence.py --output results/preprint_completion_20261126
+	$(PYTHON) scripts/generate_preprint_tables.py
+	mkdir -p tmp/pdfs/preprint_20261126
+	cd manuscript/preprint_20261126 && tectonic --keep-logs --outdir ../../tmp/pdfs/preprint_20261126 main.tex
+	cp tmp/pdfs/preprint_20261126/main.pdf output/pdf/CA_JEPA_Incremental_Image_Audit_20261126.pdf
+replay-preprint:
+	PYTHONPATH=src $(PYTHON) scripts/replay_preprint.py --output $(OUT)

@@ -1,0 +1,12 @@
+{
+  "doi": "10.5061/dryad.0rxwdbsbr",
+  "requested_file": "Wound_photo_cropped.zip",
+  "source_file_id": 4252883,
+  "expected_bytes": 355175793,
+  "expected_sha256": "b89e9b80862cef9978006f01bd8e3071b411ac96b24475f44063219c78ffe738",
+  "direct_download_http_status": 403,
+  "api_download_http_status": 401,
+  "browser_attempt": "In-app browser timed out after 20 seconds; no download observed",
+  "status": "NOT_ACQUIRED_NOT_ADMITTED",
+  "no_animal_forecasting_or_rna_experiment_executed": true
+}

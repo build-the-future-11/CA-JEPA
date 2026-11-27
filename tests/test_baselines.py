@@ -1,7 +1,7 @@
 import torch
 import numpy as np
 from ca_jepa.data import make_synthetic,make_batch
-from ca_jepa.baselines import *
+from ca_jepa.baselines import constant_rate, persistence, exponential_decay, GaussianProcessBaseline, RidgeResidualBaseline, NumericalGRU
 
 
 def test_rate_exact_linear_and_zero_truncation():

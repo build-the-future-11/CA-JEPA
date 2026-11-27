@@ -1,6 +1,8 @@
 import sys
 
 import torch
+import pytest
+from types import SimpleNamespace
 
 from ca_jepa import cli
 from ca_jepa.data import make_synthetic
@@ -58,3 +60,14 @@ def test_cli_main_routes_suite(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["ca-jepa", "suite", "--config", "config.yaml", "--output", "out"])
     assert cli.main() == 7
     assert observed == {"config": "config.yaml", "output": "out"}
+
+
+def test_confirmation_manifest_rejected_before_dataset_open(tmp_path, monkeypatch):
+    from ca_jepa.biological import write_units
+    from test_biological import unit
+    manifest=tmp_path/'manifest.json';write_units(manifest,[unit(role='confirmation')])
+    config=tmp_path/'config.yaml';config.write_text('evidence_type: public_development\n')
+    def forbidden(*args):raise AssertionError('Confirmation data must not be opened')
+    monkeypatch.setattr(cli,'load_trajectories',forbidden)
+    args=SimpleNamespace(config=str(config),output=str(tmp_path/'output'),biological_manifest=str(manifest),dataset='sealed')
+    with pytest.raises(ValueError,match='confirmation cohort'):cli.run_suite(args)

@@ -1,11 +1,9 @@
 """Audited training/evaluation harness with immutable role manifests and receipts."""
 from __future__ import annotations
 
-import csv
 import dataclasses
 import hashlib
 import json
-import os
 from pathlib import Path
 import random
 import time
@@ -15,7 +13,7 @@ import torch
 from torch import nn
 
 from .data import make_batch, select_groups, corrupt_prefix
-from .distributions import HurdleLogNormalMixture, ensemble_distribution
+from .distributions import HurdleLogNormalMixture
 from .losses import LossConfig, loss_bundle, freeze_auxiliary_scales, primary_components, hierarchical_mean
 from .meta import meta_step
 from .model import CAJEPA, ModelConfig, bounded_simplex
@@ -49,6 +47,16 @@ METHODS = {
     "fourier_fixed_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"fourier_fixed"},
     "fourier_learned_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"fourier_learned"},
     "safe_residual_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True},
+    "evolved_safe_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True,
+                              "temporal_delta_fusion":True},
+    "bounded_temporal_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True,
+                                  "temporal_delta_fusion":True, "exact_safe_median":True,
+                                  "learned_numerical_anchor":True, "temporal_rate_normalization":True},
+    "bounded_static_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True,
+                                "exact_safe_median":True, "learned_numerical_anchor":True},
+    "bounded_numerical": {"mode":"fixed", "role_matched":True, "gate_mode":"numerical", "supervised":True,
+                          "residual_prior":True, "safe_residual_gate":True,
+                          "exact_safe_median":True, "learned_numerical_anchor":True},
 }
 
 
@@ -94,7 +102,8 @@ def sample_groups(batch, groups, batch_size, rng):
 
 
 def model_distribution(output, config):
-    conv=lambda x:x.detach().cpu().numpy()
+    def conv(x):
+        return x.detach().cpu().numpy()
     failure=conv(output["failure"]).astype(bool)
     # Distribution arrays use valid cases only; full predictions retain failure rows.
     valid=~failure
@@ -241,6 +250,9 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     base.update(configuration.get("model",{}))
     if spec.get("residual_prior"):base["residual_prior"]=True
     if spec.get("safe_residual_gate"):base["safe_residual_gate"]=True
+    if spec.get("temporal_delta_fusion"):base["temporal_delta_fusion"]=True
+    for flag in ("exact_safe_median", "learned_numerical_anchor", "temporal_rate_normalization"):
+        if spec.get(flag):base[flag]=True
     if spec.get("image_encoder_type"):base["image_encoder_type"]=spec["image_encoder_type"]
     if spec.get("latent_persistence"):base["latent_persistence"]=True
     cfg=ModelConfig.compact(**base) if configuration.get("capacity","compact")=="compact" else ModelConfig(**base)
@@ -250,6 +262,23 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     else:
         model=CAJEPA(cfg);parameters=model.online_parameters()
     initialization=None
+    if configuration.get("encoder_checkpoint"):
+        if method=="convlstm":raise ValueError("Encoder transfer requires the declared CA-JEPA image encoder")
+        if configuration.get("warm_start_suite"):raise ValueError("Choose one initialization source")
+        path=Path(configuration["encoder_checkpoint"])
+        checkpoint_digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        if checkpoint_digest!=configuration.get("encoder_checkpoint_sha256"):
+            raise ValueError("Pretrained encoder hash must be frozen in the configuration")
+        pretrained=torch.load(path,map_location="cpu",weights_only=True)
+        if pretrained["data_sha256"]!=configuration.get("pretraining_data_sha256"):
+            raise ValueError("Pretraining data hash must match the frozen configuration")
+        model.encoder.load_state_dict(pretrained["encoder_state"])
+        model.target_encoder.load_state_dict(pretrained["encoder_state"])
+        if configuration.get("freeze_encoder",False):model.encoder.requires_grad_(False)
+        parameters=model.online_parameters()
+        initialization={"encoder_path":str(path),"sha256":checkpoint_digest,
+                        "frozen_encoder":configuration.get("freeze_encoder",False),
+                        "pretraining_data_sha256":pretrained["data_sha256"]}
     if configuration.get("warm_start_suite"):
         checkpoint_path=Path(configuration["warm_start_suite"])/method/f"seed_{seed}"/"checkpoint.pt"
         initial=torch.load(checkpoint_path,map_location="cpu",weights_only=True)
@@ -328,6 +357,8 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         if score is None:raise RuntimeError("Selection forecast failure")
         history.append({"epoch":epoch,"selection_mae":score,"elapsed_seconds":time.perf_counter()-epoch_start,
                         "steps":logs,"selection_diagnostics":diagnostic})
+        json_write(output_dir/"training_progress.json",{"epoch":epoch,"selection_mae":score,
+                   "seconds":time.perf_counter()-started,"test_outcomes_used_for_selection":False})
         if epoch>=selection_start and score<best:
             best=score;best_epoch=epoch;best_state={k:v.detach().clone() for k,v in model.state_dict().items()}
         if best_state is not None and configuration.get("patience",15)>0 and epoch-best_epoch>=configuration.get("patience",15):break
@@ -343,8 +374,23 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         if role=="test":conditions.update(image_missing={"image_missing":.5},image_absent={"image_missing":1.},
                                          numerical_delayed={"numerical_missing":.5},blur={"blur":True},
                                          both_absent={"image_missing":1.,"numerical_missing":1.})
+        if role=="test" and configuration.get("image_interventions", False):
+            conditions.update(image_shuffled={}, temporal_static={})
         for condition,corruption in conditions.items():
             batch=scaler.transform(corrupt_prefix(raw_role,seed=90210,**corruption))
+            if condition=="image_shuffled":
+                groups=sorted(set(batch["group_ids"]))
+                if len(groups)<2:raise ValueError("Image shuffle requires two held-out groups")
+                donors={group:next(i for i,g in enumerate(batch["group_ids"]) if g==groups[(j+1)%len(groups)])
+                        for j,group in enumerate(groups)}
+                indices=[donors[g] for g in batch["group_ids"]]
+                batch["images"]=batch["images"][indices].clone()
+                # Retain recipient missingness and all numerical observations.
+                batch["images"]*=batch["image_mask"][...,None,None,None]
+            if condition=="temporal_static":
+                for i in range(len(batch["images"])):
+                    observed=torch.where(batch["image_mask"][i])[0]
+                    if len(observed):batch["images"][i,observed]=batch["images"][i,observed[0]].clone()
             if spec.get("metadata")=="zero":batch["metadata"].zero_()
             rows,diagnostics,raw_output=evaluate(model,batch)
             key=f"{role}_{condition}"

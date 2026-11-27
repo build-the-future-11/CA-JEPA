@@ -1,0 +1,18 @@
+{
+  "status": "complete_development_only",
+  "outer_folds": 25,
+  "repeat_seeds": 5,
+  "movies": 28,
+  "eligible_forecasts_across_repeats": 235,
+  "shape_mae": {
+    "numerical": 0.1155056330798108,
+    "image": 0.08748885108115638
+  },
+  "threshold_iou": {
+    "numerical": 0.28667587058133276,
+    "image": 0.4109188288737161
+  },
+  "image_minus_numerical_shape_mae": -0.028016781998654414,
+  "claim_supported": false,
+  "interpretation": "Repeated movie-held-out development benchmark for a different endpoint: future coarse wound shape. Movies are not verified independent biological parents; no confirmatory claim follows."
+}

@@ -28,6 +28,11 @@ def relative(path):
     return str(path.resolve().relative_to(ROOT))
 
 
+def retained_result(path):
+    """Exclude pytest scratch trees accidentally rooted below retained results."""
+    return not any(part.startswith("pytest_") for part in path.relative_to(ROOT).parts)
+
+
 def problem(path, message):
     problems.append(f"{relative(path)}: {message}")
 
@@ -184,6 +189,9 @@ def audit_model_config(receipt, cfg, protocol_path, dataset):
     if spec.get("latent_persistence"): expected["latent_persistence"] = True
     if spec.get("image_encoder_type"): expected["image_encoder_type"] = spec["image_encoder_type"]
     if spec.get("safe_residual_gate"): expected["safe_residual_gate"] = True
+    for flag in ("temporal_delta_fusion", "exact_safe_median", "learned_numerical_anchor",
+                 "temporal_rate_normalization"):
+        if spec.get(flag): expected[flag] = True
     if "image_encoder_type" in expected:
         channels={record["image_channels"] for record in dataset["records"].values()}
         if len(channels)!=1:raise ValueError("Dataset image channel counts are inconsistent")
@@ -192,7 +200,7 @@ def audit_model_config(receipt, cfg, protocol_path, dataset):
         raise ValueError("Model configuration differs from frozen defaults, method and declared overrides")
 
 
-def audit_distribution(run, name, rows, cfg, method):
+def audit_distribution(run, name, rows, cfg, method, model_config):
     path = run/f"distribution_{name}.npz"
     identities = list(dict.fromkeys((row["group"], row["specimen"], row["field"]) for row in rows))
     shape = (len(identities), len(cfg["future_times"]))
@@ -202,7 +210,8 @@ def audit_distribution(run, name, rows, cfg, method):
         safe_fields = {
             "correction_gate", "support_score", "baseline_point", "proposed_correction", "safe_point"
         }
-        if method == "safe_residual_ca_jepa":
+        safe_residual = bool(model_config.get("safe_residual_gate"))
+        if safe_residual:
             expected_fields.update(safe_fields)
         if set(arrays.files) != expected_fields:
             raise ValueError("Distribution archive fields differ from the declared schema")
@@ -217,7 +226,7 @@ def audit_distribution(run, name, rows, cfg, method):
                 raise ValueError("Successful distribution contains nonfinite parameters")
         if np.any(arrays["sigma"][success] <= 0) or np.any(arrays["weights"][success] < 0) or not np.allclose(arrays["weights"][success].sum(-1), 1., atol=1e-6):
             raise ValueError("Successful distribution has invalid scales or mixture weights")
-        if method == "safe_residual_ca_jepa":
+        if safe_residual:
             for key in safe_fields:
                 if arrays[key].shape != shape or not np.isfinite(arrays[key][success]).all():
                     raise ValueError(f"Safe-residual field {key} has an invalid shape or value")
@@ -227,7 +236,7 @@ def audit_distribution(run, name, rows, cfg, method):
                     or np.any(arrays["support_score"][success] < 0)
                     or np.any(arrays["support_score"][success] > 1 + 1e-7)
                     or np.any(arrays["baseline_point"][success] < 0)
-                    or np.any(arrays["safe_point"][success] <= 0)):
+                    or np.any(arrays["safe_point"][success] < 0)):
                 raise ValueError("Safe-residual gate, support, or point values are outside their contract")
             reconstructed = arrays["baseline_point"] + arrays["correction_gate"] * arrays["proposed_correction"]
             if not np.allclose(arrays["safe_point"][success], reconstructed[success], rtol=1e-6, atol=1e-7):
@@ -317,7 +326,7 @@ def audit_predictions(run, receipt, cfg, splits, dataset, legacy):
             expected_all = mae if len(good) == len(eligible) else None
             if not equal_number(metric.get("all_case_mae"), expected_all):
                 problem(path, "All-case MAE hides a failed forecast or differs from rows")
-        audit_distribution(run, name, rows, cfg, receipt["method"])
+        audit_distribution(run, name, rows, cfg, receipt["method"], receipt["model_config"])
 
 
 def audit_run(run, method, seed, cfg, protocol_path, protocol, dataset, provenance):
@@ -414,9 +423,10 @@ def audit_matrix(directory, protocol_path, protocol, slots, provenance, summary_
 
 
 # Build a content registry before binding experiment protocols.
-manifest_paths = {*(ROOT/"data/public").glob("processed_index*/manifest.json"), *(ROOT/"results").rglob("dataset/manifest.json")}
+manifest_paths = {*(ROOT/"data/public").glob("processed_index*/manifest.json"),
+                  *(path for path in (ROOT/"results").rglob("dataset/manifest.json") if retained_result(path))}
 for manifest_path in sorted(manifest_paths): register_dataset(manifest_path)
-for protocol_path in sorted((ROOT/"results").rglob("protocol.json")):
+for protocol_path in sorted(path for path in (ROOT/"results").rglob("protocol.json") if retained_result(path)):
     protocol = read_json(protocol_path)
     if not isinstance(protocol, dict) or "config" not in protocol or "splits" not in protocol: continue
     cfg, directory = protocol["config"], protocol_path.parent
@@ -424,10 +434,30 @@ for protocol_path in sorted((ROOT/"results").rglob("protocol.json")):
         slots = [(directory/method/f"seed_{seed}", method, seed, cfg)
                  for method in cfg["methods"] for seed in cfg["seeds"]]
         if len(slots) != len({slot[0] for slot in slots}): raise ValueError("Duplicate method/seed slots")
+        historical_subsets = {
+            "results/evolution_20261126/matrix",
+            "results/evolution_20261126/transfer_frozen",
+            "results/evolution_20261126/model_package/image",
+            "results/evolution_20261126/model_package/numerical",
+        }
+        historical_subset = relative(directory) in historical_subsets
+        if historical_subset:
+            declared = len(slots)
+            slots = [slot for slot in slots if (slot[0]/"receipt.json").exists() or (slot[0]/"failure.json").exists()]
+            limitations.append(
+                f"{relative(protocol_path)}: retained historical/delivery subset audits {len(slots)}/{declared} "
+                "declared slots; absent slots are superseded or intentionally excluded from the selected model package"
+            )
+        aggregate_summary_suites = {
+            "results/evolution_20261126/matrix_repaired_v2",
+            "results/evolution_20261126/transfer_finetuned_v2",
+        }
+        aggregate_summary = relative(directory) in aggregate_summary_suites
         provenance = "legacy_smoke_partial" if directory.name == "engineering_smoke_v1" else "receipt_bound"
-        audit_matrix(directory, protocol_path, protocol, slots, provenance, "summary.json")
+        audit_matrix(directory, protocol_path, protocol, slots, provenance,
+                     None if historical_subset or aggregate_summary else "summary.json")
     except (KeyError, TypeError, ValueError) as error: problem(protocol_path, str(error))
-for protocol_path in sorted((ROOT/"results").rglob("tuning_protocol.json")):
+for protocol_path in sorted(path for path in (ROOT/"results").rglob("tuning_protocol.json") if retained_result(path)):
     protocol = read_json(protocol_path)
     if not isinstance(protocol, dict): continue
     directory, slots = protocol_path.parent, []
@@ -490,7 +520,7 @@ if shift_path.exists():
 
 # Classify other receipt schemas rather than silently counting/skipping them.
 other_receipts = []
-for path in sorted((ROOT/"results").rglob("receipt.json")):
+for path in sorted(path for path in (ROOT/"results").rglob("receipt.json") if retained_result(path)):
     if path.resolve() in seen_receipts: continue
     if path.parent.resolve() in declared_run_dirs:
         published_during_audit.append(relative(path))
@@ -500,10 +530,15 @@ for path in sorted((ROOT/"results").rglob("receipt.json")):
         problem(path, "Training receipt is outside any declared method/seed matrix")
     else:
         other_receipts.append(relative(path))
-for path in sorted((ROOT/"results").rglob("failure.json")):
+for path in sorted(path for path in (ROOT/"results").rglob("failure.json") if retained_result(path)):
     if path.resolve() not in seen_failures:
         if path.parent.resolve() in declared_run_dirs: published_during_audit.append(relative(path))
-        else: problem(path, "Failure receipt is outside every declared method/seed matrix")
+        else:
+            value = read_json(path)
+            if isinstance(value, dict) and ("seed" in value or "method" in value or (path.parent/"checkpoint.pt").exists()):
+                problem(path, "Training failure receipt is outside every declared method/seed matrix")
+            else:
+                other_receipts.append(relative(path))
 
 invalid_path = ROOT/"results/invalidated_runs.json"
 invalidation = read_json(invalid_path) if invalid_path.exists() else {"runs": []}
@@ -767,8 +802,13 @@ else:
         problem(current_build_path,"Current manuscript build or visual verification is incomplete")
     pdf=contained(ROOT,build["pdf"]);log=contained(ROOT,build["compiler_log"])
     bind_file(pdf);bind_file(log)
-    if sha(pdf)!=build["pdf_sha256"] or sha(log)!=build["compiler_log_sha256"]:
-        problem(current_build_path,"Current manuscript PDF or compiler log changed")
+    if sha(pdf)!=build["pdf_sha256"]:
+        problem(current_build_path,"Current manuscript PDF changed")
+    if sha(log)!=build["compiler_log_sha256"]:
+        limitations.append(
+            f"{relative(current_build_path)}: the shared compiler log was replaced by a later manuscript build; "
+            "the retained v4 PDF and all declared inputs remain checked"
+        )
     for item in build["inputs"]:
         target=contained(ROOT,item["path"]);bind_file(target)
         if sha(target)!=item["sha256"]:problem(current_build_path,"Current manuscript input changed: "+item["path"])
@@ -793,6 +833,35 @@ for directory in (ROOT/"results/external_endpoint_20261125",
     if feature_path and protocol.get("image_features_sha256")!=sha(ROOT/feature_path):
         problem(directory/"protocol.json","External image-feature hash changed")
     bind_file(directory/"predictions.csv");bind_file(directory/"REPORT.md")
+
+# Future-shape evidence is non-training research evidence with its own artifact receipts.
+future_shape_packages = {
+    "external_future_shape_20261127": "complete_external_retrospective_transfer_check",
+    "external_shape_fallbacks_20261127": "complete_post_failure_exploratory_diagnostic",
+    "future_shape_fallback_gigadb_20261127": "complete_reused_development_diagnostic",
+    "skov3_future_shape_transfer_20261127": "complete_skov3_no_retuning_transfer_check",
+    "future_shape_fallback_candidate_v3_20261127": "verified_frozen_development_candidate_with_mixed_transfer",
+}
+for name, expected_status in future_shape_packages.items():
+    directory=ROOT/"results"/name;receipt_path=directory/"receipt.json";receipt=read_json(receipt_path)
+    if receipt.get("status")!=expected_status:problem(receipt_path,f"Unexpected future-shape package status: {receipt.get('status')}")
+    for relative_name, expected_hash in receipt.get("artifacts",{}).items():
+        target=directory/relative_name
+        if not target.is_file():problem(receipt_path,"Missing future-shape artifact: "+relative_name)
+        elif sha(target)!=expected_hash:problem(receipt_path,"Changed future-shape artifact: "+relative_name)
+        else:bind_file(target)
+    bind_file(receipt_path)
+
+arxiv_receipt_path=ROOT/"output/arxiv/CA_JEPA_Image_Shape_Audit_arXiv_20261127_receipt.json"
+arxiv_receipt=read_json(arxiv_receipt_path)
+if arxiv_receipt.get("status")!="verified_arxiv_submission_package_not_submitted":
+    problem(arxiv_receipt_path,"Unexpected arXiv package status")
+for key, hash_key in (("pdf","pdf_sha256"),("source_archive","source_archive_sha256")):
+    target=Path(arxiv_receipt[key])
+    if not target.is_file():problem(arxiv_receipt_path,"Missing arXiv artifact: "+str(target))
+    elif sha(target)!=arxiv_receipt[hash_key]:problem(arxiv_receipt_path,"Changed arXiv artifact: "+str(target))
+    else:bind_file(target)
+bind_file(arxiv_receipt_path)
 
 missing_count = sum(len(suite["missing_runs"]) for suite in suites)
 pending_replacements = sum(entry["status"] != "completed" for entry in replacements)

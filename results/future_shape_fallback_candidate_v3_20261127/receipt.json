@@ -1,0 +1,14 @@
+{
+  "status": "verified_frozen_development_candidate_with_mixed_transfer",
+  "external_evidence_receipt_sha256": "109dccede5ba2c2be20d7abeb608bb6415e1c3a68de458143a32d44a5dc5f79d",
+  "gigadb_evidence_receipt_sha256": "00310514bb64acdf6ebe981b62c5ef02fa85c5b9121103ba1755b91eb20af316",
+  "skov3_evidence_receipt_sha256": "3b216ddc207712e2e1df004a3dffb2e12fd968b1f781a15238823207e9f3d66b",
+  "artifacts": {
+    "CONFIRMATION_PROTOCOL_TEMPLATE.json": "5cd1a8bedabaf289fe47c4ce8944fd7e6276d98aa0184fa6a1c3ecbad8bb01ec",
+    "FALLBACK_SPEC.json": "396c0e7a1cfde57ea0e9842e98a2554b3e6110eefecb79e9485a0b254edba099",
+    "MODEL_CARD.json": "4f9f72d4f5acd94d47d269543ad6541757ee71eebbdbba0622be0fba871bdd59",
+    "image_residual.py": "6f154c6243f8353d36155eb3958418bcfb6c8e40bc5d95a76cc22e9ea268838e",
+    "package_future_shape_fallback.py": "df7004a6e9ff6e6473a5f7173db5f70f9257cb1bed1f889206e0d4b7d79a9ec6"
+  },
+  "claim_boundary": "Positive GigaDB/HUVEC development evidence and negative SKOV-3 transfer; untouched independent confirmation is required."
+}

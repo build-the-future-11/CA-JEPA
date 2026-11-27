@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-import time
 import traceback
 import shutil
 
@@ -72,12 +71,22 @@ def run_baselines(trajectories,splits,cfg,out):
 def run_suite(args):
     cfg=yaml.safe_load(Path(args.config).read_text());out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     if torch.get_num_threads()!=cfg.get("cpu_threads",1):torch.set_num_threads(cfg.get("cpu_threads",1))
+    biological_units=None
+    if getattr(args,"biological_manifest",None):
+        from .biological import read_units, bind_parents
+        biological_units=read_units(args.biological_manifest)
+        if any(unit.role=="confirmation" for unit in biological_units):
+            raise ValueError("Development runner cannot open a confirmation cohort")
+        if len({unit.task for unit in biological_units})!=1 or biological_units[0].task not in {"scratch_closure","porcine_healing"}:
+            raise ValueError("Forecasting endpoints must remain separate tasks")
     if args.dataset:
         trajectories=load_trajectories(args.dataset)
     else:
         if cfg["evidence_type"]!="synthetic_engineering":raise ValueError("Real-data suite requires --dataset")
         trajectories=make_synthetic(**cfg.get("synthetic",{}))
         if not (out/"dataset"/"manifest.json").exists():save_trajectories(trajectories,out/"dataset")
+    if biological_units is not None:
+        trajectories=bind_parents(trajectories,biological_units,allow_acquisition_only=getattr(args,"allow_acquisition_only",False))
     has_synthetic=any(t.source.startswith("synthetic") for t in trajectories)
     if has_synthetic and cfg["evidence_type"]!="synthetic_engineering":
         raise ValueError("Synthetic trajectories cannot be relabeled as biological/public evidence")
@@ -91,6 +100,8 @@ def run_suite(args):
     else:splits=split_groups(trajectories,fractions=cfg.get("split_fractions"),seed=cfg.get("split_seed",101))
     protocol={"config":cfg,"splits":splits,"dataset_content_sha256":dataset_digest,"source_sha256":source_hash,
               "data_sources":sorted(set(t.source for t in trajectories)),"claim_boundary":"Development/software evidence only; no biomaterial validation"}
+    if biological_units is not None:
+        protocol["biological_manifest_sha256"]=hashlib.sha256(Path(args.biological_manifest).read_bytes()).hexdigest()
     protocol_path=out/"protocol.json"
     if protocol_path.exists():
         old=json.loads(protocol_path.read_text())
@@ -146,6 +157,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);commands=parser.add_subparsers(dest="command",required=True)
     suite=commands.add_parser("suite");suite.add_argument("--config",required=True);suite.add_argument("--output",required=True)
     suite.add_argument("--dataset");suite.add_argument("--split-manifest");suite.add_argument("--methods",nargs="+",choices=sorted(METHODS))
+    suite.add_argument("--biological-manifest")
+    suite.add_argument("--allow-acquisition-only",action="store_true",help="Explicit exploratory use; never confirmation")
     args=parser.parse_args()
     return run_suite(args)
 
