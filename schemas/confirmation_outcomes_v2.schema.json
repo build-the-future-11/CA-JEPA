@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ca-jepa.local/schemas/confirmation_outcomes_v2.schema.json",
+  "title": "CA-JEPA sealed confirmation outcomes v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "cohort_id", "endpoint", "cases"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "cohort_id": {"type": "string", "minLength": 1},
+    "endpoint": {"type": "string", "minLength": 1},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "biological_parent_id", "target"],
+        "properties": {
+          "case_id": {"type": "string", "minLength": 1},
+          "biological_parent_id": {"type": "string", "minLength": 1},
+          "target": {
+            "oneOf": [
+              {"type": "number"},
+              {"type": "array", "minItems": 1, "items": {"type": "number"}}
+            ]
+          }
+        }
+      }
+    }
+  }
+}

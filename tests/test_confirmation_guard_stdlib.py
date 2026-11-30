@@ -37,5 +37,18 @@ class Consumption(unittest.TestCase):
         with self.assertRaises(ValueError):guard.claim_consumption('cohort','z'*64,'b'*64)
         self.assertFalse(guard.CONSUMPTION_DIR.exists())
 
+    def test_partial_marker_write_retains_lock_for_manual_reconciliation(self):
+        original=guard._write_marker
+        calls=[]
+        def interrupted(path,payload):
+            calls.append(path)
+            if len(calls)==2:raise OSError('simulated interrupted registry write')
+            original(path,payload)
+        guard._write_marker=interrupted
+        self.addCleanup(setattr,guard,'_write_marker',original)
+        with self.assertRaises(OSError):guard.claim_consumption('cohort','a'*64,'b'*64)
+        self.assertTrue((guard.CONSUMPTION_DIR/'active_claim.lock').is_dir())
+        self.assertTrue((guard.CONSUMPTION_DIR/('outcome_'+'a'*64+'.json')).is_file())
+
 
 if __name__=='__main__':unittest.main()

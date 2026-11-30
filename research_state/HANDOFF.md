@@ -1,5 +1,31 @@
 # Resumable handoff
 
+## Confirmation protocol v2 implemented, 30 November 2026
+
+The external-confirmation software and experiment schema are now implemented;
+the real confirmation experiment remains blocked on external evidence. Read
+`docs/CONFIRMATION_MEGACHECKLIST_20261129.md` and
+`protocols/future_shape_confirmation_v1/README.md` before any confirmation work.
+
+The v2 path adds strict public-manifest, issued-prediction and sealed-outcome
+schemas; true shape-MAE and secondary IoU scoring; biological-parent aggregation;
+frozen parent bootstrap/sign-flip analysis; separate fitted/parameter-free arm
+types; mandatory fitted-model artifact binding; preflight without outcome access;
+and fail-closed custody after interrupted registry writes. The template rejects
+its placeholder outcome digest and cannot be mistaken for a real protocol.
+
+Verification on the final source passes 203 tests and scoped lint. The expanded
+repository audit passes with zero problems, 485 verified training receipts, 459
+usable non-smoke runs, no missing declared runs and all declared jobs resolved.
+Historical failed runs remain retained, so all-declared-successful is correctly
+false.
+
+Do not execute a real freeze or evaluation until an independent custodian
+provides an untouched admitted cohort, authoritative case-to-parent mapping,
+at least 67 complete independent parents (79 recruited at 15% attrition), a
+sealed outcome digest, and the frozen numerical comparator artifact. No real
+confirmation outcomes were accessed or evaluated in this implementation wave.
+
 ## arXiv-ready mixed-result paper, 27 November 2026
 
 The final bounded push is complete. The frozen fallback was applied once,

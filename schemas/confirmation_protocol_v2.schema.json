@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ca-jepa.local/schemas/confirmation_protocol_v2.schema.json",
+  "title": "CA-JEPA confirmation specification v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "cohort_id",
+    "manifest_path",
+    "predictions_path",
+    "outcome_sha256",
+    "primary_model",
+    "comparator",
+    "candidate_kind",
+    "comparator_kind",
+    "case_ids",
+    "case_parents",
+    "independent_units_required",
+    "practical_margin",
+    "custodian_attestation",
+    "endpoint",
+    "exclusions",
+    "seeds",
+    "analysis",
+    "training_groups",
+    "artifact_requirements"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "protocol_id": {"type": "string", "minLength": 1},
+    "cohort_id": {"type": "string", "minLength": 1},
+    "manifest_path": {"type": "string", "minLength": 1},
+    "predictions_path": {"type": "string", "minLength": 1},
+    "outcome_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "primary_model": {"type": "string", "minLength": 1},
+    "comparator": {"type": "string", "minLength": 1},
+    "candidate_kind": {"enum": ["parameter_free", "fitted"]},
+    "comparator_kind": {"enum": ["parameter_free", "fitted"]},
+    "case_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "case_parents": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "independent_units_required": {"type": "integer", "minimum": 2},
+    "practical_margin": {"type": "number", "exclusiveMinimum": 0},
+    "custodian_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "custodian_id",
+        "attested_at_utc",
+        "outcomes_unavailable_to_model_team",
+        "digest_issued_before_predictions_frozen"
+      ],
+      "properties": {
+        "custodian_id": {"type": "string", "minLength": 1},
+        "attested_at_utc": {"type": "string", "format": "date-time"},
+        "outcomes_unavailable_to_model_team": {"const": true},
+        "digest_issued_before_predictions_frozen": {"const": true}
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "task", "primary_metric", "target_length", "value_range", "iou_threshold"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "task": {"enum": ["scratch_closure", "porcine_healing"]},
+        "primary_metric": {"enum": ["scalar_mae", "shape_mae"]},
+        "target_length": {"type": "integer", "minimum": 1},
+        "value_range": {
+          "type": "array",
+          "prefixItems": [{"type": "number"}, {"type": "number"}],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "iou_threshold": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "exclusions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "seeds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "integer", "minimum": 0}
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "aggregation",
+        "interval",
+        "confidence_level",
+        "bootstrap_repetitions",
+        "bootstrap_seed",
+        "failure_policy",
+        "success_rule"
+      ],
+      "properties": {
+        "unit": {"const": "biological_parent"},
+        "aggregation": {"const": "mean_case_metric"},
+        "interval": {"const": "paired_parent_bootstrap"},
+        "confidence_level": {"type": "number", "exclusiveMinimum": 0.5, "exclusiveMaximum": 1},
+        "bootstrap_repetitions": {"type": "integer", "minimum": 1000},
+        "bootstrap_seed": {"type": "integer", "minimum": 0},
+        "failure_policy": {"const": "claim_fails_if_any_case_missing_or_failed"},
+        "success_rule": {"const": "upper_interval_below_negative_margin"}
+      }
+    },
+    "training_groups": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "artifact_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "configuration", "model_card", "checkpoint"],
+      "properties": {
+        "source": {"const": true},
+        "configuration": {"const": true},
+        "model_card": {"const": true},
+        "checkpoint": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -19,8 +19,8 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-11-27T08:46:26.593292+00:00",
-  "audit_completed_at_utc": "2026-11-27T08:52:18.498797+00:00",
+  "audit_started_at_utc": "2026-11-29T23:07:09.873539+00:00",
+  "audit_completed_at_utc": "2026-11-30T00:33:51.367405+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -57122,13 +57122,13 @@
     },
     {
       "path": "src/ca_jepa/confirmation.py",
-      "bytes": 8213,
-      "sha256": "d75a8aa2957c2eb3bb330633a8cbe5552689f7454d0c3affa9eb51e3dd1b4a9d"
+      "bytes": 31375,
+      "sha256": "cfa0b380884cd18e2d51c923a8ce4a41e5aa7f30d0297a86a3ff9887aabb503a"
     },
     {
       "path": "src/ca_jepa/confirmation_guard.py",
-      "bytes": 1641,
-      "sha256": "02c3a6cd9144dcafeafcf588edee34b5b6cc743e9328e30ab9dff84013b435e2"
+      "bytes": 2312,
+      "sha256": "3f920ca9a57c284eaa51de56458864df2f3d0223856cd8b34c798b89636e9868"
     },
     {
       "path": "src/ca_jepa/contracts.py",
