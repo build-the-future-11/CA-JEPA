@@ -39,3 +39,12 @@ manuscript/*.log
 manuscript/*.blg
 manuscript/*.bcf
 
+# Compact segmentation-development evidence is intentionally retained. These
+# are small audited artifacts, not confirmation outcomes.
+!results/scratch_segmenter_v1_20261130/
+!results/scratch_segmenter_v1_20261130/**
+!results/scratch_segmenter_v2_augmented_20261130/
+!results/scratch_segmenter_v2_augmented_20261130/**
+!results/scratch_segmenter_v3_closure_aware_20261130/
+!results/scratch_segmenter_v3_closure_aware_20261130/**
+

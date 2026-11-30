@@ -1,6 +1,8 @@
 # CA-JEPA confirmation megachecklist
 
-Date frozen for this implementation wave: 29 November 2026.
+Date frozen for the confirmation protocol: 29 November 2026. Segmentation
+engineering status updated 30 November 2026 without changing the frozen
+confirmation estimand.
 
 ## Verdict and scope
 
@@ -74,6 +76,28 @@ new external evidence or execution; `[-]` intentionally prohibited.
 - [-] Do not make confirmation retryable after outcomes are consumed.
 - [-] Do not add an override that bypasses failed biological admission.
 - [-] Do not tune thresholds, masks, horizons, or exclusions on confirmation outcomes.
+
+### A1. Automated prefix-mask bridge
+
+- [x] Add a compact CPU-capable wound-gap segmenter.
+- [x] Verify the source archive and every image against retained SHA-256 receipts.
+- [x] Derive fitting and validation roles from whole acquisition groups rather than deposited frame splits.
+- [x] Add paired D4 and phase-contrast augmentation for orientation/domain shift.
+- [x] Add eight-view equivariant averaging and disagreement-based abstention.
+- [x] Add validation-calibrated closed-gap postprocessing.
+- [x] Add fail-closed mask issuance with admitted, rejected, and failed states.
+- [x] Preserve the raw domain-shift failure and both correction receipts.
+- [x] Execute a real SKOV-3 inference smoke after repairing the checkpoint/postprocessor interface.
+- [ ] Validate the selected segmenter on independently annotated causal-prefix frames from the untouched cohort.
+- [ ] Freeze an independent manual-review policy for rejected masks before confirmation outcomes are accessible.
+- [-] Do not treat HUVEC/SKOV-3 segmentation performance as external forecasting confirmation.
+- [-] Do not silently drop, impute, or hand-correct a rejected confirmation mask.
+
+Measured development status: the safer v3 checkpoint reaches 0.5001 SKOV-3
+acquisition-group Dice, 0.6389 closed-negative specificity, and 0.6997 coverage,
+versus 0.2542 for the mean-mask control. This materially reduces the operational
+mask bottleneck but does not clear the independent-validation gate. See
+`docs/BOTTLENECK_CLOSEOUT_20261130.md`.
 
 ## B. Full experimental setup
 

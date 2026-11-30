@@ -1,0 +1,61 @@
+{
+  "checkpoint_sha256": "9d69a707700479704bbb43e2268ce9d0e9c4e13d5c8a61e3287cc2d1d67de18c",
+  "claim_boundary": "Segmentation engineering and cross-cell-line development check only; not forecasting confirmation.",
+  "elapsed_seconds": 198.9876643329917,
+  "max_mean_disagreement": 0.07667846636606215,
+  "max_uncertain_fraction": 0.08765191972222221,
+  "parameters": 29777,
+  "selected_epoch": 8,
+  "selected_threshold": 0.45,
+  "selected_validation_loss": 0.668806928396225,
+  "skov3_comparators": {
+    "empty_mask_group_mean_dice": 0.11511299435028248,
+    "mean_huvec_training_mask_group_mean_dice": 0.25417309568941965
+  },
+  "skov3_transfer": {
+    "accepted_group_mean_dice": 0.6222537999118495,
+    "accepted_images": 266,
+    "acquisition_groups": 118,
+    "closed_negative_images": 36,
+    "closed_negative_specificity": 0.0,
+    "coverage": 0.7987987987987988,
+    "group_mean_dice": 0.536268964619844,
+    "group_mean_iou": 0.42828008636366616,
+    "images": 333,
+    "positive_images": 297,
+    "rejection_reasons": {
+      "augmentation_inconsistency": 54,
+      "excessive_threshold_uncertainty": 32,
+      "fragmented_mask": 13
+    }
+  },
+  "status": "completed_development_only",
+  "threshold_selection_scores": {
+    "0.300": 0.595404319663987,
+    "0.350": 0.601857303480527,
+    "0.400": 0.6052368409799889,
+    "0.450": 0.6060393901631628,
+    "0.500": 0.6046898066385343,
+    "0.550": 0.6003498778642676,
+    "0.600": 0.5938613792406868,
+    "0.650": 0.5846689056154385,
+    "0.700": 0.570948422071898
+  },
+  "validation": {
+    "accepted_group_mean_dice": 0.6226409350478316,
+    "accepted_images": 208,
+    "acquisition_groups": 29,
+    "closed_negative_images": 23,
+    "closed_negative_specificity": 0.0,
+    "coverage": 0.9244444444444444,
+    "group_mean_dice": 0.6060393901631628,
+    "group_mean_iou": 0.4818568048832973,
+    "images": 225,
+    "positive_images": 202,
+    "rejection_reasons": {
+      "augmentation_inconsistency": 12,
+      "excessive_threshold_uncertainty": 12,
+      "fragmented_mask": 0
+    }
+  }
+}

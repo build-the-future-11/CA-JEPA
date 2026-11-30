@@ -1,6 +1,16 @@
 # Code quality status
 
-Date: 26 November 2026.
+Date: 30 November 2026.
+
+The segmentation bottleneck pass raises the current suite to **210 passing
+tests in 15.74 seconds**. Ruff passes for `src`, `tests`, and the two new
+segmentation commands; Mypy reports no issues for the new segmentation module.
+The repository evidence audit passes with zero problems, 485 verified forecast
+training receipts, three separately verified segmentation-development receipts,
+459 usable non-smoke forecast runs, and no missing declared runs. A real
+SKOV-3-frame inference smoke also completed with one admitted mask and no
+failure after preserving and repairing an initial interface-name failure.
+These are software and development-evidence gates, not biological confirmation.
 
 The preprint completion pass independently installed 35 hash-locked packages in
 a fresh environment on the same host. All **190 tests pass (137.83 seconds)**;

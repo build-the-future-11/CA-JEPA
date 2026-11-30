@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-30",
+  "status": "engineering_bridge_completed_confirmation_still_blocked",
+  "dataset": "huvec_skov3_zenodo_21779854_v2",
+  "archive_sha256": "cb0989c39048bbdf9a52ea7e0bb173f12d35e08989b3676630ff0eed04bbdcd9",
+  "development_runs": [
+    {
+      "name": "v1_unaugmented",
+      "path": "results/scratch_segmenter_v1_20261130/receipt.json",
+      "checkpoint_sha256": "8a88ba17ff1734b930297ebaeb61129ee285f5010518528dd341218ff25f8376",
+      "huvec_group_mean_dice": 0.8321485980608965,
+      "skov3_group_mean_dice": 0.39460544194884123,
+      "skov3_closed_negative_specificity": 0.4166666666666667,
+      "skov3_coverage": 0.9279279279279279
+    },
+    {
+      "name": "v2_augmented",
+      "path": "results/scratch_segmenter_v2_augmented_20261130/receipt.json",
+      "checkpoint_sha256": "9d69a707700479704bbb43e2268ce9d0e9c4e13d5c8a61e3287cc2d1d67de18c",
+      "huvec_group_mean_dice": 0.6060393901631628,
+      "skov3_group_mean_dice": 0.536268964619844,
+      "skov3_closed_negative_specificity": 0.0,
+      "skov3_coverage": 0.7987987987987988
+    },
+    {
+      "name": "v3_closure_aware_selected",
+      "path": "results/scratch_segmenter_v3_closure_aware_20261130/receipt.json",
+      "checkpoint_sha256": "2a49723bbfa9becfc0589160c742d149ed594cf0852fca63cf4655487b3ffc50",
+      "huvec_group_mean_dice": 0.6102041022327418,
+      "skov3_group_mean_dice": 0.5001127226710438,
+      "skov3_group_mean_iou": 0.41380583039921764,
+      "skov3_closed_negative_specificity": 0.6388888888888888,
+      "skov3_coverage": 0.6996996996996997,
+      "skov3_accepted_group_mean_dice": 0.5153451365334288,
+      "mean_mask_control_group_mean_dice": 0.25417309568941965,
+      "empty_mask_control_group_mean_dice": 0.11511299435028248
+    }
+  ],
+  "inference_smoke": {
+    "failed_receipt_preserved": "results/scratch_segmenter_v3_inference_smoke_20261130/summary.json",
+    "successful_receipt": "results/scratch_segmenter_v3_inference_smoke_v2_20261130/summary.json",
+    "counts": {
+      "admitted": 1,
+      "rejected": 0,
+      "failed": 0
+    }
+  },
+  "external_cohort_status": {
+    "controlled_zenodo_21031330": "DTA_and_institutional_access_required; inquiry_sent_2026-11-26; no_reply_observed_2026-11-30",
+    "porcine_dryad": "inquiry_sent_2026-11-26; no_reply_observed_2026-11-30; separate_animal_task",
+    "whad": "grouping_inquiry_sent_2026-11-26; no_reply_observed_2026-11-30; development_only"
+  },
+  "claim_boundary": "The selected model is a safer development incumbent, not a validated confirmation segmenter. It does not supply an untouched cohort, authoritative biological parents, a custodian, sealed outcomes, or a positive forecasting confirmation."
+}

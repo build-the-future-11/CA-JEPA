@@ -1,0 +1,58 @@
+{
+  "checkpoint_sha256": "8a88ba17ff1734b930297ebaeb61129ee285f5010518528dd341218ff25f8376",
+  "claim_boundary": "Segmentation engineering and cross-cell-line development check only; not forecasting confirmation.",
+  "elapsed_seconds": 143.0824153329886,
+  "max_uncertain_fraction": 0.03018664194444444,
+  "parameters": 29777,
+  "selected_epoch": 7,
+  "selected_threshold": 0.65,
+  "selected_validation_loss": 0.40238680839538576,
+  "skov3_comparators": {
+    "empty_mask_group_mean_dice": 0.11511299435028248,
+    "mean_huvec_training_mask_group_mean_dice": 0.25417309568941965
+  },
+  "skov3_transfer": {
+    "accepted_group_mean_dice": 0.38543436228879513,
+    "accepted_images": 309,
+    "acquisition_groups": 118,
+    "closed_negative_images": 36,
+    "closed_negative_specificity": 0.4166666666666667,
+    "coverage": 0.9279279279279279,
+    "group_mean_dice": 0.39460544194884123,
+    "group_mean_iou": 0.3248362291577133,
+    "images": 333,
+    "positive_images": 297,
+    "rejection_reasons": {
+      "excessive_threshold_uncertainty": 24,
+      "fragmented_mask": 0
+    }
+  },
+  "status": "completed_development_only",
+  "threshold_selection_scores": {
+    "0.300": 0.7468307524650925,
+    "0.350": 0.756306017010543,
+    "0.400": 0.7563255302723862,
+    "0.450": 0.7600202035432028,
+    "0.500": 0.7676233040635604,
+    "0.550": 0.7942355424484873,
+    "0.600": 0.8063280512915549,
+    "0.650": 0.8321485980608965,
+    "0.700": 0.8265413510490301
+  },
+  "validation": {
+    "accepted_group_mean_dice": 0.8474106462081492,
+    "accepted_images": 213,
+    "acquisition_groups": 29,
+    "closed_negative_images": 23,
+    "closed_negative_specificity": 0.6956521739130435,
+    "coverage": 0.9466666666666667,
+    "group_mean_dice": 0.8321485980608965,
+    "group_mean_iou": 0.7457657918212539,
+    "images": 225,
+    "positive_images": 202,
+    "rejection_reasons": {
+      "excessive_threshold_uncertainty": 12,
+      "fragmented_mask": 0
+    }
+  }
+}

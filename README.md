@@ -1,5 +1,14 @@
 # CA-JEPA
 
+**30 November bottleneck pass:** an automated, fail-closed prefix-mask bridge is
+now implemented and executed. The selected 29,777-parameter segmenter reaches
+0.5001 SKOV-3 acquisition-group Dice versus 0.2542 for a mean-mask control,
+with 0.6389 closed-negative specificity and 0.6997 coverage. This is a measured
+development improvement, not confirmation; independent prefix-mask review and
+an untouched cohort remain required. See
+`docs/BOTTLENECK_CLOSEOUT_20261130.md` and
+`data_registry/segmentation_bottleneck_receipt_20261130.json`.
+
 **Current arXiv package and future-shape result (27 November):** the frozen
 parameter-free causal fallback is favorable on reused GigaDB (0.052551 versus
 0.115506 numerical) and retrospective HUVEC (0.050643 versus 0.075718), but its
@@ -163,6 +172,7 @@ The original descriptor-shuffle arms accidentally consumed the model-initializat
 | Data acquisition, conversion, audits, inference and reports | `scripts/` |
 | Frozen starting configurations | `configs/` |
 | Integrated Fourier bands, channel composition and matched control | `src/ca_jepa/spectral.py` |
+| Compact wound-gap segmentation, D4 consistency and abstention | `src/ca_jepa/segmentation.py` |
 
 The full-capacity architecture is configurable with `configs/full_model.yaml`. Actual 256-pixel training receipts are retained in the continuation suites; their limited update budgets do not establish convergence or biomaterial confirmation. Independent utility tests do not mean those utilities were integrated into an already trained model. The implementation and evidence matrix enumerate the remaining gaps.
 
