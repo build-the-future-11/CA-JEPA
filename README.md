@@ -1,5 +1,15 @@
 # CA-JEPA
 
+**2 December verification follow-through:** the whole local suite and hosted
+GitHub Actions both pass 296 tests at source revision
+`a677d66c9b8279531f821737c7d95c25c9b410c6`; hosted aggregate
+statement-plus-branch coverage is 84%. The exact hosted receipt and a sanitized
+framework handoff are under `results/framework_followthrough_20261202/` and
+`output/portfolio/`. This is engineering verification, not independent
+scientific replication. The research remains mixed/negative and
+development-only; no official SimVP/PredFormer fit, protected confirmation,
+formal release or submission occurred.
+
 **Latest execution follow-through, 1 December:** [mega-checklist](docs/PROJECT_MEGACHECKLIST_20261201.md)
 now contains 152 tasks: 103 complete, 21 open and 28 external. Seven new
 engineering tasks are complete; the original 49 unfinished scientific/external
@@ -121,7 +131,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-`requirements-tested.txt` records older dependency versions. The November 26 investigation uses `requirements-preprint.in` and the hash-locked `requirements-preprint.lock`; see the reproduction guide for the freshly tested environment. CI is configured in `.github/workflows/tests.yml`; local test receipts do not imply hosted CI has run. Do not copy the local `.venv` to another computer.
+`requirements-tested.txt` records older dependency versions. The November 26 investigation uses `requirements-preprint.in` and the hash-locked `requirements-preprint.lock`; see the reproduction guide for the freshly tested environment. CI is configured in `.github/workflows/tests.yml`; the current exact hosted run receipt is `results/framework_followthrough_20261202/HOSTED_CI_RECEIPT.json`. A local receipt alone must not be generalized to later revisions. Do not copy the local `.venv` to another computer.
 
 ## Run experiments
 
@@ -216,4 +226,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/diagnose_fouri
 make paper
 ```
 
-The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. This workspace has not been pushed to a remote service or submitted to a journal.
+The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. The current revision is present on the public Git remote and passed hosted CI; no formal GitHub release or journal/conference submission is claimed.

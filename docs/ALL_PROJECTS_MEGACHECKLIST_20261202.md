@@ -14,6 +14,13 @@ This is a planning and evidence-navigation artifact. It preserves existing decis
 
 APEM = APEN is now resolved from the user's original reply. Research-2026's owning receipt reports 115 finite Lean statements checked; its remote qualification failed before tests launched because Torch was missing. The 512 roster, FIM authority, current ranking, storage, independent data and release gates remain open.
 
+Later on 2 December, GitHub Actions run `46863687754` passed at the exact current
+CA-JEPA revision with 296 tests and 84% aggregate statement-plus-branch
+coverage. The dated CA-JEPA ledger now records 104 DONE, 21 OPEN and 27 EXTERNAL.
+The collection table and generated appendices below remain the original
+consolidation snapshot; use the dated ledger and execution report for this
+evidence-backed delta.
+
 The source-count tables below remain the original consolidation snapshot. Completed substeps and updated evidence live in the [execution overlay](../results/portfolio_execution_20261202/EXECUTION_OVERLAY.json); original parent statuses are preserved. The original snapshot is [retained](../results/portfolio_execution_20261202/prior_checklist_snapshot/ALL_PROJECTS_MEGACHECKLIST_20261202.md).
 
 ## Start here

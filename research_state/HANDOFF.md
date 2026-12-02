@@ -1,5 +1,38 @@
 # Resumable handoff
 
+## Hosted-CI and redistribution follow-through, 2 December 2026
+
+The current worktree is `main` at
+`a677d66c9b8279531f821737c7d95c25c9b410c6`, equal to `origin/main` on the
+public CA-JEPA repository. GitHub Actions run `46863687754` checked out that
+exact revision on Ubuntu 26.04, installed the development and research extras,
+passed scoped Ruff and mypy checks, passed 296 tests, and reported 84% aggregate
+statement-plus-branch coverage. This closes checklist item I08 and changes the
+dated CA checklist to 104 DONE, 21 OPEN and 27 EXTERNAL. It does not constitute
+independent scientific replication, a release, or submission.
+
+The whole local pytest suite also passed 296 tests in 749.89 seconds on the
+current source revision before the documentation/package-only follow-through
+edits. The receipt is
+`results/framework_followthrough_20261202/LOCAL_TEST_RECEIPT.json`.
+
+The earlier `output/portfolio/PORTFOLIO_EXECUTION_20261202.zip` must not be sent
+as a distribution artifact: it contains the locally recovered PredFormer tree,
+whose inspected pinned revision has no root license. The sanitized handoff under
+`output/portfolio/CA_JEPA_FRAMEWORK_HANDOFF_20261202.zip` excludes all recovered
+third-party source trees and includes pinned identities, hashes, retrieval
+instructions, the development paper, reproducibility package, manuscript source,
+and retained evidence. The plaintext user attachment is excluded because it
+contains an exposed credential.
+
+The full framework remains incomplete. Zero official SimVP/PredFormer fits and
+zero confirmatory studies ran. The exact 512-project roster, maturity-ranked top
+24, next 36, 64-project waves, FIM owning authority, intended assay/input
+contract, untouched cohort, parent mappings and independent custody remain
+unresolved. No external Percy recipient or custody endpoint is established; the
+local `Percy-Work` folder is only a staging convention, so no external send is
+claimed.
+
 ## Framework reconciliation and package review, 1 December 2026
 
 The latest existing package is
@@ -328,7 +361,9 @@ confirmation.
 - The 38-page v4 paper and the 9,854-file v4 repository archive were built and
   verified locally. Their exact hashes are recorded in
   `data_registry/manuscript_build_v4.json` and `output/package_receipt_v4.json`.
-- No Git remote is configured; nothing was pushed.
+- Historical statement at the time: no Git remote was configured and nothing
+  had been pushed. This was superseded on 2 December 2026 by the hosted-CI
+  receipt above.
 - Nothing was uploaded or sent to “Percy”; no authorized destination was supplied.
 - No paper was submitted or released publicly.
 - WHAD's 12.6 GB archive remains deferred because authoritative grouping metadata
@@ -341,7 +376,8 @@ confirmation.
 The user requested full framework execution and eventual delivery to Percy, with
 an attached expansion to 512 projects. That roster and Percy identity remain
 unresolved; the historical Build queue has 833 records including aliases, not
-512 verified studies. FIM resolves; APEM and top-24 membership do not.
+512 verified studies. The user's earlier answer resolves APEM as APEN. FIM
+owning authority and top-24 membership/order remain unresolved.
 
 Bounded source audit repaired per-input hashing outside the segmentation CLI
 failure handler and invalid QC-limit acceptance. Full local suite: 274 passed;
