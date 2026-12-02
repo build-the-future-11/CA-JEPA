@@ -1,0 +1,585 @@
+{
+  "status": "complete_image_screen_requires_admission_review",
+  "utc": "2026-11-26T08:49:03.250293+00:00",
+  "archive_sha256": "b8e2a2649058fe90b50cdfbeb8fd244a02619038fc1eb6a3495b86c4019f9bed",
+  "archive_audit_sha256": "24800fa9b96cc711e7460ef7639eaebc1a091b4506b4ba19342a97d2499b5c5c",
+  "script_sha256": "fbf6f2f19e4e907c2e594b855bf9e6db2eeaf7b3e13c9ce92346e2e9e7e8586f",
+  "fingerprint_module_sha256": "0eb3592ea6e9008277d92a05900753c5073a66e220df5ea055b406577d3ee56a",
+  "reference_count": 5120,
+  "reference_sources": {
+    "giga": 3261,
+    "huvec": 1363,
+    "qpi_pretraining": 496
+  },
+  "reference_constant_images": 0,
+  "giga_reference_containers": [
+    {
+      "path": "data/public/processed_index/trajectory_00000.npz",
+      "sha256": "9651f7c8f39c1c67d3717a6086c99c8fcc4e9a39482ce911fa1af3c40dee8d6a"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00001.npz",
+      "sha256": "b0f00fbd470de51771c66dd722e422fdab656362087cb4d40d3a6a3ce11b1b94"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00002.npz",
+      "sha256": "4e48073453ea840c23a08d1ae81b20689fc5e9d7cc824def9104082e3e828d1d"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00003.npz",
+      "sha256": "785709b0c8e10d9aec051a873a0fc42ec1e0f5d3a562145aa4f9fc6293040f4f"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00004.npz",
+      "sha256": "7d0bcb4d9991c9ba20d500fa30293e0814a59888ef354d217b242eece9a23552"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00005.npz",
+      "sha256": "a7ae59981beb4a255670eab925e6628c4f4121bc256e7412f1d48f06e4335f79"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00006.npz",
+      "sha256": "e0c65f3a24521bd7d0a9899cc70dd5ed01ab21c091683c19d18fd58b2240b684"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00007.npz",
+      "sha256": "79e6cb7516301c42165e58528606699fcdd4d4ed80a0b368add58b30f218663c"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00008.npz",
+      "sha256": "ddeed442935589d383a9d33585ceb3a15ed5d1d6e3f9152d10182e16873ff8ce"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00009.npz",
+      "sha256": "78df13e52a75fd60f78a87e911884d639847294d99f8aedbf70b747109c14115"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00010.npz",
+      "sha256": "e5c0f4c8da5b68d24002f9dacbab966c74ee6e36a3edb5d362f6857ac1002e2e"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00011.npz",
+      "sha256": "3806b7e35377465a07ed9e4a64ca205cadd59d59d820f2644ae79e8b33f02c7e"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00012.npz",
+      "sha256": "1d589e162fc0e0793ec0b8181c561a97e15735256a4987639b385f66ae41b9b9"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00013.npz",
+      "sha256": "ea231c1f8eb524fbfbda0996acd1535a446bf54dfe0ecf9b68560276a6217f4d"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00014.npz",
+      "sha256": "a90749362b320a95dc9e5f55135f46f2661b46c91f827a35f940c59dd807abe8"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00015.npz",
+      "sha256": "4fad2bbe750bf623a66021f8ca235010774d583a05f26882c24c3dc0b976cae4"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00016.npz",
+      "sha256": "7f1ac034ef72c7578ddbac07719fde4b701416838bd336c2f0a2ec61bc6122ad"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00017.npz",
+      "sha256": "ba5f258c7f444e18ea108eceeaefabda6538eb231047533893df361a84dca869"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00018.npz",
+      "sha256": "3691a8d03a7809668b234c5546b30694cf3e92ebe8b531323d655777e2005724"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00019.npz",
+      "sha256": "599bb35a5500ed4c2fc0efaad5a7887c12a5588ed00c3c5ab986e069a2332dc3"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00020.npz",
+      "sha256": "c925ecd4af0c90311772ff6194c736e1ed7ca38ee61d7a026cec291ab63fbd39"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00021.npz",
+      "sha256": "a44764d35aa202ebb242a8d4310d97bf29fca344fc65153a6edef36438199204"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00022.npz",
+      "sha256": "279060fdaa30d54bbe78ab7d29ec0b7d5533c32accf3fe19e4a75408d21005e9"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00023.npz",
+      "sha256": "0d41cdd940f06175e81f0845d981b0e38afbdee877ff2d8f04626e14b47bbbea"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00024.npz",
+      "sha256": "5ee0220cf1bf03bb02bfcab4d92f07b2247f521b2b11fe690befa0d99cbf18fa"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00025.npz",
+      "sha256": "4c6a71f779ed96de0c0a07f0647e5062f66fcc9040da2a44a788a16db1b3fdf1"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00026.npz",
+      "sha256": "4261904bf5f49c17831cc0a36b7136ad980a934edf8db47970d29768c604886b"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00027.npz",
+      "sha256": "6fe17640a97af6eefc2bc4924ce8ba5d5aa632984f6995bab4268b659aed9a0c"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00028.npz",
+      "sha256": "252bac8c0287b4b86465d527f02bfc9170fe026f6185b9d7b5d4c1f7e0eb6f45"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00029.npz",
+      "sha256": "ab49076c9356e88cc5c81630c5e6167a1ed0033869af0d30400b2203b8143cb1"
+    },
+    {
+      "path": "data/public/processed_index/trajectory_00030.npz",
+      "sha256": "4f0575fc02532cb714cd1ceda0330afabab128fddd7fb1eabf63e81ed6de6004"
+    }
+  ],
+  "huvec_manifest_sha256": "4711a7911394d0364ae6c900b760d617417be90b0a9fcafdcd07c5843333c133",
+  "qpi_receipt_sha256": "0451605c8fe442dc609f532a3d6d00f9b16e69631bf5b51df7dd86e6837b5b85",
+  "reference_index_sha256": "04708c76199db1ff162df4519518cd059f6e5cd9bf1e3bacc8e2cc29e69e9592",
+  "image_quality_sha256": "870caea5ddac3d8b476c0ac149634176717777ce70c79ad57d1b07055630578c",
+  "screened_images": 5490,
+  "constant_images": 111,
+  "constant_members": [
+    "whad/images/MCF10A/exp1/part_I/C61/P1/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos1027_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/C61/P2/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos2028_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/C61/P3/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos3031_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/CC/P1/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos1034_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/CC/P2/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos2033_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/CC/P3/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos3032_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/CC/P4/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos4035_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos1021_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos2022_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos3023_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/NC/P1/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos1024_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/NC/P2/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos2025_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_I/NC/P3/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos3026_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/C61/P1/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos1027_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/C61/P2/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos2028_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/C61/P3/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos3031_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/CC/P1/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos1034_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/CC/P2/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos2033_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/CC/P3/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos3032_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/CC/P4/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos4035_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos1021_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos2022_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos3023_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/NC/P1/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set1_pos1024_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/NC/P2/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set1_pos2025_t20_ch00.tif",
+    "whad/images/MCF10A/exp1/part_II/NC/P3/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set1_pos3026_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/C61/P1/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos1039_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/C61/P2/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos2040_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/C61/P3/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos3041_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/C61/P4/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos4042_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/CC/P1/PartI_Mark_and_Find_001_plenti_shGFP_set2_pos1036_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/CC/P2/PartI_Mark_and_Find_001_plenti_shGFP_set2_pos2037_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/CC/P3/PartI_Mark_and_Find_001_plenti_shGFP_set2_pos3038_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos1047_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos2048_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos3049_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/N61/P4/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos4050_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/NC/P1/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos1043_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/NC/P2/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos2044_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/NC/P3/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos3045_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_I/NC/P4/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos4046_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/C61/P1/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos1039_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/C61/P2/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos2040_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/C61/P3/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos3041_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/C61/P4/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos4042_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/CC/P2/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set2_pos2037_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/CC/P3/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set2_pos3038_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos1047_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos2048_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos3049_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/N61/P4/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos4050_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/NC/P1/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos1043_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/NC/P2/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos2044_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/NC/P3/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos3045_t20_ch00.tif",
+    "whad/images/MCF10A/exp2/part_II/NC/P4/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos4046_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_LacZ_pos001_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_LacZ_pos002_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_LacZ_pos003_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos1004_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos2005_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos3006_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos5008_t20_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_LacZ_pos001_t23_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_LacZ_pos002_t23_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_LacZ_pos003_t23_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos1004_t23_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos2005_t23_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos3006_t23_ch00.tif",
+    "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos5008_t23_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos001_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos002_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos003_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos4010_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos1004_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos2005_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos3006_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos4007_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos5008_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos6009_t18_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos001_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos002_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos003_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos4010_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos1004_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos2005_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos3006_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos4007_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos5008_t24_ch00.tif",
+    "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos6009_t24_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos1015_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos2016_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos3017_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos4018_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos1008_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos2009_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos3010_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos4011_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos5012_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos6013_t51_ch00.tif",
+    "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos7014_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos1019_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos2020_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos3021_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos4022_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos1023_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos2024_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos3025_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos4026_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos5027_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos6028_t51_ch00.tif",
+    "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos7029_t51_ch00.tif"
+  ],
+  "decode_or_format_failures": [],
+  "cross_source_candidate_images": 1,
+  "cross_source_candidates": [
+    {
+      "member": "whad/images/MCF7/inf1/exp7/inf1-sema6d-pos3006/partI_Mark_and_Find_001_inf1_SEMA6D_pos3006_t43_ch00.tif",
+      "dhash_matches": [
+        {
+          "reference": "huvec::zip://dataset.zip!/dataset/images/train/A3 0H 2_png.rf.wlBFyFj8l9rKyrbSV1n0.png",
+          "distance": 4
+        }
+      ],
+      "exact_raw_byte_matches": [],
+      "comparison_pixel_matches": []
+    }
+  ],
+  "within_whad_equal_comparison_pixels": [
+    [
+      "whad/images/MCF10A/exp1/part_I/C61/P1/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos1027_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/C61/P2/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos2028_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/C61/P3/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos3031_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/CC/P1/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos1034_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/CC/P2/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos2033_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/CC/P3/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos3032_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/CC/P4/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos4035_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos1021_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos2022_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos3023_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/NC/P1/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos1024_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/NC/P2/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos2025_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_I/NC/P3/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos3026_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/C61/P1/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos1027_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/C61/P2/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos2028_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/C61/P3/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos3031_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/CC/P1/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos1034_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/CC/P2/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos2033_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/CC/P3/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos3032_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/CC/P4/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos4035_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos1021_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos2022_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos3023_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/NC/P1/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set1_pos1024_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/NC/P2/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set1_pos2025_t20_ch00.tif",
+      "whad/images/MCF10A/exp1/part_II/NC/P3/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set1_pos3026_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/C61/P1/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos1039_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/C61/P2/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos2040_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/C61/P3/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos3041_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/C61/P4/PartI_Mark_and_Find_001_plenti_shCYR61_set2_pos4042_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/CC/P1/PartI_Mark_and_Find_001_plenti_shGFP_set2_pos1036_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/CC/P2/PartI_Mark_and_Find_001_plenti_shGFP_set2_pos2037_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/CC/P3/PartI_Mark_and_Find_001_plenti_shGFP_set2_pos3038_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos1047_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos2048_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos3049_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/N61/P4/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos4050_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/NC/P1/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos1043_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/NC/P2/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos2044_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/NC/P3/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos3045_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_I/NC/P4/PartI_Mark_and_Find_001_NICDcl4_shGFP_set2_pos4046_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/C61/P1/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos1039_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/C61/P2/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos2040_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/C61/P3/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos3041_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/C61/P4/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set2_pos4042_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/CC/P2/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set2_pos2037_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/CC/P3/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set2_pos3038_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos1047_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/N61/P2/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos2048_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/N61/P3/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos3049_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/N61/P4/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set2_pos4050_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/NC/P1/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos1043_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/NC/P2/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos2044_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/NC/P3/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos3045_t20_ch00.tif",
+      "whad/images/MCF10A/exp2/part_II/NC/P4/PartI_plus4_Mark_and_Find_001_NICDcl4_shGFP_set2_pos4046_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_LacZ_pos001_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_LacZ_pos002_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_LacZ_pos003_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos1004_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos2005_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos3006_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos5008_t20_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_LacZ_pos001_t23_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_LacZ_pos002_t23_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_LacZ_pos003_t23_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos1004_t23_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos2005_t23_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos3006_t23_ch00.tif",
+      "whad/images/MCF7/exp4/part_II/72hrs_partII_Mark_and_Find_001_SEMA6D_pos5008_t23_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos001_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos002_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos003_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_LacZ_pos4010_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos1004_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos2005_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos3006_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos4007_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos5008_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_I/72hrs_Mark_and_Find_001_SEMA6D_pos6009_t18_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos001_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos002_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos003_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_LacZ_pos4010_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos1004_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos2005_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos3006_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos4007_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos5008_t24_ch00.tif",
+      "whad/images/MCF7/exp5/part_II/MCF_72hrs_part_2_MDA_MB_part_1_Mark_and_Find_001_SEMA6D_pos6009_t24_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos1015_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos2016_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos3017_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_LacZ_pos4018_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos1008_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos2009_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos3010_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos4011_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos5012_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos6013_t51_ch00.tif",
+      "whad/images/MCF7/exp7/partI_Mark_and_Find_001_inf2_SEMA6D_pos7014_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos1019_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos2020_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos3021_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_LacZ_pos4022_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos1023_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos2024_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos3025_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos4026_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos5027_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos6028_t51_ch00.tif",
+      "whad/images/MCF7/exp8/partI_Mark_and_Find_001_inf3_SEMA6D_pos7029_t51_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t00_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t00_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t01_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t01_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t02_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t02_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t03_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t03_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t04_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t04_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t05_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t05_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t06_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t06_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t07_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t07_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t08_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t08_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t09_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t09_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t10_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t10_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t11_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t11_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t12_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t12_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t13_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t13_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t14_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t14_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t15_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t15_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t16_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t16_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t17_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t17_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t18_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t18_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t19_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t19_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t20_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t20_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t21_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t21_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t22_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t22_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t23_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t23_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t24_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t24_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t25_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t25_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t26_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t26_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t27_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t27_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t28_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t28_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t29_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t29_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t30_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t30_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t31_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t31_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t32_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t32_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t33_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t33_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t34_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t34_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t35_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t35_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t36_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t36_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t37_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t37_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t38_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t38_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t39_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t39_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t40_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t40_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t41_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t41_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t42_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t42_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t43_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t43_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t44_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t44_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t45_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t45_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t46_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t46_ch00.tif"
+    ],
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t47_ch00.tif",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t47_ch00.tif"
+    ]
+  ],
+  "dhash_distance_threshold": 4,
+  "transformations": "GigaDB: admitted64px arrays scaled to uint8; HUVEC: decoded grayscale; QPI: source1st/99th percentiles to uint8; WHAD: source uint8. All dHash fingerprints resize to9x8. Constant images are flagged separately and excluded from uninformative near-match screening.",
+  "claim_boundary": "Overlap candidates and image-quality flags only; not proof that all transformed duplicates are absent, no biological identity inferred, no automatic exclusions or model refits, no confirmation outcomes accessed."
+}

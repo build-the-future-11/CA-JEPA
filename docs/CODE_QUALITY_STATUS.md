@@ -1,5 +1,42 @@
 # Code quality status
 
+## 1 December 2026 remaining-work execution
+
+The final follow-through source passes **262 tests in 19.00 seconds** and scoped
+Ruff. Aggregate statement-plus-branch coverage is **83.73%** (88.20% statements,
+71.55% branches). New tests exercise artifact tampering, target leakage, input
+clock mismatches, malformed archives, case completeness, evidence/dependency
+validation, and the official-model causal adapter. Six real development cases
+replay within 1e-12. See `results/remaining_work_execution_20261201/verification.json`.
+All are same-host checks; official-model training and independent confirmation
+remain unexecuted. Historical source/checkpoints and previous receipts remain intact.
+
+## 1 December 2026 completion-pass reproduction
+
+All 231 tests pass in a freshly installed hash-locked environment (64.32 seconds)
+and from the restored 384-file research package (10.67 seconds). All arrays from
+24 regressor and 54 neural refits match exactly; the restored-package neural
+refit also matches. These are same-host checks, not hosted CI or independent-host
+replication. Scoped Ruff and diff whitespace checks pass. Coverage was not
+remeasured; the 83% result below belongs to the preceding verification.
+See `results/completion_pass_20261201/reproduction.json` and
+`output/completion_20261201/release_receipt.json`. The current historical audit
+passes with four separately verified segmentation-development receipts.
+
+## 1 December 2026 challenge verification
+
+The current full suite passes **231 tests** in 31.54 seconds, with **83% aggregate
+branch-aware coverage**, above the 80% repository gate. Scoped Ruff passes for
+source, tests and new challenge scripts. CI now installs both dev and research
+extras so the optical-flow dependency is present. These are local checks; no
+remote CI execution or independent-host replication is implied.
+
+The challenge audit verifies 115 bound artifacts, 78 grouped fitted checkpoint
+records, zero SKOV-3 training groups, and recomputes 29 method scores. The
+reference-mask hybrid is not independently confirmed and the v3 automatic
+pipeline fails completeness. See `results/research_closeout_20261201/REPORT.md`
+and the final supplement for the separate higher-resolution segmentation trial.
+
 Date: 30 November 2026.
 
 The segmentation bottleneck pass raises the current suite to **210 passing

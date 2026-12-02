@@ -1,0 +1,21 @@
+{
+  "as_of_local": "2026-12-02",
+  "status": "PASS",
+  "checks": {
+    "unique_composite_ids": true,
+    "source_row_counts": true,
+    "research_project_count": true,
+    "personal_workstream_count": true,
+    "inputs_unchanged": true,
+    "all_appendices_exist": true,
+    "all_tasks_have_title_and_status": true,
+    "generated_local_links_resolve": true
+  },
+  "total_task_and_inventory_records": 5591,
+  "counts_not_distinct_projects_or_independent_work": true,
+  "source_files_hashed": 20,
+  "missing_inherited_evidence_references": 0,
+  "broken_generated_local_links": [],
+  "unique_missing_paths": 0,
+  "scope": "Structural completeness and source identity of consolidation only; no scientific revalidation."
+}

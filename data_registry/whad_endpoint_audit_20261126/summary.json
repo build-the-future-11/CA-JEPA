@@ -1,0 +1,22 @@
+{
+  "status": "candidate_endpoints_constructed_not_admitted",
+  "utc": "2026-11-26T08:02:48.236324+00:00",
+  "source_paper": "https://doi.org/10.1109/IEEEDATA.2024.3481394",
+  "accessed_author_copy": "https://www.researchgate.net/publication/384998531_Collection_Wound_Healing_Assay_Dataset_WHAD_and_Cell_Adhesion_and_Motility_Assay_Dataset_CAMAD",
+  "source_section": "Records and Storage / WHAD Records",
+  "annotation_contract": "White pixels represent cells. Union main-cell and detached-cell masks; take their complement for candidate empty-gap area.",
+  "archive_sha256": "b8e2a2649058fe90b50cdfbeb8fd244a02619038fc1eb6a3495b86c4019f9bed",
+  "structural_summary_sha256": "285c83cc0da1910999884213cd0fb8194d1f3eeb7a016a8c1abd05bc04739f53",
+  "mask_inventory_sha256": "4274004c9927a982f58510642ac354bf7ed4ab3def89e1562a1337c8a5e52d94",
+  "script_sha256": "a69aedb38d143bc822582850072acfdc0914e97b9bfe59a784a86513a9248f50",
+  "endpoint_module_sha256": "e2d62e210207200c9fb19482827130a226a5b327488b984efc8ac56edcd573b1",
+  "measured_frames": 428,
+  "filename_sequences_with_annotations": 19,
+  "constant_annotated_frames": 0,
+  "annotated_frames_by_cell_line": {
+    "MCF10A": 315,
+    "MCF7": 113
+  },
+  "contact_sheet_sampling": "Twelve evenly spaced indices in sorted image-member order; display only, not blinded accuracy scoring",
+  "claim_boundary": "Source-convention endpoint engineering, not segmentation accuracy or a forecasting experiment. Physical calibration, frame-time mapping, biological parents, overlap and independent annotation review remain unresolved."
+}

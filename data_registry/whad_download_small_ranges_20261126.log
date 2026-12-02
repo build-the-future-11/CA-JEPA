@@ -1,0 +1,63 @@
+{"downloaded": 1855979520, "expected": 12637595885}
+{"downloaded": 1858076672, "expected": 12637595885}
+{"downloaded": 1860173824, "expected": 12637595885}
+{"downloaded": 1862270976, "expected": 12637595885}
+{"downloaded": 1864368128, "expected": 12637595885}
+{"downloaded": 1866465280, "expected": 12637595885}
+{"downloaded": 1868562432, "expected": 12637595885}
+{"downloaded": 1870659584, "expected": 12637595885}
+{"downloaded": 1872756736, "expected": 12637595885}
+{"downloaded": 1874853888, "expected": 12637595885}
+{"downloaded": 1876951040, "expected": 12637595885}
+{"downloaded": 1879048192, "expected": 12637595885}
+{"downloaded": 1881145344, "expected": 12637595885}
+{"downloaded": 1883242496, "expected": 12637595885}
+{"downloaded": 1885339648, "expected": 12637595885}
+{"downloaded": 1887436800, "expected": 12637595885}
+{"downloaded": 1889533952, "expected": 12637595885}
+{"downloaded": 1891631104, "expected": 12637595885}
+{"downloaded": 1893728256, "expected": 12637595885}
+{"downloaded": 1895825408, "expected": 12637595885}
+{"downloaded": 1897922560, "expected": 12637595885}
+{"downloaded": 1900019712, "expected": 12637595885}
+{"downloaded": 1902116864, "expected": 12637595885}
+{"downloaded": 1904214016, "expected": 12637595885}
+Traceback (most recent call last):
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 45, in fetch_range
+    payload = response.read()
+              ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/http/client.py", line 489, in read
+    s = self._safe_read(self.length)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/http/client.py", line 640, in _safe_read
+    raise IncompleteRead(data, amt-len(data))
+http.client.IncompleteRead: IncompleteRead(768592 bytes read, 1328560 more expected)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 124, in <module>
+    main()
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 99, in main
+    payloads=list(executor.map(
+             ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 100, in <lambda>
+    lambda bounds: fetch_range(
+                   ^^^^^^^^^^^^
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 51, in fetch_range
+    raise RuntimeError(f"Range {start}-{end} failed after {attempts} attempts") from error
+RuntimeError: Range 1908408320-1910505471 failed after 4 attempts

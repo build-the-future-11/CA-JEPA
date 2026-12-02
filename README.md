@@ -1,5 +1,36 @@
 # CA-JEPA
 
+**Latest execution follow-through, 1 December:** [mega-checklist](docs/PROJECT_MEGACHECKLIST_20261201.md)
+now contains 152 tasks: 103 complete, 21 open and 28 external. Seven new
+engineering tasks are complete; the original 49 unfinished scientific/external
+requirements remain open. [Bound hybrid batch inference](docs/BOUND_HYBRID_INFERENCE.md)
+replays all six historical cases within 1e-12. The full suite passes 262 tests
+with 83.73% aggregate statement-plus-branch coverage. Official-model sources,
+causal inputs and folds are prepared, but the full checkpoint matrix exceeds
+current storage and no official-model fits ran. See the
+[execution report](docs/EXECUTION_FOLLOWTHROUGH_20261201.md) and
+[next-study input packet](docs/NEXT_STUDY_REVIEW_PACKET_20261201.md).
+Numerical remains the default; no independent confirmation or release occurred.
+
+**1 December completion pass:** [execution report](docs/COMPLETION_PASS_20261201.md)
+and [current checklist](docs/PROJECT_MEGACHECKLIST_20261201.md): 96/145 complete,
+21 open and 28 external. The clean environment and restored package pass 231
+tests; all 24 regressor and 54 neural refits reproduce their arrays exactly.
+The [14-page development revision](output/pdf/CA_JEPA_Development_Revision_20261201.pdf)
+and [portable refit package](output/completion_20261201/research_package_v2.tar.gz)
+are verified locally. Imaging stress breaks automatic completeness, including
+0/6 successful cases after 64-pixel downsampling or crop/padding. Numerical stays
+the default; no independent confirmation, public release or submission occurred.
+
+**Earlier 1 December status:** [project mega-checklist](docs/PROJECT_MEGACHECKLIST_20261201.md)
+and [expanded evidence report](results/research_closeout_20261201/REPORT.md).
+Twenty-nine methods were compared. The reference-mask hybrid has the best observed
+SKOV-3 average (0.063733), versus 0.067044 for the strongest tested non-hybrid,
+but its advantage is unstable and it loses to stronger baselines in other domains.
+The new v4 segmenter resolves the six-case raw-input completeness failure, while
+automatic area estimation remains unfavorable. Independent confirmation and
+release remain incomplete; the numerical default is unchanged.
+
 **30 November bottleneck pass:** an automated, fail-closed prefix-mask bridge is
 now implemented and executed. The selected 29,777-parameter segmenter reaches
 0.5001 SKOV-3 acquisition-group Dice versus 0.2542 for a mean-mask control,

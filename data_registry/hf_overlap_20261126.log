@@ -1,0 +1,7 @@
+{
+  "references": 4624,
+  "distance_threshold": 4,
+  "excluded_fields": 0,
+  "source_receipt_sha256": "0451605c8fe442dc609f532a3d6d00f9b16e69631bf5b51df7dd86e6837b5b85",
+  "limitation": "Exact hashes plus dHash screen; no proof of absence of all transformed duplicates."
+}

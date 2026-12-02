@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 2,
+  "projects": [
+    {
+      "projectId": "5592366f-4d85-408a-ac13-d988202aa4af",
+      "projectKind": "local",
+      "label": "Math-Research",
+      "path": "/Volumes/PRO-BLADE",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "91b23cec-b36a-4e67-a739-2d0f2a2f27bc",
+      "projectKind": "local",
+      "label": "Research-2026",
+      "path": "/Volumes/PRO-BLADE/Research-2026",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "687da8e6-dd8e-4057-b924-2f46a93e0cf9",
+      "projectKind": "local",
+      "label": "Stanford-Ben",
+      "path": "/Volumes/PRO-BLADE/Stanford-Ben",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "d722223e-c505-4cc8-a4e4-ef0c3f016575",
+      "projectKind": "local",
+      "label": "COYO",
+      "path": "/Volumes/PRO-BLADE/seville_circuit",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "7678c0bc-8e26-4636-99ae-780f2cf78a5a",
+      "projectKind": "local",
+      "label": "WorldCastr",
+      "path": "/Volumes/PRO-BLADE/Worldcaster",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "fd689c00-7dcc-467f-9f5a-76117e5c61eb",
+      "projectKind": "local",
+      "label": "Obscured Records",
+      "path": "/Volumes/PRO-BLADE/Obscured Records",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "5df067a6-cafa-44a9-afd2-e90e8cd398e4",
+      "projectKind": "local",
+      "label": "Personal Research",
+      "path": "/Volumes/PRO-BLADE/Personal Research",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "25e8c5a0-e738-4d76-a56a-14fcf56d2cb8",
+      "projectKind": "local",
+      "label": "VertexED",
+      "path": "/Volumes/PRO-BLADE/Vertex AI",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "73b0e507-4b08-4182-84f5-533ff24c1a22",
+      "projectKind": "local",
+      "label": "Finance4all",
+      "path": "/Volumes/PRO-BLADE/Finance4all",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "c834391d-28a7-44fb-8a46-c8d6a8cb086d",
+      "projectKind": "local",
+      "label": "Build",
+      "path": "/Volumes/PRO-BLADE/Build",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "31f35366-6c5c-4547-b11e-15c77fa20b91",
+      "projectKind": "local",
+      "label": "PRO-BLADE-Managemenent",
+      "path": "/Volumes/PRO-BLADE",
+      "hostId": "local",
+      "hostDisplayName": null,
+      "isGitRepository": true
+    },
+    {
+      "projectId": "g-p-6b013fe38ca08191b403dd4c1354a76b",
+      "projectKind": "chatgpt",
+      "label": "Collatz Prime Number",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6afadc612c088191ae38e741f33e0c46",
+      "projectKind": "chatgpt",
+      "label": "Math Research",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ae6d4d952e481918d50ea1cec93af0e",
+      "projectKind": "chatgpt",
+      "label": "RSI",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6afad5b2837c81919f9f3e42249a4dad",
+      "projectKind": "chatgpt",
+      "label": "USAMTS",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6b059a1ff6c881918e2e53513be98fed",
+      "projectKind": "chatgpt",
+      "label": "Research Portfolio",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af84da21890819187220a639eaa249c",
+      "projectKind": "chatgpt",
+      "label": "AAAI work",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6afb037c920c81919dd41ae8c4d0a29c",
+      "projectKind": "chatgpt",
+      "label": "Honors and Awards",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af5897e9784819190d2cc40e047e2d5",
+      "projectKind": "chatgpt",
+      "label": "College-Applications",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af887ddc4f0819195b09f3784915f83",
+      "projectKind": "chatgpt",
+      "label": "continential growth",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a8921eb7b288191a514cf82e384f250",
+      "projectKind": "chatgpt",
+      "label": "IB45",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a892218b65c8191876ac73f4b6b7b8b",
+      "projectKind": "chatgpt",
+      "label": "FinanceMeta",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89222249208191ba440f455fd1f311",
+      "projectKind": "chatgpt",
+      "label": "TheBu1LD",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af0199e4b4881919375ebe107b0cdb7",
+      "projectKind": "chatgpt",
+      "label": "Worldcastr",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad9aaf2799481918ac79bb134b5fabe",
+      "projectKind": "chatgpt",
+      "label": "Prometheus",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89223ae2f081918f5358cc226d9120",
+      "projectKind": "chatgpt",
+      "label": "Shopify",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f0a096dc81918be929422e6c0d81",
+      "projectKind": "chatgpt",
+      "label": "Olympus",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f05cbce481918e57d3f024271e47",
+      "projectKind": "chatgpt",
+      "label": "RIPII",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f0ef10c88191bc2282b52649aa16",
+      "projectKind": "chatgpt",
+      "label": "Research Layer 1",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f0d9dfcc819187505d55439e1cf4",
+      "projectKind": "chatgpt",
+      "label": "Research Layer 2",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f0e0a5708191b9401e80670fcf51",
+      "projectKind": "chatgpt",
+      "label": "Research Layer 3",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af88533e4bc81919415e5912385e8a7",
+      "projectKind": "chatgpt",
+      "label": "Requiem Whip",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af9b10c72288191a339928450a59ad1",
+      "projectKind": "chatgpt",
+      "label": "new wave",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89222a79b08191acf6d572726745d1",
+      "projectKind": "chatgpt",
+      "label": "VertexED",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af59dfdb97c81918487bea0c969defa",
+      "projectKind": "chatgpt",
+      "label": "Vyln",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af5ee26bb148191af6ab3b5e368cf4a",
+      "projectKind": "chatgpt",
+      "label": "codefest",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6af5bdf7a8848191a1ef4db90136505d",
+      "projectKind": "chatgpt",
+      "label": "document",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad314f2212081918d50b1811b2dc266",
+      "projectKind": "chatgpt",
+      "label": "SAT-PREP",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ab3a460c2808191bd440e1b96e3f427",
+      "projectKind": "chatgpt",
+      "label": "Wharton Investment",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ae8ac8a4f908191888da40eee27f78d",
+      "projectKind": "chatgpt",
+      "label": "UltronR",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f0236514819199dfa6252aabfb2b",
+      "projectKind": "chatgpt",
+      "label": "APEN",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ad5f03f5d648191a1ab2a8b52609e56",
+      "projectKind": "chatgpt",
+      "label": "Fabric Induced Memory",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89220501808191aee316ba9289baa3",
+      "projectKind": "chatgpt",
+      "label": "Olympus",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89225d71c88191ae75e3330b375d75",
+      "projectKind": "chatgpt",
+      "label": "Neurocad",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a8921f6e6f48191803fcbb463f2632b",
+      "projectKind": "chatgpt",
+      "label": "Project2424",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a8922465c4081918b0ff397bdfb58c5",
+      "projectKind": "chatgpt",
+      "label": "MIT-Stanford-Princeton Research",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ab7e76308008191b0718c63c964b34e",
+      "projectKind": "chatgpt",
+      "label": "New Waves",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ab268e3b52c81919eb6c6ec3442a13e",
+      "projectKind": "chatgpt",
+      "label": "World-Series",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89221222fc819186c77964f0becfd7",
+      "projectKind": "chatgpt",
+      "label": "July-October Research Wave",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ab72be29b0081918bc329867d5eb6fd",
+      "projectKind": "chatgpt",
+      "label": "CSRJ",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a8922640d588191a0d457d3efdd547b",
+      "projectKind": "chatgpt",
+      "label": "Startups",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a92490e9c948191a3be15cd810c7bd4",
+      "projectKind": "chatgpt",
+      "label": "August29",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a8ad36669d08191a11216952e2bc9b8",
+      "projectKind": "chatgpt",
+      "label": "HomeLab",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6ab26985f6848191b7ce98f4e6fb1228",
+      "projectKind": "chatgpt",
+      "label": "Math 11",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a892234cb54819198c417d026173744",
+      "projectKind": "chatgpt",
+      "label": "ObscuredRecords",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89225415d88191953caacbba95fea3",
+      "projectKind": "chatgpt",
+      "label": "Outreach",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89226a335c8191a3b9150b4ce9fa3f",
+      "projectKind": "chatgpt",
+      "label": "Percy",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a89224cba288191916c13012ea7206c",
+      "projectKind": "chatgpt",
+      "label": "Backlog",
+      "hostId": null,
+      "hostDisplayName": null
+    },
+    {
+      "projectId": "g-p-6a8ad35970488191b27e3488aa9cecb2",
+      "projectKind": "chatgpt",
+      "label": "Control Hub",
+      "hostId": null,
+      "hostDisplayName": null
+    }
+  ]
+}

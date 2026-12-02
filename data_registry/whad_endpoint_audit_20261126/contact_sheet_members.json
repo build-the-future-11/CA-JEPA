@@ -1,0 +1,50 @@
+[
+  {
+    "index": 0,
+    "image_member": "whad/images/MCF10A/exp1/part_I/C61/P1/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos1027_t00_ch00.tif"
+  },
+  {
+    "index": 38,
+    "image_member": "whad/images/MCF10A/exp1/part_I/C61/P2/PartI_Mark_and_Find_001_plenti_shCYR61_set1_pos2028_t18_ch00.tif"
+  },
+  {
+    "index": 77,
+    "image_member": "whad/images/MCF10A/exp1/part_I/CC/P1/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos1034_t17_ch00.tif"
+  },
+  {
+    "index": 116,
+    "image_member": "whad/images/MCF10A/exp1/part_I/CC/P4/PartI_Mark_and_Find_001_plenti_shGFP_set1_pos4035_t19_ch00.tif"
+  },
+  {
+    "index": 155,
+    "image_member": "whad/images/MCF10A/exp1/part_I/NC/P1/PartI_Mark_and_Find_001_NICDcl4_shGFP_set1_pos1024_t18_ch00.tif"
+  },
+  {
+    "index": 194,
+    "image_member": "whad/images/MCF10A/exp1/part_II/C61/P2/PartI_plus4_Mark_and_Find_001_plenti_shCYR61_set1_pos2028_t17_ch00.tif"
+  },
+  {
+    "index": 232,
+    "image_member": "whad/images/MCF10A/exp1/part_II/CC/P1/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos1034_t17_ch00.tif"
+  },
+  {
+    "index": 271,
+    "image_member": "whad/images/MCF10A/exp1/part_II/CC/P3/PartI_plus4_Mark_and_Find_001_plenti_shGFP_set1_pos3032_t16_ch00.tif"
+  },
+  {
+    "index": 310,
+    "image_member": "whad/images/MCF10A/exp1/part_II/N61/P1/PartI_Mark_and_Find_001_NICDcl4_shCYR61_set1_pos1021_t15_ch00.tif"
+  },
+  {
+    "index": 349,
+    "image_member": "whad/images/MCF7/inf1/exp2/MCF7-Sema6D-p3-15-17.11.2016/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_MCF7_SEMA6D_p3006_t00_ch00.tif"
+  },
+  {
+    "index": 388,
+    "image_member": "whad/images/MCF7/inf1/exp2/MCF7-Sema6D-p3-15-17.11.2016/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_MCF7_SEMA6D_p3006_t39_ch00.tif"
+  },
+  {
+    "index": 427,
+    "image_member": "whad/images/MCF7/inf1/exp3/MCF7-LACZ-p2-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_LacZ_p002_t30_ch00.tif"
+  }
+]

@@ -60,3 +60,40 @@ def paired_sample_size(
                 "attrition": attrition,
             }
     raise ValueError(f"Required sample exceeds maximum_units={maximum_units}")
+
+
+def paired_margin_sample_size(
+    expected_advantage: float,
+    practical_margin: float,
+    sd_of_differences: float,
+    power: float = 0.8,
+    confidence_level: float = 0.95,
+    attrition: float = 0.15,
+    maximum_units: int = 10000,
+) -> dict[str, float | int | str]:
+    """Plan an upper-CI-below-negative-margin test using a paired-t approximation.
+
+    Advantage is comparator minus candidate. Power depends on the advantage
+    *beyond* the margin, not the margin itself. This is an approximation to the
+    frozen bootstrap rule and needs an independent-parent pilot SD.
+    """
+    if not all(math.isfinite(x) for x in (expected_advantage, practical_margin, sd_of_differences)):
+        raise ValueError("Finite planning inputs required")
+    if practical_margin < 0 or sd_of_differences <= 0 or expected_advantage <= practical_margin:
+        raise ValueError("Expected advantage must exceed the practical margin; positive SD required")
+    if not 0 < power < 1 or not 0 < confidence_level < 1 or not 0 <= attrition < 1:
+        raise ValueError("Invalid probability or attrition")
+    standardized = (expected_advantage - practical_margin) / sd_of_differences
+    tail_alpha = (1 - confidence_level) / 2
+    for complete in range(2, maximum_units + 1):
+        degrees = complete - 1
+        critical = t.ppf(1 - tail_alpha, degrees)
+        achieved = float(nct.sf(critical, degrees, standardized * math.sqrt(complete)))
+        if math.isfinite(achieved) and achieved >= power:
+            return {"required_complete_independent_units": complete,
+                    "required_recruited_independent_units": math.ceil(complete / (1 - attrition)),
+                    "achieved_power": achieved, "expected_advantage": expected_advantage,
+                    "practical_margin": practical_margin, "effect_beyond_margin": expected_advantage - practical_margin,
+                    "confidence_level": confidence_level, "target_power": power, "attrition": attrition,
+                    "method": "paired_t_upper_confidence_bound_approximation_not_exact_bootstrap_power"}
+    raise ValueError(f"Required sample exceeds maximum_units={maximum_units}")

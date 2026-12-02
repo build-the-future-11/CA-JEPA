@@ -1,0 +1,79 @@
+[
+  {
+    "id": "L01",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Implement receipt-bound hybrid batch issuance",
+    "completion_criterion": "Frozen numerical model and anchor hashes enforced; exact historical clock, prefix-only schema, all cases and explicit failures retained.",
+    "evidence": "docs/BOUND_HYBRID_INFERENCE.md",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  },
+  {
+    "id": "L02",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Replay every historical SKOV-3 case through the bound command",
+    "completion_criterion": "All six numerical and hybrid forecasts reproduce within declared 1e-12 tolerance; no new efficacy claim.",
+    "evidence": "results/remaining_work_execution_20261201/bound_replay_final/verification.json",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  },
+  {
+    "id": "L03",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Validate checklist identities, dependencies and evidence files",
+    "completion_criterion": "Generator rejects duplicate IDs, unknown/cyclic dependencies, missing completion evidence and count inconsistencies; evidence hashes are retained.",
+    "evidence": "results/remaining_work_execution_20261201/ledger_before.json",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  },
+  {
+    "id": "L04",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Prepare the official-model input adapter and group folds",
+    "completion_criterion": "Pinned official sources inspected; all 68 cases encoded without future inputs; six folds pass group separation. This task does not require or claim official-model training.",
+    "evidence": "results/remaining_work_execution_20261201/official_benchmark_preparation/preparation.json",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  },
+  {
+    "id": "L05",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Qualify storage admission for the full official-model matrix",
+    "completion_criterion": "Document observed capacity and a source-derived lower bound; reject an infeasible matrix without fabricating training results.",
+    "evidence": "results/remaining_work_execution_20261201/official_resource_admission.json",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  },
+  {
+    "id": "L06",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Prepare the next-study review and owner-input packet",
+    "completion_criterion": "Map remaining scientific/external requirements to IDs, preserve null evidence, and prepare local unsent follow-ups with a scoped reply-search receipt.",
+    "evidence": "docs/NEXT_STUDY_REVIEW_PACKET_20261201.md",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  },
+  {
+    "id": "L07",
+    "section": "L. Executed engineering follow-through",
+    "status": "DONE",
+    "priority": "P1",
+    "task": "Verify the follow-through source and regression coverage",
+    "completion_criterion": "Full suite and scoped lint pass; actual coverage and same-host limits recorded.",
+    "evidence": "results/remaining_work_execution_20261201/verification.json",
+    "depends_on": "",
+    "progress": "Completed in this follow-through; original scientific and external gates remain separate."
+  }
+]

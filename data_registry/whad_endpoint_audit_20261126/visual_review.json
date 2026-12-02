@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-26T08:04:26.552240+00:00",
+  "artifact": "annotation_contact_sheet.png",
+  "review": "Twelve deterministic image/contour examples inspected; titles, scale-fraction labels and attribution readable; candidate contours visually align with visible central gaps in these examples. This is not blinded annotation scoring or a full-cohort accuracy estimate.",
+  "no_manual_exclusions_applied": true
+}

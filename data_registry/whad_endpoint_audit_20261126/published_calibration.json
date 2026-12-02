@@ -1,0 +1,25 @@
+{
+  "dataset": "WHAD",
+  "paper_doi": "10.1109/IEEEDATA.2024.3481394",
+  "source_url": "https://www.researchgate.net/publication/384998531_Collection_Wound_Healing_Assay_Dataset_WHAD_and_Cell_Adhesion_and_Motility_Assay_Dataset_CAMAD",
+  "source_sections": [
+    "Collection Methods and Design / WHAD",
+    "Validation and Quality",
+    "WHAD Annotation"
+  ],
+  "verified_date": "2026-11-26",
+  "nominal_pixel_size_um": [
+    0.454,
+    0.454
+  ],
+  "nominal_recording_interval_hours": 1,
+  "nominal_recording_duration_hours": [
+    48,
+    72
+  ],
+  "reported_whad_experiments": 11,
+  "calibration_scope": "Published dataset-wide statement; per-acquisition mapping unresolved",
+  "endpoint_semantic_limit": "The paper excludes incomplete cells and distant isolated empty regions from some annotations. Complementing the union of binary cell masks assumes completeness; void/excluded-region semantics require audit before treating the result as a validated wound endpoint.",
+  "actual_file_time_mapping_verified": false,
+  "biological_parent_mapping_verified": false
+}

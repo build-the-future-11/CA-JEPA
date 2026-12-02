@@ -1,0 +1,17 @@
+{
+  "status": "sent",
+  "sent_at_utc": "2026-11-26T05:45:41.393706+00:00",
+  "sender": "ryangomez.hs@gmail.com",
+  "recipient": "ozdenyalcin@iyte.edu.tr",
+  "subject": "WHAD supplementary tables and biological grouping for forecasting evaluation",
+  "message_id": "1a2166308658afda",
+  "thread_id": "1a2166308658afda",
+  "gmail_labels": [
+    "SENT"
+  ],
+  "authorization": "User explicitly replied: Send the WHAD inquiry",
+  "prepared_eml": "docs/whad_metadata_inquiry_20261126.eml",
+  "eml_sha256": "a0ec75f9dfc528747be44669028cea3bdce3f222b4cde01905b1f5e5f9e484fe",
+  "content": "Prepared plain-text content sent as HTML paragraphs; subject leading whitespace trimmed",
+  "claim_boundary": "Metadata inquiry sent; no reply, dataset admission or biological independence established"
+}

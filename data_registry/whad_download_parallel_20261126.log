@@ -1,0 +1,30 @@
+{"downloaded": 1761607680, "expected": 12637595885}
+{"downloaded": 1769996288, "expected": 12637595885}
+{"downloaded": 1778384896, "expected": 12637595885}
+{"downloaded": 1786773504, "expected": 12637595885}
+{"downloaded": 1795162112, "expected": 12637595885}
+{"downloaded": 1803550720, "expected": 12637595885}
+{"downloaded": 1811939328, "expected": 12637595885}
+{"downloaded": 1820327936, "expected": 12637595885}
+{"downloaded": 1828716544, "expected": 12637595885}
+{"downloaded": 1837105152, "expected": 12637595885}
+{"downloaded": 1845493760, "expected": 12637595885}
+{"downloaded": 1853882368, "expected": 12637595885}
+Traceback (most recent call last):
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 124, in <module>
+    main()
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 99, in main
+    payloads=list(executor.map(
+             ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/threading.py", line 327, in wait
+    waiter.acquire()
+KeyboardInterrupt
+[rtk] .venv/bin/python: process terminated by signal 2

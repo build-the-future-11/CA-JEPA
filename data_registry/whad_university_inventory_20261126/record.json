@@ -1,0 +1,32 @@
+{
+  "url": "https://ekler.kutuphane.itu.edu.tr/polen/toreyin/whadparts/wnew.zip",
+  "bytes": 670089514,
+  "eocd": [
+    5,
+    5,
+    1,
+    1,
+    98,
+    670089318,
+    0
+  ],
+  "tail_sha256": "e34a556e7999769b59d2dd489a668e69526f80627b54eacfd788174aeb937a8a",
+  "status": "preliminary_directory_only",
+  "note": "Official six-volume ZIP64 contains a stored whad.zip archive. Its inner directory was inspected via a verified HTTP byte range: 6893 entries, no CSV/XLSX/JSON/TXT/PDF/MD/XML metadata. This does not verify full archive integrity or establish biological independence.",
+  "zip64_eocd": [
+    44,
+    798,
+    45,
+    5,
+    5,
+    1,
+    1,
+    98,
+    670089318
+  ],
+  "last_central_entry": {
+    "name": "whad.zip",
+    "uncompressed_size_field": 4294967295,
+    "compressed_size_field": 4294967295
+  }
+}

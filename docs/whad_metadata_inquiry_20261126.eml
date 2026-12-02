@@ -1,0 +1,34 @@
+From: Ryan Gomez <ryangomez.hs@gmail.com>
+To: ozdenyalcin@iyte.edu.tr
+Subject:
+ WHAD supplementary tables and biological grouping for forecasting evaluation
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Dr. Yalcin-Ozuysal,
+
+I am developing and evaluating a research model for scratch-assay gap-area fo=
+recasting. I am auditing WHAD/CAMAD (10.1109/IEEEDATA.2024.3481394; Zenodo 12=
+806149) before using it for external validation.
+
+Could you please share the published whad_experiments_summary.xlsx and camad_=
+experiments_summary.xlsx supplementary tables, or an accessible official link=
+? I located the IEEE supplementary links, but their downloads returned an acc=
+ess error.
+
+For leakage-safe evaluation, I would also appreciate clarification of the map=
+ping from deposited image series to independent biological preparations/exper=
+iments, plates, wells, and fields, including which series share a preparation=
+ or well. Is each experiment folder an independent biological replicate, or s=
+hould some folders be grouped together? Please also confirm how frame numberi=
+ng maps to elapsed hours and whether annotation availability or exclusions ne=
+ed special handling for normalized gap-area endpoints.
+
+We are retaining the source attribution and are not treating image counts or =
+filename identifiers as proof of independent biological replication. No insti=
+tutional affiliation is claimed in this inquiry.
+
+Thank you for your guidance,
+Ryan Gomez
+ryangomez.hs@gmail.com

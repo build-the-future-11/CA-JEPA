@@ -1,0 +1,162 @@
+[
+  {
+    "key": "ca",
+    "path": "/Volumes/PRO-BLADE/Stanford-Ben/docs/PROJECT_MEGACHECKLIST_20261201.json",
+    "bytes": 81870,
+    "sha256": "cb7e4607976ac84009f02b9f6e3b73760a74812abf8f31dcf7e60af18be839e8",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "research",
+    "path": "/Volumes/PRO-BLADE/Research-2026/management/MEGA_CHECKLIST.json",
+    "bytes": 1510906,
+    "sha256": "925e11f447af063282710bcd44a416d0d17e1540e10a657d4f96eac9f7a0380a",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "research_matrix",
+    "path": "/Volumes/PRO-BLADE/Research-2026/campaigns/20261201/mega-execution/CURRENT_PROJECT_MATRIX.json",
+    "bytes": 36026,
+    "sha256": "7e4c395232ff66af6074164ffae5425c782a7bb20bb59652a8ed9f93a92b36b7",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "world",
+    "path": "/Volumes/PRO-BLADE/Worldcaster/ALL_PROJECTS_MEGA_CHECKLIST_20261201.json",
+    "bytes": 143980,
+    "sha256": "a62c6f7f22fddc63ffaf1f8280bed25555d5a721621d16a01e28366cd0cc993a",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "world_legacy",
+    "path": "/Volumes/PRO-BLADE/Worldcaster/all_projects_20261201/LEGACY_REQUIREMENTS_1614.json",
+    "bytes": 1385715,
+    "sha256": "aa457f71e37bfcdf1d9c619de160fce39a4a9696c69f54302b0b8bfb12c2a800",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "personal",
+    "path": "/Volumes/PRO-BLADE/Personal Research/MEGA_RESEARCH_CHECKLIST.json",
+    "bytes": 160903,
+    "sha256": "45c94222e114e36d2a60f7948af061f57734800b157385a161302220c9472ef8",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "build",
+    "path": "/Volumes/PRO-BLADE/Build/research_followthrough_20261119_continued/PROJECT_PROGRESS.json",
+    "bytes": 860901,
+    "sha256": "830c0fe570715a55da52601815349073c9dfdd95139ce51d85543530130f6c96",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "phoenix",
+    "path": "/Volumes/PRO-BLADE/PROJECT_PHOENIX/2026-11-15/PROJECT_REGISTRY.json",
+    "bytes": 1205538,
+    "sha256": "8824e99b62e159f6443c14b08546e61be87911a1564c3728ebb325a239281d8b",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "vertex",
+    "path": "/Volumes/PRO-BLADE/Vertex AI/Current Working Checkout/docs/CHECKLIST_STATUS_2026-11-18_CONTINUATION.json",
+    "bytes": 204019,
+    "sha256": "b635794716fedaca642535a2c1202ee58ee4086c1a463a0118c6d55ab4cf9982",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "finance",
+    "path": "/Volumes/PRO-BLADE/Finance4all/execution_20261118/WORK_LEDGER.json",
+    "bytes": 2973,
+    "sha256": "4df0377444c5d797a9b0cf039f3007652c70ab70ca566388cbc053c0a015253c",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "apps",
+    "path": "/Volumes/PRO-BLADE/Stanford-Ben/docs/portfolio_20261202/app_projects.json",
+    "bytes": 11892,
+    "sha256": "5cd129744400a314edcb0680d98bb4cfe49c6459db8c6991d708e431355a73a6",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "ca_current",
+    "path": "/Volumes/PRO-BLADE/Stanford-Ben/results/framework_execution_20261201/TAKEAWAYS.txt",
+    "bytes": 2713,
+    "sha256": "f28b96796b2a0f603cb54d39b6aad86dae2d1d78fc3843ec7f1f92e572710734",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "ca_verification",
+    "path": "/Volumes/PRO-BLADE/Stanford-Ben/results/framework_execution_20261201/verification.json",
+    "bytes": 284,
+    "sha256": "8eed07a0a1a9970f8421cc805c73029e79d2dad256fb4882d1c70cd2d4b4fbb3",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "research_current",
+    "path": "/Volumes/PRO-BLADE/Research-2026/management/STATUS.md",
+    "bytes": 9687,
+    "sha256": "3b59f7e048641b1bd0d214a1e0a9a752b7b2117ed032eb6626b6f129ab2972a3",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "world_current",
+    "path": "/Volumes/PRO-BLADE/Worldcaster/framework_20261201/HANDOFF.txt",
+    "bytes": 4477,
+    "sha256": "b2387f4fb6b7a45314c3c018d3ca79bbb42dbfa826b87be6bc599a7070d60d8a",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "vertex_current",
+    "path": "/Volumes/PRO-BLADE/Vertex AI/START_HERE.txt",
+    "bytes": 2324,
+    "sha256": "e4aee415fca46c5b1fe34a023b6274b70f2c647cac1dc2aab359bd15bde872b4",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "finance_current",
+    "path": "/Volumes/PRO-BLADE/Finance4all/FOLLOWTHROUGH_REPORT_20261118.md",
+    "bytes": 8839,
+    "sha256": "e10e4258b58f549543ab9850f8406ecbd56dd039a693c692153c4d9a8c59894f",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "obscured_current",
+    "path": "/Volumes/PRO-BLADE/Obscured Records/Website/docs/WORK_COMPLETION_2026-11-18.md",
+    "bytes": 14550,
+    "sha256": "23be26c295f3903a3105087cf503ec1a5822acad34f35df2af96ab29fd5f4d0a",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "circuit_current",
+    "path": "/Volumes/PRO-BLADE/seville_circuit/README.md",
+    "bytes": 6009,
+    "sha256": "e6dde5c470f0e857e986ae7902ff5bd757c9c310d7874c72f409f786a7e6b229",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  },
+  {
+    "key": "neurocad_current",
+    "path": "/Volumes/PRO-BLADE/NeuroCAD/PROJECT_FINISH_CHECKLIST.md",
+    "bytes": 5524,
+    "sha256": "db9ee900f06e00fe4e7b9135049f37792a383f559f4d5fa47d4ca3de5fd5c60b",
+    "observed_date_local": "2026-12-02",
+    "verification": "source read and hashed; underlying scientific claims not re-executed"
+  }
+]

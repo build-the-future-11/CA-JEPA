@@ -1,0 +1,27 @@
+verified 25/496
+verified 50/496
+verified 75/496
+verified 100/496
+verified 125/496
+verified 150/496
+verified 175/496
+verified 200/496
+verified 225/496
+verified 250/496
+verified 275/496
+verified 300/496
+verified 325/496
+verified 350/496
+verified 375/496
+verified 400/496
+verified 425/496
+verified 450/496
+verified 475/496
+{
+  "status": "download_verified",
+  "revision": "ed89d1d0e2761e3fe650593fd4a87a937cfeb981",
+  "source_doi": "10.5281/zenodo.5153251",
+  "license": "CC-BY-4.0",
+  "test_images_downloaded": 0,
+  "bytes": 664398359
+}

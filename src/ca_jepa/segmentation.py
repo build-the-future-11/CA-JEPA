@@ -173,7 +173,12 @@ def mask_quality_gate(
         raise ValueError("Probabilities must lie in [0, 1]")
     if not 0 < threshold < 1 or not 0 < uncertainty_margin < 0.5:
         raise ValueError("Invalid threshold or uncertainty margin")
-    if not 0 <= max_uncertain_fraction <= 1 or max_components < 1:
+    if (
+        not 0 <= max_uncertain_fraction <= 1
+        or isinstance(max_components, (bool, np.bool_))
+        or not isinstance(max_components, (int, np.integer))
+        or max_components < 1
+    ):
         raise ValueError("Invalid quality limits")
     mask = values >= threshold
     _, components = ndimage.label(mask)
@@ -190,8 +195,12 @@ def mask_quality_gate(
             raise ValueError("Disagreement must be finite and match the probability map")
         if np.any(disagreement_values < 0):
             raise ValueError("Disagreement cannot be negative")
-        if max_mean_disagreement is None or max_mean_disagreement < 0:
-            raise ValueError("A nonnegative disagreement limit is required")
+        if (
+            max_mean_disagreement is None
+            or not np.isfinite(max_mean_disagreement)
+            or max_mean_disagreement < 0
+        ):
+            raise ValueError("A finite nonnegative disagreement limit is required")
         mean_disagreement = float(disagreement_values.mean())
         if mean_disagreement > max_mean_disagreement:
             reasons.append("augmentation_inconsistency")

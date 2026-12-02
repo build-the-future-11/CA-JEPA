@@ -1,0 +1,32 @@
+From: Ryan Gomez <ryangomez.hs@gmail.com>
+To: hyang@ucdavis.edu
+Subject: Access and wound-area endpoints for Dryad porcine wound dataset
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Hsin-ya Yang,
+
+I am developing a research study of longitudinal wound-area forecasting and a=
+m auditing your Dryad dataset, Wound image and transcriptome datasets of swin=
+e acute wounds (10.5061/dryad.0rxwdbsbr).
+
+The dataset page is accessible, but its official README and Wound_photo_cropp=
+ed.zip download links return HTTP 403 in my environment, and the API download=
+ route returns HTTP 401. Could you point me to an accessible official downloa=
+d route for the cropped photographs, their metadata table, and the paired RNA=
+-seq files?
+
+Are the per-image wound-area measurements or segmentation outlines and image =
+calibration factors available? I would like to construct auditable area/closu=
+re endpoints without mistaking the circular image crop for the wound boundary=
+. Clarification of any image exclusions and the mapping between image records=
+, pig/wound/day identifiers, and RNA samples would also be helpful.
+
+The planned evaluation holds out entire animals and keeps this task separate =
+from our cell-culture scratch-assay study. Source attribution and the dataset=
+'s stated usage terms will be retained.
+
+Thank you for your guidance,
+Ryan Gomez
+ryangomez.hs@gmail.com

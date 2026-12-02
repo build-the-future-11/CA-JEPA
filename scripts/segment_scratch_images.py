@@ -55,8 +55,9 @@ def main() -> None:
     model.eval()
     records = []
     for path in args.input:
-        record: dict[str, object] = {"path": str(path), "input_sha256": sha256_file(path)}
+        record: dict[str, object] = {"path": str(path)}
         try:
+            record["input_sha256"] = sha256_file(path)
             with Image.open(path) as source:
                 original_size = source.size
                 grayscale = source.convert("L").resize(

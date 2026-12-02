@@ -1,0 +1,18 @@
+{
+  "status": "engineering_bridge_completed_confirmation_still_blocked",
+  "archive_sha256": "cb0989c39048bbdf9a52ea7e0bb173f12d35e08989b3676630ff0eed04bbdcd9",
+  "development_runs": [
+    {
+      "name": "v4_resolution",
+      "path": "results/scratch_segmenter_v4_resolution_20261201/receipt.json",
+      "checkpoint_sha256": "165b8f31ddbc093e6d89fc35dc2d618aaa3dcfd79419f2eb4ec5059055ddee05",
+      "huvec_group_mean_dice": 0.7674832515750047,
+      "skov3_group_mean_dice": 0.6283242278071428,
+      "skov3_closed_negative_specificity": 0.9722222222222222,
+      "skov3_coverage": 0.93993993993994
+    }
+  ],
+  "declaration": "results/research_closeout_20261201/segmentation_extension.json",
+  "raw_pipeline": "results/raw_image_bridge_v4_20261201/receipt.json",
+  "claim_boundary": "Separate development extension; historical three-run registry unchanged; no independent confirmation"
+}

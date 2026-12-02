@@ -521,64 +521,67 @@ if shift_path.exists():
 
 # Validate the separate segmentation-development receipt class. These are not
 # forecasting method/seed slots and must never inflate the training-run count.
-segmentation_registry_path = ROOT/"data_registry/segmentation_bottleneck_receipt_20261130.json"
-if segmentation_registry_path.exists():
-    segmentation_registry = read_json(segmentation_registry_path)
-    before = len(problems)
-    if not isinstance(segmentation_registry, dict) or segmentation_registry.get("status") != "engineering_bridge_completed_confirmation_still_blocked":
-        problem(segmentation_registry_path, "Unexpected segmentation bottleneck status")
-    else:
-        download_receipt_path = ROOT/"data_registry/huvec_skov3_download_receipt.json"
-        download_receipt = read_json(download_receipt_path)
-        dataset_rows = [row for row in download_receipt.get("artifacts", []) if row.get("name") == "dataset.zip"]
-        if len(dataset_rows) != 1 or dataset_rows[0].get("sha256") != segmentation_registry.get("archive_sha256"):
-            problem(segmentation_registry_path, "Segmentation archive digest differs from the verified download receipt")
-        manifest_path = ROOT/"data_registry/huvec_skov3_segmentation_manifest.csv"
-        expected_names = {"v1_unaugmented", "v2_augmented", "v3_closure_aware_selected"}
-        runs = segmentation_registry.get("development_runs")
-        if not isinstance(runs, list) or {row.get("name") for row in runs if isinstance(row, dict)} != expected_names:
-            problem(segmentation_registry_path, "Segmentation run inventory differs from the frozen three-run audit")
-            runs = []
-        for row in runs:
-            try:
-                receipt_path = contained(ROOT, row["path"])
-                if not receipt_path.is_relative_to((ROOT/"results").resolve()):
-                    raise ValueError("Segmentation receipt must remain below results")
-                receipt = read_json(receipt_path)
-                seen_receipts.add(receipt_path.resolve())
-                if receipt.get("status") != "completed_development_only":
-                    raise ValueError("Unexpected segmentation receipt status")
-                checkpoint = receipt_path.parent/"checkpoint.pt"
-                if row.get("checkpoint_sha256") != receipt.get("checkpoint_sha256") or sha(checkpoint) != row.get("checkpoint_sha256"):
-                    raise ValueError("Segmentation checkpoint digest differs from the compact/raw receipts")
-                checks = {
-                    "huvec_group_mean_dice": receipt["validation"]["group_mean_dice"],
-                    "skov3_group_mean_dice": receipt["skov3_transfer"]["group_mean_dice"],
-                    "skov3_closed_negative_specificity": receipt["skov3_transfer"]["closed_negative_specificity"],
-                    "skov3_coverage": receipt["skov3_transfer"]["coverage"],
-                }
-                optional_checks = {
-                    "skov3_group_mean_iou": receipt["skov3_transfer"].get("group_mean_iou"),
-                    "skov3_accepted_group_mean_dice": receipt["skov3_transfer"].get("accepted_group_mean_dice"),
-                    "mean_mask_control_group_mean_dice": receipt["skov3_comparators"].get("mean_huvec_training_mask_group_mean_dice"),
-                    "empty_mask_control_group_mean_dice": receipt["skov3_comparators"].get("empty_mask_group_mean_dice"),
-                }
-                checks.update({key: value for key, value in optional_checks.items() if key in row})
-                if any(not equal_number(row.get(key), value) for key, value in checks.items()):
-                    raise ValueError("Compact segmentation metrics differ from the raw receipt")
-                protocol_path = receipt_path.parent/"protocol.json"
-                protocol = read_json(protocol_path)
-                if protocol.get("status") != "frozen_segmentation_development" or protocol.get("archive_sha256") != segmentation_registry["archive_sha256"]:
-                    raise ValueError("Segmentation protocol status or archive digest differs")
-                if protocol.get("manifest_sha256") != sha(manifest_path):
-                    raise ValueError("Segmentation protocol manifest digest differs")
-                for artifact in (checkpoint, receipt_path.parent/"history.json", receipt_path.parent/"MODEL_CARD.md"):
-                    bind_file(artifact)
-                verified_segmentation_receipts.append(relative(receipt_path))
-            except (KeyError, OSError, TypeError, ValueError) as error:
-                problem(segmentation_registry_path, str(error))
-    if len(problems) != before:
-        verified_segmentation_receipts.clear()
+for segmentation_registry_path, expected_names in (
+    (ROOT/"data_registry/segmentation_bottleneck_receipt_20261130.json",
+     {"v1_unaugmented", "v2_augmented", "v3_closure_aware_selected"}),
+    (ROOT/"data_registry/segmentation_extension_receipt_20261201.json", {"v4_resolution"}),
+):
+    if segmentation_registry_path.exists():
+        segmentation_registry = read_json(segmentation_registry_path)
+        before = len(problems)
+        if not isinstance(segmentation_registry, dict) or segmentation_registry.get("status") != "engineering_bridge_completed_confirmation_still_blocked":
+            problem(segmentation_registry_path, "Unexpected segmentation bottleneck status")
+        else:
+            download_receipt_path = ROOT/"data_registry/huvec_skov3_download_receipt.json"
+            download_receipt = read_json(download_receipt_path)
+            dataset_rows = [row for row in download_receipt.get("artifacts", []) if row.get("name") == "dataset.zip"]
+            if len(dataset_rows) != 1 or dataset_rows[0].get("sha256") != segmentation_registry.get("archive_sha256"):
+                problem(segmentation_registry_path, "Segmentation archive digest differs from the verified download receipt")
+            manifest_path = ROOT/"data_registry/huvec_skov3_segmentation_manifest.csv"
+            runs = segmentation_registry.get("development_runs")
+            if not isinstance(runs, list) or {row.get("name") for row in runs if isinstance(row, dict)} != expected_names:
+                problem(segmentation_registry_path, "Segmentation run inventory differs from its declared registry")
+                runs = []
+            for row in runs:
+                try:
+                    receipt_path = contained(ROOT, row["path"])
+                    if not receipt_path.is_relative_to((ROOT/"results").resolve()):
+                        raise ValueError("Segmentation receipt must remain below results")
+                    receipt = read_json(receipt_path)
+                    seen_receipts.add(receipt_path.resolve())
+                    if receipt.get("status") != "completed_development_only":
+                        raise ValueError("Unexpected segmentation receipt status")
+                    checkpoint = receipt_path.parent/"checkpoint.pt"
+                    if row.get("checkpoint_sha256") != receipt.get("checkpoint_sha256") or sha(checkpoint) != row.get("checkpoint_sha256"):
+                        raise ValueError("Segmentation checkpoint digest differs from the compact/raw receipts")
+                    checks = {
+                        "huvec_group_mean_dice": receipt["validation"]["group_mean_dice"],
+                        "skov3_group_mean_dice": receipt["skov3_transfer"]["group_mean_dice"],
+                        "skov3_closed_negative_specificity": receipt["skov3_transfer"]["closed_negative_specificity"],
+                        "skov3_coverage": receipt["skov3_transfer"]["coverage"],
+                    }
+                    optional_checks = {
+                        "skov3_group_mean_iou": receipt["skov3_transfer"].get("group_mean_iou"),
+                        "skov3_accepted_group_mean_dice": receipt["skov3_transfer"].get("accepted_group_mean_dice"),
+                        "mean_mask_control_group_mean_dice": receipt["skov3_comparators"].get("mean_huvec_training_mask_group_mean_dice"),
+                        "empty_mask_control_group_mean_dice": receipt["skov3_comparators"].get("empty_mask_group_mean_dice"),
+                    }
+                    checks.update({key: value for key, value in optional_checks.items() if key in row})
+                    if any(not equal_number(row.get(key), value) for key, value in checks.items()):
+                        raise ValueError("Compact segmentation metrics differ from the raw receipt")
+                    protocol_path = receipt_path.parent/"protocol.json"
+                    protocol = read_json(protocol_path)
+                    if protocol.get("status") != "frozen_segmentation_development" or protocol.get("archive_sha256") != segmentation_registry["archive_sha256"]:
+                        raise ValueError("Segmentation protocol status or archive digest differs")
+                    if protocol.get("manifest_sha256") != sha(manifest_path):
+                        raise ValueError("Segmentation protocol manifest digest differs")
+                    for artifact in (checkpoint, receipt_path.parent/"history.json", receipt_path.parent/"MODEL_CARD.md"):
+                        bind_file(artifact)
+                    verified_segmentation_receipts.append(relative(receipt_path))
+                except (KeyError, OSError, TypeError, ValueError) as error:
+                    problem(segmentation_registry_path, str(error))
+        if len(problems) != before:
+            verified_segmentation_receipts.clear()
 
 # Classify other receipt schemas rather than silently counting/skipping them.
 other_receipts = []

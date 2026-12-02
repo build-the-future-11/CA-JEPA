@@ -8,11 +8,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip install -e '.[dev,research]'
       - name: Static admission checks
         run: |
           ruff check src/ca_jepa/external_benchmark.py src/ca_jepa/external_data.py src/ca_jepa/image_features.py scripts/audit_huvec_skov3_metadata.py scripts/benchmark_external_endpoint.py scripts/build_huvec_skov3_admission.py scripts/download_verified_range.py scripts/evaluate_baselines.py scripts/extract_external_image_features.py scripts/inventory_external_archive.py scripts/record_manuscript_build.py scripts/validate_external_manifest.py tests/test_external_benchmark.py tests/test_external_data.py tests/test_external_metadata_audit.py tests/test_huvec_skov3_admission.py tests/test_image_features.py tests/test_manuscript_build.py tests/test_verified_download.py
           mypy src/ca_jepa/external_data.py
+      - name: Forecast challenge checks
+        run: |
+          ruff check src/ca_jepa/boundary_forecast.py src/ca_jepa/shape_baselines.py src/ca_jepa/shape_neural_baselines.py src/ca_jepa/study_design.py tests/test_boundary_forecast.py tests/test_shape_baselines.py tests/test_shape_neural_baselines.py tests/test_study_design.py scripts/prepare_baseline_challenge.py scripts/run_baseline_challenge.py scripts/run_neural_shape_challenge.py scripts/evaluate_raw_image_bridge.py scripts/audit_baseline_challenge.py scripts/finalize_research_closeout.py
       - name: Tests with branch coverage
         run: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q
       - run: coverage report --fail-under=80

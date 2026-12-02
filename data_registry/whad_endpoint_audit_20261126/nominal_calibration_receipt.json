@@ -1,0 +1,10 @@
+{
+  "status": "nominal_source_calibration_applied_to_candidate_areas",
+  "utc": "2026-11-26T08:58:14.924086+00:00",
+  "frames": 428,
+  "endpoints_sha256": "7497f77ae18c2593b3a1c43e8af1fc06836f42f63b8d23b95c0af67cf214c5bb",
+  "source_calibration_sha256": "aba9236d126c05d3304d4163ac790b7bd0edde967de758f646701f7f538733f9",
+  "output_sha256": "6cbb37f6628c01acb1d6447569a705015c8eb925d12bf8522c8e57b6bdb6a5d9",
+  "script_sha256": "70b7077b93b35bf6d817b9b64b91ae338e28d7dc038ac225f6854bacca622d39",
+  "claim_boundary": "A unit conversion under published nominal spacing, not validated wound area, verified per-file calibration, a time mapping or a forecasting experiment."
+}

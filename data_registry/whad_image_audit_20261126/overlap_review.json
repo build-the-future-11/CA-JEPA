@@ -1,0 +1,20 @@
+{
+  "status": "visually_reviewed_by_assistant_not_independent_annotation",
+  "summary_sha256": "867e3f527b9252dbec63fa51e7cee69af23d4dd8b6c0466c585ce705698d6b44",
+  "script_sha256": "31f8c6080cb895322015f0141522a0dfb9e88f09a215ef2e8db099c92ea9a8d3",
+  "figure_sha256": "41f2dfa8ae3a353ba364fa29c2f7436984dd1623db4b15f1492cc9433f09e2e9",
+  "whad_members": [
+    "whad/images/MCF7/inf1/exp7/inf1-sema6d-pos3006/partI_Mark_and_Find_001_inf1_SEMA6D_pos3006_t43_ch00.tif",
+    "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t00_ch00.tif",
+    "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16/MCF7_SEMA6D_wound_healing_Mark_and_Find_001_SEMA6D_p4008_t00_ch00.tif"
+  ],
+  "huvec_reference": "huvec::zip://dataset.zip!/dataset/images/train/A3 0H 2_png.rf.wlBFyFj8l9rKyrbSV1n0.png",
+  "duplicate_maximum_absolute_pixel_difference": 0,
+  "claim_boundary": "Visual overlap review only; no automatic admission, exclusions, biological identity or new forecasting result.",
+  "review_utc": "2026-11-26T08:51:13.582865+00:00",
+  "findings": {
+    "cross_source_candidate": "Distinct cellular detail, contrast, wound-edge shape and central debris. No visual evidence of a duplicate in this displayed candidate; dHash match is consistent with shared vertical scratch geometry. This is not an exhaustive transformed-duplicate proof.",
+    "within_whad_pair": "Displayed images are identical; exact full-resolution pixel equality independently supports this observation."
+  },
+  "admission_decision": "No admission or exclusion applied; quality flags and duplicate-connected groups must inform a future frozen manifest."
+}

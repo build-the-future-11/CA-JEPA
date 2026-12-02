@@ -1,0 +1,66 @@
+{"downloaded": 8388608, "expected": 12637595885}
+{"downloaded": 16777216, "expected": 12637595885}
+{"downloaded": 25165824, "expected": 12637595885}
+{"downloaded": 33554432, "expected": 12637595885}
+{"downloaded": 41943040, "expected": 12637595885}
+{"downloaded": 50331648, "expected": 12637595885}
+{"downloaded": 58720256, "expected": 12637595885}
+{"downloaded": 67108864, "expected": 12637595885}
+{"downloaded": 75497472, "expected": 12637595885}
+{"downloaded": 83886080, "expected": 12637595885}
+{"downloaded": 92274688, "expected": 12637595885}
+{"downloaded": 100663296, "expected": 12637595885}
+{"downloaded": 109051904, "expected": 12637595885}
+{"downloaded": 117440512, "expected": 12637595885}
+{"downloaded": 125829120, "expected": 12637595885}
+{"downloaded": 134217728, "expected": 12637595885}
+{"downloaded": 142606336, "expected": 12637595885}
+{"downloaded": 150994944, "expected": 12637595885}
+{"downloaded": 159383552, "expected": 12637595885}
+{"downloaded": 167772160, "expected": 12637595885}
+{"downloaded": 176160768, "expected": 12637595885}
+{"downloaded": 184549376, "expected": 12637595885}
+{"downloaded": 192937984, "expected": 12637595885}
+{"downloaded": 201326592, "expected": 12637595885}
+{"downloaded": 209715200, "expected": 12637595885}
+{"downloaded": 218103808, "expected": 12637595885}
+{"downloaded": 226492416, "expected": 12637595885}
+{"downloaded": 234881024, "expected": 12637595885}
+{"downloaded": 243269632, "expected": 12637595885}
+{"downloaded": 251658240, "expected": 12637595885}
+{"downloaded": 260046848, "expected": 12637595885}
+{"downloaded": 268435456, "expected": 12637595885}
+{"downloaded": 276824064, "expected": 12637595885}
+{"downloaded": 285212672, "expected": 12637595885}
+Traceback (most recent call last):
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 123, in <module>
+    main()
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 98, in main
+    payloads=list(executor.map(
+             ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 99, in <lambda>
+    lambda bounds: fetch_range(
+                   ^^^^^^^^^^^^
+  File "/Volumes/PRO-BLADE/Stanford-Ben/scripts/download_verified_range.py", line 44, in fetch_range
+    payload = response.read()
+              ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/http/client.py", line 489, in read
+    s = self._safe_read(self.length)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/cad/lib/python3.11/http/client.py", line 640, in _safe_read
+    raise IncompleteRead(data, amt-len(data))
+http.client.IncompleteRead: IncompleteRead(8364992 bytes read, 23616 more expected)

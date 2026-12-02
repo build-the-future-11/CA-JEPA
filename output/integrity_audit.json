@@ -19,12 +19,12 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-11-30T11:51:48.538457+00:00",
-  "audit_completed_at_utc": "2026-11-30T11:57:29.246276+00:00",
+  "audit_started_at_utc": "2026-12-01T07:57:23.234154+00:00",
+  "audit_completed_at_utc": "2026-12-01T08:08:11.725315+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
-  "verified_segmentation_receipts": 3,
+  "verified_segmentation_receipts": 4,
   "provenance_counts": {
     "receipt_bound": 448,
     "legacy_smoke_partial": 16,
@@ -4175,6 +4175,11 @@
   "other_receipt_schemas_not_counted_as_training": [
     "results/anatomy_rescue_v3_20261127/receipt.json",
     "results/anatomy_selective_gate_20261127/receipt.json",
+    "results/baseline_challenge_20261201/receipt.json",
+    "results/baseline_challenge_cache_20261201/receipt.json",
+    "results/boundary_forecast_20261201/receipt.json",
+    "results/boundary_hybrid_20261201/receipt.json",
+    "results/boundary_hybrid_inference_smoke_20261201/receipt.json",
     "results/confirmation_readiness_20261127/receipt.json",
     "results/engineering_v1/adaptation/seed_11/receipt.json",
     "results/engineering_v1/adaptation/seed_23/receipt.json",
@@ -4194,6 +4199,7 @@
     "results/image_rescue_20261126/receipt.json",
     "results/motion_rescue_20261126/receipt.json",
     "results/motion_rescue_v2_20261126/receipt.json",
+    "results/neural_shape_challenge_20261201/receipt.json",
     "results/pixel_rescue_20261126/receipt.json",
     "results/pixel_rescue_v2_20261126/receipt.json",
     "results/preprint_completion_20261126/refit/kernel/receipt.json",
@@ -4204,6 +4210,8 @@
     "results/public_v1/adaptation/seed_37/receipt.json",
     "results/public_v1/adaptation/seed_51/receipt.json",
     "results/public_v1/adaptation/seed_71/receipt.json",
+    "results/raw_image_bridge_20261201/receipt.json",
+    "results/raw_image_bridge_v4_20261201/receipt.json",
     "results/selective_gate_v2_20261127/receipt.json",
     "results/series_sensitivity_20261126/receipt.json",
     "results/skov3_future_shape_transfer_20261127/receipt.json",
@@ -4677,6 +4685,11 @@
       "sha256": "75dc36ec7550b43c1936e1f8fa3249a3ad87ffff7aac919bced5d465c37de071"
     },
     {
+      "path": "data_registry/segmentation_extension_receipt_20261201.json",
+      "bytes": 892,
+      "sha256": "9ebd827e1e8d365df6ce82f499e54044eaac4ac845848dbbaf077fbef7ec0033"
+    },
+    {
       "path": "manuscript/continuation_methods.tex",
       "bytes": 7994,
       "sha256": "482e7ab45c3c914bde2766ed712a8f7352c4ceda2869d9ca2bc3acb5edc9f599"
@@ -4837,9 +4850,49 @@
       "sha256": "e9ae207172873bd6a312e1a13519647972a5a9557860b5bca41449dbec7a66d9"
     },
     {
+      "path": "results/baseline_challenge_20261201/protocol.json",
+      "bytes": 1771,
+      "sha256": "79a6c1abcaeabd436f44a3341ca06edbd80db84b496aeb61762e309fb3fcd1ef"
+    },
+    {
+      "path": "results/baseline_challenge_20261201/receipt.json",
+      "bytes": 3276,
+      "sha256": "a18d9674d985a32c53ef68c52de683c501a021617cb6ac6dd399d3b2d1c2bf04"
+    },
+    {
+      "path": "results/baseline_challenge_cache_20261201/receipt.json",
+      "bytes": 4369,
+      "sha256": "91893f05df57f9e4106cbdac57d939a90639aaef767b444107410782980df5fe"
+    },
+    {
       "path": "results/baseline_protocol_20261125/protocol.json",
       "bytes": 2307,
       "sha256": "2d65263bb16dcc0b88456418850634040c908be5cd322c45b6b14cbb38f920ea"
+    },
+    {
+      "path": "results/boundary_forecast_20261201/protocol.json",
+      "bytes": 1104,
+      "sha256": "627a860f1f7cc4a8c9a49959c9139d3a36a1f3d60cdde357ae259250fb30a3d1"
+    },
+    {
+      "path": "results/boundary_forecast_20261201/receipt.json",
+      "bytes": 933,
+      "sha256": "5c143f1e00058a4df3b4ffc68691c036e87bb1d60b2b4d03b228e65391fa5bbc"
+    },
+    {
+      "path": "results/boundary_hybrid_20261201/protocol.json",
+      "bytes": 718,
+      "sha256": "c68f1fb2b4923f24f90abcb33114f6932f3147d671f8a42331f43edab74ec27e"
+    },
+    {
+      "path": "results/boundary_hybrid_20261201/receipt.json",
+      "bytes": 559,
+      "sha256": "2d85a35169d008b4a4038aad4c714059701205c2037021adc73ffb1a63232dca"
+    },
+    {
+      "path": "results/boundary_hybrid_inference_smoke_20261201/receipt.json",
+      "bytes": 556,
+      "sha256": "156d6b2d8020cd01285e8071de627437a19e621dbf56e8b46f1819c22d970f6f"
     },
     {
       "path": "results/confirmation_readiness_20261127/receipt.json",
@@ -26245,6 +26298,16 @@
       "path": "results/motion_rescue_v2_20261126/receipt.json",
       "bytes": 13692,
       "sha256": "40ebf4194659fe17d58e79056e11ff0d944f0a375eb5ffafbe7e1b72bc491fe7"
+    },
+    {
+      "path": "results/neural_shape_challenge_20261201/protocol.json",
+      "bytes": 1011,
+      "sha256": "36c10ccc8117ed27755dcd6e114a440e9112b3140fd240745645d8d742abfac6"
+    },
+    {
+      "path": "results/neural_shape_challenge_20261201/receipt.json",
+      "bytes": 6578,
+      "sha256": "ae34f0edc62d59a20aa6a3227cb390a8568419379d124bf989599f2e83337343"
     },
     {
       "path": "results/pixel_rescue_20261126/protocol.json",
@@ -56812,6 +56875,26 @@
       "sha256": "7d3939d4d397e5a1988f9ec01b2478bc7db59e39e524361c0f27c33664ed84bd"
     },
     {
+      "path": "results/raw_image_bridge_20261201/protocol.json",
+      "bytes": 1087,
+      "sha256": "d7f7d4e1210afc153043051e1c144dc13508f521a679ea66633c65b7a8338189"
+    },
+    {
+      "path": "results/raw_image_bridge_20261201/receipt.json",
+      "bytes": 524,
+      "sha256": "5562f9dc464dad6a615ebb7006105034fd683bcd6af853d05029fcd591a29310"
+    },
+    {
+      "path": "results/raw_image_bridge_v4_20261201/protocol.json",
+      "bytes": 1182,
+      "sha256": "2b97277b739189d6f7152cebb45a14658c59c6caca0904d77570cc59c2459168"
+    },
+    {
+      "path": "results/raw_image_bridge_v4_20261201/receipt.json",
+      "bytes": 524,
+      "sha256": "2ded9dc78d7558639f81527652e4677dda721afc7f4d40d4867b27e570c16333"
+    },
+    {
       "path": "results/safe_gate_smoke_20261119/protocol.json",
       "bytes": 2254,
       "sha256": "066cd4c363faadeb05e2fa34a294c69f7c5a5080a1f3a00ca157d9712932564f"
@@ -57067,6 +57150,31 @@
       "sha256": "277c83d0fc0827e587f53d151f1479495f2f68a1c75dea366c1dd82b3d981cc9"
     },
     {
+      "path": "results/scratch_segmenter_v4_resolution_20261201/MODEL_CARD.md",
+      "bytes": 523,
+      "sha256": "8d12d814f53bf2ce407cc69a481d404cafc012253c5ea4e8391203f57f5d6c57"
+    },
+    {
+      "path": "results/scratch_segmenter_v4_resolution_20261201/checkpoint.pt",
+      "bytes": 130997,
+      "sha256": "165b8f31ddbc093e6d89fc35dc2d618aaa3dcfd79419f2eb4ec5059055ddee05"
+    },
+    {
+      "path": "results/scratch_segmenter_v4_resolution_20261201/history.json",
+      "bytes": 1735,
+      "sha256": "e88b6167f7f5632309da9100f294f97ec9b3e2a9cbc2f9ec2253d0060434d89d"
+    },
+    {
+      "path": "results/scratch_segmenter_v4_resolution_20261201/protocol.json",
+      "bytes": 9064,
+      "sha256": "29cda83016bb92584142f535016c4d087f8825413a6ba72c73e69781672ca97a"
+    },
+    {
+      "path": "results/scratch_segmenter_v4_resolution_20261201/receipt.json",
+      "bytes": 12813,
+      "sha256": "e754fd93befb48d5661f31e162f1fee154cbef7e906572a4932453a4939d9c5e"
+    },
+    {
       "path": "results/selective_gate_20261127/failure.json",
       "bytes": 300,
       "sha256": "3e7c62cc1f3f9667ef48386db7def76a3d3c96a19c33872e33a17a613db6e0d7"
@@ -57202,6 +57310,11 @@
       "sha256": "0eb3592ea6e9008277d92a05900753c5073a66e220df5ea055b406577d3ee56a"
     },
     {
+      "path": "src/ca_jepa/boundary_forecast.py",
+      "bytes": 3753,
+      "sha256": "36f2aac06d0517f64fc632c47259b61eaa61439eb8bed76442cfd67b9debe996"
+    },
+    {
       "path": "src/ca_jepa/cli.py",
       "bytes": 10650,
       "sha256": "94e57a4c823a6b7b7ee1c4c982e5c01bd3c45969f9aa90ce2f87e39372656c3c"
@@ -57297,6 +57410,16 @@
       "sha256": "00eda99d913187300407a74534133301ee328db31948aeddcf68923ca6e3b76f"
     },
     {
+      "path": "src/ca_jepa/shape_baselines.py",
+      "bytes": 8257,
+      "sha256": "9909d9cce52607d715624891cffa52403b3c7340d5f77c12deeff98602c1ecd7"
+    },
+    {
+      "path": "src/ca_jepa/shape_neural_baselines.py",
+      "bytes": 2095,
+      "sha256": "d0fd0e69e5eddd6503cf693abbe6a94f95e3ed14fdb83693ee357eafe4deded5"
+    },
+    {
       "path": "src/ca_jepa/source_adapters.py",
       "bytes": 2832,
       "sha256": "8732b5173c53a65f3b94b0f3adbd7cec9df41a499eadc8a1503244d83f9c4718"
@@ -57308,8 +57431,8 @@
     },
     {
       "path": "src/ca_jepa/study_design.py",
-      "bytes": 2879,
-      "sha256": "2fabf85ba8f10bc972690aaeb59956ef61c625215f55ab6c96ba064e5729a801"
+      "bytes": 5046,
+      "sha256": "6628dca6913ea24f862336184d287e3c78956b84d5ab2b1941a36954a69bb9e0"
     },
     {
       "path": "src/ca_jepa/training.py",

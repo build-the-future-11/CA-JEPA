@@ -1,0 +1,19 @@
+{
+  "screened_images": 5490,
+  "constant_zero_images": 111,
+  "decode_or_format_failures": 0,
+  "nonconstant_exact_pixel_duplicate_groups": 48,
+  "nonconstant_duplicate_members": 96,
+  "nonconstant_duplicate_excess_copies": 48,
+  "duplicate_directory_pairs": [
+    [
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p4-25.11.16",
+      "whad/images/MCF7/inf1/exp3/MCF7-SEMA6D-p5-25.11.16"
+    ]
+  ],
+  "cross_source_candidates": 1,
+  "visual_review_sha256": "845016782320c0a480ab63d8703d81d8747a4d9ecf2fbd3a8a5d6ac0cde901a5",
+  "quality_inventory_sha256": "870caea5ddac3d8b476c0ac149634176717777ce70c79ad57d1b07055630578c",
+  "status": "source_quality_review_complete_not_admitted",
+  "no_automatic_exclusions": true
+}

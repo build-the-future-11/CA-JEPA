@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-11-26T06:45:22.573940+00:00",
+  "official_dataset": "https://datadryad.org/dataset/doi:10.5061/dryad.0rxwdbsbr",
+  "public_routes_rechecked": {
+    "https://datadryad.org/downloads/file_stream/4252915": "HTTP 403",
+    "https://datadryad.org/downloads/file_stream/4252883": "HTTP 403"
+  },
+  "published_contact": "hyang@ucdavis.edu",
+  "contact_source": "Official Dryad dataset author line, Hsin-ya Yang",
+  "prepared_inquiry": "docs/porcine_access_inquiry_20261126.eml",
+  "inquiry_status": "draft_only_not_sent",
+  "data_status": "not_acquired_or_admitted"
+}

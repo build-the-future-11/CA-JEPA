@@ -1,0 +1,382 @@
+{
+  "A07": {
+    "owner_role": "Ryan Gomez and study lead",
+    "blocked_by": "See completion decisions; prerequisite not yet supplied",
+    "next_action": "Specify cell type, treatments, laboratory, horizons, mask availability and permitted human review.",
+    "progress": "Working research-only scope with reviewed masks documented; exact cell line, treatment, lab, clocks and named reviewer remain unspecified.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "A08": {
+    "owner_role": "Ryan Gomez and study lead",
+    "blocked_by": "A07; E16",
+    "next_action": "Choose reference-mask forecasting or complete automatic forecasting before new outcomes.",
+    "progress": "Draft distinguishes reviewed-mask research from full automation; primary next-study claim is not frozen.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "A10": {
+    "owner_role": "Ryan Gomez and study lead",
+    "blocked_by": "A07; C16; E16",
+    "next_action": "Freeze a justified pair using development evidence, including stronger alternatives and failure policy.",
+    "progress": "No promotion justified; current hybrid fails margin/robustness evidence. Comparator pair remains unselected for a new assay.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "B11": {
+    "owner_role": "Data owner and admission analyst",
+    "blocked_by": "H01",
+    "next_action": "Independent owner supplies eligible data whose outcomes have not been inspected.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "B12": {
+    "owner_role": "Data owner and admission analyst",
+    "blocked_by": "H01",
+    "next_action": "Owner attests which observations share a biological preparation.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "B13": {
+    "owner_role": "Data owner and admission analyst",
+    "blocked_by": "B11",
+    "next_action": "Physical times, missing frames, reference annotations and technical exclusions are documented.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "B14": {
+    "owner_role": "Data owner and admission analyst",
+    "blocked_by": "H01",
+    "next_action": "Dataset-specific license, DTA and any required governance documentation are resolved.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "B15": {
+    "owner_role": "Data owner and admission analyst",
+    "blocked_by": "B11; B12",
+    "next_action": "No biological parent, acquisition, image duplicate or near-duplicate overlaps development.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "B16": {
+    "owner_role": "Data owner and admission analyst",
+    "blocked_by": "B11",
+    "next_action": "Every screened, eligible, rejected, missing and failed new-cohort unit has a disposition.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "C14": {
+    "owner_role": "Research implementation lead",
+    "blocked_by": "Retained-checkpoint storage exceeds available volume capacity; official runtime dependencies and single-fit qualification absent",
+    "next_action": "Provide a sufficiently sized artifact destination, install pinned official dependencies in isolation, qualify one full-width fit and implement/run the 36-fit declared matrix without discarding failures.",
+    "progress": "Official revisions and 12 source files pinned and Git-blob verified; shared adapter executed for 68 cases and six source/transfer folds checked. Zero official fits. SimVP MLP-only retained checkpoint bound already exceeds current project free space; dependencies and single-fit memory/runtime qualification remain pending.",
+    "evidence": "docs/OFFICIAL_VIDEO_BENCHMARK_PLAN_20261201.md"
+  },
+  "C15": {
+    "status": "DONE",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md",
+    "progress": "Actual density-based reproduction excluded with a measurement-specific justification; the occupancy surrogate is not biological parameter estimation."
+  },
+  "C16": {
+    "owner_role": "Research implementation lead",
+    "blocked_by": "A07; C14; C15",
+    "next_action": "Document why the chosen primary comparator is stronger or more relevant than alternatives before new outcomes.",
+    "progress": "Domain-specific strong controls documented; selecting a confirmation comparator still needs the real intended assay.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "C17": {
+    "status": "DONE",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md",
+    "progress": "Published input, annotation, feature, parameter, tuning and retained compute differences; specified a matched follow-up."
+  },
+  "D10": {
+    "owner_role": "Research implementation lead",
+    "blocked_by": "A07; C16",
+    "next_action": "Show improvement against strong baselines without relying on a single exposed unit or selecting a domain winner after outcomes.",
+    "progress": "No robust cross-domain candidate demonstrated; original negative comparisons preserved. Repeated exposed-cohort tuning cannot substitute for evidence.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "D11": {
+    "status": "DONE",
+    "evidence": "docs/DEVELOPMENT_DIAGNOSTICS_20261201.md",
+    "progress": "Source-only support diagnostics identify relative-horizon extrapolation in all six SKOV-3 cases; gradient/loss evidence and causal limits retained. No target-tuned repair attempted."
+  },
+  "D12": {
+    "status": "DONE",
+    "evidence": "results/completion_pass_20261201/horizon_and_missing_audit.json",
+    "progress": "Declared clock-error study completed for every cached case; observed horizon strata and missing-input dispositions retained. No unobserved-horizon efficacy claimed."
+  },
+  "E12": {
+    "owner_role": "Imaging lead and independent reviewer",
+    "blocked_by": "E11; A07",
+    "next_action": "An admissible evaluation establishes acceptable area error and downstream forecast behavior across intended settings.",
+    "progress": "Measured automatic prefix-area MAE 7.936 percentage points on 12 frames; no target-based calibration fitted and no acceptable-error gate passed.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "E14": {
+    "owner_role": "Imaging lead and independent reviewer",
+    "blocked_by": "B11; B14",
+    "next_action": "New-cohort prefix masks are assessed by an independent reviewer before future outcomes are opened.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "E15": {
+    "owner_role": "Imaging lead and independent reviewer",
+    "blocked_by": "E14",
+    "next_action": "Named reviewer, review criteria, time budget and failure handling are fixed before outcome access.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "E16": {
+    "owner_role": "Imaging lead and independent reviewer",
+    "blocked_by": "E12; E13; E14; E15",
+    "next_action": "Specify automatic/manual masks, area measurements, QC, abstention, and whether the claim requires full automation.",
+    "progress": "Current cards record executed contracts; future cohort contract cannot be frozen without independent prefix review and failure policy.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "E17": {
+    "status": "DONE",
+    "evidence": "results/completion_diagnostics_20261201/receipt.json",
+    "progress": "Seven imaging variants on all six SKOV-3 cases plus timing stress; all QC failures retained. This completes a development stress assessment, not deployment validation."
+  },
+  "F11": {
+    "owner_role": "Statistician and study lead",
+    "blocked_by": "B11; B12",
+    "next_action": "A separate admitted pilot provides parent-level SD; confirmation outcomes remain untouched and frame/seed variability is not substituted.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "F12": {
+    "owner_role": "Statistician and study lead",
+    "blocked_by": "A07; F11",
+    "next_action": "Expected gain exceeds the justified margin and the sample plan matches the frozen decision rule.",
+    "progress": "The 0.01 margin and insufficient observed gain are explicit. Empirical parent SD and effect above margin remain missing.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "F13": {
+    "owner_role": "Statistician and study lead",
+    "blocked_by": "F11; F12",
+    "next_action": "Simulate the exact planned decision rule under realistic parent distributions and failures; report false-positive rate and power.",
+    "progress": "36 hypothetical scenarios executed with exact 20,000-resample rule, 400 studies per scenario. Realistic cohort-specific operating characteristics remain blocked on pilot distribution/failures.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "F14": {
+    "owner_role": "Statistician and study lead",
+    "blocked_by": "F12; F13",
+    "next_action": "Recruitment and complete-case counts meet the newly justified plan without hidden exclusions.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "F15": {
+    "owner_role": "Statistician and study lead",
+    "blocked_by": "A10",
+    "next_action": "Specify primary comparator, any additional arms, adjustment and non-promotional diagnostics before confirmation.",
+    "progress": "Single-primary-contrast/secondary-descriptive draft written; cannot freeze before actual candidate/comparator decision.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "G07": {
+    "owner_role": "Independent scientific reviewer",
+    "blocked_by": "H17",
+    "next_action": "Map applicable final-study reporting items to evidence and explicitly mark nonclinical/nonapplicable items.",
+    "progress": "Internal reporting crosswalk now maps endpoint, units, inputs, selection, failure handling, uncertainty and nonclinical scope. Final-study assessment remains open because no independent confirmation exists.",
+    "evidence": "docs/NEXT_STUDY_REVIEW_PACKET_20261201.md"
+  },
+  "G08": {
+    "owner_role": "Independent scientific reviewer",
+    "blocked_by": "C16; E16",
+    "next_action": "Compare image contribution against geometry, scalar dynamics and strong controls; avoid equating architecture novelty with efficacy.",
+    "progress": "Current architecture/image benefit assessed in cards and manuscript; final-study novelty review waits for an admitted setting and complete input contract.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "G09": {
+    "owner_role": "Independent scientific reviewer",
+    "blocked_by": "F12; H06",
+    "next_action": "A reviewer assesses protocol, units, controls and analysis before outcome access.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H01": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "See completion decisions; prerequisite not yet supplied",
+    "next_action": "Eligibility and permitted access are actually granted, not inferred from an inquiry.",
+    "progress": "A fresh search since November 25 across the three known sender addresses returned no emails, including new threads. Other sender addresses are outside this search; no access grant inferred.",
+    "evidence": "results/remaining_work_execution_20261201/data_owner_reply_search.json"
+  },
+  "H04": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H01",
+    "next_action": "Named party and real access separation are documented.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H05": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H04",
+    "next_action": "Custodian-operated registry retains immutable claims and failures.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H06": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H04; H05",
+    "next_action": "Custodian keys and timestamp service bind the protocol and sealed digest.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H09": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H04",
+    "next_action": "Custodian issues the exact digest while future outcome bytes remain unavailable to the model team.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H10": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "B11; B12; B13; B14; B15; B16",
+    "next_action": "Authoritative case/parent mappings, source hashes and eligibility pass admission.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H11": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "A10; E16; F12; F15",
+    "next_action": "New study identity, fitted hybrid artifact requirements, strong baseline, power plan and analysis are coherent; historical protocol remains unchanged.",
+    "progress": "Candidate-specific design memo prepared, including partly fitted hybrid artifact requirements. No new protocol identity or parameter values falsely frozen.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "H12": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H10; H11; E16",
+    "next_action": "Every admitted case has both required forecasts or an explicit failure before outcome access.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H13": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H06; H09; H12; G09",
+    "next_action": "No placeholders, missing artifacts, incomplete predictions, overlap or unresolved grouping remain.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H14": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H13",
+    "next_action": "Immutable protocol digest is sent to the independent custodian before opening outcomes.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H15": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H14",
+    "next_action": "Exact frozen digest and one-shot consumption policy are enforced, including on failure.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H16": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H15",
+    "next_action": "No retry with revised thresholds, exclusions, candidate or endpoint after consumption.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "H17": {
+    "owner_role": "Data owner and independent custodian",
+    "blocked_by": "H15; H16",
+    "next_action": "Supported, negative, inconclusive or failed-completeness follows the frozen rule.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "I07": {
+    "status": "DONE",
+    "evidence": "results/completion_pass_20261201/reproduction.json",
+    "progress": "Hash-locked fresh environment on the same host passes 231 tests; all 24 regressor/54 neural refits match arrays exactly. Separate-host and independent-scientist replication remain unperformed."
+  },
+  "I08": {
+    "owner_role": "Engineering lead",
+    "blocked_by": "See completion decisions; prerequisite not yet supplied",
+    "next_action": "Real remote run and exact commit are recorded; configuration alone does not count.",
+    "progress": "No Git remote configured; no hosted CI run exists.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "I11": {
+    "status": "DONE",
+    "evidence": "output/completion_20261201/release_receipt.json",
+    "progress": "Portable cache-refit research review package built, restored and checked in the isolated environment. Raw reacquisition and the entire historical campaign are outside this compact package, explicitly documented."
+  },
+  "I12": {
+    "owner_role": "Engineering lead",
+    "blocked_by": "See completion decisions; prerequisite not yet supplied",
+    "next_action": "Backup destination, hashes and restore test are recorded without assuming local duplication is independent backup.",
+    "progress": "Archive restore tested locally; no independent durable backup destination established.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "I13": {
+    "owner_role": "Engineering lead",
+    "blocked_by": "A07; E16",
+    "next_action": "Record latency, memory, throughput and explicit failure behavior on the intended target system.",
+    "progress": "Current-host latency and combined-process peak RSS measured, plus explicit stress failures. Intended deployment hardware/load contract remains unspecified.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "J04": {
+    "status": "DONE",
+    "evidence": "docs/MODEL_CARDS_20261201.md",
+    "progress": "Cards completed for the actual current development hybrid, numerical comparator, strong deterministic controls and v4 segmenter, with version hashes. Future confirmation cards still depend on A10/E16.",
+    "depends_on": ""
+  },
+  "J05": {
+    "status": "DONE",
+    "evidence": "manuscript/development_20261201/main.tex",
+    "progress": "Development manuscript revision retains old evidence and adds expanded baselines, negative transfers, raw-pipeline stress and corrected power interpretation. Historical paper unchanged.",
+    "depends_on": "J04"
+  },
+  "J06": {
+    "owner_role": "Ryan Gomez (author)",
+    "blocked_by": "H17",
+    "next_action": "Only the immutable one-shot result determines confirmatory wording.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "J07": {
+    "owner_role": "Ryan Gomez (author)",
+    "blocked_by": "B14; I11",
+    "next_action": "Actual accessible artifacts, licenses, restrictions and source citations match the release.",
+    "progress": "Local review-package contents/attribution documented; public source license, full redistribution permissions and final availability still unresolved.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "J08": {
+    "status": "DONE",
+    "evidence": "output/completion_20261201/release_receipt.json",
+    "progress": "Current development PDF rendered and inspected; portable source archive rebuilt and hashed. Confirmation results are unavailable and not required to render a development revision.",
+    "depends_on": "J05"
+  },
+  "J09": {
+    "owner_role": "Ryan Gomez (author)",
+    "blocked_by": "J08",
+    "next_action": "Author verifies claims, contributions, affiliations, funding, conflicts and permissions.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "J10": {
+    "owner_role": "Ryan Gomez (author)",
+    "blocked_by": "J09",
+    "next_action": "User approves a concrete final package and destination.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "J11": {
+    "owner_role": "Ryan Gomez (author)",
+    "blocked_by": "J10",
+    "next_action": "Actual remote destination/submission receipt is retained; no upload is inferred from a local build.",
+    "progress": "Open; no new evidence satisfies this full criterion."
+  },
+  "J12": {
+    "owner_role": "Ryan Gomez (author)",
+    "blocked_by": "J11",
+    "next_action": "Tag/commit, model artifacts, paper, hashes and release receipt agree.",
+    "progress": "Local development source/PDF/archive hashes retained; no released version exists to archive.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "K02": {
+    "owner_role": "Ryan Gomez and project coordinator",
+    "blocked_by": "H01; H04",
+    "next_action": "Data owner, custodian, reviewer, author and execution responsibilities are named.",
+    "progress": "Known contacts and responsible roles documented, but no custodian/reviewer appointment or external date fabricated.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "K03": {
+    "owner_role": "Ryan Gomez and project coordinator",
+    "blocked_by": "H02",
+    "next_action": "Any outgoing message has explicit authorization and its send/reply receipt is recorded; no automatic emailing is implied.",
+    "progress": "Three concise local follow-up texts prepared. None sent; broad project execution does not constitute explicit instruction to contact these recipients.",
+    "evidence": "docs/NEXT_STUDY_REVIEW_PACKET_20261201.md"
+  },
+  "K04": {
+    "status": "DONE",
+    "evidence": "docs/PROJECT_MEGACHECKLIST_20261201_updates.json",
+    "progress": "Checklist regenerated from stable original criteria and explicit completion updates; evidence paths verified and each unfinished task has a role, blocker and next action."
+  },
+  "K05": {
+    "owner_role": "Ryan Gomez and project coordinator",
+    "blocked_by": "H17; J09",
+    "next_action": "Report what the study establishes, what it does not, and whether to retain, revise or reject the candidate; a negative result is a valid completion.",
+    "progress": "Current development decision closed as do-not-promote/retain numerical. Full research decision remains open pending real confirmation and author review.",
+    "evidence": "docs/COMPLETION_DECISIONS_20261201.md"
+  },
+  "I06": {
+    "status": "DONE",
+    "evidence": "results/completion_pass_20261201/repository_audit_completed.json",
+    "progress": "Completed audit passes with no problems, 485 historical forecast training receipts and four segmentation receipts. A duplicate audit was stopped; the earlier completed job supplies the final receipt."
+  }
+}

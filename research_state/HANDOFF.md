@@ -1,5 +1,122 @@
 # Resumable handoff
 
+## Framework reconciliation and package review, 1 December 2026
+
+The latest existing package is
+`output/framework_execution_20261201/CA_JEPA_Framework_Progress_20261201.zip`.
+A separate agent on this host verified its 12 payloads and all 395 files in its
+source archive against their manifests and the current source. Retained live and
+restored-source logs report 274 tests passed each; this review did not rerun
+them. The earlier 262-test package below is superseded, not invalid. See
+`results/framework_review_20261201/REPORT.txt` and `RECEIPT.json` for the review
+scope and bound evidence. This is not independent-host replication.
+
+The newer Personal Research continuation records prior user confirmation that
+APEM means APEN, correcting the older unresolved-alias note in the progress ZIP.
+APEN's recovered v0.16.0 qualification cannot qualify its newer native v0.16.7
+checkout. The portfolio has 619 overlapping records mapping to 370 paths; exact
+512-study membership and requested ML batch ordering remain unresolved.
+
+No additional tests, experiments, protected evaluation, source-code edits,
+external sends, release or submission occurred in this reconciliation. Research
+remains incomplete. Official-model storage/runtime, intended assay, untouched
+cohort and independent custody remain gates. Historical artifacts and scientific
+decisions are preserved; Percy delivery has not occurred.
+
+## Remaining-work execution follow-through, 1 December 2026
+
+Read `docs/EXECUTION_FOLLOWTHROUGH_20261201.md` and the canonical mega-checklist.
+It now has 152 tasks: 103 DONE, 21 OPEN, 28 EXTERNAL. The seven added engineering
+tasks are separate from the original 49 unfinished scientific/external tasks.
+The current decision is still retain numerical; no candidate promotion.
+
+New bound batch inference recomputes the frozen numerical forecast from exact
+0/24-hour reference prefixes and records every issued or failed case. Six-case
+replay differs by at most 1.11e-15 numerical and 5.55e-16 hybrid. The full suite
+passes 262 tests with 83.73% aggregate statement-plus-branch coverage. This is
+same-host engineering evidence, not independent confirmation.
+
+Official OpenSTL/PredFormer revisions and selected source blobs are verified;
+the shared input adapter and all six folds are prepared. Zero official fits ran.
+SimVP MLP-only checkpoint storage already exceeds available project space;
+dependencies and a full-width forward/backward qualification remain unexecuted.
+See `docs/OFFICIAL_VIDEO_BENCHMARK_PLAN_20261201.md` for the exact bound and plan.
+
+The fresh scoped data-owner reply search returned no messages. The review packet
+contains concrete missing inputs and local unsent follow-ups. No email, real
+protocol freeze, sealed-outcome consumption, public release or remote push
+occurred. Use `docs/NEXT_STUDY_REVIEW_PACKET_20261201.md` to resolve the remaining
+assay, owner, custodian, reviewer, storage and release inputs.
+
+## Mega-checklist execution, 1 December 2026
+
+Read `docs/COMPLETION_PASS_20261201.md` first. The checklist now has 96/145
+completed items, 21 open and 28 external, with no running status left over.
+The isolated hash-locked environment and restored package both pass 231 tests;
+24 regressor and 54 neural refits reproduce all prediction arrays exactly.
+These are same-host checks. The completed historical audit passes and verifies
+four segmentation receipts. The final local package receipt is
+`output/completion_20261201/release_receipt.json`; the 14-page development
+revision is `output/pdf/CA_JEPA_Development_Revision_20261201.pdf`.
+
+New stress evidence argues against automatic deployment: completeness falls from
+6/6 original cases to 5/6 under gamma, 4/6 under uneven illumination and 0/6 under
+64-pixel downsampling or crop/padding. Automatic prefix-area MAE is 7.936
+percentage points. No SKOV-3 calibration repair was selected. Source-feature
+support shows all six target relative horizons outside the source range.
+The 36 bootstrap simulations are hypothetical; the real power plan remains open.
+Keep numerical as the default. No confirmation, public release or new email
+occurred. The future deployment setting, untouched cohort, biological parents,
+custodian, independent review and release destination remain unresolved.
+
+## Expanded baseline and raw-input audit, 1 December 2026
+
+Canonical next-work list: `docs/PROJECT_MEGACHECKLIST_20261201.md` (145 items).
+The v4 follow-up finished: SKOV-3 segmentation Dice 0.628324, closed specificity
+0.972222 and image QC coverage 0.939940. All six raw forecast cases now issue
+predictions. The reference-area hybrid scores 0.063817, but the fully automatic
+hybrid remains unfavorable at 0.089638 versus 0.068849 reference-area numerical.
+Completeness is repaired for this development test; area calibration and
+independent validation remain open. See `FINAL_SUPPLEMENT.md` in the closeout.
+
+Read `results/research_closeout_20261201/REPORT.md` and its final supplement before
+claiming baseline superiority or readiness. The challenge executes 29 methods on
+68 unique forecast cases, with source-only grouped regression tuning and 54
+three-seed neural fits. The strongest observed non-hybrid is linear erosion on
+GigaDB (0.040482), constant front speed on HUVEC (0.044203), and damped last-shape
+projection on SKOV-3 (0.067044). The hybrid scores 0.063733 on SKOV-3, but beats
+that stronger baseline in only 2/6 units and its interval includes zero. It loses
+to the strongest baseline on GigaDB and HUVEC. No global strongest claim or
+promotion is justified. The source-selected erosion rule still loses SKOV-3.
+
+The v3 raw-image bridge rejects 2/6 cases. Fully automatic hybrid MAE on the four
+accepted cases is 0.087786 versus 0.060770 numerical with reference areas. This
+negative deployment check is preserved separately from reference-mask benefits.
+The higher-resolution v4 bounded follow-up has a separate receipt/supplement.
+The original numerical default and historical studies are unchanged.
+
+The old 67/79 parent plan is not validated for the new hybrid's margin-based
+success rule; a new independent-parent pilot and expected gain above 0.01 are
+needed. All three inquiry threads still lack replies at the December 1 check.
+The ledger names the remaining external gates, full-scale published-model
+benchmark gap and independent-host reproduction gap. No confirmation or release
+occurred. Current local suite: 231 tests, 83% branch-aware coverage.
+
+## Boundary hybrid development, 1 December 2026
+
+See `docs/BOUNDARY_HYBRID_DEVELOPMENT_20261201.md`. A six-rule causal boundary
+study selected linear erosion on HUVEC; that standalone rule narrowly failed
+SKOV-3 (0.069655 versus 0.068849 numerical). A separately declared post-failure
+50/50 boundary/numerical hybrid achieves SKOV-3 MAE 0.063733 (7.43% lower), with
+four of six acquisition units improved and two harmed. HUVEC hybrid MAE is
+0.051069 versus 0.075718 numerical. The SKOV-3 difference interval includes zero
+and the gain does not meet the prior 0.01 margin. All outcomes were already
+exposed, inputs are reference prefix masks, and no raw-image end-to-end or
+independent confirmation is established. Numerical remains the conservative
+default. Both complete studies, all controls and failures are retained under
+`results/boundary_forecast_20261201` and `results/boundary_hybrid_20261201`.
+The full suite passes 222 tests; scoped lint passes. No external release occurred.
+
 ## Confirmation protocol v2 implemented, 30 November 2026
 
 The external-confirmation software and experiment schema are now implemented;
@@ -218,3 +335,24 @@ confirmation.
   is missing and the project volume is at roughly 95% capacity.
 - External-volume I/O interruptions are retained in
   `data_registry/huvec_skov3_download_failures.json`.
+
+## Full-framework request continuation, 1 December 2026
+
+The user requested full framework execution and eventual delivery to Percy, with
+an attached expansion to 512 projects. That roster and Percy identity remain
+unresolved; the historical Build queue has 833 records including aliases, not
+512 verified studies. FIM resolves; APEM and top-24 membership do not.
+
+Bounded source audit repaired per-input hashing outside the segmentation CLI
+failure handler and invalid QC-limit acceptance. Full local suite: 274 passed;
+scoped Ruff passed. Retained checkpoint QC settings were valid, so prior scores
+are not invalidated. Reanalysis verified diagnostic hashes and identified 11/12
+area underestimates and the explicit QC rejection causes. See
+results/framework_execution_20261201 for patch, logs, attribution, and takeaways.
+
+Official training remains storage-blocked (1.4 GiB project free at check), and
+confirmation still lacks independent admitted data/custody. No external message,
+protected outcome access, push, scientific promotion, or submission occurred.
+The final local package and restoration evidence are under
+output/framework_execution_20261201 and results/framework_execution_20261201.
+Do not use its presence as completion of the requested research framework.
