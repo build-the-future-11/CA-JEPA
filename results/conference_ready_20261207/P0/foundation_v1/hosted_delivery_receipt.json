@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "ci_running",
+  "task_status": {"P0.04": "passed", "P0.05": "running"},
+  "remote": "https://github.com/build-the-future-11/CA-JEPA.git",
+  "branch": "codex/framework-followthrough-20261202",
+  "pull_request": {
+    "number": 1,
+    "url": "https://github.com/build-the-future-11/CA-JEPA/pull/1",
+    "state": "OPEN",
+    "draft": true,
+    "base": "main",
+    "mergeable": "MERGEABLE"
+  },
+  "observed_head": "fb66ee1ee880062ce6993b461d16cb8a53328c44",
+  "checks": [
+    {"workflow": "checks", "job": "cpu", "status": "IN_PROGRESS", "run_id": 47816991276},
+    {"workflow": "checks", "job": "cpu", "status": "IN_PROGRESS", "run_id": 47817057772}
+  ],
+  "truth_boundary": "The branch and draft PR are confirmed. Hosted CI is not passed until the final pushed head has a successful completed check."
+}
