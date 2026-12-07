@@ -201,10 +201,11 @@
       "designation": "engineering foundation",
       "status": "IN_PROGRESS",
       "scope": "Immutable study runtime, concurrent matrix ledger, data and license cards, and fail-closed public distribution filter",
-      "result": "Local full suite passes at 329 tests and 84% coverage. The commit-bound v2 portable archive passes a fresh same-host restore, and public distribution v2 passes with zero findings and zero generated-cache files. Hosted CI and independent restore remain open.",
+      "result": "Local full suite passes at 329 tests and 84% coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and two hosted Linux CI checks pass. Independent restore remains open.",
       "evidence": [
         "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
         "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
+        "results/conference_ready_20261207/P0/foundation_v1/hosted_delivery_receipt.json",
         "results/conference_ready_20261207/P0/foundation_v1/portable_package_receipt.json",
         "results/conference_ready_20261207/P0/public_distribution_v2_final_audit.json"
       ],

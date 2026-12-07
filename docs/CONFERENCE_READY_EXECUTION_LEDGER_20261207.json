@@ -19,7 +19,7 @@
     {"id":"P0.02","project":"P0","title":"Freeze raw-automation source revision","status":"passed","owner":"engineering","depends_on":["P0.01"],"gate":"A"},
     {"id":"P0.03","project":"P0","title":"Build committed portable package","status":"passed","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
     {"id":"P0.04","project":"P0","title":"Push branch and open draft PR","status":"passed","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
-    {"id":"P0.05","project":"P0","title":"Expand and pass hosted CI","status":"running","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
+    {"id":"P0.05","project":"P0","title":"Expand and pass hosted CI","status":"passed","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
     {"id":"P0.06","project":"P0","title":"Implement immutable study launcher","status":"passed","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
     {"id":"P0.07","project":"P0","title":"Implement matrix dispatcher and ledger","status":"passed","owner":"engineering","depends_on":["P0.06"],"gate":"A"},
     {"id":"P0.08","project":"P0","title":"Implement reconciliation and packaging","status":"passed","owner":"engineering","depends_on":["P0.07"],"gate":"A"},
