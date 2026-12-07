@@ -201,7 +201,7 @@
       "designation": "engineering foundation",
       "status": "IN_PROGRESS",
       "scope": "Immutable study runtime, concurrent matrix ledger, data and license cards, and fail-closed public distribution filter",
-      "result": "Local full suite passes at 329 tests and 84% coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and two hosted Linux CI checks pass. Independent restore remains open.",
+      "result": "Local full suite passes at 332 tests and 84% coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and the prior pushed head passed two hosted Linux CI checks. Independent restore remains open.",
       "evidence": [
         "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
         "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
@@ -214,7 +214,56 @@
         "portable restore used the same host and pre-existing dependency runtime",
         "independent second-host restoration is pending"
       ]
+    },
+    {
+      "id": "p1-model-registry-20261207",
+      "designation": "engineering admission",
+      "status": "VERIFIED_NO_SCIENTIFIC_FITS",
+      "scope": "Five learned arms, four deterministic/kernel baselines, six frozen interventions, and 125-slot arithmetic",
+      "result": "Every declared P1 code path instantiates and exact parameter counts match the registry; the biological-parent fold gate remains externally blocked.",
+      "evidence": [
+        "configs/conference_ready/p1_model_registry.json",
+        "results/conference_ready_20261207/P1/model_registry_v1/receipt.json"
+      ],
+      "limitations": [
+        "no P1 fit ran",
+        "no verified biological-parent folds exist",
+        "compact CNN-GRU and ConvLSTM are not official SimVP or PredFormer reproductions"
+      ]
+    },
+    {
+      "id": "p3-qpi-pretraining-five-seed-v1-20261207",
+      "designation": "frozen representation-development study",
+      "status": "FROZEN_READY_0_OF_5",
+      "scope": "Five QPI pretraining seeds at 100 epochs with masked-only reconstruction and acquisition-separated validation",
+      "result": "The five-slot study is hash-frozen and reconciles as incomplete with 0/5 slots and no input problems. No GPU dispatch occurred.",
+      "evidence": [
+        "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
+        "results/conference_ready_20261207/P3/pretraining_five_seed_v1/freeze_receipt.json",
+        "results/conference_ready_20261207/P3/pretraining_five_seed_v1/reconciliation.json"
+      ],
+      "limitations": [
+        "QPI groups are cell-line acquisition groups, not biological parents",
+        "reconstruction is not forecasting efficacy",
+        "Daytona H100 capacity and spend are not admitted"
+      ]
+    },
+    {
+      "id": "p6-official-model-admission-20261207",
+      "designation": "source-license and dependency admission",
+      "status": "EXTERNALLY_BLOCKED",
+      "scope": "Pinned OpenSTL/SimVP and PredFormer source, license, dependency, and synthetic qualification evidence",
+      "result": "OpenSTL has a hash-bound Apache-2.0 license. The pinned PredFormer tree has no root license file, so redistribution and the scientific matrix remain blocked; 0/36 scientific fits ran.",
+      "evidence": [
+        "results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json",
+        "results/official_qualification_20261203/summary.json"
+      ],
+      "limitations": [
+        "setup.py metadata is not treated as authoritative pinned-source licensing",
+        "synthetic optimizer qualification is not scientific validation",
+        "H100 capacity and budget are not admitted"
+      ]
     }
   ],
-  "updated_utc": "2026-12-07T00:00:00+05:30"
+  "updated_utc": "2026-12-07T17:53:26+05:30"
 }

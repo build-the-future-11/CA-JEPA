@@ -1,0 +1,31 @@
+{
+  "completed": [],
+  "completed_slots": 0,
+  "created_utc": "2026-12-07T12:23:26.520159+00:00",
+  "declared_slots": 5,
+  "incomplete": [
+    {
+      "failures": [],
+      "slot_id": "seed-101"
+    },
+    {
+      "failures": [],
+      "slot_id": "seed-211"
+    },
+    {
+      "failures": [],
+      "slot_id": "seed-307"
+    },
+    {
+      "failures": [],
+      "slot_id": "seed-401"
+    },
+    {
+      "failures": [],
+      "slot_id": "seed-503"
+    }
+  ],
+  "input_problems": [],
+  "schema_version": 1,
+  "status": "incomplete"
+}

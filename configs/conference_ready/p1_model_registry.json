@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "project": "P1",
+  "status": "candidate_and_comparator_registry",
+  "model_config": {
+    "image_channels": 1,
+    "numerical_dim": 4,
+    "metadata_dim": 2,
+    "widths": [32, 64, 128, 256],
+    "blocks_per_stage": 2,
+    "latent_dim": 128,
+    "numerical_hidden": 64,
+    "metadata_hidden": 64,
+    "dynamics_hidden": 256,
+    "controller_hidden": 32,
+    "adapter_rank": 4,
+    "sigma_min": 0.01,
+    "time_unit": 6.0,
+    "max_step": 6.0,
+    "hurdle": true,
+    "stem_stride": 4,
+    "encoder_chunk_size": 8,
+    "residual_bound": 0.25,
+    "safe_gate_max": 0.5,
+    "temporal_delta_max": 0.5
+  },
+  "learned_arms": [
+    {"id": "bounded_numerical", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6003726, "expected_trainable_parameters": 3178078, "role": "separately fitted numerical anchor"},
+    {"id": "bounded_static_ca_jepa", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6003726, "expected_trainable_parameters": 3178078, "role": "static-image bounded candidate"},
+    {"id": "bounded_temporal_ca_jepa", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6020111, "expected_trainable_parameters": 3194463, "role": "primary temporal bounded candidate"},
+    {"id": "cnn_gru", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6003406, "expected_trainable_parameters": 3177758, "role": "supervised visual CNN-GRU comparator; not SimVP"},
+    {"id": "convlstm", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.vision_baselines.ConvLSTMForecaster", "expected_parameters": 21971, "expected_trainable_parameters": 21971, "role": "compact causal ConvLSTM comparator"}
+  ],
+  "deterministic_and_kernel_baselines": [
+    {"id": "constant_rate", "callable": "ca_jepa.baselines.constant_rate"},
+    {"id": "nonincreasing_rate", "callable": "ca_jepa.baselines.exponential_decay"},
+    {"id": "nested_ridge", "callable": "ca_jepa.baselines.RidgeResidualBaseline"},
+    {"id": "nested_rbf", "callable": "ca_jepa.baselines.GaussianProcessBaseline"}
+  ],
+  "interventions": ["image_shuffled", "mean_image", "blurred_image", "missing_image", "repeated_first_frame", "time_permuted"],
+  "matrix": {
+    "outer_folds": 5,
+    "seeds": [11, 23, 37, 51, 71],
+    "learned_arms": 5,
+    "declared_learned_fits": 125,
+    "fold_identity_source": "P1.01 verified biological-parent folds; unresolved at registry creation"
+  },
+  "forbidden_claims": [
+    "cnn_gru is not SimVP or SimVPv2",
+    "convlstm is a compact comparator and not an official framework reproduction",
+    "implemented and instantiated does not mean scientifically validated",
+    "no fit may start until P1.01 parent folds and P1.03 protocol are frozen"
+  ]
+}

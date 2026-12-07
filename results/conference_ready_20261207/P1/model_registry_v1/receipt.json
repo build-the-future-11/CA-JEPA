@@ -1,0 +1,33 @@
+{
+  "baseline_count": 4,
+  "intervention_count": 6,
+  "learned_fit_slots": 125,
+  "observed_models": {
+    "bounded_numerical": {
+      "parameters": 6003726,
+      "trainable_parameters": 3178078
+    },
+    "bounded_static_ca_jepa": {
+      "parameters": 6003726,
+      "trainable_parameters": 3178078
+    },
+    "bounded_temporal_ca_jepa": {
+      "parameters": 6020111,
+      "trainable_parameters": 3194463
+    },
+    "cnn_gru": {
+      "parameters": 6003406,
+      "trainable_parameters": 3177758
+    },
+    "convlstm": {
+      "parameters": 21971,
+      "trainable_parameters": 21971
+    }
+  },
+  "registry": "configs/conference_ready/p1_model_registry.json",
+  "registry_sha256": "916dc1e1cbf6002bec34b6fae9308a04cebb4b3dc9a5c02a7dda406ccf017043",
+  "schema_version": 1,
+  "status": "passed",
+  "task": "P1.02",
+  "truth_boundary": "Registry validation instantiates code and checks arithmetic only; no P1 scientific fit ran."
+}

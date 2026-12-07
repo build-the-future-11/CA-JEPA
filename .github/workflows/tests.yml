@@ -24,6 +24,10 @@ jobs:
       - name: Immutable study runtime checks
         run: |
           ruff check src/ca_jepa/study_runtime.py src/ca_jepa/distribution.py scripts/freeze_study.py scripts/run_study_matrix.py scripts/reconcile_study.py scripts/package_study.py scripts/audit_distribution.py scripts/build_distribution.py tests/test_study_runtime.py tests/test_distribution.py
+      - name: Conference project admission checks
+        run: |
+          ruff check scripts/validate_p1_model_registry.py scripts/pretrain_microscopy_v2.py tests/test_p1_model_registry.py tests/test_pretrain_microscopy_v2.py
+          python scripts/validate_p1_model_registry.py --registry configs/conference_ready/p1_model_registry.json
       - name: Tests with branch coverage
         run: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q
       - run: coverage report --fail-under=80
