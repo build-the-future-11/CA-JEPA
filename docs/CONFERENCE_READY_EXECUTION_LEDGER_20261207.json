@@ -17,7 +17,7 @@
   "tasks": [
     {"id":"P0.01","project":"P0","title":"Inventory current worktree","status":"passed","owner":"engineering","depends_on":[],"gate":"A"},
     {"id":"P0.02","project":"P0","title":"Freeze raw-automation source revision","status":"passed","owner":"engineering","depends_on":["P0.01"],"gate":"A"},
-    {"id":"P0.03","project":"P0","title":"Build committed portable package","status":"planned","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
+    {"id":"P0.03","project":"P0","title":"Build committed portable package","status":"passed","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
     {"id":"P0.04","project":"P0","title":"Push branch and open draft PR","status":"planned","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
     {"id":"P0.05","project":"P0","title":"Expand and pass hosted CI","status":"planned","owner":"engineering","depends_on":["P0.02"],"gate":"A"},
     {"id":"P0.06","project":"P0","title":"Implement immutable study launcher","status":"passed","owner":"engineering","depends_on":["P0.02"],"gate":"A"},

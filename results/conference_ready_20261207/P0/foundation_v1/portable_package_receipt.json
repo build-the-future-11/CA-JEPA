@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-07T17:37:36+05:30",
+  "status": "passed_same_host_restore",
+  "task": "P0.03",
+  "source_commit": "414a5f5f8bcd3ad3c2bb69b34ea94b162590ecf7",
+  "artifact": "output/raw_automation_conference_ready_20261207_v2.tar.gz",
+  "artifact_sha256": "48caea6ff78a1a9da9751815c7495f074e95bc0886b457874cf0a3282d590746",
+  "artifact_bytes": 101702080,
+  "manifest_files": 821,
+  "manifest_sha256": "361229cab83bc2caa94f53bd0ae44e4f244b9303f512ef5fa9e8142c09318a02",
+  "restore": {
+    "filesystem": "fresh temporary extraction",
+    "manifest_hashes_matched": 821,
+    "manifest_hash_failures": 0,
+    "tests_passed": 329,
+    "tests_failed": 0,
+    "public_distribution_files_before_receipt": 808,
+    "public_distribution_audit_problems": 0,
+    "generated_cache_files_in_public_distribution": 0,
+    "same_host": true,
+    "preexisting_dependency_runtime": true,
+    "independent_reviewer": false
+  },
+  "truth_boundary": "This passes the committed portable-package engineering gate. It does not pass P0.11, which requires an independent reviewer on a second clean host."
+}
