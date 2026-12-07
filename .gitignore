@@ -52,6 +52,8 @@ manuscript/*.bcf
 # checkpoints and raw datasets remain excluded by their existing patterns.
 !results/conference_ready_20261207/
 !results/conference_ready_20261207/**
+results/conference_ready_20261207/P3/**/best.pt
+results/conference_ready_20261207/P3/**/last.pt
 # The reconstructed public tree is reproducible from the policy and master
 # package; keep only its audit receipt under version control.
 results/conference_ready_20261207/P0/public_distribution_v*/

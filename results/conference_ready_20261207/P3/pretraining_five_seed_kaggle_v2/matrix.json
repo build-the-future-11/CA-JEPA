@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "slots": [
+    {
+      "command": [
+        "python",
+        "scripts/pretrain_microscopy_v2.py",
+        "--receipt",
+        "data/external/hf_qpi_20261126/admitted_receipt.json",
+        "--output",
+        "{attempt_dir}/run",
+        "--seed",
+        "101",
+        "--epochs",
+        "100",
+        "--batch-size",
+        "32",
+        "--learning-rate",
+        "0.0003",
+        "--weight-decay",
+        "0.05",
+        "--warmup-epochs",
+        "10",
+        "--mask-fraction",
+        "0.4",
+        "--device",
+        "cuda"
+      ],
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "MKL_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4",
+        "PYTHONPATH": "{repo_root}/src"
+      },
+      "slot_id": "seed-101"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/pretrain_microscopy_v2.py",
+        "--receipt",
+        "data/external/hf_qpi_20261126/admitted_receipt.json",
+        "--output",
+        "{attempt_dir}/run",
+        "--seed",
+        "211",
+        "--epochs",
+        "100",
+        "--batch-size",
+        "32",
+        "--learning-rate",
+        "0.0003",
+        "--weight-decay",
+        "0.05",
+        "--warmup-epochs",
+        "10",
+        "--mask-fraction",
+        "0.4",
+        "--device",
+        "cuda"
+      ],
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "MKL_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4",
+        "PYTHONPATH": "{repo_root}/src"
+      },
+      "slot_id": "seed-211"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/pretrain_microscopy_v2.py",
+        "--receipt",
+        "data/external/hf_qpi_20261126/admitted_receipt.json",
+        "--output",
+        "{attempt_dir}/run",
+        "--seed",
+        "307",
+        "--epochs",
+        "100",
+        "--batch-size",
+        "32",
+        "--learning-rate",
+        "0.0003",
+        "--weight-decay",
+        "0.05",
+        "--warmup-epochs",
+        "10",
+        "--mask-fraction",
+        "0.4",
+        "--device",
+        "cuda"
+      ],
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "MKL_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4",
+        "PYTHONPATH": "{repo_root}/src"
+      },
+      "slot_id": "seed-307"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/pretrain_microscopy_v2.py",
+        "--receipt",
+        "data/external/hf_qpi_20261126/admitted_receipt.json",
+        "--output",
+        "{attempt_dir}/run",
+        "--seed",
+        "401",
+        "--epochs",
+        "100",
+        "--batch-size",
+        "32",
+        "--learning-rate",
+        "0.0003",
+        "--weight-decay",
+        "0.05",
+        "--warmup-epochs",
+        "10",
+        "--mask-fraction",
+        "0.4",
+        "--device",
+        "cuda"
+      ],
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "MKL_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4",
+        "PYTHONPATH": "{repo_root}/src"
+      },
+      "slot_id": "seed-401"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/pretrain_microscopy_v2.py",
+        "--receipt",
+        "data/external/hf_qpi_20261126/admitted_receipt.json",
+        "--output",
+        "{attempt_dir}/run",
+        "--seed",
+        "503",
+        "--epochs",
+        "100",
+        "--batch-size",
+        "32",
+        "--learning-rate",
+        "0.0003",
+        "--weight-decay",
+        "0.05",
+        "--warmup-epochs",
+        "10",
+        "--mask-fraction",
+        "0.4",
+        "--device",
+        "cuda"
+      ],
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "MKL_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4",
+        "PYTHONPATH": "{repo_root}/src"
+      },
+      "slot_id": "seed-503"
+    }
+  ]
+}

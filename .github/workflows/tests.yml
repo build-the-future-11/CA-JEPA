@@ -26,7 +26,7 @@ jobs:
           ruff check src/ca_jepa/study_runtime.py src/ca_jepa/distribution.py scripts/freeze_study.py scripts/run_study_matrix.py scripts/reconcile_study.py scripts/package_study.py scripts/audit_distribution.py scripts/build_distribution.py tests/test_study_runtime.py tests/test_distribution.py
       - name: Conference project admission checks
         run: |
-          ruff check src/ca_jepa/segmentation.py src/ca_jepa/spectral.py scripts/audit_boundary_mass_parity.py scripts/pretrain_microscopy_v2.py scripts/qualify_segmentation_architectures.py scripts/qualify_spectral_spatial_control.py scripts/validate_p1_model_registry.py tests/test_boundary_mass_parity.py tests/test_conference_control_qualifications.py tests/test_p1_model_registry.py tests/test_pretrain_microscopy_v2.py tests/test_segmentation_architectures.py
+          ruff check src/ca_jepa/segmentation.py src/ca_jepa/spectral.py scripts/admit_qpi_from_reference_index.py scripts/audit_boundary_mass_parity.py scripts/pretrain_microscopy_v2.py scripts/qualify_segmentation_architectures.py scripts/qualify_spectral_spatial_control.py scripts/validate_p1_model_registry.py tests/test_boundary_mass_parity.py tests/test_conference_control_qualifications.py tests/test_p1_model_registry.py tests/test_pretrain_microscopy_v2.py tests/test_qpi_portable_admission.py tests/test_segmentation_architectures.py
           python scripts/validate_p1_model_registry.py --registry configs/conference_ready/p1_model_registry.json
           python scripts/qualify_spectral_spatial_control.py --output /tmp/p2-spatial-control.json
           python scripts/audit_boundary_mass_parity.py --output /tmp/p4-mass-parity.json

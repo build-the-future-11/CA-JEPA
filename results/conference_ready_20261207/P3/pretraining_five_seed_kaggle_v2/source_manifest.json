@@ -1,0 +1,7 @@
+{
+  "requirements-preprint.lock": "c961960aa8a18fc9818f8484f12a4f29970b0839978e2523a153129cd92be304",
+  "scripts/admit_qpi_from_reference_index.py": "6e413fa32a679b7ee7e2dd1e339214a527bf4fc3f3e9093a77f68ef474ab8f07",
+  "scripts/pretrain_microscopy_v2.py": "e09a006f82a7543475870df0c5d20c503d2d022b805ce95fd88d68f3cccff0fc",
+  "src/ca_jepa/model.py": "56a2e08ec2948211f9deca48e272251b92373dc1a198b866852217da983a01b6",
+  "src/ca_jepa/training.py": "af988aa501b4ab2b2e4d6ad29fd8a6622b92504a66c33d805ab7129b02129bdd"
+}

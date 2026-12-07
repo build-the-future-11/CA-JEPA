@@ -201,7 +201,7 @@
       "designation": "engineering foundation",
       "status": "IN_PROGRESS",
       "scope": "Immutable study runtime, concurrent matrix ledger, data and license cards, and fail-closed public distribution filter",
-      "result": "Local full suite passes at 343 tests and 84% branch-aware coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and the prior pushed head passed two hosted Linux CI checks. Independent restore remains open.",
+      "result": "Local full suite passes at 344 tests and 84% branch-aware coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and the prior pushed head passed two hosted Linux CI checks. Independent restore remains open.",
       "evidence": [
         "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
         "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
@@ -234,20 +234,22 @@
     {
       "id": "p3-qpi-pretraining-five-seed-v1-20261207",
       "designation": "frozen representation-development study",
-      "status": "FROZEN_EXTERNALLY_BLOCKED_0_OF_5",
+      "status": "GPU_ADMITTED_READY_0_OF_5",
       "scope": "Five QPI pretraining seeds at 100 epochs with masked-only reconstruction and acquisition-separated validation",
-      "result": "The five-slot study is hash-frozen and reconciles as incomplete with 0/5 slots and no input problems. Daytona and Kaggle are signed out, account quota was not observable, and no GPU dispatch occurred.",
+      "result": "The original H100 study remains retained. A resource-only amendment freezes the unchanged five-seed matrix for Kaggle Tesla T4 after a two-epoch pilot completed in 7.9387 training seconds with 252,744,192 peak CUDA bytes. The exact admitted receipt is now reproducible from public pinned inputs; 0/5 declared slots have completed.",
       "evidence": [
         "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
         "results/conference_ready_20261207/P3/pretraining_five_seed_v1/freeze_receipt.json",
         "results/conference_ready_20261207/P3/pretraining_five_seed_v1/reconciliation.json",
-        "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json"
+        "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json",
+        "results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json",
+        "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json"
       ],
       "limitations": [
         "QPI groups are cell-line acquisition groups, not biological parents",
         "reconstruction is not forecasting efficacy",
-        "Daytona H100 capacity and spend are not admitted",
-        "Google identity transmission for account sign-in is not authorized"
+        "Daytona H100 capacity and spend remain unadmitted",
+        "the T4 amendment changes compute only and pilot validation loss was not used for tuning"
       ]
     },
     {
@@ -312,5 +314,5 @@
       ]
     }
   ],
-  "updated_utc": "2026-12-07T19:56:50+05:30"
+  "updated_utc": "2026-12-07T20:28:17+05:30"
 }
