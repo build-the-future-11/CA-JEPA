@@ -234,22 +234,24 @@
     {
       "id": "p3-qpi-pretraining-five-seed-v1-20261207",
       "designation": "frozen representation-development study",
-      "status": "GPU_ADMITTED_READY_0_OF_5",
+      "status": "SUBMITTED_QUEUED_0_OF_5",
       "scope": "Five QPI pretraining seeds at 100 epochs with masked-only reconstruction and acquisition-separated validation",
-      "result": "The original H100 study remains retained. A resource-only amendment freezes the unchanged five-seed matrix for Kaggle Tesla T4 after a two-epoch pilot completed in 7.9387 training seconds with 252,744,192 peak CUDA bytes. The exact admitted receipt is now reproducible from public pinned inputs; 0/5 declared slots have completed.",
+      "result": "The original H100 study remains retained. A resource-only amendment freezes the unchanged five-seed matrix for Kaggle Tesla T4 after a two-epoch pilot completed in 7.9387 training seconds with 252,744,192 peak CUDA bytes. Kaggle kernel version 1 was submitted at 2026-12-07T15:00:44.270000Z and remained queued at 2026-12-07T15:58:55Z. The exact admitted receipt is reproducible from public pinned inputs; 0/5 declared slots have completed.",
       "evidence": [
         "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
         "results/conference_ready_20261207/P3/pretraining_five_seed_v1/freeze_receipt.json",
         "results/conference_ready_20261207/P3/pretraining_five_seed_v1/reconciliation.json",
         "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json",
         "results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json",
-        "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json"
+        "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json",
+        "results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/submission_receipt.json"
       ],
       "limitations": [
         "QPI groups are cell-line acquisition groups, not biological parents",
         "reconstruction is not forecasting efficacy",
         "Daytona H100 capacity and spend remain unadmitted",
-        "the T4 amendment changes compute only and pilot validation loss was not used for tuning"
+        "the T4 amendment changes compute only and pilot validation loss was not used for tuning",
+        "the submitted matrix remains queued, so submission is not represented as a started or completed experiment"
       ]
     },
     {
