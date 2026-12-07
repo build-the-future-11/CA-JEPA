@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-07",
   "studies": [
     {
       "id": "historical-audited-matrices-20261119",
@@ -177,7 +177,42 @@
         "results/series_sensitivity_20261126/receipt.json",
         "output/pdf/CA_JEPA_Incremental_Image_Audit_20261126.pdf"
       ]
+    },
+    {
+      "id": "raw-image-automation-20261203",
+      "designation": "historical public development with external stress tests",
+      "status": "COMPLETE_DEVELOPMENT_NEGATIVE",
+      "revision_basis": "committed raw-automation revision 3207e08d97e98adc56683b9c50cb02081b708ee5",
+      "scope": "Frozen raw-image automation, BBBC019 segmentation stress tests, and official-video recovery attempts",
+      "result": "Combined candidate failed the predeclared promotion criteria; 0/36 official-video fits completed because admissible official inputs remained unavailable.",
+      "evidence": [
+        "docs/RAW_AUTOMATION_REPORT_20261203.md",
+        "output/raw_automation_20261203/research_package/MANIFEST.json",
+        "results/portfolio_execution_20261202/official_sources_attempt02/RECOVERY.json"
+      ],
+      "limitations": [
+        "development outcomes were repeatedly inspected",
+        "official-video scientific validation did not run",
+        "same-host artifact verification is not independent restoration"
+      ]
+    },
+    {
+      "id": "conference-readiness-foundation-20261207",
+      "designation": "engineering foundation",
+      "status": "IN_PROGRESS",
+      "scope": "Immutable study runtime, concurrent matrix ledger, data and license cards, and fail-closed public distribution filter",
+      "result": "Six focused tests pass; filtered public distribution passes with 785 files and zero audit findings. Full-suite, portable-package, hosted-CI, and independent-restore gates remain open.",
+      "evidence": [
+        "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
+        "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
+        "results/conference_ready_20261207/P0/public_distribution_v1_final_audit.json"
+      ],
+      "limitations": [
+        "foundation changes are not yet committed at this registry update",
+        "no new scientific experiment was executed",
+        "independent second-host restoration is pending"
+      ]
     }
   ],
-  "updated_utc": "2026-11-26T14:19:55.370121+00:00"
+  "updated_utc": "2026-12-07T00:00:00+05:30"
 }

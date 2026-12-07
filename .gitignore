@@ -48,3 +48,11 @@ manuscript/*.bcf
 !results/scratch_segmenter_v3_closure_aware_20261130/
 !results/scratch_segmenter_v3_closure_aware_20261130/**
 
+# Conference-readiness execution receipts are intentionally retained. Large
+# checkpoints and raw datasets remain excluded by their existing patterns.
+!results/conference_ready_20261207/
+!results/conference_ready_20261207/**
+# The reconstructed public tree is reproducible from the policy and master
+# package; keep only its audit receipt under version control.
+results/conference_ready_20261207/P0/public_distribution_v1/
+

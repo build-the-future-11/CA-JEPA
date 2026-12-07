@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "include_globs": [
+    ".github/**",
+    "README.md",
+    "REPRODUCE.md",
+    "MANIFEST.json",
+    "pyproject.toml",
+    "requirements*.in",
+    "requirements*.lock",
+    "configs/**",
+    "data/external/source/automation_prefixes_20261203.zip",
+    "data/external/source/bbbc019_v2/**",
+    "data_registry/bbbc019_automation_20261203/**",
+    "data_registry/cards/**",
+    "docs/**",
+    "manuscript/**",
+    "protocols/**",
+    "results/**",
+    "schemas/**",
+    "scripts/**",
+    "src/**",
+    "tests/**"
+  ],
+  "deny_globs": [
+    "**/.env",
+    "**/.env.*",
+    "**/*.eml",
+    "**/*.key",
+    "**/*.pem",
+    "**/*credential*",
+    "**/*secret*",
+    "data/confirmation/**",
+    "data/external/whad_camad/**",
+    "data/external/source/huvec_skov3_21779854/dataset.zip",
+    "results/**/official_sources*/**",
+    "results/**/custody/**",
+    "results/**/sealed_outcomes*"
+  ],
+  "secret_patterns": [
+    "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+    "(?i)AWS_SECRET_ACCESS_KEY\\s*=",
+    "(?i)(?:api[_-]?key|access[_-]?token|auth[_-]?token)\\s*[:=]\\s*['\"][A-Za-z0-9_\\-]{16,}",
+    "ghp_[A-Za-z0-9]{30,}"
+  ],
+  "required_files": [
+    "README.md",
+    "REPRODUCE.md",
+    "MANIFEST.json"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-07T11:48:00Z",
+  "branch": "codex/framework-followthrough-20261202",
+  "head": "681d1844bf645cf375ed5aa9bfa5e3531c016ea4",
+  "status": "passed",
+  "scope": "Classify every modified or untracked leaf path visible before conference-readiness execution.",
+  "tracked_modified": {
+    "raw_automation_revision": [
+      ".github/workflows/tests.yml",
+      "README.md",
+      "research_state/HANDOFF.md",
+      "src/ca_jepa/boundary_forecast.py",
+      "src/ca_jepa/segmentation.py",
+      "src/ca_jepa/shape_baselines.py"
+    ]
+  },
+  "untracked": {
+    "raw_automation_data_registry": [
+      "data_registry/bbbc019_automation_20261203/cache.npz",
+      "data_registry/bbbc019_automation_20261203/manifest.json",
+      "data_registry/bbbc019_automation_20261203/receipt.json"
+    ],
+    "raw_automation_documentation": [
+      "docs/RAW_AUTOMATION_DATA_PLAN_20261203.md",
+      "docs/RAW_AUTOMATION_IMPLEMENTATION_20261203.md",
+      "docs/RAW_AUTOMATION_REPORT_20261203.md"
+    ],
+    "conference_readiness_plan": [
+      "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
+      "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md"
+    ],
+    "raw_automation_manuscript": [
+      "manuscript/automation_20261203/automation_methods.tex",
+      "manuscript/automation_20261203/evidence_bindings.json",
+      "manuscript/automation_20261203/generated/automation_ablation.tex",
+      "manuscript/automation_20261203/generated/automation_all_seeds.tex",
+      "manuscript/automation_20261203/generated/automation_bbbc.tex",
+      "manuscript/automation_20261203/generated/automation_raw.tex",
+      "manuscript/automation_20261203/generated/automation_results.pdf",
+      "manuscript/automation_20261203/generated/automation_results.png",
+      "manuscript/automation_20261203/generated/automation_results.tex",
+      "manuscript/automation_20261203/generated/automation_stress.tex",
+      "manuscript/automation_20261203/generated/completion.tex",
+      "manuscript/automation_20261203/generated/conditions.tex",
+      "manuscript/automation_20261203/generated/contrasts.pdf",
+      "manuscript/automation_20261203/generated/contrasts.png",
+      "manuscript/automation_20261203/generated/future_shape.tex",
+      "manuscript/automation_20261203/generated/historical.tex",
+      "manuscript/automation_20261203/generated/horizons.tex",
+      "manuscript/automation_20261203/generated/interventions.tex",
+      "manuscript/automation_20261203/generated/leave_one_out.tex",
+      "manuscript/automation_20261203/generated/nested.tex",
+      "manuscript/automation_20261203/generated/provenance.json",
+      "manuscript/automation_20261203/generated/series.tex",
+      "manuscript/automation_20261203/main.aux",
+      "manuscript/automation_20261203/main.log",
+      "manuscript/automation_20261203/main.out",
+      "manuscript/automation_20261203/main.pdf",
+      "manuscript/automation_20261203/main.tex"
+    ],
+    "raw_automation_scripts": [
+      "scripts/audit_automation_study.py",
+      "scripts/build_automation_paper.py",
+      "scripts/evaluate_automation_models.py",
+      "scripts/finalize_automation_closeout.py",
+      "scripts/package_raw_automation.py",
+      "scripts/predict_raw_automation.py",
+      "scripts/prepare_bbbc019_automation.py",
+      "scripts/qualify_official_architectures.py",
+      "scripts/run_lean_front_study.py",
+      "scripts/run_raw_automation_study.py"
+    ],
+    "raw_automation_source": [
+      "src/ca_jepa/automated_forecast.py",
+      "src/ca_jepa/lean_front.py",
+      "src/ca_jepa/robust_segmentation.py",
+      "src/ca_jepa/shape_audit_metrics.py"
+    ],
+    "raw_automation_tests": [
+      "tests/test_automated_forecast.py",
+      "tests/test_lean_front.py",
+      "tests/test_robust_segmentation.py"
+    ]
+  },
+  "unrelated_user_work": [],
+  "ignored_runtime_or_generated_outside_revision": [],
+  "notes": [
+    "The raw-automation revision and conference-readiness plan are separate commit scopes even though both are present in the worktree.",
+    "Large output and results directories remain ignored except for the explicitly retained conference-readiness receipts.",
+    "Classification does not claim that untracked files are committed, pushed, or independently verified."
+  ]
+}

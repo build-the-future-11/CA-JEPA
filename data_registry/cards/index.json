@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "created_for": "P0.09",
+  "status": "passed_with_external_blocks_preserved",
+  "cards": [
+    "bbbc019_v2.json",
+    "controlled_zenodo_21031330.json",
+    "gigadb_100118.json",
+    "huvec_skov3_21779854.json",
+    "porcine_dryad_0rxwdbsbr.json",
+    "qpi_5153251.json",
+    "whad_camad_12805891.json"
+  ],
+  "rule": "A dataset card documents current permission and evidence; it cannot grant missing rights, parentage or confirmation status."
+}

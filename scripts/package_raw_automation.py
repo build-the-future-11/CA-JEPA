@@ -19,7 +19,8 @@ def main():
     if audit["status"] != "passed" or audit["completed_fits"] != 12:
         raise ValueError("A complete audited study is required")
     args.output.mkdir(parents=True, exist_ok=False)
-    folders = ["src", "scripts", "tests", "schemas", "configs", "protocols/future_shape_confirmation_v1",
+    folders = ["src", "scripts", "tests", "schemas", "configs", "research_state",
+        "protocols/future_shape_confirmation_v1",
         "results/baseline_challenge_cache_20261201", "results/baseline_challenge_20261201",
         "results/neural_shape_challenge_20261201", "results/completion_diagnostics_20261201",
         "results/confirmation_simulation_20261201", "results/future_shape_candidate_20261127",
@@ -27,7 +28,9 @@ def main():
         "results/raw_automation_mps_20261203", "results/raw_automation_20261203",
         "results/raw_automation_cache_20261203", "results/raw_automation_evaluation_20261203",
         "results/lean_front_20261203", "results/automation_closeout_20261203",
-        "results/official_qualification_20261203", "data_registry/bbbc019_automation_20261203",
+        "results/official_qualification_20261203",
+        "results/conference_ready_20261207/P0/foundation_v1",
+        "data_registry/bbbc019_automation_20261203", "data_registry/cards",
         "data/external/source/bbbc019_v2", "manuscript/automation_20261203",
         "manuscript/development_20261201"]
     for folder in folders:
@@ -42,8 +45,11 @@ def main():
     files = ["README.md", "pyproject.toml", "requirements-preprint.in", "requirements-preprint.lock",
         "docs/RAW_AUTOMATION_DATA_PLAN_20261203.md", "docs/RAW_AUTOMATION_IMPLEMENTATION_20261203.md",
         "docs/RAW_AUTOMATION_REPORT_20261203.md", "docs/OFFICIAL_VIDEO_BENCHMARK_PLAN_20261201.md",
+        "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
+        "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
         "data_registry/huvec_skov3_segmentation_manifest.csv", "data_registry/huvec_skov3_endpoint_join.csv",
         "results/portfolio_execution_20261202/official_sources_attempt02/RECOVERY.json",
+        "results/conference_ready_20261207/P0/public_distribution_v1_final_audit.json",
         "output/pdf/CA_JEPA_Raw_Automation_20261203.pdf"]
     for name in files:
         destination = args.output / name
@@ -78,7 +84,10 @@ it is not a lock of the new Torch 2.15 MPS environment. Set `PYTHONPATH=src`,
 
 ```
 python -m pytest -q
+python -m coverage run -m pytest -q
+python -m coverage report --fail-under=80
 python scripts/audit_automation_study.py --raw-archive data/external/source/automation_prefixes_20261203.zip
+python scripts/build_distribution.py --source . --destination ../public_distribution --policy configs/distribution_policy.json
 python scripts/evaluate_automation_models.py --raw-archive data/external/source/automation_prefixes_20261203.zip --output results/my_raw_evaluation
 python scripts/run_lean_front_study.py --output results/my_front_study
 python scripts/run_raw_automation_study.py --verified-cache-only --output results/my_raw_refit
