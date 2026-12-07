@@ -46,6 +46,7 @@ METHODS = {
     "composition_control_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"composition_control"},
     "fourier_fixed_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"fourier_fixed"},
     "fourier_learned_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"fourier_learned"},
+    "spatial_filter_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"spatial_filter"},
     "safe_residual_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True},
     "evolved_safe_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True,
                               "temporal_delta_fusion":True},

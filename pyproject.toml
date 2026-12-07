@@ -6,13 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "ca-jepa"
 version = "0.1.0"
 description = "Auditable context-adaptive joint embedding prediction for cellular trajectories"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["torch>=2.2", "numpy>=1.25", "scipy>=1.11", "PyYAML>=6", "Pillow>=10", "tifffile>=2024.1"]
 
 [project.optional-dependencies]
 research = [
+  "fonttools!=4.69.0",
   "scikit-image>=0.26,<0.27",
   "matplotlib>=3.8",
+  "torchvision>=0.17",
 ]
 dev = [
   "coverage[toml]>=7.6",

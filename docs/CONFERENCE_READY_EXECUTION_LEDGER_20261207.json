@@ -39,7 +39,7 @@
     {"id":"P1.09","project":"P1","title":"Freeze P1 decision","status":"planned","owner":"author","depends_on":["P1.08"],"gate":"E"},
 
     {"id":"P2.01","project":"P2","title":"Verify FFT and scale metadata","status":"planned","owner":"engineering","depends_on":["P0.12"],"gate":"B"},
-    {"id":"P2.02","project":"P2","title":"Implement matched spatial filter control","status":"planned","owner":"engineering","depends_on":["P2.01"],"gate":"A"},
+    {"id":"P2.02","project":"P2","title":"Implement matched spatial filter control","status":"passed","owner":"engineering","depends_on":["P2.01"],"gate":"A","evidence":["results/conference_ready_20261207/P2/spatial_control_v1/receipt.json"],"note":"Implemented and synthetically qualified out of dependency order; P2.01 still blocks protocol freeze and scientific use."},
     {"id":"P2.03","project":"P2","title":"Freeze 150-slot protocol","status":"planned","owner":"engineering_and_statistician","depends_on":["P1.03","P2.02"],"gate":"B"},
     {"id":"P2.04","project":"P2","title":"Audit exact baseline reuse","status":"planned","owner":"engineering","depends_on":["P1.05","P2.03"],"gate":"D"},
     {"id":"P2.05","project":"P2","title":"Execute unique spectral fits","status":"planned","owner":"engineering","depends_on":["P2.04"],"gate":"D"},
@@ -57,7 +57,7 @@
     {"id":"P3.08","project":"P3","title":"Analyze representation and forecasting","status":"planned","owner":"engineering_and_statistician","depends_on":["P3.07"],"gate":"D"},
     {"id":"P3.09","project":"P3","title":"Independent replay and P3 decision","status":"planned","owner":"independent_reviewer_and_author","depends_on":["P3.08"],"gate":"E"},
 
-    {"id":"P4.01","project":"P4","title":"Verify mass preservation and parity","status":"planned","owner":"engineering","depends_on":["P0.12"],"gate":"A"},
+    {"id":"P4.01","project":"P4","title":"Verify mass preservation and parity","status":"passed","owner":"engineering","depends_on":["P0.12"],"gate":"A","evidence":["results/conference_ready_20261207/P4/mass_parity_v1/receipt.json"],"note":"Mathematical implementation audit completed out of dependency order; P0.12 still blocks protocol execution."},
     {"id":"P4.02","project":"P4","title":"Freeze geometry protocol","status":"planned","owner":"engineering_and_statistician","depends_on":["P4.01"],"gate":"B"},
     {"id":"P4.03","project":"P4","title":"Execute CPU folds and controls","status":"planned","owner":"engineering","depends_on":["P4.02"],"gate":"D"},
     {"id":"P4.04","project":"P4","title":"Cross-host deterministic replay","status":"planned","owner":"independent_reviewer","depends_on":["P4.03"],"gate":"E"},
@@ -67,7 +67,7 @@
     {"id":"P5.01","project":"P5","title":"Freeze 20-fit convergence protocol","status":"planned","owner":"engineering_and_statistician","depends_on":["P0.12"],"gate":"B"},
     {"id":"P5.02","project":"P5","title":"Run Stage A convergence matrix","status":"planned","owner":"engineering","depends_on":["P5.01"],"gate":"D"},
     {"id":"P5.03","project":"P5","title":"Diagnose convergence and factors","status":"planned","owner":"engineering_and_statistician","depends_on":["P5.02"],"gate":"D"},
-    {"id":"P5.04","project":"P5","title":"Implement larger segmentation baselines","status":"planned","owner":"engineering","depends_on":["P5.03"],"gate":"A"},
+    {"id":"P5.04","project":"P5","title":"Implement larger segmentation baselines","status":"passed","owner":"engineering","depends_on":["P5.03"],"gate":"A","evidence":["results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json"],"note":"UNet-GN16 and DeepLabV3+-R18 were synthetically qualified out of dependency order; no convergence or efficacy evidence exists."},
     {"id":"P5.05","project":"P5","title":"Freeze 75-fit architecture protocol","status":"planned","owner":"engineering_and_statistician","depends_on":["P5.04"],"gate":"B"},
     {"id":"P5.06","project":"P5","title":"Run architecture matrix","status":"planned","owner":"engineering","depends_on":["P5.05"],"gate":"D"},
     {"id":"P5.07","project":"P5","title":"Freeze ensemble calibration and QC","status":"planned","owner":"engineering_and_statistician","depends_on":["P5.06"],"gate":"E"},

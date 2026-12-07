@@ -201,7 +201,7 @@
       "designation": "engineering foundation",
       "status": "IN_PROGRESS",
       "scope": "Immutable study runtime, concurrent matrix ledger, data and license cards, and fail-closed public distribution filter",
-      "result": "Local full suite passes at 332 tests and 84% coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and the prior pushed head passed two hosted Linux CI checks. Independent restore remains open.",
+      "result": "Local full suite passes at 343 tests and 84% branch-aware coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and the prior pushed head passed two hosted Linux CI checks. Independent restore remains open.",
       "evidence": [
         "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
         "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
@@ -265,7 +265,52 @@
         "synthetic optimizer qualification is not scientific validation",
         "H100 capacity and budget are not admitted"
       ]
+    },
+    {
+      "id": "p2-spatial-control-qualification-20261207",
+      "designation": "engineering control qualification",
+      "status": "VERIFIED_ENGINEERING_NO_FITS",
+      "scope": "Capacity-matched Fourier, identity-composition, and fixed Gaussian/Laplacian spatial decompositions",
+      "result": "All three arms have 2,149 total and 2,146 trainable parameters; maximum synthetic reconstruction error was 2.980232238769531e-07 with finite gradients.",
+      "evidence": [
+        "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json"
+      ],
+      "limitations": [
+        "no P2 scientific fit ran",
+        "FFT and physical scale metadata remain unverified",
+        "synthetic reconstruction parity does not establish predictive benefit"
+      ]
+    },
+    {
+      "id": "p4-boundary-mass-parity-20261207",
+      "designation": "mathematical implementation audit",
+      "status": "PASSED_MATHEMATICAL_PARITY",
+      "scope": "Exact projected-mass, independent slow-reference, D4 equivariance, and coarse-occupancy parity",
+      "result": "384 transformed comparisons passed; reference and D4 errors were zero and maximum mass error was 2.2737367544323206e-13.",
+      "evidence": [
+        "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json"
+      ],
+      "limitations": [
+        "synthetic mathematical fixtures only",
+        "no forecasting fold or biological outcome was evaluated",
+        "P0 independent restoration remains blocked"
+      ]
+    },
+    {
+      "id": "p5-segmentation-architecture-qualification-20261207",
+      "designation": "synthetic architecture qualification",
+      "status": "IMPLEMENTED_SYNTHETIC_ONLY",
+      "scope": "Compact U-Net, UNet-GN16, and one-channel output-stride-16 DeepLabV3+-ResNet18",
+      "result": "All three architectures produced shape-preserving finite forward/backward results; exact parameter counts are 29,777, 1,963,809, and 13,448,993.",
+      "evidence": [
+        "results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json"
+      ],
+      "limitations": [
+        "random synthetic inputs only",
+        "no pretrained weights were downloaded",
+        "no convergence, held-out Dice, calibration, or external stress result exists"
+      ]
     }
   ],
-  "updated_utc": "2026-12-07T17:53:26+05:30"
+  "updated_utc": "2026-12-07T19:56:50+05:30"
 }
