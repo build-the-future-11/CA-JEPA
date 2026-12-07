@@ -1,0 +1,28 @@
+{
+  "study": "5ec7e945df3de2ce8207ac9c06227ccb354a46c8144d436e38ddb18cb9ad6c0d",
+  "evaluation": "16e7798265f04d944d9163b93721d048472d955812baf1ac0109665fed8546ab",
+  "front": "084aff37140781c5744d301169e0307e6ce94394e310b6062d6651c2489b2360",
+  "generator": "ce338f0b6323c3800d5cd2b6d37667878c115d3f8e7aec77c666fedffd8321ed",
+  "generated_files": {
+    "automation_ablation.tex": "7de11306a108f1bbeb943c1d40221f2269120a9f6c35d9883dfc105893dfc196",
+    "automation_all_seeds.tex": "ebef167f2f81559753fb182ef0aa1081eefcf116d315c12a135f9a07226e81e9",
+    "automation_bbbc.tex": "4fa8a49b58fa686e18305c2715142ecbbb7d2436b505849ae9d34c7154c08726",
+    "automation_raw.tex": "38ba882a6514fe70cf367c624a48e65f4eb7c6f75f11c7d8f8230504cc909a81",
+    "automation_results.pdf": "12364d02f2e4aca3ee57cb694f3f090974a2f5fcc809f695a589c14b7a665169",
+    "automation_results.png": "b2051ff891790213d18d7c4ab8f0e8de2da00dfe24ddf2f0035fdf5ce9e68433",
+    "automation_results.tex": "f353a59c3ea7f6a549090f28b566f04fae827edb1c20aad8199bc4f4c208c479",
+    "automation_stress.tex": "8656d747d9f905127f02c0c2b64d8263fc29a2a6535889a5233e98c2bb9131a3",
+    "completion.tex": "38b552585ebc0db83b3515d4d5a1f91d07d633fe57a7839ec9b19c12c7697d14",
+    "conditions.tex": "720167129f2aa08dd984cbf7c173d35ee7cebf0cf5cc543acd37565d6acfaa16",
+    "contrasts.pdf": "86951e62106f6892d8e411afa345c7ae4b9f7c9cd0661d82171fe658ac27d6c4",
+    "contrasts.png": "30df4ab09766b0d8ad5747db55aa14bb337eb6e3a5384f316ea9982d8c8626ea",
+    "future_shape.tex": "8295169a1190f94fa3c5752eff3956ac42dc839c5d05fc09d759ac5f7b05470f",
+    "historical.tex": "f502e7c3e070ad74b84f1568f5b1f4e14ffe1fae53f3d5572aa476d8b5206d1c",
+    "horizons.tex": "1b362d7970270d98267141313c46f7ca9c1ccc5ef6404f77b648347b21be762f",
+    "interventions.tex": "cedb860e41c8df98cfaf26bd44a3d468515bb5f416aca81c59c50b03b4d7c46c",
+    "leave_one_out.tex": "d1d5742a584bb7441147da90e00b5913eae1ef0a8d3026f6303417495f59d9c8",
+    "nested.tex": "da190949059553e2911c44179d6f0d033989092d079fe9d232cb6930cbed9066",
+    "provenance.json": "15d6fbc8540e2b0c85e5e8dfab96dfa5958237a739e353ca234adcea1eb2aba4",
+    "series.tex": "ac3fd6debeea26dffd80c767456f1dabb0e16dbc29c048a1422f62039e01a4ec"
+  }
+}

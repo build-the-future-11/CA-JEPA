@@ -1,5 +1,20 @@
 # CA-JEPA
 
+**3 December raw-image automation revision:** all 12 matched segmentation fits,
+13-model external/stress evaluation, and 323 tests are complete. The combined
+change lowers three-seed SKOV-3 Dice from 0.6374 to 0.5549 and is not promoted.
+The exact distance-transform repair gives 8.39× component acceleration with
+408/408 historical arrays unchanged. [Execution report](docs/RAW_AUTOMATION_REPORT_20261203.md),
+[complete revised paper](output/pdf/CA_JEPA_Raw_Automation_20261203.pdf),
+[code and inference](docs/RAW_AUTOMATION_IMPLEMENTATION_20261203.md), and
+[data plan](docs/RAW_AUTOMATION_DATA_PLAN_20261203.md) retain all failures and limits.
+Both full-width architectures pass synthetic GPU qualification; their 36-fit
+scientific matrix remains unexecuted. Independent confirmation and submission
+remain open. Historical entries below retain their dated scope.
+The original `.venv` became absent during closeout. The separately restored,
+verified local runtime is documented in
+[Run locally](output/raw_automation_20261203/RUN_LOCALLY.md).
+
 **2 December verification follow-through:** the whole local suite and hosted
 GitHub Actions both pass 296 tests at source revision
 `a677d66c9b8279531f821737c7d95c25c9b410c6`; hosted aggregate

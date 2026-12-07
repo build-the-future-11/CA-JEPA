@@ -1,5 +1,43 @@
 # Resumable handoff
 
+## Raw-image automation revision, 3 December 2026
+
+The user prioritized raw-image automation and authorized storage on PRO-BLADE.
+Read `docs/RAW_AUTOMATION_REPORT_20261203.md` for the current execution scope.
+The original `.venv` became absent after package verification; cause is unknown.
+Use `output/raw_automation_20261203/runtime/bin/python` for current local work.
+This separate Python 3.11.15 runtime passes all 323 tests and the full saved-array
+and 78-case API replay audit on the restored package. Setup and receipts are
+in `output/raw_automation_20261203/RUN_LOCALLY.md` and
+`runtime_repair_receipt.json`. Do not confuse the repaired runtime with the
+original Python 3.11.14 training environment retained in the study provenance.
+All 12 matched compact fits completed; all 13 checkpoints were evaluated on 56
+BBBC019 images and six forecasts under seven imaging conditions. The combined
+candidate is worse than its matched control in all three seed-wise SKOV-3 Dice
+comparisons (means 0.5549 versus 0.6374), and its seed-11 front issues only 2/6
+original cases. Do not promote it. All outputs and rejects remain retained.
+
+The optimized distance-transform component reproduces 408 historical arrays
+exactly and measures 8.39× median component acceleration. Final local tests
+pass 323 with 84.02% aggregate statement-plus-branch coverage. The saved-array
+audit verifies 6,696 source/transfer masks, 728 BBBC masks, 455 six-case forecast
+arrays, and 78 raw API replays. This is same-host evidence, not new hosted CI
+or independent scientific replication.
+
+The complete paper source is `manuscript/automation_20261203`; the PDF is
+`output/pdf/CA_JEPA_Raw_Automation_20261203.pdf`. The compact review package is
+`output/raw_automation_20261203/research_package.tar.gz`; its restore receipt is
+stored alongside it. Check those receipts before claiming a delivered build.
+
+Disk space increased to over 18 GiB during this task. Both pinned full-width
+architectures now pass two synthetic batch-16 GPU optimizer steps. Retain the
+initial SimVP cap failure; the later 50% cap succeeds. Zero official scientific
+fits ran. Longer convergence ablations remain necessary (7/12 compact fits
+selected the last permitted epoch), as do biological-parent mapping, untouched
+data, independent custody/review and author submission. No external send,
+remote push, public release or submission was performed. Earlier dated storage
+and qualification blockers below are superseded by this evidence.
+
 ## Hosted-CI and redistribution follow-through, 2 December 2026
 
 The current worktree is `main` at

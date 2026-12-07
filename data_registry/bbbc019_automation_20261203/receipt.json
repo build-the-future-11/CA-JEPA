@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-03T02:49:47.405831+00:00",
+  "images": 56,
+  "archives": {
+    "data/external/source/bbbc019_v2/TScratch.zip": "4564ffa0e1357040de9100716d18bdc0416899c3490492c6ac838fa0346bc4eb",
+    "data/external/source/bbbc019_v2/Melanoma.zip": "d795e362505904396ec2a257893e9e658ac2ee98e719524f0053243d52f66d42",
+    "data/external/source/bbbc019_v2/HEK293.zip": "73b528a058ad741c574f9f364b80fb62001aa73f4a5a5cc4661744802feddedb"
+  },
+  "source": "https://bbbc.broadinstitute.org/BBBC019",
+  "license": "CC BY 3.0",
+  "scope": "segmentation-only development transfer; no model tuning; not a longitudinal cohort",
+  "overlap": "No exact raw-file overlap with HUVEC/SKOV3 manifest; no duplicate decoded images within 56 cases",
+  "unresolved": [
+    "biological parentage",
+    "near-duplicate cross-dataset overlap",
+    "forecast time and endpoint joins"
+  ],
+  "mask_policy": "Primary manual masks; all 31 archived reannotations retained as measurement sensitivity",
+  "artifacts": {
+    "cache.npz": "71ed8364f5d82428e4062185ecc99a3fcb6b26069751f56b4edad6b23593f4ce",
+    "manifest.json": "446842a96848456b7c6aeb474eee73325967261c9dfe920eea95daa15793dce4"
+  },
+  "source_sha256": "b5ef248455bc5380ef3ebca2ef000ba95fc55fa4e276ee1f63cbdb0e49b4b2f8",
+  "alternative_mask_count": 31,
+  "metadata_correction": "Reannotation count corrected to all 31 (20 Melanoma, 7 TScratch, 4 HEK293); arrays and primary labels unchanged"
+}

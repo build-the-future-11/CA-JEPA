@@ -106,15 +106,24 @@ def render_coco_polygons(
     return np.asarray(canvas, dtype=bool)
 
 
-def segmentation_loss(logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-    """Balanced BCE plus soft Dice, including valid all-negative masks."""
+def segmentation_loss(logits: torch.Tensor, targets: torch.Tensor, *, reduction: str = "mean") -> torch.Tensor:
+    """Per-image BCE plus soft Dice, including valid all-negative masks.
+
+    ``none`` permits acquisition-balanced weighting. BCE is unweighted across
+    pixels; it is not a foreground/class-balanced objective.
+    """
     if logits.shape != targets.shape or logits.ndim != 4 or logits.shape[1] != 1:
         raise ValueError("Logits and targets must have matching NCHW single-channel shapes")
     probabilities = torch.sigmoid(logits)
     intersection = (probabilities * targets).flatten(1).sum(1)
     denominator = probabilities.flatten(1).sum(1) + targets.flatten(1).sum(1)
-    dice_loss = 1 - ((2 * intersection + 1) / (denominator + 1)).mean()
-    return F.binary_cross_entropy_with_logits(logits, targets) + dice_loss
+    dice_loss = 1 - (2 * intersection + 1) / (denominator + 1)
+    values = F.binary_cross_entropy_with_logits(logits, targets, reduction="none").flatten(1).mean(1) + dice_loss
+    if reduction == "none":
+        return values
+    if reduction != "mean":
+        raise ValueError("reduction must be mean or none")
+    return values.mean()
 
 
 def binary_mask_metrics(

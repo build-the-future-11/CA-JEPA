@@ -16,6 +16,11 @@ jobs:
       - name: Forecast challenge checks
         run: |
           ruff check src/ca_jepa/boundary_forecast.py src/ca_jepa/shape_baselines.py src/ca_jepa/shape_neural_baselines.py src/ca_jepa/study_design.py tests/test_boundary_forecast.py tests/test_shape_baselines.py tests/test_shape_neural_baselines.py tests/test_study_design.py scripts/prepare_baseline_challenge.py scripts/run_baseline_challenge.py scripts/run_neural_shape_challenge.py scripts/evaluate_raw_image_bridge.py scripts/audit_baseline_challenge.py scripts/finalize_research_closeout.py
+      - name: Raw automation checks
+        run: |
+          ruff check src/ca_jepa/automated_forecast.py src/ca_jepa/lean_front.py src/ca_jepa/robust_segmentation.py src/ca_jepa/shape_audit_metrics.py scripts/run_raw_automation_study.py scripts/run_lean_front_study.py scripts/evaluate_automation_models.py scripts/prepare_bbbc019_automation.py scripts/predict_raw_automation.py tests/test_automated_forecast.py tests/test_lean_front.py tests/test_robust_segmentation.py
+      - name: Raw study evidence checks
+        run: ruff check scripts/audit_automation_study.py scripts/build_automation_paper.py scripts/package_raw_automation.py scripts/qualify_official_architectures.py scripts/finalize_automation_closeout.py
       - name: Tests with branch coverage
         run: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q
       - run: coverage report --fail-under=80
