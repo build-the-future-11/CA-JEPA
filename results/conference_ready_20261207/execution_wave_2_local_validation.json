@@ -6,7 +6,7 @@
   "coverage": {"statements": 4635, "missed": 548, "branches": 1716, "partial_branches": 389, "percent": 84, "required_percent": 80},
   "focused_lint": "passed",
   "p1_registry": {"status": "passed", "declared_learned_fits": 125, "scientific_fits_run": 0},
-  "p3_pretraining": {"status": "frozen_ready", "declared_slots": 5, "completed_slots": 0, "input_problems": 0},
+  "p3_pretraining": {"status": "frozen_externally_blocked", "declared_slots": 5, "completed_slots": 0, "input_problems": 0},
   "p6_admission": {"status": "externally_blocked", "scientific_fits_run": 0, "scientific_fits_planned": 36},
   "truth_boundary": "This receipt records local engineering validation and admissions. It is not hosted CI for the new head and reports no new scientific result."
 }

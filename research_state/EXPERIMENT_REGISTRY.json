@@ -234,18 +234,20 @@
     {
       "id": "p3-qpi-pretraining-five-seed-v1-20261207",
       "designation": "frozen representation-development study",
-      "status": "FROZEN_READY_0_OF_5",
+      "status": "FROZEN_EXTERNALLY_BLOCKED_0_OF_5",
       "scope": "Five QPI pretraining seeds at 100 epochs with masked-only reconstruction and acquisition-separated validation",
-      "result": "The five-slot study is hash-frozen and reconciles as incomplete with 0/5 slots and no input problems. No GPU dispatch occurred.",
+      "result": "The five-slot study is hash-frozen and reconciles as incomplete with 0/5 slots and no input problems. Daytona and Kaggle are signed out, account quota was not observable, and no GPU dispatch occurred.",
       "evidence": [
         "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
         "results/conference_ready_20261207/P3/pretraining_five_seed_v1/freeze_receipt.json",
-        "results/conference_ready_20261207/P3/pretraining_five_seed_v1/reconciliation.json"
+        "results/conference_ready_20261207/P3/pretraining_five_seed_v1/reconciliation.json",
+        "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json"
       ],
       "limitations": [
         "QPI groups are cell-line acquisition groups, not biological parents",
         "reconstruction is not forecasting efficacy",
-        "Daytona H100 capacity and spend are not admitted"
+        "Daytona H100 capacity and spend are not admitted",
+        "Google identity transmission for account sign-in is not authorized"
       ]
     },
     {
