@@ -12,7 +12,7 @@ def policy(path: Path) -> dict[str, object]:
     value = {
         "schema_version": 1,
         "include_globs": ["README.md", "REPRODUCE.md", "MANIFEST.json", "src/**"],
-        "deny_globs": ["**/*.eml", "**/*.pem"],
+        "deny_globs": ["**/__pycache__/**", "**/*.eml", "**/*.pem", "**/*.pyc"],
         "secret_patterns": ["PRIVATE_TOKEN=[A-Za-z0-9]+"],
         "required_files": ["README.md", "REPRODUCE.md", "MANIFEST.json"],
     }
@@ -27,6 +27,8 @@ def test_build_distribution_uses_allowlist_and_refuses_overwrite(tmp_path: Path)
         (source / name).write_text(name)
     (source / "src").mkdir()
     (source / "src/model.py").write_text("model = True")
+    (source / "src/__pycache__").mkdir()
+    (source / "src/__pycache__/model.pyc").write_bytes(b"generated")
     (source / "private.eml").write_text("private")
     policy_path = tmp_path / "policy.json"
     policy(policy_path)
@@ -36,6 +38,7 @@ def test_build_distribution_uses_allowlist_and_refuses_overwrite(tmp_path: Path)
 
     assert report["status"] == "passed"
     assert (destination / "src/model.py").is_file()
+    assert not (destination / "src/__pycache__/model.pyc").exists()
     assert not (destination / "private.eml").exists()
     with pytest.raises(FileExistsError):
         build_distribution(source, destination, load_policy(policy_path))

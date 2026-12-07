@@ -9,8 +9,8 @@
     "P0.09": {"status": "passed_with_external_blocks_preserved", "evidence": ["data_registry/cards/index.json"]},
     "P0.10": {
       "status": "passed",
-      "evidence": ["configs/distribution_policy.json", "src/ca_jepa/distribution.py", "tests/test_distribution.py", "results/conference_ready_20261207/P0/public_distribution_v1_final_audit.json"],
-      "public_distribution": {"files": 785, "bytes": 110018674, "audit_problems": 0}
+      "evidence": ["configs/distribution_policy.json", "src/ca_jepa/distribution.py", "tests/test_distribution.py", "results/conference_ready_20261207/P0/public_distribution_v2_final_audit.json"],
+      "public_distribution": {"files": 809, "bytes": 110350811, "audit_problems": 0, "generated_cache_files": 0}
     }
   },
   "focused_test_result": "6 passed",

@@ -23,11 +23,16 @@
     "tests/**"
   ],
   "deny_globs": [
+    "**/.DS_Store",
+    "**/.coverage",
     "**/.env",
     "**/.env.*",
+    "**/.pytest_cache/**",
+    "**/__pycache__/**",
     "**/*.eml",
     "**/*.key",
     "**/*.pem",
+    "**/*.pyc",
     "**/*credential*",
     "**/*secret*",
     "data/confirmation/**",

@@ -54,5 +54,5 @@ manuscript/*.bcf
 !results/conference_ready_20261207/**
 # The reconstructed public tree is reproducible from the policy and master
 # package; keep only its audit receipt under version control.
-results/conference_ready_20261207/P0/public_distribution_v1/
+results/conference_ready_20261207/P0/public_distribution_v*/
 
