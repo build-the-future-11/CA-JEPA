@@ -20,6 +20,8 @@ def test_model_checklist_contains_every_canonical_task():
     assert rendered.count("- [ ] **P") == 69
     for task in ledger["tasks"]:
         assert f"**{task['id']} · {task['status'].upper()}**" in rendered
+    assert "version-2 retry was submitted privately" in rendered
+    assert "prepared but not submitted" not in rendered
 
 
 def test_model_checklist_does_not_check_ready_or_blocked_tasks():

@@ -154,6 +154,6 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## Current execution boundary
 
-The five-seed P3 pretraining matrix is the only `ready` experiment. Kaggle version 1 failed before training because its admission subprocess lacked `PYTHONPATH=src`; 0/5 slots completed. An infrastructure-only version-2 fix is prepared but not submitted pending explicit authorization. P0 second-host restore, verified P1 parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+The five-seed P3 pretraining matrix is the only `ready` experiment. Kaggle version 1 failed before training because its admission subprocess lacked `PYTHONPATH=src`; 0/5 slots completed. An infrastructure-only version-2 retry was submitted privately at 2026-12-08T07:00:08Z and remains queued; no training slot is complete until terminal outputs reconcile. P0 second-host restore, verified P1 parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
 
 This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.
