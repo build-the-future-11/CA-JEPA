@@ -21,11 +21,14 @@
 
 **Owner needed:** author/rights reviewer, and PredFormer owner if upstream terms remain absent.  
 **Current evidence:** OpenSTL is hash-bound to Apache-2.0; pinned PredFormer revision `a1493c4` has no root license file even though setup metadata says Apache-2.0. Synthetic qualification is complete, but 0/36 scientific fits ran.  
+**Upstream coordination:** [PredFormer issue #20](https://github.com/yyyujintang/PredFormer/issues/20) requests authoritative license clarification. The inquiry is not permission and does not change the blocked status.
 **Required receipt:** authoritative license or written owner permission covering the pinned PredFormer revision and intended redistribution, plus admitted official scientific inputs and dependency/build identities.  
 **Compute decision:** approve a measured H100 pilot budget only after P6.02 is dependency-correct.  
 **Unblocks:** P6.02–P6.08.
 
 ## P7 — Protected confirmation chain
+
+**Controlled-access update:** the data provider confirmed that individual/student access can be considered under a Data Transfer and Use Agreement. That agreement must be personally reviewed and signed by Ryan, with a parent/legal guardian co-signature if he is under 18; an AI agent cannot accept it. Even if executed, the offered 32 nominal 0/24/48/72-hour sequences explicitly lack per-sequence biological-parent, plate/well, cell-line, treatment, exact-time, mask, wound-area-history, and endpoint mappings. Access therefore would not by itself satisfy P7.02, P7.07, or P7.08. The agreement attachment and correspondence must not be committed to the public repository.
 
 **Decisions and owners required in order:**
 

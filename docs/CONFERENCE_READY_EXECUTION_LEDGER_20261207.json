@@ -76,7 +76,7 @@
     {"id":"P5.10","project":"P5","title":"Independent compact refits","status":"planned","owner":"independent_reviewer","depends_on":["P5.06"],"gate":"E"},
     {"id":"P5.11","project":"P5","title":"Freeze automatic candidate decision","status":"planned","owner":"author","depends_on":["P5.09","P5.10"],"gate":"E"},
 
-    {"id":"P6.01","project":"P6","title":"Resolve official source licenses and dependencies","status":"externally_blocked","owner":"engineering_and_author","depends_on":["P0.10"],"gate":"B"},
+    {"id":"P6.01","project":"P6","title":"Resolve official source licenses and dependencies","status":"externally_blocked","owner":"engineering_and_author","depends_on":["P0.10"],"gate":"B","evidence":["results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json","results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json"],"note":"PredFormer still lacks an authoritative root license. Public upstream issue #20 requests clarification; opening the inquiry does not grant permission, so redistribution and scientific execution remain blocked."},
     {"id":"P6.02","project":"P6","title":"Freeze 36-fit official-model protocol","status":"planned","owner":"engineering_and_statistician","depends_on":["P5.11","P6.01"],"gate":"B"},
     {"id":"P6.03","project":"P6","title":"Qualify H100 and run pilots","status":"planned","owner":"engineering","depends_on":["P6.02"],"gate":"C"},
     {"id":"P6.04","project":"P6","title":"Approve measured resource budget","status":"planned","owner":"author","depends_on":["P6.03"],"gate":"C"},

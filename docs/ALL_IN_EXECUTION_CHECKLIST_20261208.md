@@ -32,15 +32,17 @@
 - [ ] Do not freeze or run P3 transfer stages unless P1.03 verified-parent protocol and P3.03 dependencies are both satisfied.
 - [ ] Re-evaluate P0-P8 readiness after the P3 evidence is reconciled.
 - [x] Generate a precise external-blocker packet for tasks that still require a second host, data owner, statistician, custodian, ethics/DTA action, licensing, or author decisions.
+- [x] Check existing data-owner correspondence. A controlled-access DTUA exists, but human execution is required and the offered dataset lacks the biological grouping and outcome metadata needed for P7 confirmation.
+- [x] Verify the current PredFormer default branch still lacks a root license and open upstream clarification issue #20. P6.01 remains externally blocked pending an authoritative response.
 
 ## D. Deliver the evidence
 
 - [x] Update README, execution report, failure/submission receipts, and integrity audit without erasing negative evidence. Terminal Kaggle evidence remains pending.
 - [x] Run `git diff --check` and inspect the current diff for accidental credential, private-data, or generated-cache inclusion.
-- [ ] Commit the completed local work to `codex/framework-followthrough-20261202`.
-- [ ] Push the branch and verify draft PR #1 reflects the new head.
-- [ ] Verify hosted CI on the pushed revision.
-- [ ] Leave the PR as draft until independent restore, scientific gates, and author review are complete.
+- [x] Commit the completed local foundation to `codex/framework-followthrough-20261202` (`47daf62`).
+- [x] Push the branch and verify draft PR #1 reflects the new head.
+- [x] Verify hosted CI on the pushed revision (workflow run `48009375647`, success).
+- [x] Leave the PR as draft until independent restore, scientific gates, and author review are complete.
 
 ## External gates that cannot be self-certified
 

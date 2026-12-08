@@ -92,3 +92,11 @@ order:
 
 No P1–P6 scientific matrix, P7 confirmation, public release, or conference
 submission is claimed complete by this report.
+
+The existing controlled-access inquiry has now received a DTUA and confirms
+that individual/student access is possible only after personal human review and
+signature (plus a guardian co-signature if applicable). The offered 32-sequence
+dataset explicitly lacks the biological-parent and outcome metadata required by
+the protected protocol. Executing that agreement would therefore provide data
+access, not close P7 confirmation gates; the private agreement is not stored in
+this public repository.

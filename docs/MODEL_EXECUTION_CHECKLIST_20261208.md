@@ -100,6 +100,8 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 ## P6
 
 - [ ] **P6.01 · EXTERNALLY_BLOCKED** — Resolve official source licenses and dependencies (owner: `engineering_and_author`; gate: `B`; depends on: P0.10)
+  - Evidence: `results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json`
+  - Note: PredFormer still lacks an authoritative root license. Public upstream issue #20 requests clarification; opening the inquiry does not grant permission, so redistribution and scientific execution remain blocked.
 - [ ] **P6.02 · PLANNED** — Freeze 36-fit official-model protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.11, P6.01)
 - [ ] **P6.03 · PLANNED** — Qualify H100 and run pilots (owner: `engineering`; gate: `C`; depends on: P6.02)
 - [ ] **P6.04 · PLANNED** — Approve measured resource budget (owner: `author`; gate: `C`; depends on: P6.03)
