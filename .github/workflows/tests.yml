@@ -13,6 +13,10 @@ jobs:
         run: |
           ruff check src/ca_jepa/external_benchmark.py src/ca_jepa/external_data.py src/ca_jepa/image_features.py scripts/audit_huvec_skov3_metadata.py scripts/benchmark_external_endpoint.py scripts/build_huvec_skov3_admission.py scripts/download_verified_range.py scripts/evaluate_baselines.py scripts/extract_external_image_features.py scripts/inventory_external_archive.py scripts/record_manuscript_build.py scripts/validate_external_manifest.py tests/test_external_benchmark.py tests/test_external_data.py tests/test_external_metadata_audit.py tests/test_huvec_skov3_admission.py tests/test_image_features.py tests/test_manuscript_build.py tests/test_verified_download.py
           mypy src/ca_jepa/external_data.py
+      - name: Confirmation type checks
+        run: |
+          ruff check src/ca_jepa/confirmation.py src/ca_jepa/confirmation_guard.py
+          mypy src/ca_jepa/confirmation.py src/ca_jepa/confirmation_guard.py
       - name: Forecast challenge checks
         run: |
           ruff check src/ca_jepa/boundary_forecast.py src/ca_jepa/shape_baselines.py src/ca_jepa/shape_neural_baselines.py src/ca_jepa/study_design.py tests/test_boundary_forecast.py tests/test_shape_baselines.py tests/test_shape_neural_baselines.py tests/test_study_design.py scripts/prepare_baseline_challenge.py scripts/run_baseline_challenge.py scripts/run_neural_shape_challenge.py scripts/evaluate_raw_image_bridge.py scripts/audit_baseline_challenge.py scripts/finalize_research_closeout.py

@@ -1,5 +1,15 @@
 # CA-JEPA
 
+**8 December model execution:** the canonical 85-task
+[model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
+the conference-readiness ledger. It preserves dependency gates, failed attempts,
+and external blockers; an unchecked task is not implied complete by planning text.
+The [execution report](docs/MODEL_EXECUTION_REPORT_20261208.md) records the local
+verification, audit repair, Kaggle failure diagnosis, and remaining approval gate.
+Private Kaggle kernel version 2 was submitted at 07:00:08 UTC with the frozen
+infrastructure-only `PYTHONPATH` repair; it initially entered `QUEUED`, and 0/5
+seeds remain counted until the retained outputs reconcile.
+
 **3 December raw-image automation revision:** all 12 matched segmentation fits,
 13-model external/stress evaluation, and 323 tests are complete. The combined
 change lowers three-seed SKOV-3 Dice from 0.6374 to 0.5549 and is not promoted.

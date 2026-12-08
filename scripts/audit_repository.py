@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 problems, limitations, suites, verified, failures, snapshots = [], [], [], {}, [], []
 verified_segmentation_receipts = []
+verified_automation_receipts = []
 pending_completion_reports = []
 seen_receipts, seen_failures, validated_files, dataset_registry = set(), set(), set(), {}
 declared_run_dirs, published_during_audit = set(), []
@@ -30,8 +31,14 @@ def relative(path):
 
 
 def retained_result(path):
-    """Exclude pytest scratch trees accidentally rooted below retained results."""
-    return not any(part.startswith("pytest_") for part in path.relative_to(ROOT).parts)
+    """Exclude scratch trees and generated distribution replicas.
+
+    Public-distribution trees are audited by their allowlist receipts. Their
+    copied result receipts are not independent training attempts and must not
+    be counted a second time as undeclared runs.
+    """
+    parts = path.relative_to(ROOT).parts
+    return not any(part.startswith("pytest_") or part.startswith("public_distribution_v") for part in parts)
 
 
 def problem(path, message):
@@ -583,6 +590,69 @@ for segmentation_registry_path, expected_names in (
         if len(problems) != before:
             verified_segmentation_receipts.clear()
 
+# Validate the separate 3 December raw-automation matrix. These segmentation
+# fits share one frozen protocol and summary rather than the forecasting
+# method/seed directory contract above, so they are counted in their own class.
+automation_directory = ROOT / "results/raw_automation_mps_20261203"
+if automation_directory.exists():
+    automation_protocol_path = automation_directory / "protocol.json"
+    automation_summary_path = automation_directory / "summary.json"
+    automation_protocol = read_json(automation_protocol_path)
+    automation_summary = read_json(automation_summary_path)
+    before = len(problems)
+    try:
+        matrix = automation_protocol["matrix"]
+        expected = {(row["seed"], row["robust"], row["area"]) for row in matrix}
+        fits = automation_summary["fits"]
+        observed = {(row["seed"], row["robust"], row["area"]) for row in fits}
+        if len(matrix) != len(expected) or observed != expected:
+            raise ValueError("Raw-automation matrix differs from its frozen declaration")
+        if automation_summary.get("declared_fits") != len(matrix) or automation_summary.get("completed_fits") != len(fits):
+            raise ValueError("Raw-automation completion counts differ from the frozen matrix")
+        if automation_protocol.get("protected_confirmation") is not False or automation_summary.get("protected_confirmation") is not False:
+            raise ValueError("Raw-automation development matrix has an unexpected confirmation label")
+        split_path = automation_directory / "splits.json"
+        frozen_split_protocol = ROOT / "results/scratch_segmenter_v4_resolution_20261201/protocol.json"
+        if sha(frozen_split_protocol) != automation_protocol.get("fixed_split_sha256"):
+            raise ValueError("Raw-automation frozen split protocol digest changed")
+        bind_file(split_path)
+        bind_file(frozen_split_protocol)
+        for source_name, expected_hash in automation_protocol["source_hashes"].items():
+            snapshot = automation_directory / Path(source_name).name
+            if sha(snapshot) != expected_hash:
+                raise ValueError(f"Raw-automation source snapshot changed: {snapshot.name}")
+            bind_file(snapshot)
+        for fit in fits:
+            run = automation_directory / fit["fit"]
+            receipt_path = run / "receipt.json"
+            receipt = read_json(receipt_path)
+            seen_receipts.add(receipt_path.resolve())
+            if receipt.get("status") != "completed_exposed_development_fit" or fit.get("status") != receipt.get("status"):
+                raise ValueError(f"Unexpected raw-automation status for {fit['fit']}")
+            if fit.get("reload_max_error") != 0:
+                raise ValueError(f"Checkpoint reload parity failed for {fit['fit']}")
+            history = read_json(run / "history.json")
+            if not isinstance(history, list) or len(history) != automation_protocol["epochs"]:
+                raise ValueError(f"Raw-automation history is incomplete for {fit['fit']}")
+            selected = min(history, key=lambda row: row["acquisition_validation_objective"])
+            if selected.get("epoch") != fit.get("selected_epoch"):
+                raise ValueError(f"Raw-automation checkpoint selection changed for {fit['fit']}")
+            if any(not finite(row.get("gradient_norm_min")) or row["gradient_norm_min"] <= 0
+                   or not finite(row.get("gradient_norm_max")) for row in history):
+                raise ValueError(f"Raw-automation gradient history is invalid for {fit['fit']}")
+            for name, expected_hash in receipt.get("artifacts", {}).items():
+                artifact = run / name
+                if sha(artifact) != expected_hash:
+                    raise ValueError(f"Raw-automation artifact changed for {fit['fit']}: {name}")
+                bind_file(artifact)
+            if receipt.get("checkpoint_sha256") != receipt.get("artifacts", {}).get("checkpoint.pt"):
+                raise ValueError(f"Raw-automation checkpoint binding changed for {fit['fit']}")
+            verified_automation_receipts.append(relative(receipt_path))
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        problem(automation_summary_path, str(error))
+    if len(problems) != before:
+        verified_automation_receipts.clear()
+
 # Classify other receipt schemas rather than silently counting/skipping them.
 other_receipts = []
 for path in sorted(path for path in (ROOT/"results").rglob("receipt.json") if retained_result(path)):
@@ -960,6 +1030,7 @@ report = {"status": status, "problems": sorted(set(problems)), "limitations": so
           "execution_complete": execution_complete,
           "verified_training_receipts": len(verified), "source_snapshots_verified": len(snapshots),
           "verified_segmentation_receipts": len(verified_segmentation_receipts),
+          "verified_automation_receipts": len(verified_automation_receipts),
           "provenance_counts": dict(Counter(value["provenance"] for value in verified.values())),
           "non_smoke_completed_training_runs": len(non_smoke), "invalidated_training_runs": len(invalidated),
           "usable_non_smoke_training_runs": len(non_smoke-invalidated),

@@ -1,0 +1,51 @@
+# CA-JEPA external blocker packet
+
+**Prepared:** 8 December 2026  
+**Purpose:** identify the exact evidence another authorized person or independent environment must provide before the canonical ledger can advance. Local planning or same-host simulation cannot satisfy these items.
+
+## P0.11 — Independent second-host restore
+
+**Owner needed:** independent reviewer with a clean host not administered as this development environment.  
+**Inputs:** committed portable package and source manifest from `results/conference_ready_20261207/P0/foundation_v1/`.  
+**Required receipt:** host/environment identity, archive and manifest hashes, clean installation transcript, full test and coverage result, repository audit result, and explicit confirmation that no local uncommitted files were used.  
+**Unblocks:** P0.12, then the dependency-correct P2, P4, and P5 protocol paths.
+
+## P1.01 — Authoritative biological-parent folds
+
+**Owner needed:** assay/data owner plus engineering reviewer.  
+**Required input:** authoritative mapping from every admitted acquisition/case to biological preparation, day, plate, well, field, treatment, and exclusion identity; duplicate and leakage decisions; rights to use the mapping for the declared study.  
+**Required receipt:** signed or source-attributed mapping, immutable digest, unresolved rows, parent counts, fold allocation, and a fail-closed statement that no model outcome selected the folds.  
+**Unblocks:** P1.03 and the P1 matrix; P2 and P3 transfer stages also depend on that frozen parent protocol.
+
+## P6.01 — Official-model licensing and inputs
+
+**Owner needed:** author/rights reviewer, and PredFormer owner if upstream terms remain absent.  
+**Current evidence:** OpenSTL is hash-bound to Apache-2.0; pinned PredFormer revision `a1493c4` has no root license file even though setup metadata says Apache-2.0. Synthetic qualification is complete, but 0/36 scientific fits ran.  
+**Required receipt:** authoritative license or written owner permission covering the pinned PredFormer revision and intended redistribution, plus admitted official scientific inputs and dependency/build identities.  
+**Compute decision:** approve a measured H100 pilot budget only after P6.02 is dependency-correct.  
+**Unblocks:** P6.02–P6.08.
+
+## P7 — Protected confirmation chain
+
+**Decisions and owners required in order:**
+
+1. Author/statistician selects the intended-use setting and frozen system only after P1, P4, P5, and P6 decisions exist.
+2. Data owner establishes cohort eligibility and authoritative biological-parent mapping.
+3. Authorized signatories complete governance, DTA, ethics, and permitted-use review.
+4. Author names an independent custodian and statistician.
+5. Custodian/statistician run an outcome-blind pilot and freeze the power margin and recruitment target.
+6. Data owner/custodian collect an untouched cohort under the frozen eligibility rules.
+7. Independent annotators complete blinded double annotation with adjudication and retained disagreement.
+8. Only then may engineering issue complete frozen predictions and the custodian execute the one-shot evaluation.
+
+**Forbidden substitution:** development data, same-host custody, simulated outcomes, acquisition IDs without biological mapping, or retrospective power calculations cannot close these gates.
+
+## P8 — Author and submission decisions
+
+**Owner needed:** author(s), statistician, independent artifact reviewer, and release authority.  
+**Required sequence:** choose evidence route and venue; freeze claim map; regenerate tables/figures; review manuscript; complete reporting/bias checklists; render and visually inspect the PDF; independently restore the final artifact; approve authorship, affiliation, conflicts, funding, data/code statements, and declarations; approve release; submit and retain the destination receipt.  
+**Current boundary:** complete local development papers exist, but no conference/journal submission, protected confirmation, or accepted publication exists.
+
+## Evidence-return format
+
+For every external item, return: task ID, responsible person/organization, timestamp and timezone, source/destination, exact file or record hashes, commands or procedure, complete success/failure output, exceptions, and a signed statement of independence/authority appropriate to the gate. Failures and unresolved rows remain part of the record.
