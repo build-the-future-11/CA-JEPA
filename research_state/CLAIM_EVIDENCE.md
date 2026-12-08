@@ -2,7 +2,7 @@
 
 | Claim | Disposition | Direct evidence | Boundary |
 |---|---|---|---|
-| Current implementation passes its engineering gate | Supported locally | `docs/CODE_QUALITY_STATUS.md`; clean-environment receipt | Not scientific efficacy or hosted CI |
+| Current implementation passes its engineering gate | Supported locally and by hosted CI | `docs/CODE_QUALITY_STATUS.md`; clean-environment receipt; `results/framework_followthrough_20261202/HOSTED_CI_RECEIPT.json` | Exact current revision; not scientific efficacy or independent scientific replication |
 | Numerical residual is strongest in the retained GigaDB continuation comparison | Supported for that development matrix | `results/continuation_20261119/comparison_v3.json`; `docs/FINAL_REPORT.md` | Five reused movies; eight outcomes |
 | Fourier decomposition improves raw-image CA-JEPA | Negative | `results/fourier_20261119/comparison.json`; paper tables | Executed architecture/budget only |
 | HUVEC/SKOV archive integrity and segmentation split are admissible | Supported for development | admission audit and canonical manifest | Does not establish biological independence |

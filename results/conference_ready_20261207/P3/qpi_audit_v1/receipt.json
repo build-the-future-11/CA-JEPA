@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "passed_development_only",
+  "task": "P3.01",
+  "source": {
+    "record": "https://doi.org/10.5281/zenodo.5153251",
+    "record_id": 5153251,
+    "record_revision": 3,
+    "record_status": "published",
+    "license": "CC-BY-4.0",
+    "source_inventory_files": 527,
+    "source_inventory_bytes": 706068337,
+    "source_split": {"train": 448, "validation": 48, "test_not_downloaded": 31}
+  },
+  "admitted": {
+    "purpose": "representation development only",
+    "rows": 496,
+    "train": 448,
+    "validation": 48,
+    "cell_line_groups": {"PC3": 243, "PNT1A": 205, "A2058": 25, "G361": 23},
+    "unique_image_sha256": 496,
+    "exact_content_duplicates": 0,
+    "unique_perceptual_hash": 496,
+    "exact_perceptual_duplicates": 0,
+    "verified_biological_parents": 0,
+    "forecasting_labels_available": false
+  },
+  "overlap_screen": {
+    "reference_images": 4624,
+    "dhash_distance_threshold": 4,
+    "excluded_fields": 0,
+    "limitation": "Exact hashes plus dHash screen do not prove absence of every transformed duplicate."
+  },
+  "evidence": [
+    "data_registry/qpi_source_20261126.json",
+    "data_registry/hf_qpi_files_20261126.json",
+    "data_registry/hf_sources_20261126.md",
+    "data/external/hf_qpi_20261126/admitted_receipt.json",
+    "data_registry/canonical_20261126/hf_pretraining.json",
+    "data_registry/canonical_20261126/receipt.json"
+  ],
+  "truth_boundary": "The four groups are cell-line acquisition groups, not verified biological parents. This passes a representation-development data audit only and cannot support forecasting efficacy or confirmation."
+}

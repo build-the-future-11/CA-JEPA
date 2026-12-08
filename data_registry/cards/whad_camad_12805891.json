@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset_id": "whad_camad_12805891",
+  "source": "https://doi.org/10.5281/zenodo.12805891",
+  "version": "v1.0.0-alpha companion record; full archive separately hash-audited",
+  "role": ["candidate longitudinal development after metadata repair"],
+  "license": {
+    "status": "verified_for_companion_record",
+    "dataset": "CC BY 4.0",
+    "evidence": "data_registry/whad_companion_record_20261126.json"
+  },
+  "computation_allowed": true,
+  "redistribution": "Do not redistribute the full locally acquired archive until every member/source relationship and license scope is reconciled; derived inventories are allowed.",
+  "biological_parent_status": "unverified",
+  "confirmation_eligible": false,
+  "blockers": [
+    "authoritative experiment/well/clock mapping absent",
+    "black frames and duplicate pairs require adjudication",
+    "annotation semantics require owner confirmation",
+    "existing inquiry has no observed response"
+  ]
+}

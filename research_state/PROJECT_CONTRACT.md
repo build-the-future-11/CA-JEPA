@@ -30,10 +30,15 @@ worsen group-held-out HUVEC/SKOV scores.
 ## Scope and authority
 
 - Authorized repository: `/Volumes/PRO-BLADE/Stanford-Ben`.
-- Branch: `codex/ca-jepa`.
+- Current branch/revision: `main` at
+  `a677d66c9b8279531f821737c7d95c25c9b410c6`.
 - Development changes and local commits are authorized.
-- No Git remote is configured; no push, deployment, publication, third-party
-  contact or manuscript submission is claimed or authorized by repository access.
+- Public Git remote: `https://github.com/build-the-future-11/CA-JEPA.git`.
+  The current revision is present on `origin/main`, and GitHub Actions run
+  `46863687754` passed at that exact revision. This is hosted engineering
+  verification, not independent scientific replication or a formal release.
+- No deployment, formal GitHub release, publication, or manuscript submission
+  is claimed or authorized by repository access.
 - Raw external archives remain local and are not redistributed.
 
 ## Protected evaluation boundary

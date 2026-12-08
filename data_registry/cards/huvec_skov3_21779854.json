@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset_id": "huvec_skov3_21779854_v2",
+  "source": "https://zenodo.org/records/21779854",
+  "version": "v2 only; v1 and v2 must not be mixed",
+  "role": ["segmentation development", "retrospective transfer development", "stress evaluation"],
+  "license": {
+    "status": "verified",
+    "dataset": "CC BY 4.0",
+    "code_is_separate": "Recovered source may include AGPL-3.0 and is not relicensed by this card.",
+    "evidence": ["data_registry/canonical_20261126/huvec_skov3.json", "docs/DATA_ATTRIBUTION_PREPRINT_20261126.md"]
+  },
+  "computation_allowed": true,
+  "redistribution": "Licensed image subsets and derived caches may be redistributed with attribution; keep code licensing separate.",
+  "biological_parent_status": "uncertain",
+  "confirmation_eligible": false,
+  "reasons_not_confirmation": [
+    "outcomes repeatedly used for development",
+    "authoritative biological-parent hierarchy unavailable",
+    "only six SKOV-3 forecast series in the current endpoint"
+  ]
+}

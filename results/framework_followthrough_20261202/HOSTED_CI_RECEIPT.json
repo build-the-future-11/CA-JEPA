@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "provider": "GitHub Actions",
+  "repository": "build-the-future-11/CA-JEPA",
+  "workflow": "checks",
+  "run_id": 46863687754,
+  "job_id": 143399311533,
+  "event": "push",
+  "branch": "main",
+  "commit": "a677d66c9b8279531f821737c7d95c25c9b410c6",
+  "runner": "Ubuntu 26.04.1",
+  "python": "3.11.18",
+  "created_at_utc": "2026-12-02T10:41:18Z",
+  "completed_at_utc": "2026-12-02T10:43:09Z",
+  "url": "https://github.com/build-the-future-11/CA-JEPA/actions/runs/46863687754",
+  "checks": {
+    "install_dev_and_research_extras": "PASS",
+    "scoped_ruff": "PASS",
+    "scoped_mypy": "PASS",
+    "tests_passed": 296,
+    "tests_failed": 0,
+    "aggregate_statement_plus_branch_coverage_percent": 84,
+    "coverage_threshold_percent": 80
+  },
+  "verification_command": "gh run view 46863687754 --repo build-the-future-11/CA-JEPA --json databaseId,status,conclusion,event,headSha,headBranch,createdAt,updatedAt,url,name,jobs; gh run view 46863687754 --repo build-the-future-11/CA-JEPA --log",
+  "scope": "Hosted clean-run engineering verification at the exact current revision.",
+  "limitations": [
+    "This is not independent scientific replication.",
+    "No official SimVP or PredFormer fit ran in this workflow.",
+    "No protected or confirmatory cohort was evaluated.",
+    "A successful push-triggered workflow is not a formal GitHub release or manuscript submission."
+  ]
+}

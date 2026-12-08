@@ -10,6 +10,32 @@ from torch import nn
 from torch.nn import functional as F
 
 
+def _gaussian_blur(images, sigma):
+    radius = math.ceil(3 * sigma)
+    if min(images.shape[-2:]) <= radius:
+        raise ValueError('Spatial-control images must exceed the Gaussian radius')
+    coordinates = torch.arange(-radius, radius + 1, device=images.device, dtype=images.dtype)
+    kernel = torch.exp(-0.5 * (coordinates / sigma).square())
+    kernel = kernel / kernel.sum()
+    channels = images.shape[1]
+    horizontal = kernel.reshape(1, 1, 1, -1).expand(channels, 1, 1, -1)
+    vertical = kernel.reshape(1, 1, -1, 1).expand(channels, 1, -1, 1)
+    padded = F.pad(images, (radius, radius, radius, radius), mode='reflect')
+    blurred = F.conv2d(padded, horizontal, groups=channels)
+    return F.conv2d(blurred, vertical, groups=channels)
+
+
+def spatial_filter_bands(images, sigmas=(1.0, 3.0)):
+    """Fixed Gaussian/Laplacian-style partition that sums exactly to input."""
+    if len(sigmas) != 2 or not all(math.isfinite(value) and value > 0 for value in sigmas):
+        raise ValueError('Exactly two positive finite spatial sigmas are required')
+    if sigmas[0] >= sigmas[1]:
+        raise ValueError('Spatial sigmas must be strictly ordered')
+    fine = _gaussian_blur(images, sigmas[0])
+    coarse = _gaussian_blur(images, sigmas[1])
+    return torch.stack((coarse, fine - coarse, images - fine), dim=1)
+
+
 class FourierBands(nn.Module):
     """Smooth radial partition of unity, retaining complex Fourier phase.
 
@@ -87,7 +113,7 @@ class ChannelFrequencyComposer(nn.Module):
         if dimension < 4:
             raise ValueError('Feature dimension must be at least four')
         self.channel_names = tuple(channel_names)
-        if token_pool not in (1,2,4) or decomposition not in ('fourier','identity'):
+        if token_pool not in (1,2,4) or decomposition not in ('fourier','identity','spatial'):
             raise ValueError('Invalid token pooling or decomposition')
         self.token_pool = token_pool
         self.decomposition = decomposition
@@ -119,6 +145,10 @@ class ChannelFrequencyComposer(nn.Module):
         safe = torch.where(available[:, :, None, None], images, torch.zeros_like(images))
         if self.decomposition == 'fourier':
             bands = self.bands(safe)
+        elif self.decomposition == 'spatial':
+            # Retain the same frozen three-interval parameter tensor as the
+            # Fourier arms so parameter counts and token capacity remain equal.
+            bands = spatial_filter_bands(safe)
         else:
             # Capacity-matched control: K identical raw-image shares, no FFT.
             bands = safe[:, None].expand(-1,self.bands.n_bands,-1,-1,-1) / self.bands.n_bands
@@ -138,7 +168,8 @@ class ChannelFrequencyComposer(nn.Module):
                 'composed_channels': composition, 'gains': gains,
                 'channel_band_weights': weights,
                 'embedding': (tokens * weights[..., None]).sum((1, 2)),
-                'cutoffs_cycles_per_pixel': self.bands.cutoffs(),
+                'cutoffs_cycles_per_pixel': (None if self.decomposition == 'spatial' else self.bands.cutoffs()),
+                'spatial_sigmas_pixels': ((1.0, 3.0) if self.decomposition == 'spatial' else None),
                 'channel_available': available}
 
 
@@ -157,7 +188,8 @@ class SpectralImageEncoder(nn.Module):
         self.composer = ChannelFrequencyComposer(
             tuple(f'measured_channel_{i}' for i in range(cfg.image_channels)),
             dimension=32, token_pool=cfg.fourier_token_pool,
-            decomposition='identity' if cfg.image_encoder_type=='composition_control' else 'fourier',
+            decomposition=('identity' if cfg.image_encoder_type=='composition_control' else
+                           'spatial' if cfg.image_encoder_type=='spatial_filter' else 'fourier'),
             cutoffs=cfg.fourier_cutoffs, temperature=cfg.fourier_temperature,
             padding=cfg.fourier_padding, learnable=cfg.image_encoder_type=='fourier_learned')
         self.feature_projection = nn.Linear(32,cfg.latent_dim,bias=False)

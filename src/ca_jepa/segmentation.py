@@ -54,6 +54,131 @@ class CompactUNet(nn.Module):
         return self.output(self.decoder_1(torch.cat((decoded_1, level_1), dim=1)))
 
 
+class UNetGN16(nn.Module):
+    """Four-level GroupNorm-SiLU U-Net used as the larger scratch baseline."""
+
+    def __init__(self, input_channels: int = 1):
+        super().__init__()
+        if input_channels < 1:
+            raise ValueError("input_channels must be positive")
+        self.encoder_1 = _DoubleConv(input_channels, 16)
+        self.encoder_2 = _DoubleConv(16, 32)
+        self.encoder_3 = _DoubleConv(32, 64)
+        self.encoder_4 = _DoubleConv(64, 128)
+        self.bottleneck = _DoubleConv(128, 256)
+        self.decoder_4 = _DoubleConv(256 + 128, 128)
+        self.decoder_3 = _DoubleConv(128 + 64, 64)
+        self.decoder_2 = _DoubleConv(64 + 32, 32)
+        self.decoder_1 = _DoubleConv(32 + 16, 16)
+        self.output = nn.Conv2d(16, 1, kernel_size=1)
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        level_1 = self.encoder_1(images)
+        level_2 = self.encoder_2(F.max_pool2d(level_1, 2))
+        level_3 = self.encoder_3(F.max_pool2d(level_2, 2))
+        level_4 = self.encoder_4(F.max_pool2d(level_3, 2))
+        values = self.bottleneck(F.max_pool2d(level_4, 2))
+        for skip, decoder in (
+            (level_4, self.decoder_4),
+            (level_3, self.decoder_3),
+            (level_2, self.decoder_2),
+            (level_1, self.decoder_1),
+        ):
+            values = F.interpolate(values, size=skip.shape[-2:], mode="bilinear", align_corners=False)
+            values = decoder(torch.cat((values, skip), dim=1))
+        return self.output(values)
+
+
+class _ASPPBranch(nn.Sequential):
+    def __init__(self, input_channels: int, output_channels: int, dilation: int):
+        kernel_size = 1 if dilation == 1 else 3
+        padding = 0 if dilation == 1 else dilation
+        super().__init__(
+            nn.Conv2d(
+                input_channels,
+                output_channels,
+                kernel_size=kernel_size,
+                padding=padding,
+                dilation=dilation,
+                bias=False,
+            ),
+            nn.GroupNorm(8, output_channels),
+            nn.SiLU(),
+        )
+
+
+class DeepLabV3PlusR18(nn.Module):
+    """Single-channel DeepLabV3+ control with an output-stride-16 ResNet-18.
+
+    ImageNet initialization is opt-in because enabling it may download weights.
+    Qualification and CI instantiate this architecture from local random weights.
+    """
+
+    def __init__(self, input_channels: int = 1, *, pretrained: bool = False):
+        super().__init__()
+        if input_channels != 1:
+            raise ValueError("DeepLabV3PlusR18 is frozen to one microscopy channel")
+        try:
+            from torchvision.models import ResNet18_Weights, resnet18
+        except ImportError as error:  # pragma: no cover - exercised by packaging environments
+            raise ImportError("DeepLabV3PlusR18 requires the research extra with torchvision") from error
+
+        weights = ResNet18_Weights.DEFAULT if pretrained else None
+        backbone = resnet18(weights=weights)
+        original_stem = backbone.conv1
+        backbone.conv1 = nn.Conv2d(
+            1,
+            original_stem.out_channels,
+            kernel_size=original_stem.kernel_size,
+            stride=original_stem.stride,
+            padding=original_stem.padding,
+            bias=False,
+        )
+        with torch.no_grad():
+            backbone.conv1.weight.copy_(original_stem.weight.mean(dim=1, keepdim=True))
+        # ResNet-18 cannot use torchvision's dilated BasicBlock path. Removing
+        # the final stride yields a documented output stride of 16.
+        backbone.layer4[0].conv1.stride = (1, 1)
+        backbone.layer4[0].downsample[0].stride = (1, 1)
+        self.stem = nn.Sequential(backbone.conv1, backbone.bn1, backbone.relu, backbone.maxpool)
+        self.layer1 = backbone.layer1
+        self.layer2 = backbone.layer2
+        self.layer3 = backbone.layer3
+        self.layer4 = backbone.layer4
+        self.aspp = nn.ModuleList([_ASPPBranch(512, 64, rate) for rate in (1, 6, 12, 18)])
+        self.aspp_projection = nn.Sequential(
+            nn.Conv2d(256, 256, kernel_size=1, bias=False),
+            nn.GroupNorm(16, 256),
+            nn.SiLU(),
+        )
+        self.low_level_projection = nn.Sequential(
+            nn.Conv2d(64, 48, kernel_size=1, bias=False),
+            nn.GroupNorm(8, 48),
+            nn.SiLU(),
+        )
+        self.decoder = nn.Sequential(
+            nn.Conv2d(304, 256, kernel_size=3, padding=1, bias=False),
+            nn.GroupNorm(16, 256),
+            nn.SiLU(),
+            nn.Conv2d(256, 256, kernel_size=3, padding=1, bias=False),
+            nn.GroupNorm(16, 256),
+            nn.SiLU(),
+            nn.Conv2d(256, 1, kernel_size=1),
+        )
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        input_size = images.shape[-2:]
+        values = self.stem(images)
+        low_level = self.layer1(values)
+        values = self.layer2(low_level)
+        values = self.layer3(values)
+        values = self.layer4(values)
+        values = self.aspp_projection(torch.cat([branch(values) for branch in self.aspp], dim=1))
+        values = F.interpolate(values, size=low_level.shape[-2:], mode="bilinear", align_corners=False)
+        values = self.decoder(torch.cat((values, self.low_level_projection(low_level)), dim=1))
+        return F.interpolate(values, size=input_size, mode="bilinear", align_corners=False)
+
+
 def stable_group_split(
     groups: Iterable[str], *, validation_fraction: float = 0.2, salt: str = "ca-jepa-segmentation-v1"
 ) -> tuple[set[str], set[str]]:
@@ -106,15 +231,24 @@ def render_coco_polygons(
     return np.asarray(canvas, dtype=bool)
 
 
-def segmentation_loss(logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-    """Balanced BCE plus soft Dice, including valid all-negative masks."""
+def segmentation_loss(logits: torch.Tensor, targets: torch.Tensor, *, reduction: str = "mean") -> torch.Tensor:
+    """Per-image BCE plus soft Dice, including valid all-negative masks.
+
+    ``none`` permits acquisition-balanced weighting. BCE is unweighted across
+    pixels; it is not a foreground/class-balanced objective.
+    """
     if logits.shape != targets.shape or logits.ndim != 4 or logits.shape[1] != 1:
         raise ValueError("Logits and targets must have matching NCHW single-channel shapes")
     probabilities = torch.sigmoid(logits)
     intersection = (probabilities * targets).flatten(1).sum(1)
     denominator = probabilities.flatten(1).sum(1) + targets.flatten(1).sum(1)
-    dice_loss = 1 - ((2 * intersection + 1) / (denominator + 1)).mean()
-    return F.binary_cross_entropy_with_logits(logits, targets) + dice_loss
+    dice_loss = 1 - (2 * intersection + 1) / (denominator + 1)
+    values = F.binary_cross_entropy_with_logits(logits, targets, reduction="none").flatten(1).mean(1) + dice_loss
+    if reduction == "none":
+        return values
+    if reduction != "mean":
+        raise ValueError("reduction must be mean or none")
+    return values.mean()
 
 
 def binary_mask_metrics(

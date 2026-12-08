@@ -76,7 +76,9 @@ class ModelConfig:
             raise ValueError("Invalid encoder stem/chunk configuration")
         if self.residual_bound <= 0 or self.prior_sigma <= self.sigma_min:
             raise ValueError("Invalid residual prior scales")
-        if self.image_encoder_type not in {"raw","composition_control","fourier_fixed","fourier_learned"}:
+        if self.image_encoder_type not in {
+            "raw", "composition_control", "fourier_fixed", "fourier_learned", "spatial_filter"
+        }:
             raise ValueError("Unknown image encoder type")
         if self.fourier_token_pool not in (1,2,4) or self.fourier_padding<0:
             raise ValueError("Invalid Fourier pooling/padding")

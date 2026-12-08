@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-12-02T11:11:03Z",
+  "command": ".venv/bin/python -m pytest -q",
+  "working_directory": "/Volumes/PRO-BLADE/Stanford-Ben",
+  "revision_before_run": "a677d66c9b8279531f821737c7d95c25c9b410c6",
+  "platform": "Darwin arm64",
+  "python": "3.11.14",
+  "tests_passed": 296,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "duration_seconds": 749.89,
+  "scope": "Whole local pytest suite on the current worktree before follow-through documentation and packaging changes.",
+  "limitations": [
+    "This run verifies the code revision present before documentation and packaging-only changes; those changes do not alter model or test code.",
+    "This is same-host engineering evidence, not independent scientific replication.",
+    "No official SimVP or PredFormer fit and no confirmatory evaluation ran."
+  ]
+}

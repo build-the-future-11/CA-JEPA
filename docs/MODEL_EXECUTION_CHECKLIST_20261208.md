@@ -1,0 +1,159 @@
+# CA-JEPA model execution checklist
+
+**Checklist date:** 8 December 2026  
+**Canonical plan:** [docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md](CONFERENCE_READY_PROJECT_PLANS_20261207.md)  
+**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. `ready`, `planned`, and `externally_blocked` tasks remain unchecked.
+
+## Status summary
+
+- Total tasks: **85**
+- Passed: **16**
+- Ready: **1**
+- Planned: **58**
+- Externally blocked: **10**
+
+## Execution order
+
+P0 foundation → P1–P6 development studies → P7 protected confirmation → P8 paper/release. Dependency gates are binding: implementation checks may run out of order, but scientific tasks cannot be called complete before their prerequisites exist.
+
+## P0
+
+- [x] **P0.01 · PASSED** — Inventory current worktree (owner: `engineering`; gate: `A`; depends on: none)
+- [x] **P0.02 · PASSED** — Freeze raw-automation source revision (owner: `engineering`; gate: `A`; depends on: P0.01)
+- [x] **P0.03 · PASSED** — Build committed portable package (owner: `engineering`; gate: `A`; depends on: P0.02)
+- [x] **P0.04 · PASSED** — Push branch and open draft PR (owner: `engineering`; gate: `A`; depends on: P0.02)
+- [x] **P0.05 · PASSED** — Expand and pass hosted CI (owner: `engineering`; gate: `A`; depends on: P0.02)
+- [x] **P0.06 · PASSED** — Implement immutable study launcher (owner: `engineering`; gate: `A`; depends on: P0.02)
+- [x] **P0.07 · PASSED** — Implement matrix dispatcher and ledger (owner: `engineering`; gate: `A`; depends on: P0.06)
+- [x] **P0.08 · PASSED** — Implement reconciliation and packaging (owner: `engineering`; gate: `A`; depends on: P0.07)
+- [x] **P0.09 · PASSED** — Complete data and license cards (owner: `engineering_and_author`; gate: `B`; depends on: P0.01)
+- [x] **P0.10 · PASSED** — Create public-minimal artifact filter (owner: `engineering`; gate: `A`; depends on: P0.09)
+- [ ] **P0.11 · EXTERNALLY_BLOCKED** — Restore on second clean host (owner: `independent_reviewer`; gate: `A`; depends on: P0.03)
+- [ ] **P0.12 · EXTERNALLY_BLOCKED** — Freeze P0 baseline (owner: `author`; gate: `A`; depends on: P0.04, P0.05, P0.06, P0.07, P0.08, P0.09, P0.10, P0.11)
+
+## P1
+
+- [ ] **P1.01 · EXTERNALLY_BLOCKED** — Materialize verified parent folds (owner: `engineering_and_data_owner`; gate: `B`; depends on: P0.09)
+- [x] **P1.02 · PASSED** — Verify candidate and comparator registry (owner: `engineering`; gate: `A`; depends on: P0.06)
+- [ ] **P1.03 · PLANNED** — Freeze 125-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.01, P1.02)
+- [ ] **P1.04 · PLANNED** — Run two-slot compute pilot (owner: `engineering`; gate: `C`; depends on: P1.03)
+- [ ] **P1.05 · PLANNED** — Execute 125-slot matrix (owner: `engineering`; gate: `D`; depends on: P1.04)
+- [ ] **P1.06 · PLANNED** — Run frozen image interventions (owner: `engineering`; gate: `D`; depends on: P1.05)
+- [ ] **P1.07 · PLANNED** — Analyze parent-level effects (owner: `engineering_and_statistician`; gate: `D`; depends on: P1.05, P1.06)
+- [ ] **P1.08 · PLANNED** — Independent refit and replay (owner: `independent_reviewer`; gate: `E`; depends on: P1.07)
+- [ ] **P1.09 · PLANNED** — Freeze P1 decision (owner: `author`; gate: `E`; depends on: P1.08)
+
+## P2
+
+- [ ] **P2.01 · PLANNED** — Verify FFT and scale metadata (owner: `engineering`; gate: `B`; depends on: P0.12)
+- [x] **P2.02 · PASSED** — Implement matched spatial filter control (owner: `engineering`; gate: `A`; depends on: P2.01)
+  - Evidence: `results/conference_ready_20261207/P2/spatial_control_v1/receipt.json`
+  - Note: Implemented and synthetically qualified out of dependency order; P2.01 still blocks protocol freeze and scientific use.
+- [ ] **P2.03 · PLANNED** — Freeze 150-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P2.02)
+- [ ] **P2.04 · PLANNED** — Audit exact baseline reuse (owner: `engineering`; gate: `D`; depends on: P1.05, P2.03)
+- [ ] **P2.05 · PLANNED** — Execute unique spectral fits (owner: `engineering`; gate: `D`; depends on: P2.04)
+- [ ] **P2.06 · PLANNED** — Complete mechanism analysis (owner: `engineering_and_statistician`; gate: `D`; depends on: P2.05)
+- [ ] **P2.07 · PLANNED** — Independent fixed-band replay (owner: `independent_reviewer`; gate: `E`; depends on: P2.06)
+- [ ] **P2.08 · PLANNED** — Freeze P2 decision (owner: `author`; gate: `E`; depends on: P2.07)
+
+## P3
+
+- [x] **P3.01 · PASSED** — Audit QPI groups licenses and duplicates (owner: `engineering_and_data_owner`; gate: `B`; depends on: P0.09)
+- [x] **P3.02 · PASSED** — Freeze five-seed pretraining protocol (owner: `engineering`; gate: `B`; depends on: P3.01)
+- [ ] **P3.03 · READY** — Run five pretraining seeds (owner: `engineering`; gate: `D`; depends on: P3.02)
+  - Evidence: `results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/submission_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_01_failure.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_infrastructure_fix.patch`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_submission.json`
+  - Note: Kaggle kernel version 1 failed before training because the admission subprocess lacked PYTHONPATH=src; 0/5 slots completed. The infrastructure-only version-2 retry preserves the frozen commit/data/seeds/model/budgets/analysis and was submitted privately at 2026-12-08T07:00:08Z. It was initially QUEUED; no slot counts until terminal outputs reconcile.
+- [ ] **P3.04 · PLANNED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
+- [ ] **P3.05 · PLANNED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
+- [ ] **P3.06 · PLANNED** — Freeze 120-fit transfer stage two (owner: `engineering_and_statistician`; gate: `B`; depends on: P3.05)
+- [ ] **P3.07 · PLANNED** — Run remaining transfer folds (owner: `engineering`; gate: `D`; depends on: P3.06)
+- [ ] **P3.08 · PLANNED** — Analyze representation and forecasting (owner: `engineering_and_statistician`; gate: `D`; depends on: P3.07)
+- [ ] **P3.09 · PLANNED** — Independent replay and P3 decision (owner: `independent_reviewer_and_author`; gate: `E`; depends on: P3.08)
+
+## P4
+
+- [x] **P4.01 · PASSED** — Verify mass preservation and parity (owner: `engineering`; gate: `A`; depends on: P0.12)
+  - Evidence: `results/conference_ready_20261207/P4/mass_parity_v1/receipt.json`
+  - Note: Mathematical implementation audit completed out of dependency order; P0.12 still blocks protocol execution.
+- [ ] **P4.02 · PLANNED** — Freeze geometry protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P4.01)
+- [ ] **P4.03 · PLANNED** — Execute CPU folds and controls (owner: `engineering`; gate: `D`; depends on: P4.02)
+- [ ] **P4.04 · PLANNED** — Cross-host deterministic replay (owner: `independent_reviewer`; gate: `E`; depends on: P4.03)
+- [ ] **P4.05 · PLANNED** — Build frozen geometry candidate (owner: `engineering`; gate: `E`; depends on: P4.04)
+- [ ] **P4.06 · PLANNED** — Decide confirmation eligibility (owner: `author_and_statistician`; gate: `E`; depends on: P4.05)
+
+## P5
+
+- [ ] **P5.01 · PLANNED** — Freeze 20-fit convergence protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P0.12)
+- [ ] **P5.02 · PLANNED** — Run Stage A convergence matrix (owner: `engineering`; gate: `D`; depends on: P5.01)
+- [ ] **P5.03 · PLANNED** — Diagnose convergence and factors (owner: `engineering_and_statistician`; gate: `D`; depends on: P5.02)
+- [x] **P5.04 · PASSED** — Implement larger segmentation baselines (owner: `engineering`; gate: `A`; depends on: P5.03)
+  - Evidence: `results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json`
+  - Note: UNet-GN16 and DeepLabV3+-R18 were synthetically qualified out of dependency order; no convergence or efficacy evidence exists.
+- [ ] **P5.05 · PLANNED** — Freeze 75-fit architecture protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.04)
+- [ ] **P5.06 · PLANNED** — Run architecture matrix (owner: `engineering`; gate: `D`; depends on: P5.05)
+- [ ] **P5.07 · PLANNED** — Freeze ensemble calibration and QC (owner: `engineering_and_statistician`; gate: `E`; depends on: P5.06)
+- [ ] **P5.08 · PLANNED** — Run locked external stress evaluation (owner: `engineering`; gate: `D`; depends on: P5.07)
+- [ ] **P5.09 · PLANNED** — Compare operational policies (owner: `engineering_and_statistician`; gate: `E`; depends on: P5.08, P4.05)
+- [ ] **P5.10 · PLANNED** — Independent compact refits (owner: `independent_reviewer`; gate: `E`; depends on: P5.06)
+- [ ] **P5.11 · PLANNED** — Freeze automatic candidate decision (owner: `author`; gate: `E`; depends on: P5.09, P5.10)
+
+## P6
+
+- [ ] **P6.01 · EXTERNALLY_BLOCKED** — Resolve official source licenses and dependencies (owner: `engineering_and_author`; gate: `B`; depends on: P0.10)
+  - Evidence: `results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json`
+  - Note: PredFormer still lacks an authoritative root license. Public upstream issue #20 requests clarification; opening the inquiry does not grant permission, so redistribution and scientific execution remain blocked.
+- [ ] **P6.02 · PLANNED** — Freeze 36-fit official-model protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.11, P6.01)
+- [ ] **P6.03 · PLANNED** — Qualify H100 and run pilots (owner: `engineering`; gate: `C`; depends on: P6.02)
+- [ ] **P6.04 · PLANNED** — Approve measured resource budget (owner: `author`; gate: `C`; depends on: P6.03)
+- [ ] **P6.05 · PLANNED** — Run 30 source-fold slots (owner: `engineering`; gate: `D`; depends on: P6.04)
+- [ ] **P6.06 · PLANNED** — Run six locked transfer slots (owner: `engineering`; gate: `D`; depends on: P6.05)
+- [ ] **P6.07 · PLANNED** — Analyze model and resource tradeoffs (owner: `engineering_and_statistician`; gate: `D`; depends on: P6.06)
+- [ ] **P6.08 · PLANNED** — Second-host replay and P6 decision (owner: `independent_reviewer_and_author`; gate: `E`; depends on: P6.07)
+
+## P7
+
+- [ ] **P7.01 · PLANNED** — Select intended-use setting and frozen system (owner: `author_and_statistician`; gate: `E`; depends on: P1.09, P4.06, P5.11, P6.08)
+- [ ] **P7.02 · EXTERNALLY_BLOCKED** — Obtain owner eligibility and parent mapping (owner: `data_owner_and_author`; gate: `F`; depends on: P7.01)
+- [ ] **P7.03 · EXTERNALLY_BLOCKED** — Complete governance and DTA ethics review (owner: `authorized_signatories`; gate: `F`; depends on: P7.02)
+- [ ] **P7.04 · EXTERNALLY_BLOCKED** — Name independent custodian and statistician (owner: `author`; gate: `F`; depends on: P7.01)
+- [ ] **P7.05 · EXTERNALLY_BLOCKED** — Run independent pilot (owner: `custodian_and_statistician`; gate: `F`; depends on: P7.02, P7.03, P7.04)
+- [ ] **P7.06 · PLANNED** — Freeze power margin and recruitment (owner: `statistician`; gate: `F`; depends on: P7.05)
+- [ ] **P7.07 · EXTERNALLY_BLOCKED** — Collect and admit confirmation cohort (owner: `data_owner_and_custodian`; gate: `F`; depends on: P7.06)
+- [ ] **P7.08 · EXTERNALLY_BLOCKED** — Complete blinded double annotation (owner: `custodian_and_annotators`; gate: `F`; depends on: P7.07)
+- [ ] **P7.09 · PLANNED** — Issue complete frozen predictions (owner: `engineering`; gate: `F`; depends on: P7.08)
+- [ ] **P7.10 · PLANNED** — Preflight timestamp and freeze protocol (owner: `custodian_and_engineering`; gate: `F`; depends on: P7.09)
+- [ ] **P7.11 · PLANNED** — Execute one-shot confirmation (owner: `custodian`; gate: `G`; depends on: P7.10)
+- [ ] **P7.12 · PLANNED** — Independent confirmation review (owner: `independent_reviewer_and_statistician`; gate: `G`; depends on: P7.11)
+
+## P8
+
+- [ ] **P8.01 · PLANNED** — Choose evidence route and venue class (owner: `author`; gate: `H`; depends on: P1.09, P2.08, P3.09, P4.06, P5.11, P6.08)
+- [ ] **P8.02 · PLANNED** — Freeze claim-to-evidence map (owner: `engineering_and_author`; gate: `H`; depends on: P8.01)
+- [ ] **P8.03 · PLANNED** — Generate tables and figures (owner: `engineering`; gate: `H`; depends on: P8.02)
+- [ ] **P8.04 · PLANNED** — Draft and review manuscript (owner: `authors`; gate: `H`; depends on: P8.03)
+- [ ] **P8.05 · PLANNED** — Complete reporting and bias checklists (owner: `authors_and_statistician`; gate: `H`; depends on: P8.04)
+- [ ] **P8.06 · PLANNED** — Build render and inspect final PDF (owner: `engineering_and_authors`; gate: `H`; depends on: P8.05)
+- [ ] **P8.07 · PLANNED** — Independently restore final artifact (owner: `independent_reviewer`; gate: `H`; depends on: P8.06)
+- [ ] **P8.08 · PLANNED** — Complete author approval and declarations (owner: `authors`; gate: `H`; depends on: P8.07)
+- [ ] **P8.09 · PLANNED** — Tag and publish approved release (owner: `author_and_engineering`; gate: `H`; depends on: P8.08)
+- [ ] **P8.10 · PLANNED** — Submit and retain receipt (owner: `authors`; gate: `H`; depends on: P8.09)
+
+## Global completion conditions
+
+- [ ] Scope, primary question, falsifier, and intended use are frozen.
+- [ ] Data rights, hashes, biological parents, duplicate screen, and splits are verified.
+- [ ] Architectures, optimizers, seeds, budgets, stopping, and selection rules are frozen.
+- [ ] Compute is admitted and actual runtime, memory, storage, and cost are recorded.
+- [ ] Every declared attempt is resolved; failures and exclusions remain in the denominator.
+- [ ] Parent-level primary analysis, calibration, robustness, harm, and efficiency are reported.
+- [ ] Independent restore/replay and the required independent refits pass.
+- [ ] Candidate, comparator, model card, failure policy, and claim map are frozen.
+- [ ] Confirmation wording matches the actual evidence boundary.
+- [ ] Tables and figures regenerate from receipts; final PDF receives visual QA.
+- [ ] Licenses, ethics, reporting checklists, author declarations, release, and submission receipts exist.
+
+## Current execution boundary
+
+The five-seed P3 pretraining matrix is the only `ready` experiment. Kaggle version 1 failed before training because its admission subprocess lacked `PYTHONPATH=src`; 0/5 slots completed. An infrastructure-only version-2 retry was submitted privately at 2026-12-08T07:00:08Z and remains queued; no training slot is complete until terminal outputs reconcile. P0 second-host restore, verified P1 parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+
+This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.

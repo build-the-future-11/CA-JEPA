@@ -13,9 +13,28 @@ jobs:
         run: |
           ruff check src/ca_jepa/external_benchmark.py src/ca_jepa/external_data.py src/ca_jepa/image_features.py scripts/audit_huvec_skov3_metadata.py scripts/benchmark_external_endpoint.py scripts/build_huvec_skov3_admission.py scripts/download_verified_range.py scripts/evaluate_baselines.py scripts/extract_external_image_features.py scripts/inventory_external_archive.py scripts/record_manuscript_build.py scripts/validate_external_manifest.py tests/test_external_benchmark.py tests/test_external_data.py tests/test_external_metadata_audit.py tests/test_huvec_skov3_admission.py tests/test_image_features.py tests/test_manuscript_build.py tests/test_verified_download.py
           mypy src/ca_jepa/external_data.py
+      - name: Confirmation type checks
+        run: |
+          ruff check src/ca_jepa/confirmation.py src/ca_jepa/confirmation_guard.py
+          mypy src/ca_jepa/confirmation.py src/ca_jepa/confirmation_guard.py
       - name: Forecast challenge checks
         run: |
           ruff check src/ca_jepa/boundary_forecast.py src/ca_jepa/shape_baselines.py src/ca_jepa/shape_neural_baselines.py src/ca_jepa/study_design.py tests/test_boundary_forecast.py tests/test_shape_baselines.py tests/test_shape_neural_baselines.py tests/test_study_design.py scripts/prepare_baseline_challenge.py scripts/run_baseline_challenge.py scripts/run_neural_shape_challenge.py scripts/evaluate_raw_image_bridge.py scripts/audit_baseline_challenge.py scripts/finalize_research_closeout.py
+      - name: Raw automation checks
+        run: |
+          ruff check src/ca_jepa/automated_forecast.py src/ca_jepa/lean_front.py src/ca_jepa/robust_segmentation.py src/ca_jepa/shape_audit_metrics.py scripts/run_raw_automation_study.py scripts/run_lean_front_study.py scripts/evaluate_automation_models.py scripts/prepare_bbbc019_automation.py scripts/predict_raw_automation.py tests/test_automated_forecast.py tests/test_lean_front.py tests/test_robust_segmentation.py
+      - name: Raw study evidence checks
+        run: ruff check scripts/audit_automation_study.py scripts/build_automation_paper.py scripts/package_raw_automation.py scripts/qualify_official_architectures.py scripts/finalize_automation_closeout.py
+      - name: Immutable study runtime checks
+        run: |
+          ruff check src/ca_jepa/study_runtime.py src/ca_jepa/distribution.py scripts/freeze_study.py scripts/run_study_matrix.py scripts/reconcile_study.py scripts/package_study.py scripts/audit_distribution.py scripts/build_distribution.py tests/test_study_runtime.py tests/test_distribution.py
+      - name: Conference project admission checks
+        run: |
+          ruff check src/ca_jepa/segmentation.py src/ca_jepa/spectral.py scripts/admit_qpi_from_reference_index.py scripts/audit_boundary_mass_parity.py scripts/pretrain_microscopy_v2.py scripts/qualify_segmentation_architectures.py scripts/qualify_spectral_spatial_control.py scripts/validate_p1_model_registry.py tests/test_boundary_mass_parity.py tests/test_conference_control_qualifications.py tests/test_p1_model_registry.py tests/test_pretrain_microscopy_v2.py tests/test_qpi_portable_admission.py tests/test_segmentation_architectures.py
+          python scripts/validate_p1_model_registry.py --registry configs/conference_ready/p1_model_registry.json
+          python scripts/qualify_spectral_spatial_control.py --output /tmp/p2-spatial-control.json
+          python scripts/audit_boundary_mass_parity.py --output /tmp/p4-mass-parity.json
+          python scripts/qualify_segmentation_architectures.py --output /tmp/p5-segmentation-architectures.json
       - name: Tests with branch coverage
         run: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 coverage run -m pytest -q
       - run: coverage report --fail-under=80

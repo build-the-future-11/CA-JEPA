@@ -1,0 +1,56 @@
+{
+  "controls": [
+    {
+      "band_shape": [
+        2,
+        3,
+        2,
+        32,
+        32
+      ],
+      "decomposition": "fourier",
+      "finite_gradients": true,
+      "maximum_reconstruction_error": 2.980232238769531e-07,
+      "parameters": 2149,
+      "trainable_parameters": 2146
+    },
+    {
+      "band_shape": [
+        2,
+        3,
+        2,
+        32,
+        32
+      ],
+      "decomposition": "identity",
+      "finite_gradients": true,
+      "maximum_reconstruction_error": 5.960464477539063e-08,
+      "parameters": 2149,
+      "trainable_parameters": 2146
+    },
+    {
+      "band_shape": [
+        2,
+        3,
+        2,
+        32,
+        32
+      ],
+      "decomposition": "spatial",
+      "finite_gradients": true,
+      "maximum_reconstruction_error": 5.960464477539063e-08,
+      "parameters": 2149,
+      "trainable_parameters": 2146
+    }
+  ],
+  "reconstruction_tolerance": 5e-06,
+  "same_total_and_trainable_capacity": true,
+  "schema_version": 1,
+  "spatial_sigmas_pixels": [
+    1.0,
+    3.0
+  ],
+  "status": "passed",
+  "task": "P2.02",
+  "truth_boundary": "Synthetic engineering qualification only; no model fit, biological frequency claim, or predictive comparison was performed."
+}

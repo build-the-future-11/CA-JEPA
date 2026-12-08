@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset_id": "gigadb_100118",
+  "source": "https://gigadb.org/dataset/100118",
+  "version": "historical repository snapshot; exact files bound by existing receipts",
+  "role": ["historical development", "source-fold development"],
+  "license": {
+    "status": "verified_with_per_file_caveat",
+    "article_data_rights": "CC0 for associated data except where otherwise noted",
+    "source_image_example": "CC BY 3.0",
+    "evidence": "data_registry/gigadb_rights_recheck_20261126.json"
+  },
+  "computation_allowed": true,
+  "redistribution": "Raw data excluded from the model bundle; derived artifacts require attribution and preservation of per-file caveats.",
+  "biological_parent_status": "unverified",
+  "confirmation_eligible": false,
+  "reasons_not_confirmation": [
+    "outcomes repeatedly inspected",
+    "shared preparation/day/plate/well relationships unresolved",
+    "acquisition indices are not verified common physical hours"
+  ]
+}

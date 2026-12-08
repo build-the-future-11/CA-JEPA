@@ -4,9 +4,9 @@
   "research_complete": false,
   "scope": "Full research-to-release checklist; completed work retained for context; outcomes not guaranteed",
   "counts": {
-    "DONE": 103,
+    "DONE": 104,
     "OPEN": 21,
-    "EXTERNAL": 28
+    "EXTERNAL": 27
   },
   "items": [
     {
@@ -1387,16 +1387,14 @@
     {
       "id": "I08",
       "section": "I. Engineering, tests, and reproducibility",
-      "status": "EXTERNAL",
+      "status": "DONE",
       "priority": "P1",
       "task": "Observe hosted CI on an authorized repository",
       "completion_criterion": "Real remote run and exact commit are recorded; configuration alone does not count.",
-      "evidence": "docs/COMPLETION_DECISIONS_20261201.md",
+      "evidence": "results/framework_followthrough_20261202/HOSTED_CI_RECEIPT.json",
       "depends_on": "",
       "owner_role": "Engineering lead",
-      "blocked_by": "See completion decisions; prerequisite not yet supplied",
-      "next_action": "Real remote run and exact commit are recorded; configuration alone does not count.",
-      "progress": "No Git remote configured; no hosted CI run exists."
+      "progress": "GitHub Actions run 46863687754 completed successfully on Ubuntu 26.04 at exact revision a677d66c9b8279531f821737c7d95c25c9b410c6: install, Ruff, mypy, 296 tests and 84% aggregate branch-aware coverage passed. This is hosted engineering evidence, not independent scientific replication."
     },
     {
       "id": "I09",

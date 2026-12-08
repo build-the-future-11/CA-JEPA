@@ -1,0 +1,74 @@
+\section{Expanded development comparisons and automatic-input audit}
+This extension was completed on 1 December 2026. It retains the earlier studies
+and their failures. The new cache contains 68 unique forecasts from 45 acquisition
+groups: 47/28 GigaDB, 15/11 HUVEC and 6/6 SKOV-3 cases/groups. Repeated forecasts
+are not additional biological units. Twenty-nine methods were evaluated,
+including geometry, closure curves, optical flow, a prefix-calibrated KPP
+occupancy surrogate, grouped ridge/RBF fits, and compact neural comparators.
+Five source outer folds and three inner folds govern regressor tuning; 54 neural
+fits use three seeds and 120 fixed epochs. No SKOV-3 group enters fitting.
+These compact models are not reproductions of full SimVPv2 or PredFormer
+\cite{openstl,predformer}; the recurrent comparison is a compact ConvLSTM
+adaptation \cite{convlstm}.
+
+The strongest observed non-hybrid has MAE 0.040482 (GigaDB linear erosion),
+0.044203 (HUVEC front speed) and 0.067044 (SKOV-3 damped shape). A fixed equal
+boundary/numerical hybrid reaches 0.063733 on SKOV-3 but improves only 2/6 units
+against damped shape; its interval includes zero and its mean advantage is below
+0.01. It loses to the strongest baseline in the other domains. Source-selected
+erosion and retrospective domain rankings are kept separate. ConvLSTM, temporal
+CNN and numerical MLP SKOV-3 MAEs are 0.087576, 0.213102 and 0.252670.
+Every SKOV-3 relative horizon is 1 versus the source range 3--8.33, identifying
+an extrapolation risk without demonstrating a causal explanation of failure.
+Historical numerical features and new two-prefix features differ, so budgets
+are audited rather than claimed universally equal.
+
+The v3 raw-image bridge rejects two of six cases. A separately declared v4
+segmenter improves transfer Dice to 0.628324 and closed-negative specificity to
+0.972222, and all six original forecast cases complete. The automatic-mask,
+reference-area hybrid scores 0.063817, while fully automatic masks and areas
+score 0.089638 versus 0.068849 reference-area numerical and 0.090182 numerical
+with the same automatic areas. Automatic prefix-area MAE is 7.936 percentage
+points. No target-based area calibration was fitted.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrr}\toprule
+Image perturbation & Complete & Conditional MAE \\
+\midrule
+identity & 6/6 & 0.089638 \\
+gamma\_0.7 & 5/6 & 0.105353 \\
+illumination\_gradient & 4/6 & 0.097237 \\
+resolution64 & 0/6 & --- \\
+resolution96 & 5/6 & 0.104294 \\
+rotate90 & 6/6 & 0.089530 \\
+crop\_pad\_10pct & 0/6 & --- \\
+\bottomrule\end{tabular}
+\caption{Declared v4 imaging stresses on six exposed SKOV-3 cases. Conditional
+scores use different accepted sets; failed cases remain in the ledger and no
+accepted-only score can establish all-case efficacy.}
+\end{table}
+
+Timing perturbations retain the original outcome while halving/doubling the
+reported prefix gap. GigaDB erosion MAE changes from 0.040482 to
+0.052623/0.052442. All 68 missing-previous-prefix erosion requests reject;
+last-mask persistence remains defined. Affine changes of the full clock have
+zero effect. These tests assess sensitivity to input errors, not accuracy at
+unobserved horizons. The single-thread current-host warm median is approximately
+0.49 seconds per two-frame automatic case; total diagnostic-process peak RSS is
+about 479 MiB, not a production memory guarantee.
+
+A hypothetical operating-characteristic study uses the exact 20,000-resample
+parent-bootstrap rule. At 67 parents, assumed normal paired SD 0.03 and true
+advantage 0.02, support occurs in 72.75\% of 400 simulations without failure and
+38\% with 1\% independent per-parent failure. At the margin boundary, false
+support is 2.5\% without failure. Distributional variants and every scenario are
+retained. These are assumed populations, not a measured power calculation for
+this hybrid. Independent parent variation and a justified effect above the
+margin are still missing.
+
+The conclusion remains development-only: retain the numerical default, do not
+promote the automatic pipeline, and obtain admitted untouched data and
+independent custody before any confirmatory claim. The density-based mechanistic
+benchmark is excluded for absent measured cell-density and physical-calibration
+inputs; the occupancy surrogate is not biological parameter estimation
+\cite{johnston}.

@@ -1,0 +1,63 @@
+[{"stream_name":"stdout","time":10.765288643,"data":"{\"command\": [\"git\", \"clone\", \"--filter=blob:none\", \"https://github.com/build-the-future-11/CA-JEPA.git\", \"/kaggle/working/ca-jepa\"]}\n"}
+,{"stream_name":"stderr","time":10.825368448,"data":"Cloning into '/kaggle/working/ca-jepa'...\n"}
+,{"stream_name":"stderr","time":13.117749552,"data":"Updating files:   0% (2/1151)\rUpdating files:   1% (12/1151)\rUpdating files:   2% (24/1151)\rUpdating files:   3% (35/1151)\rUpdating files:   4% (47/1151)\rUpdating files:   5% (58/1151)\rUpdating files:   6% (70/1151)\rUpdating files:   7% (81/1151)\rUpdating files:   8% (93/1151)\rUpdating files:   9% (104/1151)\rUpdating files:  10% (116/1151)\rUpdating files:  11% (127/1151)\rUpdating files:  12% (139/1151)\rUpdating files:  13% (150/1151)\rUpdating files:  14% (162/1151)\rUpdating files:  15% (173/1151)\rUpdating files:  16% (185/1151)\rUpdating files:  17% (196/1151)\rUpdating files:  18% (208/1151)\rUpdating files:  19% (219/1151)\rUpdating files:  20% (231/1151)\rUpdating files:  21% (242/1151)\rUpdating files:  22% (254/1151)\rUpdating files:  23% (265/1151)\rUpdating files:  24% (277/1151)\rUpdating files:  25% (288/1151)\rUpdating files:  26% (300/1151)\rUpdating files:  27% (311/1151)\rUpdating files:  28% (323/1151)\rUpdating files:  29% (334/1151)\rUpdating files:  30% (346/1151)\rUpdating files:  31% (357/1151)\rUpdating files:  32% (369/1151)\rUpdating files:  33% (380/1151)\rUpdating files:  34% (392/1151)\rUpdating files:  35% (403/1151)\rUpdating files:  36% (415/1151)\rUpdating files:  37% (426/1151)\rUpdating files:  38% (438/1151)\rUpdating files:  39% (449/1151)\rUpdating files:  40% (461/1151)\rUpdating files:  41% (472/1151)\rUpdating files:  42% (484/1151)\rUpdating files:  43% (495/1151)\rUpdating files:  44% (507/1151)\rUpdating files:  45% (518/1151)\rUpdating files:  46% (530/1151)\rUpdating files:  47% (541/1151)\rUpdating files:  48% (553/1151)\rUpdating files:  49% (564/1151)\rUpdating files:  50% (576/1151)\rUpdating files:  51% (588/1151)\rUpdating files:  52% (599/1151)\rUpdating files:  53% (611/1151)\rUpdating files:  54% (622/1151)\rUpdating files:  55% (634/1151)\rUpdating files:  56% (645/1151)\rUpdating files:  57% (657/1151)\rUpdating files:  58% (668/1151)\rUpdating files:  59% (680/1151)\rUpdating files:  60% (691/1151)\rUpdating files:  61% (703/1151)\rUpdating files:  62% (714/1151)\rUpdating files:  63% (726/1151)\rUpdating files:  64% (737/1151)\rUpdating files:  65% (749/1151)\rUpdating files:  66% (760/1151)\rUpdating files:  67% (772/1151)\rUpdating files:  68% (783/1151)\rUpdating files:  69% (795/1151)\rUpdating files:  70% (806/1151)\rUpdating files:  71% (818/1151)\rUpdating files:  72% (829/1151)\rUpdating files:  73% (841/1151)\rUpdating files:  74% (852/1151)\rUpdating files:  75% (864/1151)\rUpdating files:  76% (875/1151)\rUpdating files:  77% (887/1151)\rUpdating files:  78% (898/1151)\rUpdating files:  79% (910/1151)\rUpdating files:  80% (921/1151)\rUpdating files:  81% (933/1151)\rUpdating files:  82% (944/1151)\rUpdating files:  83% (956/1151)\rUpdating files:  84% (967/1151)\rUpdating files:  85% (979/1151)\rUpdating files:  86% (990/1151)\rUpdating files:  87% (1002/1151)\rUpdating files:  88% (1013/1151)\rUpdating files:  89% (1025/1151)\rUpdating files:  90% (1036/1151)\rUpdating files:  91% (1048/1151)\rUpdating files:  92% (1059/1151)\rUpdating files:  93% (1071/1151)\rUpdating files:  94% (1082/1151)\rUpdating files:  95% (1094/1151)\rUpdating files:  96% (1105/1151)\rUpdating files:  97% (1117/1151)\rUpdating files:  98% (1128/1151)\rUpdating files:  99% (1140/1151)\rUpdating files: 100% (1151/1151)\rUpdating files: 100% (1151/1151), done.\n"}
+,{"stream_name":"stdout","time":13.121997885,"data":"{\"command\": [\"git\", \"-C\", \"/kaggle/working/ca-jepa\", \"checkout\", \"--detach\", \"901b6f48acec91a8ac1991d07b55ddd2c939fe19\"]}\n"}
+,{"stream_name":"stderr","time":13.807919608,"data":"HEAD is now at 901b6f4 Add spectral geometry and segmentation controls\n"}
+,{"stream_name":"stdout","time":13.808625419,"data":"{\"command\": [\"git\", \"-C\", \"/kaggle/working/ca-jepa\", \"rev-parse\", \"HEAD\"]}\n"}
+,{"stream_name":"stdout","time":13.81082838,"data":"{\"command\": [\"/usr/bin/python3\", \"scripts/fetch_hf_pretraining.py\"]}\n"}
+,{"stream_name":"stdout","time":18.988864836,"data":"verified 25/496\n"}
+,{"stream_name":"stdout","time":22.938807831,"data":"verified 50/496\n"}
+,{"stream_name":"stdout","time":27.79343273,"data":"verified 75/496\n"}
+,{"stream_name":"stdout","time":31.888624323,"data":"verified 100/496\n"}
+,{"stream_name":"stdout","time":35.351893746,"data":"verified 125/496\n"}
+,{"stream_name":"stdout","time":39.124128376,"data":"verified 150/496\n"}
+,{"stream_name":"stdout","time":42.69079709,"data":"verified 175/496\n"}
+,{"stream_name":"stdout","time":45.978508903,"data":"verified 200/496\n"}
+,{"stream_name":"stdout","time":49.452713052,"data":"verified 225/496\n"}
+,{"stream_name":"stdout","time":52.970225895,"data":"verified 250/496\n"}
+,{"stream_name":"stdout","time":56.075382615,"data":"verified 275/496\n"}
+,{"stream_name":"stdout","time":59.621726602,"data":"verified 300/496\n"}
+,{"stream_name":"stdout","time":63.16048792,"data":"verified 325/496\n"}
+,{"stream_name":"stdout","time":66.514367647,"data":"verified 350/496\n"}
+,{"stream_name":"stdout","time":69.730462421,"data":"verified 375/496\n"}
+,{"stream_name":"stdout","time":73.355120297,"data":"verified 400/496\n"}
+,{"stream_name":"stdout","time":76.778242767,"data":"verified 425/496\n"}
+,{"stream_name":"stdout","time":80.09161504,"data":"verified 450/496\n"}
+,{"stream_name":"stdout","time":83.66437394,"data":"verified 475/496\n"}
+,{"stream_name":"stdout","time":86.038914812,"data":"{\n"}
+,{"stream_name":"stdout","time":86.038947416,"data":"  \"status\": \"download_verified\",\n"}
+,{"stream_name":"stdout","time":86.038953163,"data":"  \"revision\": \"ed89d1d0e2761e3fe650593fd4a87a937cfeb981\",\n"}
+,{"stream_name":"stdout","time":86.038963512,"data":"  \"source_doi\": \"10.5281/zenodo.5153251\",\n"}
+,{"stream_name":"stdout","time":86.038969,"data":"  \"license\": \"CC-BY-4.0\",\n"}
+,{"stream_name":"stdout","time":86.03897441,"data":"  \"test_images_downloaded\": 0,\n"}
+,{"stream_name":"stdout","time":86.038979188,"data":"  \"bytes\": 664398359\n"}
+,{"stream_name":"stdout","time":86.038984092,"data":"}\n"}
+,{"stream_name":"stdout","time":86.110082485,"data":"{\"command\": [\"/usr/bin/python3\", \"scripts/pretrain_microscopy_v2.py\", \"--receipt\", \"data/external/hf_qpi_20261126/receipt.json\", \"--output\", \"/kaggle/working/p3_kaggle_admission_seed101/run\", \"--seed\", \"101\", \"--epochs\", \"2\", \"--batch-size\", \"32\", \"--learning-rate\", \"0.0003\", \"--weight-decay\", \"0.05\", \"--warmup-epochs\", \"1\", \"--mask-fraction\", \"0.4\", \"--device\", \"cuda\"]}\n"}
+,{"stream_name":"stdout","time":111.278932409,"data":"{\"epoch\": 1, \"learning_rate\": 0.0003, \"train_masked_mse\": 0.030256193397300585, \"validation_group_mse\": {\"A2058\": 0.03734361425042152, \"G361\": 0.02914746243344701}, \"validation_balanced_mse\": 0.033245538341934264}\n"}
+,{"stream_name":"stdout","time":114.119619426,"data":"{\"epoch\": 2, \"learning_rate\": 0.0003, \"train_masked_mse\": 0.021099092438817024, \"validation_group_mse\": {\"A2058\": 0.030384449437260628, \"G361\": 0.026660016251970894}, \"validation_balanced_mse\": 0.02852223284461576}\n"}
+,{"stream_name":"stdout","time":118.106462518,"data":"{\n"}
+,{"stream_name":"stdout","time":118.10649986,"data":"  \"best_checkpoint_sha256\": \"7d178dc832e78bfd5b5190eb24943e3083a0ba9dbf90f5e9bdd40b49af7e313d\",\n"}
+,{"stream_name":"stdout","time":118.106504814,"data":"  \"cuda_device\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":118.106520773,"data":"  \"cuda_peak_bytes\": 252744192,\n"}
+,{"stream_name":"stdout","time":118.106542632,"data":"  \"designation\": \"engineering pilot only; not a declared P3 scientific slot\",\n"}
+,{"stream_name":"stdout","time":118.106547936,"data":"  \"device\": \"cuda\",\n"}
+,{"stream_name":"stdout","time":118.106552375,"data":"  \"epochs\": 2,\n"}
+,{"stream_name":"stdout","time":118.10655661,"data":"  \"evidence\": \"self_supervised_representation_development_only\",\n"}
+,{"stream_name":"stdout","time":118.106561311,"data":"  \"last_checkpoint_sha256\": \"f097fcb100bcfa7c98c6853475fa234309e295182b1e47230a7a61bedab24961\",\n"}
+,{"stream_name":"stdout","time":118.106566194,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":118.10657044,"data":"  \"receipt_sha256\": \"0451605c8fe442dc609f532a3d6d00f9b16e69631bf5b51df7dd86e6837b5b85\",\n"}
+,{"stream_name":"stdout","time":118.106574467,"data":"  \"revision\": \"901b6f48acec91a8ac1991d07b55ddd2c939fe19\",\n"}
+,{"stream_name":"stdout","time":118.10657838,"data":"  \"seconds\": 7.9387034960000165,\n"}
+,{"stream_name":"stdout","time":118.106582234,"data":"  \"seed\": 101,\n"}
+,{"stream_name":"stdout","time":118.106585905,"data":"  \"selected_epoch\": 2,\n"}
+,{"stream_name":"stdout","time":118.10658966,"data":"  \"selected_validation_balanced_mse\": 0.02852223284461576,\n"}
+,{"stream_name":"stdout","time":118.106593515,"data":"  \"status\": \"passed_gpu_admission\",\n"}
+,{"stream_name":"stdout","time":118.106597625,"data":"  \"wall_seconds_including_setup\": 107.341128269\n"}
+,{"stream_name":"stdout","time":118.106601559,"data":"}\n"}
+,{"stream_name":"stderr","time":120.958376204,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":120.958441129,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":121.277531117,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":121.27755785,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":122.134757249,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":123.226448673,"data":"[NbConvertApp] Writing 288980 bytes to __results__.html\n"}
+]

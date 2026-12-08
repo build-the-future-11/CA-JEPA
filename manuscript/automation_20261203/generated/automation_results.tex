@@ -1,0 +1,128 @@
+\section{Raw automation results and remaining failure modes}
+All 12 declared segmentation fits completed, and every saved checkpoint replayed
+its two-case CPU check exactly. Table~\ref{tab:rawablation} reports all three
+initializations; brackets are seed ranges, not confidence intervals. The
+segmentation population comprises 333 SKOV-3 images from 118 acquisition IDs;
+it is different from the six eligible longitudinal forecast units.
+
+\begin{table}[htbp]\centering\scriptsize
+\input{generated/automation_ablation.tex}
+\caption{Matched source-only factor ablation. Each cell reports mean [minimum,
+maximum] across three seeds. Area error is in percentage points. All-image Dice
+is descriptive even for cases that the operational QC gate rejects.}
+\label{tab:rawablation}\end{table}
+
+For the declared seed-11 realization, full-factor SKOV-3 Dice is
+0.572415 versus 0.602755 for its matched control. A segmentation gain,
+if present in an individual arm or seed, is not sufficient for forecasting qualification: area bias,
+completeness, spatial allocation and horizon transfer are separate failure
+mechanisms. All 12 per-seed outcomes and selected epochs appear in the appendix;
+we do not select a favorable seed using target results.
+Across three seeds the full-factor mean Dice is 0.554942 versus 0.637352
+for the matched control, and it is worse in every paired seed. Neither added
+factor improves three-seed mean Dice on this transfer population. The area-only
+seed-11 gain reverses in the other two seeds. These observed failures reject
+promotion of the proposed combined change; they do not prove that all forms
+of augmentation or area-aware training are ineffective.
+Seven of 12 fits select the final allowed epoch. The matched 12-epoch budget
+therefore does not establish convergence or an optimal training budget. Longer
+source-only budget ablations are needed before attributing all transfer losses
+to the model design rather than incomplete optimization; the current claims
+are restricted to the executed budget.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{generated/automation_results.png}
+\caption{Each point is a fitted seed on the same SKOV-3 segmentation population.
+The right panel preserves every failed forecast under each declared stress.
+Neither seeds nor perturbation copies are independent biological replicates.}
+\end{figure}
+
+\subsection{External segmentation is not reliable automatic issuance}
+\begin{table}[htbp]\centering\small
+\input{generated/automation_bbbc.tex}
+\caption{BBBC019 subset mean Dice and number accepted by source-selected QC.
+New-arm entries average three seeds; a fractional accepted count is a mean,
+not a fractional image. All 56 images and 31 annotation sensitivities remain
+in the artifact-level ledger.}\label{tab:bbbc}\end{table}
+The frozen historical v4 model accepts 33/56 images: 11/24 TScratch,
+11/20 Melanoma and 11/12 HEK293. Its image-mean area errors are 17.51, 14.86
+and 12.08 percentage points, respectively. Alternate annotations change its
+mean Dice by $-0.03548$ on the seven paired TScratch images, $+0.00961$ on
+20 Melanoma images, and $-0.00259$ on four HEK293 images. These are annotation
+sensitivities on selected paired subsets, not independent estimates of
+annotation reliability. All new models retain the same primary masks and
+never choose the more favorable annotation per image.
+
+\subsection{Six-case automatic forecasts and imaging stress}
+\begin{table}[htbp]\centering\scriptsize
+\input{generated/automation_raw.tex}
+\caption{Declared primary seed 11, plus historical v4, on all six original
+forecast cases. Conditional MAE uses only issued cases. The paired bounds
+retain all cases and expose incomplete systems. No favorable conditional score
+can establish all-case superiority.}\label{tab:rawforecast}\end{table}
+The primary full-factor automatic front issues 2/6 original
+forecasts; its matched control issues 5/6. Its all-case MAE is
+identified only within $[0.035970, 0.702637]$, compared with $[0.057552, 0.224219]$ for the
+control. These statements retain uncertainty from failures without pretending
+that a failed forecast has a measured error of either zero or one. The
+historical fully automatic hybrid is replayed at MAE 0.089638, binding the new
+evaluator to the prior evidence. Reference-area hybrids remain component
+diagnostics and are not used to claim an automatic-area improvement.
+
+\begin{table}[htbp]\centering\scriptsize
+\input{generated/automation_stress.tex}
+\caption{Frozen imaging stresses for the primary full-factor front and historical
+v4 front. Bounds are acquisition-balanced all-case loss bounds, not uncertainty
+bands. Rows reuse the same six outcomes.}\label{tab:rawstress}\end{table}
+The stress matrix, seed variability, and cross-dataset rejection rates prevent
+a general reliability claim. QC can reject a useful image or accept an
+incorrect mask. Small-gap suppression may conceal threshold uncertainty, so
+the new inference records retain the unsuppressed uncertainty and a suppression
+flag. Source QC quantiles do not provide a target-domain coverage guarantee.
+Cropping also changes the visible field while the stress target is held fixed;
+that deliberate mismatch tests sensitivity and is not a biologically observed
+forecast task. No target-label calibration repairs these results.
+
+\subsection{A leaner implementation without an invented accuracy gain}
+All five source folds and the all-source transfer selection choose
+$\phi=\omega=1$, ordinary linear erosion. Thus the new damping degree of freedom
+does not improve the source-selected result. Selected MAE is 0.040482 on GigaDB,
+0.044498 on HUVEC and 0.069655 on SKOV-3; the last remains worse than frozen
+numerical MAE 0.068849. Removing geometry yields 0.049937, 0.044548 and
+0.067047, respectively. Spatial structure helps some domains and harms the
+tiny target cohort relative to uniform-within-support survival. Full-image
+uniform and shifted-shape controls are retained separately. HUVEC-only choice
+transferred to GigaDB gives 0.044026, showing source-domain selection sensitivity.
+Against the numerical reference on SKOV-3, the selected front improves four
+acquisitions and harms two, with mean MAE difference $+0.000806$; one of six
+exceeds the descriptive 0.01 harm margin. Mean excess harm is 0.008380 and the
+mean of the two worst acquisition contrasts is 0.032899. The descriptive
+20,000-resample acquisition bootstrap spans $[-0.020132,0.027570]$ and cannot
+certify independent-parent superiority. The near-zero average therefore hides
+material heterogeneity rather than establishing equivalence.
+
+The exact padding optimization has a measured same-host median speedup of
+8.39 times over three alternating-order passes of 68 linear-erosion cases.
+All 408 case/rule arrays are unchanged with maximum absolute difference zero.
+This is a genuine computational improvement to that component; it does not
+imply the same speedup for the segmentation-dominated raw pipeline or establish
+production throughput under a specified load.
+
+\subsection{What the complete manuscript does and does not establish}
+The current revision supplies executed ablations, an additional segmentation
+dataset, failure-aware metrics, preserved negative results, source code and
+fitted checkpoints. It remains a development study. The original full-width
+SimVP/PredFormer benchmark has source and fold preparation but no completed
+official fits; compact comparisons cannot substitute for those architectures.
+Both full-width definitions pass two synthetic batch-16 GPU optimizer steps
+(38,292,868 SimVP and 25,396,224 PredFormer parameters). SimVP first fails a
+20\% allocator cap and passes under a 50\% cap; PredFormer passes under 20\%.
+Observed driver allocations are 3.66 and 1.89 GB respectively. These bounded
+checks neither execute the 36-fit, 120-epoch matrix nor reproduce the upstream
+training frameworks. PredFormer's three unused profiling imports are omitted
+after an AST usage check; its layers and forward function are unchanged.
+There is no independently admitted, untouched cohort with certified biological
+parents, no independent-host scientific replication, and no publication or
+author-approval receipt. A publishable empirical audit can report mixed and
+negative findings; acceptance, clinical usefulness, and universal model
+superiority do not follow from software completeness.

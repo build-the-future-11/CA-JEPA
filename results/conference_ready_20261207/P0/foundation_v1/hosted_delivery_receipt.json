@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "ci_passed",
+  "task_status": {"P0.04": "passed", "P0.05": "passed"},
+  "remote": "https://github.com/build-the-future-11/CA-JEPA.git",
+  "branch": "codex/framework-followthrough-20261202",
+  "pull_request": {
+    "number": 1,
+    "url": "https://github.com/build-the-future-11/CA-JEPA/pull/1",
+    "state": "OPEN",
+    "draft": true,
+    "base": "main",
+    "mergeable": "MERGEABLE"
+  },
+  "observed_head": "fc7c9abfe2a798ecc6eb157fbb649b811aef15a9",
+  "checks": [
+    {"workflow": "checks", "job": "cpu", "status": "COMPLETED", "conclusion": "SUCCESS", "run_id": 47817208117, "completed_at": "2026-12-07T12:11:35Z"},
+    {"workflow": "checks", "job": "cpu", "status": "COMPLETED", "conclusion": "SUCCESS", "run_id": 47817219593, "completed_at": "2026-12-07T12:11:41Z"}
+  ],
+  "truth_boundary": "The branch and draft PR are confirmed. Two hosted Linux checks passed on the observed head. This is an engineering gate, not independent scientific validation."
+}

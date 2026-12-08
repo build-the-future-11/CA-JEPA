@@ -1,6 +1,6 @@
 # Canonical research state
 
-Updated: 25 November 2026.
+Updated: 2 December 2026.
 
 This directory is the current index for project status. Historical protocols,
 reports and failures remain in their original locations and are not rewritten.
@@ -13,5 +13,7 @@ reports and failures remain in their original locations and are not rewritten.
 - `HANDOFF.md`: resumable next actions and external blockers.
 
 Scientific state: **mixed/negative development evidence; confirmatory work
-blocked**. Engineering state: **implemented and locally verified**. Submission
-state: **not conference-ready, not submitted, not pushed**.
+blocked**. Engineering state: **implemented, locally verified, and verified by
+hosted CI at the exact current revision**. Submission state: **not
+conference-ready, not submitted, and not formally released**. The public remote
+contains the current revision; that push does not establish scientific efficacy.

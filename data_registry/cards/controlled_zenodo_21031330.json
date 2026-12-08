@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset_id": "controlled_zenodo_21031330",
+  "source": "https://zenodo.org/records/21031330",
+  "version": "displayed record version discrepancy retained; no files acquired",
+  "role": ["candidate future untouched cohort"],
+  "license": {
+    "status": "not_admitted",
+    "dataset": null,
+    "DTA_required": true,
+    "DTA_signed": false,
+    "evidence": "data_registry/controlled_inquiry_sent_20261126.json"
+  },
+  "computation_allowed": false,
+  "redistribution": "prohibited_until_owner_and_DTA_terms_are_received",
+  "biological_parent_status": "unknown",
+  "confirmation_eligible": false,
+  "blockers": [
+    "access not granted",
+    "DTA not signed",
+    "32 reported sequences are not 32 verified independent parents",
+    "reviewed future masks and parent mapping unavailable"
+  ]
+}
