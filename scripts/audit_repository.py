@@ -661,10 +661,36 @@ for path in sorted(path for path in (ROOT/"results").rglob("receipt.json") if re
         published_during_audit.append(relative(path))
         continue  # This declared slot was pending when visited; validate on the next audit.
     value = read_json(path)
-    if isinstance(value, dict) and ("model_config" in value or (path.parent/"checkpoint.pt").exists()):
+    relative_path = relative(path)
+    is_p1_cpu_smoke = (
+        relative_path.startswith("results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_")
+        and isinstance(value, dict)
+        and value.get("status") == "completed"
+        and value.get("evidence_type") == "engineering_smoke_only"
+        and value.get("device") == "cpu"
+        and value.get("precision") == "fp32"
+        and value.get("configuration", {}).get("evaluation_roles") == ["select"]
+        and set(value.get("evaluations", {})) == {"select_clean"}
+    )
+    if is_p1_cpu_smoke:
+        checkpoint = path.parent / "checkpoint.pt"
+        if not checkpoint.is_file():
+            limitations.append(
+                f"{relative_path}: engineering-only checkpoint is excluded by repository policy; "
+                "the tracked receipt retains its digest"
+            )
+            bind_file(path)
+            other_receipts.append(relative_path)
+        elif value.get("checkpoint_sha256") != sha(checkpoint):
+            problem(path, "P1 engineering smoke checkpoint binding changed")
+        else:
+            bind_file(checkpoint)
+            bind_file(path)
+            other_receipts.append(relative_path)
+    elif isinstance(value, dict) and ("model_config" in value or (path.parent/"checkpoint.pt").exists()):
         problem(path, "Training receipt is outside any declared method/seed matrix")
     else:
-        other_receipts.append(relative(path))
+        other_receipts.append(relative_path)
 for path in sorted(path for path in (ROOT/"results").rglob("failure.json") if retained_result(path)):
     if path.resolve() not in seen_failures:
         if path.parent.resolve() in declared_run_dirs: published_during_audit.append(relative(path))

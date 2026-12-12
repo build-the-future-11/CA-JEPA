@@ -7,10 +7,10 @@
 ## Status summary
 
 - Total tasks: **85**
-- Passed: **17**
-- Ready: **0**
-- Planned: **58**
-- Externally blocked: **10**
+- Passed: **20**
+- Ready: **2**
+- Planned: **54**
+- Externally blocked: **9**
 
 ## Execution order
 
@@ -33,10 +33,18 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## P1
 
-- [ ] **P1.01 · EXTERNALLY_BLOCKED** — Materialize verified parent folds (owner: `engineering_and_data_owner`; gate: `B`; depends on: P0.09)
+- [x] **P1.01 · PASSED** — Materialize verified parent folds (owner: `engineering_and_data_owner`; gate: `B`; depends on: P0.09)
+  - Evidence: `configs/conference_ready/gigadb_parent_registry.json`, `results/conference_ready_20261207/P1/parent_folds_v2/receipt.json`, `results/conference_ready_20261207/P1/parent_folds_v2/p1_splits.json`
+  - Note: The source paper explicitly identifies the 31 named GigaDB movies as independent experiments and maps every name to a cell-line/treatment condition. All 31 trajectory hashes in the 256-pixel cache match; five outer and three nested inner folds were allocated without model outcomes or endpoint values, with zero parent overlap. Missing dates, plates and wells remain unavailable and are not inferred; this admission is development-only and does not make the cohort confirmatory. The v2 receipt supersedes the initial 64-pixel binding so P2 can reuse an exact P1 baseline.
 - [x] **P1.02 · PASSED** — Verify candidate and comparator registry (owner: `engineering`; gate: `A`; depends on: P0.06)
-- [ ] **P1.03 · PLANNED** — Freeze 125-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.01, P1.02)
-- [ ] **P1.04 · PLANNED** — Run two-slot compute pilot (owner: `engineering`; gate: `C`; depends on: P1.03)
+  - Evidence: `configs/conference_ready/p1_model_registry.json`, `results/conference_ready_20261207/P1/model_registry_v3/receipt.json`
+  - Note: The v3 receipt binds the actual three metadata features and one causal context feature and instantiates all five declared arms. Earlier receipts are retained as superseded pre-dispatch evidence after input-contract defects were found.
+- [x] **P1.03 · PASSED** — Freeze 125-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.01, P1.02)
+  - Evidence: `results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json`, `results/conference_ready_20261207/P1/protocol_v7/receipt.json`
+  - Note: The source-bound v7 protocol freezes 125 final slots, 375 synchronized inner shadow fits, aggregate parent-balanced common-epoch selection, rotating fit/meta roles for final refits, one outer-test opening, failure retention, and two pilot slots. No outcome was opened. v1-v6 remain immutable superseded evidence of the 64-pixel binding and subsequently caught metadata, context, typing, and source-binding defects; none was dispatched.
+- [ ] **P1.04 · READY** — Run two-slot compute pilot (owner: `engineering`; gate: `C`; depends on: P1.03)
+  - Evidence: `results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/failure.json`, `results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/p1_compute_pilot.json`
+  - Note: The sealed-fold runner completed both arms in a CPU/FP32 engineering smoke and retained the earlier harness failure. It opened no outer-test outcomes. Canonical P1.04 remains ready, not passed: it requires the two full CUDA/BF16 arms, peak VRAM, timing, checkpoint, and precision-parity receipts.
 - [ ] **P1.05 · PLANNED** — Execute 125-slot matrix (owner: `engineering`; gate: `D`; depends on: P1.04)
 - [ ] **P1.06 · PLANNED** — Run frozen image interventions (owner: `engineering`; gate: `D`; depends on: P1.05)
 - [ ] **P1.07 · PLANNED** — Analyze parent-level effects (owner: `engineering_and_statistician`; gate: `D`; depends on: P1.05, P1.06)
@@ -63,8 +71,11 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P3.03 · PASSED** — Run five pretraining seeds (owner: `engineering`; gate: `D`; depends on: P3.02)
   - Evidence: `results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/submission_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_01_failure.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_infrastructure_fix.patch`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_submission.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/kaggle_execution_receipt.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/reconciliation.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_terminal_success.json`
   - Note: Kaggle version 1 remains a failed infrastructure attempt with 0/5 slots. The infrastructure-only version-2 retry preserved the frozen commit/data/seeds/model/budgets/analysis and completed all five seeds on Tesla T4. The downloaded 322,475,363-byte archive and every retained history, receipt, transcript, and checkpoint digest independently reconciled 5/5. This is self-supervised representation-development evidence only, not forecasting, segmentation, or protected-confirmation efficacy.
-- [ ] **P3.04 · PLANNED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
-- [ ] **P3.05 · PLANNED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
+- [x] **P3.04 · PASSED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
+  - Evidence: `results/conference_ready_20261207/P3/transfer_stage1_v1/p3_transfer_stage1.json`, `results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json`
+  - Note: Frozen against P1 protocol v7 and all five hash-verified P3 checkpoints: 75 pretrained-policy slots plus five scratch controls, with 240 inner shadows and no outer-test outcome opened. The trainer now implements and tests frozen, full-finetune, and last-two-stage encoder policies.
+- [ ] **P3.05 · READY** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
+  - Note: All protocol and checkpoint dependencies pass. Execution requires admitted CUDA capacity for 80 final slots plus 240 inner shadow fits; no stage-one outcome has been opened.
 - [ ] **P3.06 · PLANNED** — Freeze 120-fit transfer stage two (owner: `engineering_and_statistician`; gate: `B`; depends on: P3.05)
 - [ ] **P3.07 · PLANNED** — Run remaining transfer folds (owner: `engineering`; gate: `D`; depends on: P3.06)
 - [ ] **P3.08 · PLANNED** — Analyze representation and forecasting (owner: `engineering_and_statistician`; gate: `D`; depends on: P3.07)

@@ -18,11 +18,12 @@
     "results/fourier_20261119/software_verification.json: historical verified test source changed after the receipt: tests/test_residual.py; the current suite is verified separately",
     "results/fourier_20261119/software_verification.json: historical verified test source changed after the receipt: tests/test_spectral.py; the current suite is verified separately",
     "results/fourier_20261119/software_verification.json: historical verified test source changed after the receipt: tests/test_spectral_integration.py; the current suite is verified separately",
+    "results/fourier_20261119/software_verification.json: historical verified test source changed after the receipt: tests/test_training.py; the current suite is verified separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-12-12T13:46:25.270424+00:00",
-  "audit_completed_at_utc": "2026-12-12T13:53:16.065056+00:00",
+  "audit_started_at_utc": "2026-12-12T15:39:14.869757+00:00",
+  "audit_completed_at_utc": "2026-12-12T15:44:36.738999+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -4186,7 +4187,23 @@
     "results/completion_diagnostics_20261201/receipt.json",
     "results/completion_refit_baselines_20261201/receipt.json",
     "results/completion_refit_neural_20261201/receipt.json",
+    "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/bounded_numerical/attempt-001/receipt.json",
+    "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_numerical/attempt-001/receipt.json",
+    "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_temporal_ca_jepa/attempt-001/receipt.json",
+    "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/bounded_numerical/attempt-001/receipt.json",
+    "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/bounded_temporal_ca_jepa/attempt-001/receipt.json",
     "results/conference_ready_20261207/P1/model_registry_v1/receipt.json",
+    "results/conference_ready_20261207/P1/model_registry_v2/receipt.json",
+    "results/conference_ready_20261207/P1/model_registry_v3/receipt.json",
+    "results/conference_ready_20261207/P1/parent_folds_v1/receipt.json",
+    "results/conference_ready_20261207/P1/parent_folds_v2/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v1/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v2/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v3/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v4/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v5/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v6/receipt.json",
+    "results/conference_ready_20261207/P1/protocol_v7/receipt.json",
     "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json",
     "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json",
     "results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/run/receipt.json",
@@ -4196,6 +4213,7 @@
     "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/receipt.json",
     "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/receipt.json",
     "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
+    "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json",
     "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json",
     "results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json",
     "results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json",
@@ -4248,6 +4266,7 @@
     "results/skov3_future_shape_transfer_20261127/receipt.json",
     "results/anatomy_rescue_20261127/failure.json",
     "results/anatomy_rescue_v2_20261127/failure.json",
+    "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/failure.json",
     "results/future_shape_fallback_gigadb_20261127_decode_failed/failure.json",
     "results/future_shape_fallback_gigadb_20261127_exact_signflip_interrupted/failure.json",
     "results/future_shape_fallback_gigadb_20261127_incomplete/failure.json",
@@ -4956,9 +4975,119 @@
       "sha256": "4413d6ccd719caf2881a0355d79d5cee83b4635742d183b059ae28285aee9cc2"
     },
     {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/bounded_numerical/attempt-001/checkpoint.pt",
+      "bytes": 24080626,
+      "sha256": "f9fd2fdc0f1306126e7e32acce1158e07880ff385f95f8fc9927bb786b52abbf"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/bounded_numerical/attempt-001/receipt.json",
+      "bytes": 7878,
+      "sha256": "09f425940ed75c3e79123c50f148377284f93b1f3c6face8247429fa44946af6"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/failure.json",
+      "bytes": 238,
+      "sha256": "56a039e3f257464d54a99c8057bbe980d49fe5c30169572d484dbc65fb5c18ea"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_numerical/attempt-001/checkpoint.pt",
+      "bytes": 104693,
+      "sha256": "5bae73bfd2070a87b802c4e6f54850dbc39d4abc68cea7c6e1120443ad9c8126"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_numerical/attempt-001/receipt.json",
+      "bytes": 7500,
+      "sha256": "a8852d8682b4bda2312f494b95c3f2d049fc0ff7455c51f14df6877fc393cee3"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_temporal_ca_jepa/attempt-001/checkpoint.pt",
+      "bytes": 106357,
+      "sha256": "496b310e8be3cd84d7c74ed477905bb6942062748234dfdbee7161665e7e2dbf"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_temporal_ca_jepa/attempt-001/receipt.json",
+      "bytes": 7587,
+      "sha256": "d19ad0cd04ca640c5eaafeb8be40f9dabc41f6c6bf400b7b53d5d045b53bbc73"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/bounded_numerical/attempt-001/checkpoint.pt",
+      "bytes": 104693,
+      "sha256": "5bae73bfd2070a87b802c4e6f54850dbc39d4abc68cea7c6e1120443ad9c8126"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/bounded_numerical/attempt-001/receipt.json",
+      "bytes": 7501,
+      "sha256": "297226876887194f8b0fedf898e5d05b4e3152b56aa11e6c8eceb5482243674b"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/bounded_temporal_ca_jepa/attempt-001/checkpoint.pt",
+      "bytes": 106357,
+      "sha256": "496b310e8be3cd84d7c74ed477905bb6942062748234dfdbee7161665e7e2dbf"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/bounded_temporal_ca_jepa/attempt-001/receipt.json",
+      "bytes": 7588,
+      "sha256": "bf0db9f94f2ec526c561067537eef00dc151c2681da52a7e60ed7ecfa34e60f4"
+    },
+    {
       "path": "results/conference_ready_20261207/P1/model_registry_v1/receipt.json",
       "bytes": 935,
       "sha256": "12840136b61620dd0973c3ccc846850659bcc5e877c853c134b44e63e3bd3729"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/model_registry_v2/receipt.json",
+      "bytes": 935,
+      "sha256": "dce143efeede057b278d4f29ae0b0ae2e44a1e234df4017328f411caee9541c0"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/model_registry_v3/receipt.json",
+      "bytes": 935,
+      "sha256": "6f6ee860a29cb628a6cbac393335ca9cde39bc07f8451e2298ac24cb14baa08a"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/parent_folds_v1/receipt.json",
+      "bytes": 2036,
+      "sha256": "2c80a7f1740f31281c2e77a0e708857bc37f21bac0a20b9875f444d58bfaa3a0"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/parent_folds_v2/receipt.json",
+      "bytes": 2105,
+      "sha256": "b5f74ee0674234e0f199de82b9da6c7352a7a5ec6583d5f46fdd954e4f43268e"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v1/receipt.json",
+      "bytes": 793,
+      "sha256": "9ae89cebbe965e65c9e8a651ff2a65c57d04d0897107ff00586a144f499411de"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v2/receipt.json",
+      "bytes": 793,
+      "sha256": "dc84c26a23d261fa3ce5659f2ad1e28a158b0fa5bb707db329013a8fcfc9e26e"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v3/receipt.json",
+      "bytes": 793,
+      "sha256": "f3c5f80083b66cde05411e948c68354a573dd5fc57c4665ef6a582c7faf8012c"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v4/receipt.json",
+      "bytes": 793,
+      "sha256": "6979535a8a110bdc8f7a18f360a10627051a56a3f96cea28516a9927143619fe"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v5/receipt.json",
+      "bytes": 793,
+      "sha256": "3ab03f34191f9a840fd3fec1a98495981d46833beb683f6960ab148d3473bd54"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v6/receipt.json",
+      "bytes": 793,
+      "sha256": "6846a3e81929fd22e097759bc8f592c0966d6bb05ea75b448154fc2d10d1fbce"
+    },
+    {
+      "path": "results/conference_ready_20261207/P1/protocol_v7/receipt.json",
+      "bytes": 793,
+      "sha256": "87e7d14539b9de5eceb073bf23a92ef4f85fd252af72982ef8c08b1a0043ed12"
     },
     {
       "path": "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json",
@@ -5044,6 +5173,11 @@
       "path": "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
       "bytes": 1626,
       "sha256": "adf2e5264ec77bfc617e623b96dd6ddc3859a5b6db8b4be9df558e07059eda02"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json",
+      "bytes": 516,
+      "sha256": "71b065e2eecace2186a8bd181853aab62e47449b3090667b36c712e27cac06ce"
     },
     {
       "path": "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json",
@@ -58297,8 +58431,8 @@
     },
     {
       "path": "src/ca_jepa/training.py",
-      "bytes": 27150,
-      "sha256": "04740f1487c2b346cb647b746f2c48f6dbda47cdbfc1b40133fac46527f5f30e"
+      "bytes": 31285,
+      "sha256": "09a2817f143619646270bcef0df5670e5ac7ad30e6b543942ab5fa9764d815d3"
     },
     {
       "path": "src/ca_jepa/video_benchmark_adapter.py",
@@ -58392,8 +58526,8 @@
     },
     {
       "path": "tests/test_training.py",
-      "bytes": 3897,
-      "sha256": "066f2066441778032dfafb3c103926d72be7b12ef690cb1ea8e6ed383e1ce904"
+      "bytes": 5161,
+      "sha256": "e65a500998be41ac3797eafe9766b43989aa44b9889a153235b4a64e679c1f00"
     }
   ],
   "scope": "Artifact/configuration/prospective-row integrity; retained failures and legacy provenance remain explicit. Not biological validity, predictive efficacy, or proof that all proposed studies are complete."

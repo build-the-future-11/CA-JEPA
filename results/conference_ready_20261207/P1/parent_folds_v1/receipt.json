@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task": "P1.01",
+  "status": "passed",
+  "claim_boundary": "Verified independent-experiment grouping for the 31 exposed GigaDB development movies only; not confirmation evidence and not a physical-time audit.",
+  "authoritative_source": {
+    "dataset_url": "https://gigadb.org/dataset/100118",
+    "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341232/",
+    "paper_doi": "10.1186/s13742-015-0049-6",
+    "source_table": "Table 2",
+    "source_claim": "The paper describes the named movies as independent experiments and gives the experiment names for each cell-line/treatment condition."
+  },
+  "registry_sha256": "f4f80db4875000a82a5601dd503cd20d24ec9e36f1a8041893c6d8a2db603788",
+  "local_manifest_sha256": "d7d8a7c453ffad90f0794b71dacf123a1d199e009e3bd0b916ffe405541614d8",
+  "biological_manifest_sha256": "aa4c0e106e29328c211b701a573693e1df0735d2223825bf4f79f1d03e260d1d",
+  "p1_splits_sha256": "de5d61ca47d004a0a228ac63c65c0b8096a67db94a71ae912313cde2b0deda6e",
+  "verified_parent_count": 31,
+  "unresolved_attributes": [
+    "preparation date",
+    "plate identifier",
+    "well identifier"
+  ],
+  "unresolved_attribute_disposition": "Do not infer the missing attributes. Because the source calls each admitted movie an independent experiment and no experiment is subdivided across folds, the missing lower-level labels cannot create cross-fold overlap within this cohort.",
+  "clock_policy": "acquisition index only unless a separately verified per-movie physical clock is admitted",
+  "confirmation_eligible": false,
+  "fold_verification": {
+    "outer_parent_overlap": 0,
+    "inner_parent_overlap": 0,
+    "each_parent_outer_test_count": 1,
+    "allocation_uses_model_outcomes": false,
+    "allocation_uses_endpoint_values": false
+  },
+  "audit": {
+    "status": "admitted",
+    "purpose": "development",
+    "rows": 31,
+    "verified_parents": 31,
+    "errors": [],
+    "warnings": []
+  },
+  "content_binding_sha256": "a903056b21065748bc401f8d655d409572c90611b6047f129ca243c85c5c1a9f"
+}

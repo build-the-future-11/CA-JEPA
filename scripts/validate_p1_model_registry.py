@@ -59,6 +59,8 @@ def validate(path: Path) -> dict[str, Any]:
         raise ValueError("P1 learned-fit matrix must equal 125")
     if len(set(matrix["seeds"])) != len(matrix["seeds"]):
         raise ValueError("P1 seeds must be unique")
+    if payload["model_config"].get("metadata_dim") != 3 or payload["model_config"].get("context_dim") != 1:
+        raise ValueError("P1 registry must bind the three metadata and one context features")
 
     observed: dict[str, dict[str, int]] = {}
     for arm in arms:

@@ -5,7 +5,8 @@
   "model_config": {
     "image_channels": 1,
     "numerical_dim": 4,
-    "metadata_dim": 2,
+    "metadata_dim": 3,
+    "context_dim": 1,
     "widths": [32, 64, 128, 256],
     "blocks_per_stage": 2,
     "latent_dim": 128,
@@ -25,11 +26,11 @@
     "temporal_delta_max": 0.5
   },
   "learned_arms": [
-    {"id": "bounded_numerical", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6003726, "expected_trainable_parameters": 3178078, "role": "separately fitted numerical anchor"},
-    {"id": "bounded_static_ca_jepa", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6003726, "expected_trainable_parameters": 3178078, "role": "static-image bounded candidate"},
-    {"id": "bounded_temporal_ca_jepa", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6020111, "expected_trainable_parameters": 3194463, "role": "primary temporal bounded candidate"},
-    {"id": "cnn_gru", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6003406, "expected_trainable_parameters": 3177758, "role": "supervised visual CNN-GRU comparator; not SimVP"},
-    {"id": "convlstm", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.vision_baselines.ConvLSTMForecaster", "expected_parameters": 21971, "expected_trainable_parameters": 21971, "role": "compact causal ConvLSTM comparator"}
+    {"id": "bounded_numerical", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6005006, "expected_trainable_parameters": 3179358, "role": "separately fitted numerical anchor"},
+    {"id": "bounded_static_ca_jepa", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6005006, "expected_trainable_parameters": 3179358, "role": "static-image bounded candidate"},
+    {"id": "bounded_temporal_ca_jepa", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6021391, "expected_trainable_parameters": 3195743, "role": "primary temporal bounded candidate"},
+    {"id": "cnn_gru", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.model.CAJEPA", "expected_parameters": 6004686, "expected_trainable_parameters": 3179038, "role": "supervised visual CNN-GRU comparator; not SimVP"},
+    {"id": "convlstm", "implementation": "ca_jepa.training.METHODS", "model": "ca_jepa.vision_baselines.ConvLSTMForecaster", "expected_parameters": 22003, "expected_trainable_parameters": 22003, "role": "compact causal ConvLSTM comparator"}
   ],
   "deterministic_and_kernel_baselines": [
     {"id": "constant_rate", "callable": "ca_jepa.baselines.constant_rate"},
@@ -43,12 +44,13 @@
     "seeds": [11, 23, 37, 51, 71],
     "learned_arms": 5,
     "declared_learned_fits": 125,
-    "fold_identity_source": "P1.01 verified biological-parent folds; unresolved at registry creation"
+    "fold_identity_source": "results/conference_ready_20261207/P1/parent_folds_v2/p1_splits.json; source-named independent GigaDB development experiments bound to the 256-pixel cache"
   },
   "forbidden_claims": [
     "cnn_gru is not SimVP or SimVPv2",
     "convlstm is a compact comparator and not an official framework reproduction",
     "implemented and instantiated does not mean scientifically validated",
-    "no fit may start until P1.01 parent folds and P1.03 protocol are frozen"
+    "P1.01 is resolved for exposed GigaDB development; no fit may start until P1.03 protocol is frozen",
+    "metadata_dim 3 and context_dim 1 are bound to the retained trajectory cache; earlier mismatched registry receipts and dependent protocols are superseded"
   ]
 }

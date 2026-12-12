@@ -8,7 +8,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 349 tests passed after terminal-output reconciliation hardening.
+- [x] Re-run the complete local test suite: 361 tests passed after parent-fold, protocol, compute-pilot, and transfer-policy hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -32,9 +32,11 @@
 
 ## C. Advance every newly unblocked dependent task
 
-- [x] Re-evaluate P3.04 after P3.03 reaches a terminal state; it remains blocked by the unmet P1.03 verified-parent protocol.
-- [ ] Do not freeze or run P3 transfer stages unless P1.03 verified-parent protocol and P3.03 dependencies are both satisfied.
-- [x] Re-evaluate P0-P8 readiness after P3 reconciliation; no additional scientific task is admitted by the remaining dependencies.
+- [x] Re-evaluate P3.04 after P3.03 reaches a terminal state; P1.03 is now source-bound and both dependencies pass.
+- [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
+- [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
+- [ ] Run P3.05 only on admitted CUDA capacity; 80 final slots and 240 inner shadow fits remain ready but undispatched.
+- [x] Re-evaluate P0-P8 readiness after P1/P3 protocol closure; P1.04 and P3.05 are the admitted compute tasks.
 - [x] Generate a precise external-blocker packet for tasks that still require a second host, data owner, statistician, custodian, ethics/DTA action, licensing, or author decisions.
 - [x] Check existing data-owner correspondence. A controlled-access DTUA exists, but human execution is required and the offered dataset lacks the biological grouping and outcome metadata needed for P7 confirmation.
 - [x] Verify the current PredFormer default branch still lacks a root license and open upstream clarification issue #20. P6.01 remains externally blocked pending an authoritative response.
@@ -51,7 +53,11 @@
 ## External gates that cannot be self-certified
 
 - [ ] P0.11 independent second-host restore.
-- [ ] P1.01 authoritative biological-parent mapping and verified folds.
+- [x] P1.01 source-attributed parent mapping and verified folds for all 31 exposed GigaDB development experiments; this does not confer confirmation eligibility.
+- [x] P1.03 freeze 125 final slots with synchronized three-fold shadow selection, an outcome-blind final refit, and exact source/data/model hashes (v7).
+- [ ] P1.04 admit CUDA compute and run the fixed numerical and temporal pilot slots before any wider dispatch.
+- [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
+- [ ] P3.05 admit CUDA compute for the first-fold transfer matrix and source-only policy selection.
 - [ ] P6.01 official-source licensing and dependency resolution.
 - [ ] P7 data-owner eligibility, DTA/ethics clearance, independent custody/statistics, untouched cohort, and blinded annotation.
 - [ ] P8 author/venue/declaration/release/submission decisions after upstream scientific gates close.

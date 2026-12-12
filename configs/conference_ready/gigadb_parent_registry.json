@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset_id": "gigadb_100118",
+  "source": {
+    "dataset_url": "https://gigadb.org/dataset/100118",
+    "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341232/",
+    "paper_doi": "10.1186/s13742-015-0049-6",
+    "source_table": "Table 2",
+    "source_claim": "The paper describes the named movies as independent experiments and gives the experiment names for each cell-line/treatment condition."
+  },
+  "admission": {
+    "role": "development only",
+    "parent_definition": "one source-named experiment is one independent biological parent",
+    "field_definition": "the deposited movie is the atomic admitted field for its experiment",
+    "unavailable_attributes": [
+      "preparation date",
+      "plate identifier",
+      "well identifier"
+    ],
+    "unavailable_attribute_policy": "Do not infer the missing attributes. Because the source calls each admitted movie an independent experiment and no experiment is subdivided across folds, the missing lower-level labels cannot create cross-fold overlap within this cohort.",
+    "clock_policy": "acquisition index only unless a separately verified per-movie physical clock is admitted",
+    "confirmation_eligible": false
+  },
+  "experiments": [
+    {"cell_line": "DA3", "treatment": "Control", "local_condition": "DA3_cell-line_Control", "experiment_ids": ["SN29_L1", "SN29_L5", "SN29_L6", "SN77_L1", "SN77_L2", "SN77_L8"]},
+    {"cell_line": "DA3", "treatment": "+HGF/SF", "local_condition": "DA3_cell-line_+HGF/SF", "experiment_ids": ["SN29_L8", "SN29_L9", "SN29_L10", "SN29_L11", "SN29_L12"]},
+    {"cell_line": "DA3", "treatment": "PHA", "local_condition": "DA3_cell-line_PHA", "experiment_ids": ["SN77_L20", "SN77_L28", "SN77_L29", "SN77_L30"]},
+    {"cell_line": "DA3", "treatment": "PHA+HGF/SF", "local_condition": "DA3_cell-line_PHA+HGF/SF", "experiment_ids": ["SN77_L33", "SN77_L35", "SN77_L36", "SN77_L38", "SN77_L40", "SN77_L41"]},
+    {"cell_line": "MDCK", "treatment": "Control", "local_condition": "MDCK_cell-line_Control", "experiment_ids": ["DKWH7_L1", "DKWH7_L3", "DKWH7_L10", "DKWH7_L15", "DKWH7_L16"]},
+    {"cell_line": "MDCK", "treatment": "+HGF/SF", "local_condition": "MDCK_cell-line_+HGF/SF", "experiment_ids": ["DKWH7_L4", "DKWH7_L5", "DKWH7_L6", "DKWH7_L18", "DKWH7_L19"]}
+  ]
+}

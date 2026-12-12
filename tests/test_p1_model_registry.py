@@ -8,5 +8,5 @@ def test_p1_registry_instantiates_exact_declared_models() -> None:
 
     assert result["status"] == "passed"
     assert result["learned_fit_slots"] == 125
-    assert result["observed_models"]["bounded_temporal_ca_jepa"]["parameters"] == 6_020_111
-    assert result["observed_models"]["convlstm"]["parameters"] == 21_971
+    assert result["observed_models"]["bounded_temporal_ca_jepa"]["parameters"] == 6_021_391
+    assert result["observed_models"]["convlstm"]["parameters"] == 22_003

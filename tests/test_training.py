@@ -2,8 +2,36 @@ import copy
 import pytest
 import torch
 from ca_jepa.data import make_synthetic,split_groups
-from ca_jepa.training import train_run, seed_all, shuffle_metadata_rows
+from ca_jepa.training import (
+    configure_encoder_trainability,
+    move_batch,
+    resolve_device,
+    seed_all,
+    shuffle_metadata_rows,
+    train_run,
+)
 from ca_jepa.model import CAJEPA, ModelConfig
+
+
+def test_device_resolution_and_batch_move_fail_closed(monkeypatch):
+    batch={"x":torch.ones(2),"ids":["a","b"]}
+    moved=move_batch(batch,"cpu")
+    assert moved["x"].device.type=="cpu" and moved["ids"]==batch["ids"]
+    assert resolve_device("cpu").type=="cpu"
+    monkeypatch.setattr(torch.cuda,"is_available",lambda:False)
+    with pytest.raises(RuntimeError,match="CUDA"):
+        resolve_device("cuda")
+
+
+def test_last_two_encoder_stages_are_the_only_unfrozen_stages():
+    model=CAJEPA(ModelConfig(metadata_dim=3,context_dim=1,stem_stride=4))
+    configure_encoder_trainability(model,"last_two_stages",model.config.blocks_per_stage)
+    blocks=[module for module in model.encoder.body if module.__class__.__name__=="ResidualBlock"]
+    assert len(blocks)==8
+    assert not any(parameter.requires_grad for block in blocks[:4] for parameter in block.parameters())
+    assert all(parameter.requires_grad for block in blocks[4:] for parameter in block.parameters())
+    projection=[module for module in model.encoder.body if isinstance(module,torch.nn.Linear)]
+    assert len(projection)==1 and all(parameter.requires_grad for parameter in projection[0].parameters())
 
 
 def test_metadata_shuffle_preserves_rows_and_nonshuffle_model_initialization():

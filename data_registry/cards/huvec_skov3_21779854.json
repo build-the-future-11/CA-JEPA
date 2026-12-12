@@ -2,7 +2,7 @@
   "schema_version": 1,
   "dataset_id": "huvec_skov3_21779854_v2",
   "source": "https://zenodo.org/records/21779854",
-  "version": "v2 only; v1 and v2 must not be mixed",
+  "version": "v2 historical only; superseded by v3.0.0 / Zenodo 23453791 for all new work",
   "role": ["segmentation development", "retrospective transfer development", "stress evaluation"],
   "license": {
     "status": "verified",
@@ -16,6 +16,7 @@
   "confirmation_eligible": false,
   "reasons_not_confirmation": [
     "outcomes repeatedly used for development",
+    "v2 SKOV-3 field labels were later reported wrong for 212 of 330 derivable images and the v2 partition is superseded",
     "authoritative biological-parent hierarchy unavailable",
     "only six SKOV-3 forecast series in the current endpoint"
   ]

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "admitted_for_physical_unit_segmentation_development_only",
+  "audited_on": "2026-12-12",
+  "record": "https://zenodo.org/records/23453791",
+  "repository": "https://github.com/nykemariotto/scratch-assay-segmentation",
+  "commit": "56e0ec660e9eee02c868b79a0d0dff8e84cc7ad8",
+  "mapping_path": "data/mapping_dataset_v3_poco.csv",
+  "mapping_blob_sha": "b9df7b91ec444a1fd42f32cc731da142091d5e73",
+  "mapping_summary": {
+    "rows": 1369,
+    "active_rows": 1363,
+    "active_ea_hy926_rows": 1030,
+    "active_skov3_rows": 333,
+    "active_physical_units": 152,
+    "ea_hy926_units": 128,
+    "skov3_units": 24,
+    "partition_crossing_units": 0,
+    "missing_active_unit_ids": 0,
+    "missing_active_partition_ids": 0
+  },
+  "source_reported_corrections": {
+    "v2_skov3_wrong_field_labels": 212,
+    "v2_skov3_wrong_well_labels": 3,
+    "v3_policy": "derive SKOV-3 field and well from acquisition order and split by physical well"
+  },
+  "unresolved_source_caveats": [
+    "The source could not determine whether 19 repeated EA.hy926 well labels from two raw-export batches identify the same wells, so it conservatively merged them.",
+    "Three P1-control SKOV-3 images at 72 hours were assigned to validation well 1 by a pre-draw rule; the laboratory later reported one image per well, which can overlap two validation images with training wells. The source says the test partition is unaffected.",
+    "The mapping establishes physical units, not independent biological preparations."
+  ],
+  "claim_boundary": "This audit improves P5 input provenance and prevents v2 partition reuse. It does not satisfy P1 biological-parent or P7 confirmation gates."
+}

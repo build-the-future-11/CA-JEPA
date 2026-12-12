@@ -12,11 +12,16 @@
   },
   "computation_allowed": true,
   "redistribution": "Raw data excluded from the model bundle; derived artifacts require attribution and preservation of per-file caveats.",
-  "biological_parent_status": "unverified",
+  "biological_parent_status": "verified_for_the_31_source_named_development_experiments",
+  "parent_evidence": {
+    "source": "Zaritsky et al. 2015, DOI 10.1186/s13742-015-0049-6",
+    "mapping": "The paper identifies the 31 named GigaDB movies as independent experiments and maps each name to a cell-line/treatment condition in Table 2.",
+    "local_receipt": "results/conference_ready_20261207/P1/parent_folds_v2/receipt.json"
+  },
   "confirmation_eligible": false,
   "reasons_not_confirmation": [
     "outcomes repeatedly inspected",
-    "shared preparation/day/plate/well relationships unresolved",
+    "the independent-experiment mapping is admitted only for exposed development",
     "acquisition indices are not verified common physical hours"
   ]
 }

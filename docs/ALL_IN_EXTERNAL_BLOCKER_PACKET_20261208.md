@@ -10,12 +10,15 @@
 **Required receipt:** host/environment identity, archive and manifest hashes, clean installation transcript, full test and coverage result, repository audit result, and explicit confirmation that no local uncommitted files were used.  
 **Unblocks:** P0.12, then the dependency-correct P2, P4, and P5 protocol paths.
 
-## P1.01 — Authoritative biological-parent folds
+## P1.01 — Resolved for GigaDB development on 12 December 2026
 
-**Owner needed:** assay/data owner plus engineering reviewer.  
-**Required input:** authoritative mapping from every admitted acquisition/case to biological preparation, day, plate, well, field, treatment, and exclusion identity; duplicate and leakage decisions; rights to use the mapping for the declared study.  
-**Required receipt:** signed or source-attributed mapping, immutable digest, unresolved rows, parent counts, fold allocation, and a fail-closed statement that no model outcome selected the folds.  
-**Unblocks:** P1.03 and the P1 matrix; P2 and P3 transfer stages also depend on that frozen parent protocol.
+The peer-reviewed source explicitly describes the 31 named GigaDB movies as independent experiments and maps every name to a cell-line/treatment condition in Table 2. The local audit matched all 31 names and 256-pixel trajectory hashes, admitted each whole experiment as one development parent, and created five outer plus three nested inner folds with no parent overlap and no use of outcomes. The immutable evidence is in `results/conference_ready_20261207/P1/parent_folds_v2/`; it supersedes the retained 64-pixel v1 binding.
+
+Preparation dates, plate identifiers and well identifiers remain unpublished and are not inferred. Because no named experiment is subdivided across folds, those missing lower-level labels do not create overlap inside this development cohort. This resolution does not make GigaDB a protected confirmation cohort. P1.03 is now source-bound in protocol v7; P1.04 requires admitted CUDA/BF16 compute for the two declared pilot slots before wider dispatch. A sealed-fold CPU smoke completed both arms but is engineering evidence only.
+
+## P3.05 — Admitted transfer compute
+
+P3.04 is frozen: 75 pretrained-policy slots plus five scratch controls, backed by all five reconciled pretraining checkpoints and 240 inner shadow fits. No outer-test outcome was opened. P3.05 now requires admitted CUDA capacity and immutable per-slot receipts. A queued or partially completed matrix cannot select a policy, and policy selection may use only the three source inner folds from outer fold zero.
 
 ## P6.01 — Official-model licensing and inputs
 

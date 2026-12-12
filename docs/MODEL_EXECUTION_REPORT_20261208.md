@@ -14,7 +14,7 @@ blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 349 tests passed in the final full suite after terminal-output reconciliation hardening.
+- 361 tests passed in the final full suite after parent-fold, protocol, compute-pilot, and transfer-policy hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -102,14 +102,14 @@ The program cannot be completed locally because it still requires, in dependency
 order:
 
 - independent second-host restore and refits;
-- authoritative biological-parent mapping for P1;
-- protocol/statistical freezes and admitted compute for the P1–P6 matrices;
+- admitted CUDA compute for the source-bound P1 pilot and P3 transfer matrix;
+- dependency-correct protocol/statistical freezes and admitted compute for the remaining P2, P4, P5, and P6 matrices;
 - P6 source-license/dependency resolution;
 - an untouched cohort, data-owner eligibility, governance/DTA/ethics clearance,
   independent custodian/statistician, blinded annotation, and one-shot P7 review;
 - author/venue decisions, declarations, release approval, and submission actions.
 
-P3 pretraining is complete, but its transfer stage remains blocked by P1.03.
+P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity.
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,
 or conference submission is claimed complete by this report.
 

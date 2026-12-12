@@ -176,7 +176,7 @@ Does a causal image branch improve future wound-area prediction beyond an equal-
 
 - Image encoder: 7×7 stride-4 stem; residual stages 32, 64, 128, 256 channels; two 3×3 GroupNorm–GELU residual blocks per stage; global pooling; 128-dimensional latent.
 - Numerical stream: four causal numerical features into a 64-unit GRU.
-- Metadata stream: two declared metadata features through a 64-unit two-layer MLP. No treatment or laboratory variable enters unless available at issue time.
+- Metadata stream: three declared issue-time indicators (MDCK cell line, HGF/SF treatment, and PHA treatment) through a 64-unit two-layer MLP. No outcome-derived or post-issue variable enters.
 - Temporal image stream: 128-unit GRU plus absolute adjacent-frame-difference encoder. Difference is divided by observed interval, projected through a zero-initialized 128×128 layer, and gated to at most 0.5.
 - Dynamics: residual latent evolution with 256 hidden units and maximum six-unit integration steps.
 - Anchor: a learned image-independent numerical anchor with image-availability and image-context paths removed.

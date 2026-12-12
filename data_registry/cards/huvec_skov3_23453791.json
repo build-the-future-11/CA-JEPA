@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset_id": "huvec_skov3_23453791_v3",
+  "source": "https://zenodo.org/records/23453791",
+  "source_commit": "https://github.com/nykemariotto/scratch-assay-segmentation/commit/56e0ec660e9eee02c868b79a0d0dff8e84cc7ad8",
+  "version": "v3.0.0 only; v1 and v2 partitions are superseded",
+  "role": ["segmentation development", "physical-unit stress evaluation"],
+  "license": {
+    "status": "verified",
+    "dataset": "CC BY 4.0",
+    "code_is_separate": "Ultralytics-dependent code and detection weights are AGPL-3.0; the independent U-Net and statistical code are MIT.",
+    "evidence": "https://github.com/nykemariotto/scratch-assay-segmentation/blob/56e0ec660e9eee02c868b79a0d0dff8e84cc7ad8/dataset_v3/README.md"
+  },
+  "computation_allowed": true,
+  "redistribution": "Dataset and annotations may be redistributed under CC BY 4.0 with attribution; keep code and model licenses separate.",
+  "physical_unit_status": "verified_with_published_caveats",
+  "physical_unit_evidence": {
+    "mapping_blob_sha": "b9df7b91ec444a1fd42f32cc731da142091d5e73",
+    "rows": 1369,
+    "active_rows": 1363,
+    "active_physical_units": 152,
+    "partition_crossing_units": 0,
+    "skov3_wells": 24,
+    "audit": "data_registry/huvec_skov3_v3_source_audit_20261212.json"
+  },
+  "biological_parent_status": "uncertain",
+  "confirmation_eligible": false,
+  "reasons_not_confirmation": [
+    "outcomes and earlier partitions were used for development",
+    "physical wells are not documented as independent biological preparations",
+    "the source reports unresolved EA.hy926 batch/well identities and a three-image SKOV-3 validation ambiguity",
+    "the v3 partition is a segmentation partition, not a protected forecasting cohort"
+  ]
+}
