@@ -1,0 +1,30 @@
+{
+  "completed_utc": "2026-12-08T16:17:09.912287+00:00",
+  "results": [
+    {
+      "returncode": 0,
+      "slot_id": "seed-101",
+      "status": "passed"
+    },
+    {
+      "returncode": 0,
+      "slot_id": "seed-211",
+      "status": "passed"
+    },
+    {
+      "returncode": 0,
+      "slot_id": "seed-307",
+      "status": "passed"
+    },
+    {
+      "returncode": 0,
+      "slot_id": "seed-401",
+      "status": "passed"
+    },
+    {
+      "returncode": 0,
+      "slot_id": "seed-503",
+      "status": "passed"
+    }
+  ]
+}

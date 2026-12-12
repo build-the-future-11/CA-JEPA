@@ -1,14 +1,20 @@
 # CA-JEPA
 
-**8 December model execution:** the canonical 85-task
+**12 December terminal model follow-through:** private Kaggle kernel version 2
+completed all five declared P3 pretraining seeds in 34m29s on Tesla T4. The
+322,475,363-byte archive, five histories, ten checkpoints, transcripts, and
+receipts independently reconcile 5/5 with unchanged frozen source/data inputs.
+Selected validation-balanced self-supervised MSE is 0.015323 mean across seeds
+(sample standard deviation 0.000165). This closes P3.03 as representation
+development only; it does not establish forecasting, segmentation, biological,
+or protected-confirmation efficacy. P3.04 remains blocked by the unmet P1.03
+verified-parent protocol. The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,
 and external blockers; an unchecked task is not implied complete by planning text.
 The [execution report](docs/MODEL_EXECUTION_REPORT_20261208.md) records the local
-verification, audit repair, Kaggle failure diagnosis, and remaining approval gate.
-Private Kaggle kernel version 2 was submitted at 07:00:08 UTC with the frozen
-infrastructure-only `PYTHONPATH` repair; it initially entered `QUEUED`, and 0/5
-seeds remain counted until the retained outputs reconcile.
+verification, retained version-1 failure, terminal version-2 reconciliation, and
+remaining external gates.
 
 **3 December raw-image automation revision:** all 12 matched segmentation fits,
 13-model external/stress evaluation, and 323 tests are complete. The combined

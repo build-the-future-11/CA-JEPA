@@ -20,6 +20,21 @@ def render(ledger: dict[str, object]) -> str:
 
     statuses = Counter(str(task["status"]) for task in tasks)
     projects = sorted({str(task["project"]) for task in tasks})
+    p3_pretraining = next((task for task in tasks if task["id"] == "P3.03"), None)
+    if p3_pretraining is not None and p3_pretraining["status"] == "passed":
+        p3_boundary = (
+            "The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. "
+            "The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds "
+            "(sample standard deviation 0.000165). P3 transfer remains blocked by the verified-parent "
+            "P1.03 dependency; the pretraining result is not forecasting or segmentation efficacy. "
+        )
+    else:
+        p3_boundary = (
+            "The five-seed P3 pretraining matrix is the only `ready` experiment. Kaggle version 1 failed before "
+            "training because its admission subprocess lacked `PYTHONPATH=src`; 0/5 slots completed. An "
+            "infrastructure-only version-2 retry was submitted privately at 2026-12-08T07:00:08Z; no training "
+            "slot is complete until terminal outputs reconcile. "
+        )
     lines = [
         "# CA-JEPA model execution checklist",
         "",
@@ -78,11 +93,8 @@ def render(ledger: dict[str, object]) -> str:
             "",
             "## Current execution boundary",
             "",
-            "The five-seed P3 pretraining matrix is the only `ready` experiment. Kaggle version 1 failed before "
-            "training because its admission subprocess lacked `PYTHONPATH=src`; 0/5 slots completed. An "
-            "infrastructure-only version-2 retry was submitted privately at 2026-12-08T07:00:08Z and remains "
-            "queued; no training slot is complete until terminal outputs reconcile. "
-            "P0 second-host restore, verified P1 "
+            p3_boundary
+            + "P0 second-host restore, verified P1 "
             "parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. "
             "No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.",
             "",

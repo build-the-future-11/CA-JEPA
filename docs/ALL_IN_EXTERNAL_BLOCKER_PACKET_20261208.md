@@ -21,7 +21,7 @@
 
 **Owner needed:** author/rights reviewer, and PredFormer owner if upstream terms remain absent.  
 **Current evidence:** OpenSTL is hash-bound to Apache-2.0; pinned PredFormer revision `a1493c4` has no root license file even though setup metadata says Apache-2.0. Synthetic qualification is complete, but 0/36 scientific fits ran.  
-**Upstream coordination:** [PredFormer issue #20](https://github.com/yyyujintang/PredFormer/issues/20) requests authoritative license clarification. The inquiry is not permission and does not change the blocked status.
+**Upstream coordination:** [PredFormer issue #20](https://github.com/yyyujintang/PredFormer/issues/20) requests authoritative license clarification. At the 12 December follow-up it remained open with no assignee, comments, or authoritative response. The inquiry is not permission and does not change the blocked status.
 **Required receipt:** authoritative license or written owner permission covering the pinned PredFormer revision and intended redistribution, plus admitted official scientific inputs and dependency/build identities.  
 **Compute decision:** approve a measured H100 pilot budget only after P6.02 is dependency-correct.  
 **Unblocks:** P6.02–P6.08.

@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 
 SCHEMA_VERSION = 1
@@ -99,7 +99,7 @@ def _path_manifest(root: Path, entries: list[str]) -> dict[str, str]:
 
 
 def _environment() -> dict[str, Any]:
-    packages = {}
+    packages: dict[str, str | None] = {}
     for name in ("numpy", "PyYAML", "torch"):
         try:
             packages[name] = importlib.metadata.version(name)
@@ -367,12 +367,42 @@ def reconcile_study(study: Path, repository_root: Path) -> dict[str, Any]:
             continue
         completion = _read_json(completion_path)
         attempt_number = completion.get("selected_attempt")
+        if isinstance(attempt_number, bool) or not isinstance(attempt_number, int) or attempt_number < 1:
+            incomplete.append({"slot_id": slot_id, "reason": "invalid selected attempt"})
+            continue
         result_path = slot_dir / f"attempt-{attempt_number:03d}" / "result.json"
         if completion.get("status") != "passed" or not result_path.is_file():
             incomplete.append({"slot_id": slot_id, "reason": "invalid completion receipt"})
             continue
         if sha256_file(result_path) != completion.get("result_sha256"):
             incomplete.append({"slot_id": slot_id, "reason": "changed result receipt"})
+            continue
+        attempt_path = result_path.with_name("attempt.json")
+        stdout_path = result_path.with_name("stdout.log")
+        stderr_path = result_path.with_name("stderr.log")
+        if not attempt_path.is_file() or not stdout_path.is_file() or not stderr_path.is_file():
+            incomplete.append({"slot_id": slot_id, "reason": "missing attempt transcript"})
+            continue
+        attempt = _read_json(attempt_path)
+        result = _read_json(result_path)
+        immutable_attempt_fields = ("slot_id", "attempt", "started_utc", "command", "env_overrides", "accepted_exit_codes")
+        if any(result.get(key) != attempt.get(key) for key in immutable_attempt_fields):
+            incomplete.append({"slot_id": slot_id, "reason": "attempt and result receipts disagree"})
+            continue
+        accepted_exit_codes = slot.get("accepted_exit_codes", [0])
+        if (
+            result.get("status") != "passed"
+            or result.get("slot_id") != slot_id
+            or result.get("attempt") != attempt_number
+            or result.get("returncode") not in accepted_exit_codes
+        ):
+            incomplete.append({"slot_id": slot_id, "reason": "invalid successful result receipt"})
+            continue
+        if result.get("stdout_sha256") != sha256_file(stdout_path):
+            incomplete.append({"slot_id": slot_id, "reason": "changed stdout transcript"})
+            continue
+        if result.get("stderr_sha256") != sha256_file(stderr_path):
+            incomplete.append({"slot_id": slot_id, "reason": "changed stderr transcript"})
             continue
         completed.append(slot_id)
     status = "complete" if not problems and not incomplete and len(completed) == len(slots) else "incomplete"

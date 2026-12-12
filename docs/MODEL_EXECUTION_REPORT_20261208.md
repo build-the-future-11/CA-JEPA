@@ -1,6 +1,7 @@
 # CA-JEPA model execution report
 
 **Execution date:** 8 December 2026  
+**Terminal follow-through:** 12 December 2026
 **Branch:** `codex/framework-followthrough-20261202`  
 **Starting revision:** `b1b782956708de1d8df1ddc3e93f310ea974cb18`
 
@@ -8,12 +9,12 @@
 
 The full model program is now represented by one generated 85-task checklist:
 [MODEL_EXECUTION_CHECKLIST_20261208.md](MODEL_EXECUTION_CHECKLIST_20261208.md).
-The ledger currently contains 16 passed, 1 ready, 58 planned, and 10 externally
+The ledger currently contains 17 passed, 0 ready, 58 planned, and 10 externally
 blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 347 tests passed in the final full suite after the confirmation typing repair.
+- 349 tests passed in the final full suite after terminal-output reconciliation hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - All CI-scoped Ruff checks and the expanded mypy checks passed; CI now covers
   `external_data.py`, `confirmation.py`, and `confirmation_guard.py`.
@@ -69,8 +70,22 @@ remain unchanged. The prepared source digest is
 After explicit user authorization, private Kaggle kernel version 2 was submitted
 at `2026-12-08T07:00:08Z`. Its source digest is the prepared digest above, its
 metadata requests `NvidiaTeslaT4`, and its initial scheduler state was
-`KernelWorkerStatus.QUEUED`. A queued job is not a completed experiment; 0/5
-slots remain counted until terminal outputs reconcile.
+`KernelWorkerStatus.QUEUED`. It later ran successfully for 2,069.3 seconds on
+Tesla T4 and produced a 322,475,363-byte archive. On 12 December the archive was
+downloaded, SHA-256 bound as
+`769424a04208b0e725afa0c0c4ad8f90132e66d0e4040ee50cc2aeebb1950753`,
+and independently audited against the unchanged frozen source and data manifests.
+All five declared seeds completed 100 epochs; histories, transcripts, completion
+receipts, and all ten checkpoint hashes passed. P3.03 is therefore `passed` 5/5.
+
+The selected validation-balanced self-supervised MSE is 0.015323 mean across
+seeds (sample standard deviation 0.000165; range 0.015135–0.015550). This is a
+representation-development training result, not forecasting, segmentation,
+biological, or protected-confirmation efficacy. The complete audit receipt is
+`results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_terminal_success.json`.
+The 335 MB checkpoint tree is retained locally under the canonical study path
+and intentionally excluded from Git; tracked receipts contain every checkpoint
+digest, but a fresh clone alone does not contain those large model bytes.
 
 ## Scientific boundary and remaining gates
 
@@ -81,7 +96,6 @@ no new efficacy result was produced in this execution pass.
 The program cannot be completed locally because it still requires, in dependency
 order:
 
-- terminal execution and reconciliation of the submitted Kaggle version-2 retry;
 - independent second-host restore and refits;
 - authoritative biological-parent mapping for P1;
 - protocol/statistical freezes and admitted compute for the P1–P6 matrices;
@@ -90,8 +104,9 @@ order:
   independent custodian/statistician, blinded annotation, and one-shot P7 review;
 - author/venue decisions, declarations, release approval, and submission actions.
 
-No P1–P6 scientific matrix, P7 confirmation, public release, or conference
-submission is claimed complete by this report.
+P3 pretraining is complete, but its transfer stage remains blocked by P1.03.
+No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,
+or conference submission is claimed complete by this report.
 
 The existing controlled-access inquiry has now received a DTUA and confirms
 that individual/student access is possible only after personal human review and

@@ -1,31 +1,16 @@
 {
-  "completed": [],
-  "completed_slots": 0,
-  "created_utc": "2026-12-07T14:56:34.351612+00:00",
-  "declared_slots": 5,
-  "incomplete": [
-    {
-      "failures": [],
-      "slot_id": "seed-101"
-    },
-    {
-      "failures": [],
-      "slot_id": "seed-211"
-    },
-    {
-      "failures": [],
-      "slot_id": "seed-307"
-    },
-    {
-      "failures": [],
-      "slot_id": "seed-401"
-    },
-    {
-      "failures": [],
-      "slot_id": "seed-503"
-    }
+  "completed": [
+    "seed-101",
+    "seed-211",
+    "seed-307",
+    "seed-401",
+    "seed-503"
   ],
+  "completed_slots": 5,
+  "created_utc": "2026-12-08T16:17:14.429610+00:00",
+  "declared_slots": 5,
+  "incomplete": [],
   "input_problems": [],
   "schema_version": 1,
-  "status": "incomplete"
+  "status": "complete"
 }

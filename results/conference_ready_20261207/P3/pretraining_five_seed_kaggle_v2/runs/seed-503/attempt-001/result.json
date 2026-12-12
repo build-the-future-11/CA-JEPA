@@ -1,0 +1,43 @@
+{
+  "accepted_exit_codes": [
+    0
+  ],
+  "attempt": 1,
+  "command": [
+    "python",
+    "scripts/pretrain_microscopy_v2.py",
+    "--receipt",
+    "data/external/hf_qpi_20261126/admitted_receipt.json",
+    "--output",
+    "/kaggle/working/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run",
+    "--seed",
+    "503",
+    "--epochs",
+    "100",
+    "--batch-size",
+    "32",
+    "--learning-rate",
+    "0.0003",
+    "--weight-decay",
+    "0.05",
+    "--warmup-epochs",
+    "10",
+    "--mask-fraction",
+    "0.4",
+    "--device",
+    "cuda"
+  ],
+  "completed_utc": "2026-12-08T16:17:09.901643+00:00",
+  "env_overrides": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "MKL_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "PYTHONPATH": "{repo_root}/src"
+  },
+  "returncode": 0,
+  "slot_id": "seed-503",
+  "started_utc": "2026-12-08T16:12:13.457189+00:00",
+  "status": "passed",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "4de54b45caed2d5cdf791eea6802cb322395a3315b7c52b66fd0b0bc408ba653"
+}

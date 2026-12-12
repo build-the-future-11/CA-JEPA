@@ -1,2 +1,14 @@
 {"created_utc":"2026-12-07T14:55:20.171378+00:00","declared_slots":5,"event":"study_frozen","project":"P3","study_id":"p3-qpi-pretraining-five-seed-kaggle-v2"}
 {"completed_slots":0,"created_utc":"2026-12-07T14:56:34.373704+00:00","event":"study_reconciled","status":"incomplete"}
+{"attempt":1,"created_utc":"2026-12-08T15:52:22.126170+00:00","event":"slot_started","slot_id":"seed-101"}
+{"attempt":1,"created_utc":"2026-12-08T15:57:27.461418+00:00","event":"slot_passed","slot_id":"seed-101"}
+{"attempt":1,"created_utc":"2026-12-08T15:57:27.467796+00:00","event":"slot_started","slot_id":"seed-211"}
+{"attempt":1,"created_utc":"2026-12-08T16:02:22.607855+00:00","event":"slot_passed","slot_id":"seed-211"}
+{"attempt":1,"created_utc":"2026-12-08T16:02:22.614185+00:00","event":"slot_started","slot_id":"seed-307"}
+{"attempt":1,"created_utc":"2026-12-08T16:07:18.407863+00:00","event":"slot_passed","slot_id":"seed-307"}
+{"attempt":1,"created_utc":"2026-12-08T16:07:18.413414+00:00","event":"slot_started","slot_id":"seed-401"}
+{"attempt":1,"created_utc":"2026-12-08T16:12:13.453364+00:00","event":"slot_passed","slot_id":"seed-401"}
+{"attempt":1,"created_utc":"2026-12-08T16:12:13.460300+00:00","event":"slot_started","slot_id":"seed-503"}
+{"attempt":1,"created_utc":"2026-12-08T16:17:09.909103+00:00","event":"slot_passed","slot_id":"seed-503"}
+{"completed_slots":5,"created_utc":"2026-12-08T16:17:12.178815+00:00","event":"study_reconciled","status":"complete"}
+{"completed_slots":5,"created_utc":"2026-12-08T16:17:14.433343+00:00","event":"study_reconciled","status":"complete"}

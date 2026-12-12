@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "seed": 401,
+  "epochs": 100,
+  "selected_epoch": 76,
+  "selected_validation_balanced_mse": 0.015191563843223062,
+  "seconds": 280.61186157099996,
+  "best_checkpoint_sha256": "cfe86b26192e904c3482b2f619c16cfc1b7134203e2a1410e690f1b3530b53a2",
+  "last_checkpoint_sha256": "993133271d94a20619416c7fc21179958dd1a0ac5eb092cf555eacd15fdcdfa0",
+  "device": "cuda",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cuda_device": "Tesla T4",
+  "cuda_peak_bytes": 252744192,
+  "evidence": "self_supervised_representation_development_only"
+}

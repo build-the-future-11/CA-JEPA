@@ -21,8 +21,8 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-12-08T07:09:01.767783+00:00",
-  "audit_completed_at_utc": "2026-12-08T07:15:34.481001+00:00",
+  "audit_started_at_utc": "2026-12-12T07:15:29.488491+00:00",
+  "audit_completed_at_utc": "2026-12-12T07:21:45.062137+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -4190,6 +4190,11 @@
     "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json",
     "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json",
     "results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/run/receipt.json",
+    "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/receipt.json",
+    "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/receipt.json",
+    "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/receipt.json",
+    "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/receipt.json",
+    "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/receipt.json",
     "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
     "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json",
     "results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json",
@@ -4979,6 +4984,56 @@
       "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/protocol.json",
       "bytes": 2816,
       "sha256": "c026a28207a533f393199a5cc3f7a0134eff66396c12952ffc1de609f772ccf5"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/protocol.json",
+      "bytes": 1829,
+      "sha256": "77d7e1d9530c2fe90caf2c7ad3578aefe8dcc1be086ec3a9adf57cd82711a140"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/receipt.json",
+      "bytes": 569,
+      "sha256": "60c147adf36d5598e4021e313105d306d1f9f5341fdd72786960f90c4a267121"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/protocol.json",
+      "bytes": 1829,
+      "sha256": "947f07a0770531b2d231e7b0bbc4897aab4a004afc8f85bed9ac9ca9c16aa4b7"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/receipt.json",
+      "bytes": 569,
+      "sha256": "9edc1e59ae4cf463b29e9a9ddb313ddd0f28e1d2877561aa81a49192fc41fb18"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/protocol.json",
+      "bytes": 1829,
+      "sha256": "e10e044d860cf0f4cd2779221c22770d1bb8a5507745670408a601d711d3c227"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/receipt.json",
+      "bytes": 569,
+      "sha256": "606274d34688a3bee2dcecb9a62da9d9c279185b503c829ba40ea8118aa81dfd"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/protocol.json",
+      "bytes": 1829,
+      "sha256": "065fc950353fa4bcb4968b5c7f8c75b4bcd7e24d763a67b345ebed80b8cf10a3"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/receipt.json",
+      "bytes": 569,
+      "sha256": "168de0bfc76e117f079bcaee3a665b1acba6571c19a66028c2c9f45e86d992fa"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/protocol.json",
+      "bytes": 1829,
+      "sha256": "9ffe30ae13e7697c5baf3182a8e36f8620b3dfa862c2f4eff17dd00704ffb0da"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/receipt.json",
+      "bytes": 569,
+      "sha256": "b8632e2bca126094c29bcf92f972ba193792e059be31433bc8283e980cd1706d"
     },
     {
       "path": "results/conference_ready_20261207/P3/pretraining_five_seed_v1/protocol.json",
@@ -58237,8 +58292,8 @@
     },
     {
       "path": "src/ca_jepa/study_runtime.py",
-      "bytes": 16986,
-      "sha256": "130c44bff58d6f594acb694baf740823e59946618f26aa3253b28427605f0c5f"
+      "bytes": 18851,
+      "sha256": "6d714c3d7994e759c10a707e489bb06e26c44e8f84c379abc5ee2e4374935f2a"
     },
     {
       "path": "src/ca_jepa/training.py",

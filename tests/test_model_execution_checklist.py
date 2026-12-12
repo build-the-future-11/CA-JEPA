@@ -16,11 +16,11 @@ def test_model_checklist_contains_every_canonical_task():
     rendered = MODULE.render(ledger)
 
     assert len(ledger["tasks"]) == 85
-    assert rendered.count("- [x] **P") == 16
-    assert rendered.count("- [ ] **P") == 69
+    assert rendered.count("- [x] **P") == 17
+    assert rendered.count("- [ ] **P") == 68
     for task in ledger["tasks"]:
         assert f"**{task['id']} · {task['status'].upper()}**" in rendered
-    assert "version-2 retry was submitted privately" in rendered
+    assert "independently reconciled 5/5 retained outputs" in rendered
     assert "prepared but not submitted" not in rendered
 
 

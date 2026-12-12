@@ -124,3 +124,28 @@ def test_failed_attempt_is_retained_and_not_silently_retried(tmp_path: Path) -> 
     assert not (study / "runs/failure/attempt-002").exists()
     with pytest.raises(RuntimeError, match="incomplete"):
         package_study(study, root / "bad.tar.gz", root)
+
+
+def test_reconciliation_rejects_changed_success_transcript(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "source.txt").write_text("source")
+    spec = root / "spec.json"
+    write(
+        spec,
+        specification(
+            "source.txt",
+            [{"slot_id": "seed-11", "command": [sys.executable, "-c", "print('original')"]}],
+        ),
+    )
+    study = root / "study"
+    freeze_study(spec, study, root)
+    run_matrix(study, root)
+    stdout = study / "runs/seed-11/attempt-001/stdout.log"
+    stdout.write_text("changed\n")
+
+    reconciliation = reconcile_study(study, root)
+
+    assert reconciliation["status"] == "incomplete"
+    assert reconciliation["completed_slots"] == 0
+    assert reconciliation["incomplete"] == [{"slot_id": "seed-11", "reason": "changed stdout transcript"}]

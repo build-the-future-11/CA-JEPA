@@ -7,8 +7,8 @@
 ## Status summary
 
 - Total tasks: **85**
-- Passed: **16**
-- Ready: **1**
+- Passed: **17**
+- Ready: **0**
 - Planned: **58**
 - Externally blocked: **10**
 
@@ -60,9 +60,9 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 - [x] **P3.01 · PASSED** — Audit QPI groups licenses and duplicates (owner: `engineering_and_data_owner`; gate: `B`; depends on: P0.09)
 - [x] **P3.02 · PASSED** — Freeze five-seed pretraining protocol (owner: `engineering`; gate: `B`; depends on: P3.01)
-- [ ] **P3.03 · READY** — Run five pretraining seeds (owner: `engineering`; gate: `D`; depends on: P3.02)
-  - Evidence: `results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/submission_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_01_failure.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_infrastructure_fix.patch`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_submission.json`
-  - Note: Kaggle kernel version 1 failed before training because the admission subprocess lacked PYTHONPATH=src; 0/5 slots completed. The infrastructure-only version-2 retry preserves the frozen commit/data/seeds/model/budgets/analysis and was submitted privately at 2026-12-08T07:00:08Z. It was initially QUEUED; no slot counts until terminal outputs reconcile.
+- [x] **P3.03 · PASSED** — Run five pretraining seeds (owner: `engineering`; gate: `D`; depends on: P3.02)
+  - Evidence: `results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/submission_receipt.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_01_failure.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_infrastructure_fix.patch`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_submission.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/kaggle_execution_receipt.json`, `results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/reconciliation.json`, `results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/attempt_02_terminal_success.json`
+  - Note: Kaggle version 1 remains a failed infrastructure attempt with 0/5 slots. The infrastructure-only version-2 retry preserved the frozen commit/data/seeds/model/budgets/analysis and completed all five seeds on Tesla T4. The downloaded 322,475,363-byte archive and every retained history, receipt, transcript, and checkpoint digest independently reconciled 5/5. This is self-supervised representation-development evidence only, not forecasting, segmentation, or protected-confirmation efficacy.
 - [ ] **P3.04 · PLANNED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
 - [ ] **P3.05 · PLANNED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
 - [ ] **P3.06 · PLANNED** — Freeze 120-fit transfer stage two (owner: `engineering_and_statistician`; gate: `B`; depends on: P3.05)
@@ -100,8 +100,8 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 ## P6
 
 - [ ] **P6.01 · EXTERNALLY_BLOCKED** — Resolve official source licenses and dependencies (owner: `engineering_and_author`; gate: `B`; depends on: P0.10)
-  - Evidence: `results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json`
-  - Note: PredFormer still lacks an authoritative root license. Public upstream issue #20 requests clarification; opening the inquiry does not grant permission, so redistribution and scientific execution remain blocked.
+  - Evidence: `results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_followup_20261212.json`
+  - Note: PredFormer still lacks an authoritative root license. Upstream issue #20 remained open with no assignee or response on 12 December; the inquiry does not grant permission, so redistribution and scientific execution remain blocked.
 - [ ] **P6.02 · PLANNED** — Freeze 36-fit official-model protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.11, P6.01)
 - [ ] **P6.03 · PLANNED** — Qualify H100 and run pilots (owner: `engineering`; gate: `C`; depends on: P6.02)
 - [ ] **P6.04 · PLANNED** — Approve measured resource budget (owner: `author`; gate: `C`; depends on: P6.03)
@@ -154,6 +154,6 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## Current execution boundary
 
-The five-seed P3 pretraining matrix is the only `ready` experiment. Kaggle version 1 failed before training because its admission subprocess lacked `PYTHONPATH=src`; 0/5 slots completed. An infrastructure-only version-2 retry was submitted privately at 2026-12-08T07:00:08Z and remains queued; no training slot is complete until terminal outputs reconcile. P0 second-host restore, verified P1 parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer remains blocked by the verified-parent P1.03 dependency; the pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, verified P1 parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
 
 This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.

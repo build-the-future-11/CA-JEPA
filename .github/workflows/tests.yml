@@ -27,7 +27,7 @@ jobs:
         run: ruff check scripts/audit_automation_study.py scripts/build_automation_paper.py scripts/package_raw_automation.py scripts/qualify_official_architectures.py scripts/finalize_automation_closeout.py
       - name: Immutable study runtime checks
         run: |
-          ruff check src/ca_jepa/study_runtime.py src/ca_jepa/distribution.py scripts/freeze_study.py scripts/run_study_matrix.py scripts/reconcile_study.py scripts/package_study.py scripts/audit_distribution.py scripts/build_distribution.py tests/test_study_runtime.py tests/test_distribution.py
+          ruff check src/ca_jepa/study_runtime.py src/ca_jepa/distribution.py scripts/freeze_study.py scripts/run_study_matrix.py scripts/reconcile_study.py scripts/package_study.py scripts/audit_distribution.py scripts/audit_p3_pretraining_outputs.py scripts/build_distribution.py tests/test_study_runtime.py tests/test_p3_pretraining_outputs.py tests/test_distribution.py
       - name: Conference project admission checks
         run: |
           ruff check src/ca_jepa/segmentation.py src/ca_jepa/spectral.py scripts/admit_qpi_from_reference_index.py scripts/audit_boundary_mass_parity.py scripts/pretrain_microscopy_v2.py scripts/qualify_segmentation_architectures.py scripts/qualify_spectral_spatial_control.py scripts/validate_p1_model_registry.py tests/test_boundary_mass_parity.py tests/test_conference_control_qualifications.py tests/test_p1_model_registry.py tests/test_pretrain_microscopy_v2.py tests/test_qpi_portable_admission.py tests/test_segmentation_architectures.py
