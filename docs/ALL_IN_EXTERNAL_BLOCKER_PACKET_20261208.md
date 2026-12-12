@@ -10,6 +10,8 @@
 **Required receipt:** host/environment identity, archive and manifest hashes, clean installation transcript, full test and coverage result, repository audit result, and explicit confirmation that no local uncommitted files were used.  
 **Unblocks:** P0.12, then the dependency-correct P2, P4, and P5 protocol paths.
 
+P4.02 has now been frozen without outcome access, but its receipt explicitly sets `dispatch_admitted=false`. P0.11/P0.12 therefore directly block P4.03 CPU execution; the existing exposed historical LeanFront study is not relabeled as execution of the new source-parent protocol.
+
 ## P1.01 — Resolved for GigaDB development on 12 December 2026
 
 The peer-reviewed source explicitly describes the 31 named GigaDB movies as independent experiments and maps every name to a cell-line/treatment condition in Table 2. The local audit matched all 31 names and 256-pixel trajectory hashes, admitted each whole experiment as one development parent, and created five outer plus three nested inner folds with no parent overlap and no use of outcomes. The immutable evidence is in `results/conference_ready_20261207/P1/parent_folds_v2/`; it supersedes the retained 64-pixel v1 binding.

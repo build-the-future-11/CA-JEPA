@@ -8,7 +8,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 361 tests passed after parent-fold, protocol, compute-pilot, and transfer-policy hardening.
+- [x] Re-run the complete local test suite: 363 tests passed after parent-fold, P1/P3/P4 protocol, compute-pilot, and transfer-policy hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -58,6 +58,8 @@
 - [ ] P1.04 admit CUDA compute and run the fixed numerical and temporal pilot slots before any wider dispatch.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
 - [ ] P3.05 admit CUDA compute for the first-fold transfer matrix and source-only policy selection.
+- [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
+- [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
 - [ ] P6.01 official-source licensing and dependency resolution.
 - [ ] P7 data-owner eligibility, DTA/ethics clearance, independent custody/statistics, untouched cohort, and blinded annotation.
 - [ ] P8 author/venue/declaration/release/submission decisions after upstream scientific gates close.

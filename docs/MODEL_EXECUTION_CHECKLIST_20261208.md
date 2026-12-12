@@ -7,10 +7,10 @@
 ## Status summary
 
 - Total tasks: **85**
-- Passed: **20**
+- Passed: **21**
 - Ready: **2**
-- Planned: **54**
-- Externally blocked: **9**
+- Planned: **52**
+- Externally blocked: **10**
 
 ## Execution order
 
@@ -86,8 +86,11 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P4.01 · PASSED** — Verify mass preservation and parity (owner: `engineering`; gate: `A`; depends on: P0.12)
   - Evidence: `results/conference_ready_20261207/P4/mass_parity_v1/receipt.json`
   - Note: Mathematical implementation audit completed out of dependency order; P0.12 still blocks protocol execution.
-- [ ] **P4.02 · PLANNED** — Freeze geometry protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P4.01)
-- [ ] **P4.03 · PLANNED** — Execute CPU folds and controls (owner: `engineering`; gate: `D`; depends on: P4.02)
+- [x] **P4.02 · PASSED** — Freeze geometry protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P4.01)
+  - Evidence: `results/conference_ready_20261207/P4/protocol_v1/p4_protocol.json`, `results/conference_ready_20261207/P4/protocol_v1/receipt.json`
+  - Note: Frozen without reading outcomes: 28 eligible source-verified GigaDB parents in five outer folds, 12 damping/geometry configurations, fixed comparators, parent-level analysis, and HUVEC/SKOV3 stress use without retuning. Dispatch is explicitly not admitted until P0.12 passes.
+- [ ] **P4.03 · EXTERNALLY_BLOCKED** — Execute CPU folds and controls (owner: `engineering`; gate: `D`; depends on: P4.02)
+  - Note: The protocol is frozen, but P0.12 remains blocked on an independent second-host restore and baseline signature. No P4.03 outcome was opened under the new protocol.
 - [ ] **P4.04 · PLANNED** — Cross-host deterministic replay (owner: `independent_reviewer`; gate: `E`; depends on: P4.03)
 - [ ] **P4.05 · PLANNED** — Build frozen geometry candidate (owner: `engineering`; gate: `E`; depends on: P4.04)
 - [ ] **P4.06 · PLANNED** — Decide confirmation eligibility (owner: `author_and_statistician`; gate: `E`; depends on: P4.05)

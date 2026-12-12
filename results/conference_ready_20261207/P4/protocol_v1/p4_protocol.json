@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "project": "P4",
+  "task": "P4.02",
+  "status": "frozen_not_dispatched",
+  "frozen_date": "2026-12-12",
+  "designation": "exposed source development only",
+  "research_question": "Can a causal mass-conserving geometric front improve future 8x8 occupancy over fixed controls on held-out GigaDB parents?",
+  "claim_boundary": "All outcomes are exposed development evidence; HUVEC and SKOV3 are stress cohorts, not protected confirmation.",
+  "bindings": {
+    "p4_parity_receipt_sha256": "88904d540252887d18649f75e00a35a08c6dd92194a9cca5cfa5042a5f02ec3b",
+    "p1_splits_sha256": "de5d61ca47d004a0a228ac63c65c0b8096a67db94a71ae912313cde2b0deda6e",
+    "cache_receipt_sha256": "91893f05df57f9e4106cbdac57d939a90639aaef767b444107410782980df5fe",
+    "cache_sha256": "b4c4e57c7b2915c8ff66f72fe6ba6d555f1fb15b47fb253b97beacf6d6e68c29",
+    "lean_front_source_sha256": "2274308fdc4f662d31aed59688ab10961117d7b7ea0e0c0aa38ca91fba11a851",
+    "boundary_source_sha256": "a928a1a66e58aef99ac23b697982a302a57debb63e6b945917a5904ee3d12037",
+    "freeze_script_sha256": "2755aa306740dcb054183d1143e013ebc8d4ec256e9878716eff43bdb0115434"
+  },
+  "data": {
+    "primary_domain": "GigaDB",
+    "eligible_parents": 28,
+    "case_rows": 47,
+    "parent_definition": "source-verified independent GigaDB experiment",
+    "clock": "acquisition index, not physical time",
+    "external_stress_domains": [
+      "HUVEC",
+      "SKOV3"
+    ],
+    "external_stress_use": "fixed selected source rule only; no retuning or promotion"
+  },
+  "outer_folds": [
+    {
+      "outer_fold": 0,
+      "train_parent_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L40"
+      ],
+      "test_parent_ids": [
+        "DKWH7_L3",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN77_L33",
+        "SN77_L41",
+        "SN77_L8"
+      ]
+    },
+    {
+      "outer_fold": 1,
+      "train_parent_ids": [
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L12",
+        "SN29_L6",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_parent_ids": [
+        "DKWH7_L1",
+        "DKWH7_L18",
+        "SN29_L11",
+        "SN29_L5",
+        "SN77_L20",
+        "SN77_L35"
+      ]
+    },
+    {
+      "outer_fold": 2,
+      "train_parent_ids": [
+        "DKWH7_L1",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L11",
+        "SN29_L5",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L38",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_parent_ids": [
+        "DKWH7_L10",
+        "DKWH7_L19",
+        "SN29_L12",
+        "SN29_L6",
+        "SN77_L28",
+        "SN77_L36"
+      ]
+    },
+    {
+      "outer_fold": 3,
+      "train_parent_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_parent_ids": [
+        "DKWH7_L15",
+        "DKWH7_L4",
+        "SN77_L1",
+        "SN77_L29",
+        "SN77_L38"
+      ]
+    },
+    {
+      "outer_fold": 4,
+      "train_parent_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN77_L1",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_parent_ids": [
+        "DKWH7_L16",
+        "DKWH7_L5",
+        "SN77_L2",
+        "SN77_L30",
+        "SN77_L40"
+      ]
+    }
+  ],
+  "candidate_grid": [
+    {
+      "damping": 0.5,
+      "geometry_weight": 0.0
+    },
+    {
+      "damping": 0.5,
+      "geometry_weight": 0.5
+    },
+    {
+      "damping": 0.5,
+      "geometry_weight": 1.0
+    },
+    {
+      "damping": 0.8,
+      "geometry_weight": 0.0
+    },
+    {
+      "damping": 0.8,
+      "geometry_weight": 0.5
+    },
+    {
+      "damping": 0.8,
+      "geometry_weight": 1.0
+    },
+    {
+      "damping": 0.95,
+      "geometry_weight": 0.0
+    },
+    {
+      "damping": 0.95,
+      "geometry_weight": 0.5
+    },
+    {
+      "damping": 0.95,
+      "geometry_weight": 1.0
+    },
+    {
+      "damping": 1.0,
+      "geometry_weight": 0.0
+    },
+    {
+      "damping": 1.0,
+      "geometry_weight": 0.5
+    },
+    {
+      "damping": 1.0,
+      "geometry_weight": 1.0
+    }
+  ],
+  "selection": {
+    "rule": "within each outer fold choose the lowest parent-balanced training MAE; exact ties use ascending damping then geometry weight",
+    "outcomes_available_to_selection": "outer-train parents only",
+    "outer_test_openings": 1,
+    "failed_case_rule": "retain and count as incomplete; no complete-case substitution"
+  },
+  "comparators": [
+    "persistence",
+    "linear erosion",
+    "exponential fallback",
+    "late-linear fallback secondary",
+    "KPP occupancy surrogate",
+    "nested numerical ridge",
+    "nested numerical RBF",
+    "frozen historical numerical model",
+    "uniform-mass control",
+    "shifted-shape control"
+  ],
+  "nondeployable_diagnostics": [
+    "oracle reference mask"
+  ],
+  "primary_endpoint": "parent-balanced mean absolute error across 64 occupancy cells",
+  "primary_contrast": "source-selected LeanFront minus fixed linear erosion",
+  "secondary_endpoints": [
+    "mass error",
+    "centered spatial error",
+    "IoU at 0.5",
+    "failure and completeness",
+    "worst-parent harm"
+  ],
+  "forbidden_endpoint": "physical Hausdorff distance until physical scale is independently verified",
+  "resampling": {
+    "unit": "parent",
+    "bootstrap_resamples": 20000,
+    "seed": 20261203,
+    "reporting": "paired parent differences with percentile interval and all parent values"
+  },
+  "execution": {
+    "primary": "local CPU only after P0.12",
+    "independent_replay": "separate clean CPU host",
+    "determinism_tolerance": 1e-12,
+    "dispatch_admitted": false,
+    "dispatch_blocker": "P0.12 independent restore and baseline freeze is not passed"
+  },
+  "outcomes_opened_during_freeze": false,
+  "protocol_content_sha256": "6bc8f59e2e956ad1e559970df99a5aca87f9f583143300798c413f716a6f1c2a"
+}
