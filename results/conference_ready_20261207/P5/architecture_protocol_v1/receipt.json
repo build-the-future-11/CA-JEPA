@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task": "P5.05",
+  "status": "passed",
+  "protocol": "results/conference_ready_20261207/P5/architecture_protocol_v1/p5_architecture_protocol.json",
+  "protocol_file_sha256": "f1c37ce18734b32779a56bdb287674ca913e6d5f062018333378dc69b9476362",
+  "protocol_content_sha256": "8b94fd6d9d80209ebde146359afbd0bf50280b95ea5ef07d826029a5f0dc0dee",
+  "source_physical_units": 128,
+  "outer_folds": 5,
+  "declared_final_slots": 75,
+  "optional_deeplab_scratch_slots": 25,
+  "stress_outcomes_opened": false,
+  "dispatch_admitted": false
+}

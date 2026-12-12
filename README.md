@@ -7,8 +7,13 @@ receipts independently reconcile 5/5 with unchanged frozen source/data inputs.
 Selected validation-balanced self-supervised MSE is 0.015323 mean across seeds
 (sample standard deviation 0.000165). This closes P3.03 as representation
 development only; it does not establish forecasting, segmentation, biological,
-or protected-confirmation efficacy. P3.04 remains blocked by the unmet P1.03
-verified-parent protocol. The canonical 85-task
+or protected-confirmation efficacy. P1 now has source-attributed folds and a
+source-bound 125-slot protocol; P3.04 is frozen against all five verified
+pretraining checkpoints. P2.03 freezes 150 spectral slots and P5.05 freezes 75
+segmentation-architecture slots against the corrected v3 physical-unit map.
+Those freezes do not authorize dispatch: P1.04 and P3.05 still require terminal
+CUDA evidence, while P2/P4/P5 remain gated by the independent P0 baseline path.
+The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,
 and external blockers; an unchecked task is not implied complete by planning text.
@@ -257,4 +262,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/diagnose_fouri
 make paper
 ```
 
-The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. The current revision is present on the public Git remote and passed hosted CI; no formal GitHub release or journal/conference submission is claimed.
+The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. The research branch is present on the public Git remote under draft PR review; no formal GitHub release or journal/conference submission is claimed.

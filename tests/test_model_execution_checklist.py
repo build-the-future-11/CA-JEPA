@@ -16,8 +16,8 @@ def test_model_checklist_contains_every_canonical_task():
     rendered = MODULE.render(ledger)
 
     assert len(ledger["tasks"]) == 85
-    assert rendered.count("- [x] **P") == 21
-    assert rendered.count("- [ ] **P") == 64
+    assert rendered.count("- [x] **P") == 23
+    assert rendered.count("- [ ] **P") == 62
     for task in ledger["tasks"]:
         assert f"**{task['id']} · {task['status'].upper()}**" in rendered
     assert "independently reconciled 5/5 retained outputs" in rendered

@@ -9,12 +9,12 @@
 
 The full model program is now represented by one generated 85-task checklist:
 [MODEL_EXECUTION_CHECKLIST_20261208.md](MODEL_EXECUTION_CHECKLIST_20261208.md).
-The ledger currently contains 17 passed, 0 ready, 58 planned, and 10 externally
+The ledger currently contains 23 passed, 2 ready, 50 planned, and 10 externally
 blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 363 tests passed in the final full suite after parent-fold, P1/P3/P4 protocol, compute-pilot, and transfer-policy hardening.
+- 367 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, and transfer-policy hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -26,8 +26,12 @@ Local engineering verification passed:
 - The repository integrity audit now passes with zero problems, 485 verified
   training receipts, 459 usable non-smoke training runs, 12 separately verified
   raw-automation receipts, no missing declared runs, and retained failed runs.
-- Draft PR [#1](https://github.com/build-the-future-11/CA-JEPA/pull/1) is open at
-  the starting revision; both hosted checks passed.
+- Draft PR [#1](https://github.com/build-the-future-11/CA-JEPA/pull/1) remains open.
+  Two duplicate hosted runs at the P4 protocol revision failed because seven
+  integration tests attempted to load source-bound manifests, caches, and
+  pretrained checkpoints intentionally excluded from a portable checkout. The
+  runtime paths remained fail-closed; the tests now explicitly skip only when
+  those exact external artifacts are absent.
 
 These are engineering and artifact-integrity results. They are not evidence of
 model efficacy, independent scientific replication, protected confirmation, or
@@ -103,13 +107,13 @@ order:
 
 - independent second-host restore and refits;
 - admitted CUDA compute for the source-bound P1 pilot and P3 transfer matrix;
-- dependency-correct protocol/statistical freezes and admitted compute for the remaining P2, P4, P5, and P6 matrices;
+- admitted compute and dependency-correct execution/analysis for the frozen P2, P4, and P5 matrices, plus protocol and compute work for P6;
 - P6 source-license/dependency resolution;
 - an untouched cohort, data-owner eligibility, governance/DTA/ethics clearance,
   independent custodian/statistician, blinded annotation, and one-shot P7 review;
 - author/venue decisions, declarations, release approval, and submission actions.
 
-P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity.
+P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations.
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,
 or conference submission is claimed complete by this report.
 

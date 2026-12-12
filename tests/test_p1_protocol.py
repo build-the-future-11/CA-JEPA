@@ -2,9 +2,15 @@ import json
 from pathlib import Path
 import tempfile
 
-from scripts.freeze_p1_protocol import ARMS, ROOT, SEEDS, freeze
+import pytest
+
+from scripts.freeze_p1_protocol import ARMS, DATA_MANIFEST, ROOT, SEEDS, freeze
 
 
+@pytest.mark.skipif(
+    not DATA_MANIFEST.exists(),
+    reason="source-bound 256px data manifest is intentionally absent from the portable checkout",
+)
 def test_p1_protocol_freezes_125_unique_final_slots():
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         target = Path(directory) / "protocol"
@@ -21,6 +27,10 @@ def test_p1_protocol_freezes_125_unique_final_slots():
         assert protocol["compute"]["maximum_concurrency_before_pilot_pass"] == 1
 
 
+@pytest.mark.skipif(
+    not DATA_MANIFEST.exists(),
+    reason="source-bound 256px data manifest is intentionally absent from the portable checkout",
+)
 def test_p1_protocol_refuses_overwrite():
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         target = Path(directory) / "protocol"

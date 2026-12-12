@@ -22,8 +22,8 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-12-12T15:50:09.147058+00:00",
-  "audit_completed_at_utc": "2026-12-12T15:55:32.968145+00:00",
+  "audit_started_at_utc": "2026-12-12T16:08:44.430137+00:00",
+  "audit_completed_at_utc": "2026-12-12T16:14:08.857029+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -4204,6 +4204,7 @@
     "results/conference_ready_20261207/P1/protocol_v5/receipt.json",
     "results/conference_ready_20261207/P1/protocol_v6/receipt.json",
     "results/conference_ready_20261207/P1/protocol_v7/receipt.json",
+    "results/conference_ready_20261207/P2/protocol_v1/receipt.json",
     "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json",
     "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json",
     "results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/run/receipt.json",
@@ -4216,6 +4217,7 @@
     "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json",
     "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json",
     "results/conference_ready_20261207/P4/protocol_v1/receipt.json",
+    "results/conference_ready_20261207/P5/architecture_protocol_v1/receipt.json",
     "results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json",
     "results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json",
     "results/conference_ready_20261208/model_execution_v1/receipt.json",
@@ -5091,6 +5093,11 @@
       "sha256": "87e7d14539b9de5eceb073bf23a92ef4f85fd252af72982ef8c08b1a0043ed12"
     },
     {
+      "path": "results/conference_ready_20261207/P2/protocol_v1/receipt.json",
+      "bytes": 472,
+      "sha256": "cf7a8bb082421045ce98dbc0c7d913ffbfc9be416184d222e934099958648242"
+    },
+    {
       "path": "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json",
       "bytes": 1232,
       "sha256": "462fe7adb39608a049fbbe3361169c78e826ea23ed70da18fd96f0594e979f3d"
@@ -5189,6 +5196,11 @@
       "path": "results/conference_ready_20261207/P4/protocol_v1/receipt.json",
       "bytes": 578,
       "sha256": "4c00bae8ceecef6f946bf456ffe9fadb9d2bf5feee0b978a5aa90ab1e46ad62e"
+    },
+    {
+      "path": "results/conference_ready_20261207/P5/architecture_protocol_v1/receipt.json",
+      "bytes": 554,
+      "sha256": "7cb4e9d78eaeb4d1cafc9e0be475c0ddd809afcb2b33363e397f62d309e395c6"
     },
     {
       "path": "results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json",

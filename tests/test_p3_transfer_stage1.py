@@ -2,9 +2,18 @@ import json
 from pathlib import Path
 import tempfile
 
-from scripts.freeze_p3_transfer_stage1 import ROOT, freeze
+import pytest
+
+from scripts.freeze_p3_transfer_stage1 import P3_STUDY, ROOT, freeze
 
 
+REQUIRED_CHECKPOINT = P3_STUDY / "runs/seed-101/attempt-001/run/best.pt"
+
+
+@pytest.mark.skipif(
+    not REQUIRED_CHECKPOINT.exists(),
+    reason="source-bound pretrained checkpoints are intentionally absent from the portable checkout",
+)
 def test_p3_stage_one_freezes_80_unique_slots_without_outer_outcomes():
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         output = Path(directory) / "stage1"
@@ -23,6 +32,10 @@ def test_p3_stage_one_freezes_80_unique_slots_without_outer_outcomes():
         }
 
 
+@pytest.mark.skipif(
+    not REQUIRED_CHECKPOINT.exists(),
+    reason="source-bound pretrained checkpoints are intentionally absent from the portable checkout",
+)
 def test_p3_stage_one_refuses_overwrite():
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         output = Path(directory) / "stage1"

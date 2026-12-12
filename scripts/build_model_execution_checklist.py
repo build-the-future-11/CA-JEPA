@@ -25,8 +25,9 @@ def render(ledger: dict[str, object]) -> str:
         p3_boundary = (
             "The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. "
             "The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds "
-            "(sample standard deviation 0.000165). P3 transfer remains blocked by the verified-parent "
-            "P1.03 dependency; the pretraining result is not forecasting or segmentation efficacy. "
+            "(sample standard deviation 0.000165). P3 transfer stage one is frozen, while P3.05 "
+            "remains ready but undispatched pending admitted CUDA capacity. The pretraining result "
+            "is not forecasting or segmentation efficacy. "
         )
     else:
         p3_boundary = (
@@ -94,8 +95,8 @@ def render(ledger: dict[str, object]) -> str:
             "## Current execution boundary",
             "",
             p3_boundary
-            + "P0 second-host restore, verified P1 "
-            "parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. "
+            + "P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody "
+            "inputs remain external gates. The P1 parent folds are verified for exposed development only. "
             "No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.",
             "",
             "This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. "

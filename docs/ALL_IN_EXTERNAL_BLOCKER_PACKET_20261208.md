@@ -8,9 +8,9 @@
 **Owner needed:** independent reviewer with a clean host not administered as this development environment.  
 **Inputs:** committed portable package and source manifest from `results/conference_ready_20261207/P0/foundation_v1/`.  
 **Required receipt:** host/environment identity, archive and manifest hashes, clean installation transcript, full test and coverage result, repository audit result, and explicit confirmation that no local uncommitted files were used.  
-**Unblocks:** P0.12, then the dependency-correct P2, P4, and P5 protocol paths.
+**Unblocks:** P0.12, then the dependency-correct P2, P4, and P5 scientific dispatch paths.
 
-P4.02 has now been frozen without outcome access, but its receipt explicitly sets `dispatch_admitted=false`. P0.11/P0.12 therefore directly block P4.03 CPU execution; the existing exposed historical LeanFront study is not relabeled as execution of the new source-parent protocol.
+P2.03, P4.02, and P5.05 are now frozen without outer-test or locked-stress outcome access, but every receipt explicitly sets `dispatch_admitted=false`. P0.11/P0.12 therefore continue to block P4.03 and the dependent P2/P5 scientific execution paths; exposed historical studies are not relabeled as execution of the new protocols.
 
 ## P1.01 — Resolved for GigaDB development on 12 December 2026
 

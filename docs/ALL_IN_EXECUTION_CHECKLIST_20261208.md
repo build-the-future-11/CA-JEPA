@@ -8,7 +8,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 363 tests passed after parent-fold, P1/P3/P4 protocol, compute-pilot, and transfer-policy hardening.
+- [x] Re-run the complete local test suite: 367 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, and transfer-policy hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -36,6 +36,9 @@
 - [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
 - [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
 - [ ] Run P3.05 only on admitted CUDA capacity; 80 final slots and 240 inner shadow fits remain ready but undispatched.
+- [x] Freeze P2.03 as 150 unique slots with 450 inner shadows, fixed contrasts, cycles-per-pixel claim limits, and no outer-test access.
+- [x] Materialize the corrected v3 segmentation physical-unit registry and freeze P5.05 as 75 slots over five nonoverlapping HUVEC folds with SKOV-3 locked.
+- [x] Preserve fail-closed integration checks while allowing portable CI to skip only source-bound data/checkpoint tests when those intentionally excluded artifacts are absent.
 - [x] Re-evaluate P0-P8 readiness after P1/P3 protocol closure; P1.04 and P3.05 are the admitted compute tasks.
 - [x] Generate a precise external-blocker packet for tasks that still require a second host, data owner, statistician, custodian, ethics/DTA action, licensing, or author decisions.
 - [x] Check existing data-owner correspondence. A controlled-access DTUA exists, but human execution is required and the offered dataset lacks the biological grouping and outcome metadata needed for P7 confirmation.
@@ -60,6 +63,8 @@
 - [ ] P3.05 admit CUDA compute for the first-fold transfer matrix and source-only policy selection.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
 - [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
+- [x] P2.03 freeze six arms across five parent folds and five seeds without reading outer-test outcomes; dispatch remains gated.
+- [x] P5.05 freeze three architectures across five corrected physical-unit folds and five seeds without opening SKOV-3 stress outcomes; dispatch remains gated.
 - [ ] P6.01 official-source licensing and dependency resolution.
 - [ ] P7 data-owner eligibility, DTA/ethics clearance, independent custody/statistics, untouched cohort, and blinded annotation.
 - [ ] P8 author/venue/declaration/release/submission decisions after upstream scientific gates close.

@@ -1,7 +1,10 @@
 import json
 
+import pytest
+
 from ca_jepa.biological import read_units
 from scripts.run_p1_compute_pilot import (
+    DATASET,
     MODEL_REGISTRY,
     SPLITS,
     pilot_configuration,
@@ -10,6 +13,10 @@ from scripts.run_p1_compute_pilot import (
 )
 
 
+@pytest.mark.skipif(
+    not (DATASET / "manifest.json").exists(),
+    reason="source-bound 256px data manifest is intentionally absent from the portable checkout",
+)
 def test_p1_pilot_inputs_bind_current_protocol_and_registry():
     protocol, _, registry = verify_inputs()
     assert protocol["status"] == "frozen_not_dispatched"

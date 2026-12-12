@@ -2,9 +2,18 @@ import json
 from pathlib import Path
 import tempfile
 
-from scripts.freeze_p4_geometry_protocol import ROOT, freeze
+import pytest
+
+from scripts.freeze_p4_geometry_protocol import CACHE, CACHE_RECEIPT, ROOT, freeze
 
 
+HAS_SOURCE_CACHE = CACHE.exists() and CACHE_RECEIPT.exists()
+
+
+@pytest.mark.skipif(
+    not HAS_SOURCE_CACHE,
+    reason="source-bound shape cache is intentionally absent from the portable checkout",
+)
 def test_p4_protocol_freezes_parent_folds_without_outcomes():
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         output = Path(directory) / "p4"
@@ -19,6 +28,10 @@ def test_p4_protocol_freezes_parent_folds_without_outcomes():
         assert protocol["execution"]["dispatch_admitted"] is False
 
 
+@pytest.mark.skipif(
+    not HAS_SOURCE_CACHE,
+    reason="source-bound shape cache is intentionally absent from the portable checkout",
+)
 def test_p4_protocol_refuses_overwrite():
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         output = Path(directory) / "p4"

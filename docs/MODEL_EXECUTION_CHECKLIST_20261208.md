@@ -7,9 +7,9 @@
 ## Status summary
 
 - Total tasks: **85**
-- Passed: **21**
+- Passed: **23**
 - Ready: **2**
-- Planned: **52**
+- Planned: **50**
 - Externally blocked: **10**
 
 ## Execution order
@@ -56,8 +56,10 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [ ] **P2.01 · PLANNED** — Verify FFT and scale metadata (owner: `engineering`; gate: `B`; depends on: P0.12)
 - [x] **P2.02 · PASSED** — Implement matched spatial filter control (owner: `engineering`; gate: `A`; depends on: P2.01)
   - Evidence: `results/conference_ready_20261207/P2/spatial_control_v1/receipt.json`
-  - Note: Implemented and synthetically qualified out of dependency order; P2.01 still blocks protocol freeze and scientific use.
-- [ ] **P2.03 · PLANNED** — Freeze 150-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P2.02)
+  - Note: Implemented and synthetically qualified out of dependency order; P2.01 still blocks scientific dispatch and physical-scale claims.
+- [x] **P2.03 · PASSED** — Freeze 150-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P2.02)
+  - Evidence: `results/conference_ready_20261207/P2/protocol_v1/p2_protocol.json`, `results/conference_ready_20261207/P2/protocol_v1/receipt.json`
+  - Note: Frozen without opening outer-test outcomes: six arms across five source-parent folds and five seeds, 150 final slots, 450 inner shadows, exact P1 reuse rules, fixed primary/hierarchical contrasts, and cycles-per-pixel claim limits. Dispatch remains blocked by P0.12 and P1.04.
 - [ ] **P2.04 · PLANNED** — Audit exact baseline reuse (owner: `engineering`; gate: `D`; depends on: P1.05, P2.03)
 - [ ] **P2.05 · PLANNED** — Execute unique spectral fits (owner: `engineering`; gate: `D`; depends on: P2.04)
 - [ ] **P2.06 · PLANNED** — Complete mechanism analysis (owner: `engineering_and_statistician`; gate: `D`; depends on: P2.05)
@@ -103,7 +105,9 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P5.04 · PASSED** — Implement larger segmentation baselines (owner: `engineering`; gate: `A`; depends on: P5.03)
   - Evidence: `results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json`
   - Note: UNet-GN16 and DeepLabV3+-R18 were synthetically qualified out of dependency order; no convergence or efficacy evidence exists.
-- [ ] **P5.05 · PLANNED** — Freeze 75-fit architecture protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.04)
+- [x] **P5.05 · PASSED** — Freeze 75-fit architecture protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.04)
+  - Evidence: `data_registry/huvec_skov3_v3_physical_units_20261212.json`, `results/conference_ready_20261207/P5/architecture_protocol_v1/p5_architecture_protocol.json`, `results/conference_ready_20261207/P5/architecture_protocol_v1/receipt.json`
+  - Note: Frozen against the pinned v3 mapping: five nonoverlapping folds over 128 HUVEC physical units, 75 final architecture slots, 24 locked SKOV-3 stress units, exact parameter counts, schedules, augmentations, and no stress outcomes opened. Physical units are not claimed as biological preparations; dispatch remains blocked by P0.12, P5.03, and the DeepLab pretrained-weight digest.
 - [ ] **P5.06 · PLANNED** — Run architecture matrix (owner: `engineering`; gate: `D`; depends on: P5.05)
 - [ ] **P5.07 · PLANNED** — Freeze ensemble calibration and QC (owner: `engineering_and_statistician`; gate: `E`; depends on: P5.06)
 - [ ] **P5.08 · PLANNED** — Run locked external stress evaluation (owner: `engineering`; gate: `D`; depends on: P5.07)
@@ -168,6 +172,6 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## Current execution boundary
 
-The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer remains blocked by the verified-parent P1.03 dependency; the pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, verified P1 parent folds, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one is frozen, while P3.05 remains ready but undispatched pending admitted CUDA capacity. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
 
 This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.
