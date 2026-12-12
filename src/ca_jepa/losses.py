@@ -47,7 +47,7 @@ def hierarchical_mean(values, valid, batch):
     groups = _ids(batch, "group_ids", n)
     specimens = _ids(batch, "specimen_ids", n)
     fields = _ids(batch, "field_ids", n)
-    hierarchy = {}
+    hierarchy: dict[str, dict[str, dict[str, list[int]]]] = {}
     for i in range(n):
         if bool(valid[i]):
             hierarchy.setdefault(groups[i], {}).setdefault(specimens[i], {}).setdefault(fields[i], []).append(i)

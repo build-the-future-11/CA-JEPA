@@ -13,6 +13,9 @@
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
 - [x] Re-run the full suite, audit, Ruff, scoped mypy, and broader confirmation-module mypy after repairs.
+- [x] Close maintained-source static-analysis debt: repair 84 full-package mypy findings without changing scientific protocols or retained outcomes.
+- [x] Preserve 33 lint findings in receipt-bound historical scripts byte-for-byte after the integrity audit proved that formatting them would invalidate frozen Fourier evidence.
+- [x] Add source-wide Ruff and full-package mypy checks to hosted CI, while retaining the existing explicit checks for maintained scripts.
 - [x] Refresh the model execution report with the final test count and completed actions.
 - [x] Regenerate and test the canonical 85-task checklist.
 

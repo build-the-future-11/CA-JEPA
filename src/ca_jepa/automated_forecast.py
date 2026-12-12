@@ -65,8 +65,8 @@ class AutomatedForecaster:
                                    disagreement=disagreement[0, 0].numpy(), **self.checkpoint["quality"])
         quality["raw_uncertain_fraction"] = float(np.mean(np.abs(raw - self.checkpoint["threshold"]) <= .1))
         quality["small_gap_suppressed"] = bool(np.any(raw != processed))
-        mask = Image.fromarray(np.uint8(processed >= self.checkpoint["threshold"]) * 255)
-        mask = np.asarray(mask.resize((256, 256), Image.Resampling.NEAREST)) > 127
+        mask_image = Image.fromarray(np.uint8(processed >= self.checkpoint["threshold"]) * 255)
+        mask = np.asarray(mask_image.resize((256, 256), Image.Resampling.NEAREST)) > 127
         return mask, quality
 
     def predict(self, images, times, future):
@@ -92,8 +92,8 @@ class AutomatedForecaster:
                   "prediction": None, "automatic_areas": None, "protected_confirmation": False}
         if errors:
             return result
-        masks = np.stack(masks)
-        areas = masks.mean((1, 2)) * 100
+        mask_array = np.stack(masks)
+        areas = mask_array.mean((1, 2)) * 100
         result["automatic_areas"] = areas.tolist()
-        result["prediction"] = coarse_occupancy(self.front.predict(masks, areas, times, future)).tolist()
+        result["prediction"] = coarse_occupancy(self.front.predict(mask_array, areas, times, future)).tolist()
         return result

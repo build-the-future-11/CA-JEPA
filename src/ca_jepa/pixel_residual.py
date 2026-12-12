@@ -17,8 +17,10 @@ class PixelResidual(nn.Module):
                 nn.AdaptiveAvgPool2d(4),nn.Flatten(),nn.Linear(512,32),nn.GELU())
             self.area_head = nn.Linear(32,1)
         self.head = nn.Sequential(nn.Linear(64 if use_images else 32,32),nn.GELU(),nn.Linear(32,1))
-        nn.init.zeros_(self.head[-1].weight)
-        nn.init.zeros_(self.head[-1].bias)
+        final = self.head[-1]
+        assert isinstance(final, nn.Linear)
+        nn.init.zeros_(final.weight)
+        nn.init.zeros_(final.bias)
 
     def forward(self, numerical, pixels, anchor, project=True):
         n = self.numerical(numerical)

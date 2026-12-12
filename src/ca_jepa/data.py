@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import hashlib
 import json
+from typing import Any
 import numpy as np
 import torch
 
@@ -133,7 +134,7 @@ def split_groups(trajectories, fractions=None, seed=101):
 
 
 def assert_disjoint_groups(assignments):
-    seen=set()
+    seen: set[str] = set()
     for role,groups in assignments.items():
         current=set(groups)
         if len(current)!=len(groups) or current & seen:
@@ -160,7 +161,7 @@ def make_batch(trajectories, cutoff=2.0, future_times=(5.0,8.0,10.0), device="cp
     requested=np.asarray(future_times,dtype=np.float32)
     if requested.ndim != 1 or not np.all(np.diff(requested)>0) or np.any(requested<=cutoff):
         raise ValueError("Future checkpoints must be strictly increasing after cutoff")
-    rows=[]
+    rows: list[dict[str, Any]] = []
     for tr in trajectories:
         tr.validate(); keep=np.flatnonzero(tr.times<=cutoff)
         if len(keep)==0: raise ValueError("No observed clock positions at cutoff")
@@ -197,7 +198,7 @@ def make_batch(trajectories, cutoff=2.0, future_times=(5.0,8.0,10.0), device="cp
             if key=="times":padding[:]=cutoff
             if key=="context":padding[:]=value[-1]
             row[key]=np.concatenate([value,padding])
-    batch={key:torch.as_tensor(np.stack([r[key] for r in rows]),device=device) for key in rows[0]}
+    batch: dict[str, Any] = {key:torch.as_tensor(np.stack([r[key] for r in rows]),device=device) for key in rows[0]}
     batch["cutoff"]=torch.full((len(trajectories),),float(cutoff),device=device)
     batch.update(group_ids=[tr.experiment_id for tr in trajectories],specimen_ids=[tr.specimen_id for tr in trajectories],field_ids=[tr.field_id for tr in trajectories],issue_time=float(cutoff),source=[tr.source for tr in trajectories])
     return batch
@@ -218,12 +219,13 @@ def corrupt_prefix(batch, image_missing=0.0, numerical_missing=0.0, blur=False, 
     # Rebuild numerical history after dropping actual observations, to prevent a
     # removed label surviving in forward-filled feature values or ages.
     for b in range(len(out["numerical"])):
-        last=0.; last_time=None
+        last_value = out["numerical"].new_tensor(0.)
+        last_time: torch.Tensor | None = None
         for t in range(out["numerical"].shape[1]):
             now=out["times"][b,t]
-            if out["numerical_mask"][b,t]: last=out["numerical"][b,t,0].clone(); last_time=now
+            if out["numerical_mask"][b,t]: last_value=out["numerical"][b,t,0].clone(); last_time=now
             age=now-last_time if last_time is not None else now-out["times"][b,0]+1
-            out["numerical"][b,t,0]=last; out["numerical"][b,t,1]=out["numerical_mask"][b,t]
+            out["numerical"][b,t,0]=last_value; out["numerical"][b,t,1]=out["numerical_mask"][b,t]
             out["numerical"][b,t,2]=age; out["numerical"][b,t,3]=out["image_mask"][b,t]
     out["context"][...,0]=out["image_mask"]
     return out

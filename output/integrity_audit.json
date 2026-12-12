@@ -21,8 +21,8 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-12-12T07:15:29.488491+00:00",
-  "audit_completed_at_utc": "2026-12-12T07:21:45.062137+00:00",
+  "audit_started_at_utc": "2026-12-12T13:46:25.270424+00:00",
+  "audit_completed_at_utc": "2026-12-12T13:53:16.065056+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -58127,8 +58127,8 @@
     },
     {
       "path": "src/ca_jepa/automated_forecast.py",
-      "bytes": 5333,
-      "sha256": "2c4a905dc643f530e8279948b1fc4621b341f599217ad8b449aeb81ef1e3d047"
+      "bytes": 5360,
+      "sha256": "d2f451d758c164ef127c1f58a813b92573541d9ccda452c08c0f696b30798efd"
     },
     {
       "path": "src/ca_jepa/baselines.py",
@@ -58137,13 +58137,13 @@
     },
     {
       "path": "src/ca_jepa/biological.py",
-      "bytes": 10364,
-      "sha256": "0eb3592ea6e9008277d92a05900753c5073a66e220df5ea055b406577d3ee56a"
+      "bytes": 10434,
+      "sha256": "4746b6f7b7ccde3b1fcf2916d76fa86c568dd95fb7b2f7079fec8ca5df0850c5"
     },
     {
       "path": "src/ca_jepa/bound_hybrid.py",
-      "bytes": 7183,
-      "sha256": "275463dbec4e918a919d6ada4f806d0a1fddad77ffde2a92ab2b71c7c7454560"
+      "bytes": 7222,
+      "sha256": "21d087a28419da33a122872677d5f8e6416eaab10a9979079101a6c659fa7072"
     },
     {
       "path": "src/ca_jepa/boundary_forecast.py",
@@ -58152,8 +58152,8 @@
     },
     {
       "path": "src/ca_jepa/cli.py",
-      "bytes": 10650,
-      "sha256": "94e57a4c823a6b7b7ee1c4c982e5c01bd3c45969f9aa90ce2f87e39372656c3c"
+      "bytes": 10705,
+      "sha256": "9bfe4c2856cc136326376206662bf2e8cde7271990dc09670ed95ba650500db0"
     },
     {
       "path": "src/ca_jepa/confirmation.py",
@@ -58167,13 +58167,13 @@
     },
     {
       "path": "src/ca_jepa/contracts.py",
-      "bytes": 20223,
-      "sha256": "d61822e9c28d9d1e70e9fa2f499530ea835e7b6cfe1f51e2cf9ccbc499559f48"
+      "bytes": 20336,
+      "sha256": "2a3f2a9870f6f08e744008bc8414d54f94286078449902d9a2bf298a0c28768a"
     },
     {
       "path": "src/ca_jepa/data.py",
-      "bytes": 12955,
-      "sha256": "a271563f7d254ea2db347d547743339557ee6be6c0d6e4bf5f09f917183b2435"
+      "bytes": 13111,
+      "sha256": "e48c0881eab1d3eb33905fac8b62763ddf040312c078963f4d19e4b958f8b2a0"
     },
     {
       "path": "src/ca_jepa/distribution.py",
@@ -58207,8 +58207,8 @@
     },
     {
       "path": "src/ca_jepa/image_residual.py",
-      "bytes": 12159,
-      "sha256": "6f154c6243f8353d36155eb3958418bcfb6c8e40bc5d95a76cc22e9ea268838e"
+      "bytes": 12182,
+      "sha256": "73e1dacbae911e7527dd1266bd0ef891538f5f71800065d31a1c634beb2634bd"
     },
     {
       "path": "src/ca_jepa/lean_front.py",
@@ -58217,8 +58217,8 @@
     },
     {
       "path": "src/ca_jepa/losses.py",
-      "bytes": 14324,
-      "sha256": "e35c9e85f7a3eb16d4ad8daf2b5ef3f68b5754869c6a072f01751ff8f7c257b1"
+      "bytes": 14368,
+      "sha256": "c2ae8daf3dbd0709c4c16f63ec99908a14fd765b19101b2d4e7300b118f68619"
     },
     {
       "path": "src/ca_jepa/meta.py",
@@ -58227,23 +58227,23 @@
     },
     {
       "path": "src/ca_jepa/metrics.py",
-      "bytes": 7465,
-      "sha256": "ec42a0655a6a53fcdcb56be37737690ee3e5fdf42a4c5c87c49d7466312c721f"
+      "bytes": 7572,
+      "sha256": "d9a5454770144997077a5c1cfcd73f1079cb42ef8a35449abd9bf715a10c79f6"
     },
     {
       "path": "src/ca_jepa/model.py",
-      "bytes": 28953,
-      "sha256": "56a2e08ec2948211f9deca48e272251b92373dc1a198b866852217da983a01b6"
+      "bytes": 29316,
+      "sha256": "4ca001c3dcff5f6c6a76de499253243884ba9cd89c3149896ca1396fd5657789"
     },
     {
       "path": "src/ca_jepa/motion_residual.py",
-      "bytes": 2739,
-      "sha256": "2264572ceba74cf7301a07f7cdf53ff0e9ce6bb116248bb48c8e822c34fd1cbb"
+      "bytes": 2882,
+      "sha256": "cf90042de1f5d4840b71b115563575fc5c3e2d732139ea807e6805eb53290303"
     },
     {
       "path": "src/ca_jepa/pixel_residual.py",
-      "bytes": 1462,
-      "sha256": "d88075957f22b985268d0f5d4693f4a9c342ea2f29f259a4c92c36735ed75f22"
+      "bytes": 1520,
+      "sha256": "827ae2988affe03f11f645d4cdcbef7ae060ce322698aad914c1fd768f1e6e5e"
     },
     {
       "path": "src/ca_jepa/preprocessing.py",
@@ -58262,8 +58262,8 @@
     },
     {
       "path": "src/ca_jepa/shape_audit_metrics.py",
-      "bytes": 4153,
-      "sha256": "c4edec6fc82a8d38f2b7d56cae07fc4928ed66d724b0331549098157d2511eeb"
+      "bytes": 4193,
+      "sha256": "f04f607a960936d5db9e8ea012c59fa1132474a19be169a9e910fd030622d6ef"
     },
     {
       "path": "src/ca_jepa/shape_baselines.py",
@@ -58297,13 +58297,13 @@
     },
     {
       "path": "src/ca_jepa/training.py",
-      "bytes": 26795,
-      "sha256": "af988aa501b4ab2b2e4d6ad29fd8a6622b92504a66c33d805ab7129b02129bdd"
+      "bytes": 27150,
+      "sha256": "04740f1487c2b346cb647b746f2c48f6dbda47cdbfc1b40133fac46527f5f30e"
     },
     {
       "path": "src/ca_jepa/video_benchmark_adapter.py",
-      "bytes": 4838,
-      "sha256": "35ac389195b83fa02503f9337b9e9523abf0025a3470af3160e2d2283cd7918f"
+      "bytes": 4848,
+      "sha256": "3239fd33c222d9c0f96b1cdd3b46c6d0c433f9ceea3d5e428e0d571e6b1622ae"
     },
     {
       "path": "src/ca_jepa/vision_baselines.py",

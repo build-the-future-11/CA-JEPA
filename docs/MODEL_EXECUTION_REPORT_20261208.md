@@ -16,8 +16,13 @@ Local engineering verification passed:
 
 - 349 tests passed in the final full suite after terminal-output reconciliation hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
-- All CI-scoped Ruff checks and the expanded mypy checks passed; CI now covers
-  `external_data.py`, `confirmation.py`, and `confirmation_guard.py`.
+- Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
+  task-specific script checks also passed. Full-package mypy passed all 40
+  `ca_jepa` source files after 84 broader type findings were repaired. A broad
+  script probe found 33 legacy style findings, but formatting the receipt-bound
+  historical utilities invalidated frozen Fourier source hashes, so their exact
+  bytes were restored. Hosted CI now enforces the expanded maintained-source
+  boundary without rewriting historical evidence.
 - The repository integrity audit now passes with zero problems, 485 verified
   training receipts, 459 usable non-smoke training runs, 12 separately verified
   raw-automation receipts, no missing declared runs, and retained failed runs.

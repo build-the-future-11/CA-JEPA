@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import random
 import time
+from typing import Any
 
 import numpy as np
 import torch
@@ -21,7 +22,7 @@ from .preprocessing import Standardizer
 from .vision_baselines import ConvLSTMForecaster
 
 
-METHODS = {
+METHODS: dict[str, dict[str, Any]] = {
     "ca_jepa": {"mode":"context"},
     "fixed_jepa": {"mode":"fixed"},
     "fixed_role_matched": {"mode":"fixed", "role_matched":True},
@@ -165,13 +166,13 @@ def summarize_rows(rows):
     eligible=[r for r in rows if r["eligible"]]
     good=[r for r in eligible if not r["failure"]]
     def grouped(metric):
-        groups={}
+        groups: dict[tuple[str, str, str], list[float]] = {}
         for r in good:
             key=(r["group"],r["specimen"],r["field"])
             groups.setdefault(key,[]).append(metric(r))
-        specimens={}
+        specimens: dict[tuple[str, str], list[float]] = {}
         for (g,s,f),vals in groups.items(): specimens.setdefault((g,s),[]).append(float(np.mean(vals)))
-        experiments={}
+        experiments: dict[str, list[float]] = {}
         for (g,s),vals in specimens.items(): experiments.setdefault(g,[]).append(float(np.mean(vals)))
         return {g:float(np.mean(vals)) for g,vals in experiments.items()}
     metrics={"mae":grouped(lambda r:abs(r["target"]-r["prediction"])),
@@ -245,7 +246,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         full["metadata"].zero_();selection["metadata"].zero_()
     if spec.get("metadata")=="shuffle":
         full["metadata"]=shuffle_metadata_rows(full["metadata"],seed)
-    base=dict(image_channels=full["images"].shape[2],numerical_dim=full["numerical"].shape[-1],metadata_dim=full["metadata"].shape[-1],
+    base: dict[str, Any] = dict(image_channels=full["images"].shape[2],numerical_dim=full["numerical"].shape[-1],metadata_dim=full["metadata"].shape[-1],
               context_dim=full["context"].shape[-1],hurdle=configuration.get("hurdle",True),
               gate_mode=spec.get("gate_mode","learned"))
     base.update(configuration.get("model",{}))
@@ -257,6 +258,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     if spec.get("image_encoder_type"):base["image_encoder_type"]=spec["image_encoder_type"]
     if spec.get("latent_persistence"):base["latent_persistence"]=True
     cfg=ModelConfig.compact(**base) if configuration.get("capacity","compact")=="compact" else ModelConfig(**base)
+    model: Any
     if method=="convlstm":
         model=ConvLSTMForecaster(cfg.metadata_dim,hurdle=cfg.hurdle);model.config=cfg
         parameters=list(model.parameters())
@@ -321,6 +323,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
                                    inner_lr=configuration.get("learning_rate",3e-4),loss_config=loss_cfg,
                                    weight_mode=spec["mode"],enabled_aux=enabled)
             optimizer.zero_grad(set_to_none=True)
+            bundle: dict[str, Any]
             if method=="convlstm":
                 output=model(fit);primary,branch,valid,_,_=primary_components(model,fit,output)
                 objective=hierarchical_mean(primary+.25*branch,valid,fit)
@@ -363,6 +366,8 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         if epoch>=selection_start and score<best:
             best=score;best_epoch=epoch;best_state={k:v.detach().clone() for k,v in model.state_dict().items()}
         if best_state is not None and configuration.get("patience",15)>0 and epoch-best_epoch>=configuration.get("patience",15):break
+    if best_state is None:
+        raise RuntimeError("No finite selection checkpoint was produced")
     model.load_state_dict(best_state)
     checkpoint=output_dir/"checkpoint.pt"
     torch.save({"model_state":best_state,"model_config":dataclasses.asdict(cfg),"method":method,
@@ -371,7 +376,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     for role in configuration.get("evaluation_roles",("select","calibration","test")):
         if role not in {"select","calibration","test"}:raise ValueError("Unknown evaluation role")
         raw_role=make_batch(select_groups(trajectories,splits[role]),cutoff,future)
-        conditions={"clean":{}}
+        conditions: dict[str, dict[str, Any]] = {"clean":{}}
         if role=="test":conditions.update(image_missing={"image_missing":.5},image_absent={"image_missing":1.},
                                          numerical_delayed={"numerical_missing":.5},blur={"blur":True},
                                          both_absent={"image_missing":1.,"numerical_missing":1.})

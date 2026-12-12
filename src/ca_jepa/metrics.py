@@ -16,14 +16,14 @@ def hierarchical_group_means(values, mask, group_ids, specimen_ids=None, field_i
     if np.any(~np.isfinite(values[mask])): raise ValueError("Nonfinite scored value; failures must be reported separately")
     specimen_ids=specimen_ids or list(group_ids); field_ids=field_ids or [str(i) for i in range(len(group_ids))]
     if len(specimen_ids)!=len(group_ids) or len(field_ids)!=len(group_ids): raise ValueError("Hierarchy ID lengths differ")
-    fields={}
+    fields: dict[tuple[str, str, str], list[float]] = {}
     for i,g in enumerate(group_ids):
         key=(str(g),str(specimen_ids[i]),str(field_ids[i]))
         fields.setdefault(key,[]).extend(np.atleast_1d(values[i])[np.atleast_1d(mask[i])].tolist())
-    specimens={}
+    specimens: dict[tuple[str, str], list[float]] = {}
     for (g,s,f),x in fields.items():
         if x: specimens.setdefault((g,s),[]).append(float(np.mean(x)))
-    groups={}
+    groups: dict[str, list[float]] = {}
     for (g,s),x in specimens.items(): groups.setdefault(g,[]).append(float(np.mean(x)))
     return {g:float(np.mean(x)) for g,x in sorted(groups.items())}
 

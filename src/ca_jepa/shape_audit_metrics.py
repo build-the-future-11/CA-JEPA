@@ -1,6 +1,8 @@
 """Descriptive shape and failure diagnostics; no composite efficacy score."""
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 
 
@@ -33,7 +35,7 @@ def shape_diagnostics(prediction, target, groups):
     error[valid] = np.abs(p[valid] - y[valid]).mean((1, 2))
     lower = _group_mean(np.where(valid, error, 0), groups)
     upper = _group_mean(np.where(valid, error, 1), groups)
-    result = {"admitted_cases": len(p), "issued_cases": int(valid.sum()),
+    result: dict[str, Any] = {"admitted_cases": len(p), "issued_cases": int(valid.sum()),
               "failed_cases": int((~valid).sum()), "groups": len(lower),
               "complete_groups": sum(bool(valid[groups == g].all()) for g in np.unique(groups)),
               "all_case_mae_bounds": [float(np.mean(list(lower.values()))), float(np.mean(list(upper.values())))],
