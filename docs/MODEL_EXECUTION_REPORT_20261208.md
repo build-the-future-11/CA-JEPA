@@ -15,7 +15,7 @@ blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 378 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, and ledger-state hardening.
+- 380 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -155,9 +155,11 @@ without dispatch: the runner advances three source-only rotations synchronously,
 applies the frozen aggregate patience rule, performs outcome-blind final refits
 with the declared three-block meta rotation, opens outer fold zero once per
 completed slot, retains failures, and refuses policy selection unless all 80
-final slots resolve. Ruff, mypy, five focused tests and live verification of all
-frozen protocol, dataset and checkpoint bindings pass. This is engineering
-readiness only: 0/240 shadow fits and 0/80 final refits ran.
+final slots resolve. Cached shadow receipts, histories, checkpoints, final
+predictions, distributions, and slot summaries are hash-revalidated before
+resume or reconciliation. Ruff, mypy, nine focused tests and live verification
+of all frozen protocol, dataset and checkpoint bindings pass. This is
+engineering readiness only: 0/240 shadow fits and 0/80 final refits ran.
 
 P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,

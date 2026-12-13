@@ -25,7 +25,8 @@ and BF16, then failed closed before training because the Kaggle-regenerated
 processed-data manifest did not match the frozen byte digest. Version 4 remains
 queued as a semantic-array portability diagnostic. No P1 arm or outcome is
 counted, and P1.04 remains `ready`, not passed. P3.05 now has a qualified
-end-to-end dispatcher, but 0/240 shadow fits and 0/80 final refits ran.
+end-to-end dispatcher with fail-closed hash revalidation on resume and
+reconciliation, but 0/240 shadow fits and 0/80 final refits ran.
 The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,

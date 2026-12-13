@@ -9,7 +9,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 378 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, and ledger-state hardening.
+- [x] Re-run the complete local test suite: 380 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -43,7 +43,7 @@
 - [x] Re-evaluate P3.04 after P3.03 reaches a terminal state; P1.03 is now source-bound and both dependencies pass.
 - [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
 - [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
-- [x] Implement and qualify the missing P3.05 dispatcher with synchronized three-rotation shadows, aggregate early stopping, outcome-blind rotating final refits, one outer opening per slot, failure retention, and fail-closed source-only policy selection; 0/320 fits ran.
+- [x] Implement and qualify the missing P3.05 dispatcher with synchronized three-rotation shadows, aggregate early stopping, outcome-blind rotating final refits, one outer opening per slot, failure retention, fail-closed source-only policy selection, and hash revalidation of every cached receipt and output before resume or reconciliation; 0/320 fits ran.
 - [ ] Run P3.05 only on admitted CUDA capacity; 80 final slots and 240 inner shadow fits remain ready but undispatched.
 - [x] Freeze P2.03 as 150 unique slots with 450 inner shadows, fixed contrasts, cycles-per-pixel claim limits, and no outer-test access.
 - [x] Materialize the corrected v3 segmentation physical-unit registry and freeze P5.05 as 75 slots over five nonoverlapping HUVEC folds with SKOV-3 locked.
