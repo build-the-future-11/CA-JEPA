@@ -9,7 +9,12 @@ import platform
 import shutil
 import subprocess
 import sys
+import zlib
 
+import numpy as np
+import PIL
+import scipy
+import tifffile
 import torch
 
 
@@ -29,6 +34,75 @@ def command_output(command: list[str]) -> str:
 
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+
+
+def canonical_dataset_digest(directory: Path) -> dict[str, object]:
+    """Hash semantic array contents independently of NPZ compression bytes."""
+    manifest_path = directory / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    overall = hashlib.sha256()
+    records = []
+    for record in manifest["records"]:
+        metadata = {
+            key: record[key]
+            for key in (
+                "experiment_id",
+                "specimen_id",
+                "field_id",
+                "condition",
+                "source",
+                "file",
+            )
+        }
+        record_digest = hashlib.sha256()
+        encoded = json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode()
+        record_digest.update(len(encoded).to_bytes(8, "big"))
+        record_digest.update(encoded)
+        with np.load(directory / record["file"], allow_pickle=False) as arrays:
+            array_records = []
+            for name in sorted(arrays.files):
+                array = np.ascontiguousarray(arrays[name])
+                header = json.dumps(
+                    {
+                        "name": name,
+                        "dtype": array.dtype.str,
+                        "shape": list(array.shape),
+                    },
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode()
+                payload = array.tobytes(order="C")
+                record_digest.update(len(header).to_bytes(8, "big"))
+                record_digest.update(header)
+                record_digest.update(len(payload).to_bytes(8, "big"))
+                record_digest.update(payload)
+                array_records.append(
+                    {
+                        "name": name,
+                        "dtype": array.dtype.str,
+                        "shape": list(array.shape),
+                        "content_sha256": hashlib.sha256(payload).hexdigest(),
+                    }
+                )
+        digest = record_digest.hexdigest()
+        overall.update(bytes.fromhex(digest))
+        records.append(
+            {
+                **metadata,
+                "npz_sha256": hashlib.sha256(
+                    (directory / record["file"]).read_bytes()
+                ).hexdigest(),
+                "semantic_sha256": digest,
+                "arrays": array_records,
+            }
+        )
+    return {
+        "schema_version": 1,
+        "records": records,
+        "record_count": len(records),
+        "manifest_file_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        "semantic_dataset_sha256": overall.hexdigest(),
+    }
 
 
 def run_stage(
@@ -61,6 +135,11 @@ environment = {
     "python": sys.version,
     "platform": platform.platform(),
     "torch": torch.__version__,
+    "numpy": np.__version__,
+    "scipy": scipy.__version__,
+    "pillow": PIL.__version__,
+    "tifffile": tifffile.__version__,
+    "zlib": zlib.ZLIB_VERSION,
     "cuda_available": torch.cuda.is_available(),
     "cuda_device_count": torch.cuda.device_count(),
     "cuda_device_names": [torch.cuda.get_device_name(index) for index in range(torch.cuda.device_count())],
@@ -133,6 +212,11 @@ try:
         ],
         cwd=PROJECT,
         env=run_environment,
+    )
+    stage = "diagnose_processed_data"
+    write_json(
+        EXPORT / "p1_dataset_rebuild_diagnostic.json",
+        canonical_dataset_digest(PROJECT / "data/public/processed_index_256"),
     )
     stage = "p1_compute_pilot"
     pilot_stdout = run_stage(

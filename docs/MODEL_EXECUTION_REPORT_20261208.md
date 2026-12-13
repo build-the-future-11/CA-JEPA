@@ -15,7 +15,7 @@ blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 372 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, and ledger-state hardening.
+- 378 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -118,16 +118,20 @@ the exact checkout, moves only that result tree into `/kaggle/working`, records
 the environment and launcher digest, deletes the multi-gigabyte checkout before
 snapshotting, and leaves the outer-test outcomes sealed. Its reviewed source is
 `scripts/kaggle_p1_compute_pilot.py`, SHA-256
-`2389d47e75ce86865c53cc2a6d4e5f9bec62d1b1f260cd43eb9a8cca87b98975`.
+`9f1619650cba43bc8516df7ab8420698ada09f3dbbf97698a494756771f9b9c7`.
 Kaggle first rejected the attempted version-3 push because both GPU batch slots
 were occupied. No unverified numeric cancellation was performed. After versions
 1 and 2 reached terminal `ERROR`, authenticated quota showed 29.92 of 30 GPU
-hours remaining and Kaggle accepted exact kernel version 3 with an Nvidia T4
-request. The exact-version endpoint continues to report
-`KernelWorkerStatus.QUEUED`. An accepted queued submission is not an executed
-experiment: 0/2 pilot slots are counted, and no P1 result, runtime, peak VRAM,
-checkpoint, or precision-parity value is claimed until the exported receipts
-pass reconciliation.
+hours remaining and Kaggle accepted exact kernel version 3. The run admitted two
+Tesla T4 devices and reported BF16 support, then failed closed before training:
+the processed-data manifest rebuilt under Kaggle did not match the frozen byte
+digest. The outer test remained sealed and 0/2 pilot slots completed. Exact
+version 4 is queued as a portability diagnostic that records container-byte and
+per-array semantic hashes before repeating the same fail-closed check. The
+frozen local semantic dataset SHA-256 is
+`e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a`.
+No binding will be changed unless that diagnostic proves semantic identity; no
+P1 result, runtime, peak VRAM, checkpoint or precision-parity value is claimed.
 
 ## Scientific boundary and remaining gates
 
@@ -145,6 +149,15 @@ order:
 - an untouched cohort, data-owner eligibility, governance/DTA/ethics clearance,
   independent custodian/statistician, blinded annotation, and one-shot P7 review;
 - author/venue decisions, declarations, release approval, and submission actions.
+
+The previously missing P3.05 execution path is now implemented and qualified
+without dispatch: the runner advances three source-only rotations synchronously,
+applies the frozen aggregate patience rule, performs outcome-blind final refits
+with the declared three-block meta rotation, opens outer fold zero once per
+completed slot, retains failures, and refuses policy selection unless all 80
+final slots resolve. Ruff, mypy, five focused tests and live verification of all
+frozen protocol, dataset and checkpoint bindings pass. This is engineering
+readiness only: 0/240 shadow fits and 0/80 final refits ran.
 
 P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,

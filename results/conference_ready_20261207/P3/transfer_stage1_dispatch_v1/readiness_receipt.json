@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "status": "qualified_undispatched",
+  "qualified_at_utc": "2026-12-13T06:43:15Z",
+  "designation": "engineering execution readiness only",
+  "protocol": "results/conference_ready_20261207/P3/transfer_stage1_v1/p3_transfer_stage1.json",
+  "protocol_sha256": "5cd2a6b1da3c6db4cff6f8bfaf2d7c878e9f037eb401f7095bd53de32e4de813",
+  "protocol_receipt_sha256": "71b065e2eecace2186a8bd181853aab62e47449b3090667b36c712e27cac06ce",
+  "runner": "scripts/run_p3_transfer_stage1.py",
+  "runner_sha256": "f8becec90954d8c03f662c2c69f450ddbf8c9c648e8f8b2a3eb996c68cb01077",
+  "tests": "tests/test_p3_transfer_stage1_runner.py",
+  "tests_sha256": "9adfa83a92727d7dccdf66741abae4259bceaa6b0116d2ce4d0a6e70bfb6d52b",
+  "verification": {
+    "ruff": "passed",
+    "mypy": "passed",
+    "focused_tests": "5 passed",
+    "live_protocol_check": "P3.04 80 240 False"
+  },
+  "declared_final_slots": 80,
+  "declared_shadow_fits": 240,
+  "implemented_invariants": [
+    "three source-only rotations advance synchronously by epoch",
+    "common epoch is selected by equal-weight source validation only",
+    "aggregate patience stops all three rotations together",
+    "final refit rotates one of three source blocks into the meta role each epoch",
+    "final checkpoint is the outcome-blind last epoch",
+    "outer fold zero is opened exactly once per completed final slot",
+    "partial or failed matrices cannot select a policy",
+    "policy ties use frozen, then last_two_stages, then full_finetune priority"
+  ],
+  "dispatch_admitted": false,
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "policy_selected": false,
+  "remaining_gate": "Admit sufficient CUDA/BF16 capacity for 240 shadow fits and 80 final refits; a queued or partial matrix is not a P3.05 result.",
+  "truth_boundary": "This receipt closes the missing-dispatcher engineering gap only. It is not compute admission, execution, forecasting efficacy, policy selection, independent replication or P3 completion."
+}

@@ -20,10 +20,12 @@ Two private P1 pilot submissions are retained as terminal `ERROR`, superseded,
 pre-execution-invalid attempts: version 1 used a moving branch reference, while
 static inspection found an output-path contract failure in exact-commit version
 2. A science-identical infrastructure repair is reviewed and hash-bound in
-`scripts/kaggle_p1_compute_pilot.py`. After the invalid sessions released,
-Kaggle accepted private Nvidia T4 kernel version 3; it remains queued with 0/2
-slots counted. No P1 arm or outcome is counted, and P1.04 remains `ready`, not
-passed.
+`scripts/kaggle_p1_compute_pilot.py`. Version 3 admitted two Tesla T4 devices
+and BF16, then failed closed before training because the Kaggle-regenerated
+processed-data manifest did not match the frozen byte digest. Version 4 remains
+queued as a semantic-array portability diagnostic. No P1 arm or outcome is
+counted, and P1.04 remains `ready`, not passed. P3.05 now has a qualified
+end-to-end dispatcher, but 0/240 shadow fits and 0/80 final refits ran.
 The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,
