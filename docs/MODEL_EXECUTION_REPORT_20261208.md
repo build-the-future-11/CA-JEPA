@@ -15,7 +15,7 @@ one externally queued task. Planning or queue state is not counted as execution.
 
 Local engineering verification passed:
 
-- 437 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, retained-export admission, resume-integrity, and ledger-state hardening.
+- 438 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, retained-export admission, resume-integrity, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
