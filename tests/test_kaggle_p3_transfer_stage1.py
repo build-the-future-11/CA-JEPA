@@ -12,7 +12,7 @@ METADATA = (
     / "conference_ready"
     / "p3_transfer_stage1_kaggle_metadata.json"
 )
-EXPECTED_SHA256 = "f98234c62d507df660e4c9b9e97ca5b2ee868c284e6abe32f4db4278fb9f9842"
+EXPECTED_SHA256 = "0973f711858221fc9687ef39aad24849893199dffb291aeeb42c423cf3a91910"
 EXPECTED_METADATA_SHA256 = (
     "f2f0510fcd5a04278fd97ca9c230a46f44aa0499895c4d6564faf6e2d84c2a26"
 )
@@ -30,12 +30,14 @@ def _assignment(name: str) -> ast.AST:
     raise AssertionError(f"missing assignment: {name}")
 
 
-def test_launcher_is_reviewed_and_deliberately_not_dispatchable():
+def test_launcher_is_reviewed_and_bound_to_the_authorized_commit():
     source = SCRIPT.read_bytes()
     text = source.decode()
 
     assert hashlib.sha256(source).hexdigest() == EXPECTED_SHA256
-    assert ast.literal_eval(_assignment("EXPECTED_COMMIT")) == "AUTHORIZATION_REQUIRED"
+    assert ast.literal_eval(_assignment("EXPECTED_COMMIT")) == (
+        "4f0607c0432c073cea28d1242666713453378291"
+    )
     assert "def validate_expected_commit" in text
     assert "P3 external dispatch is not authorized" in text
     assert text.index("expected_commit = validate_expected_commit()") < text.index(

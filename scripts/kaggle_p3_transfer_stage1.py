@@ -22,9 +22,9 @@ OUTPUT_RELATIVE = Path(
 )
 OUTPUT = PROJECT / OUTPUT_RELATIVE
 
-# Deliberately invalid until the user explicitly authorizes publication of the
-# P3 v2 protocol metadata and the resulting immutable GitHub commit exists.
-EXPECTED_COMMIT = "AUTHORIZATION_REQUIRED"
+# Explicitly authorized on 2026-12-13 after the P3 v2 protocol metadata was
+# published and the scientific runner passed local and hosted verification.
+EXPECTED_COMMIT = "4f0607c0432c073cea28d1242666713453378291"
 SLOT_ID = "outer-0-frozen-pre-101-forecast-11"
 FROZEN_DATASET = Path(
     "/kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213"

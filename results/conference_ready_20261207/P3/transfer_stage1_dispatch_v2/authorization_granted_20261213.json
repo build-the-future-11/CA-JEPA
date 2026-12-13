@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "status": "authorized_ready_for_private_dispatch",
+  "observed_at_utc": "2026-12-13T11:51:47Z",
+  "authorization": {
+    "basis": "The user replied 'Now get this all done' immediately after the exact P3 publication and private-Kaggle actions, destination, payload, and spend boundary were disclosed.",
+    "external_repository": "build-the-future-11/CA-JEPA",
+    "private_compute_provider": "Kaggle",
+    "paid_spend_cap_usd": 0,
+    "permitted_compute": "existing free private Kaggle capacity only"
+  },
+  "publication": {
+    "branch": "codex/framework-followthrough-20261202",
+    "pull_request": "https://github.com/build-the-future-11/CA-JEPA/pull/1",
+    "immutable_scientific_source_commit": "4f0607c0432c073cea28d1242666713453378291",
+    "verified_head_after_ci_repair": "94f67346e781d46e233fc1fc40d333fe8639e3c3",
+    "hosted_checks": [
+      {
+        "url": "https://github.com/build-the-future-11/CA-JEPA/actions/runs/49105837099/job/151054126955",
+        "conclusion": "SUCCESS"
+      },
+      {
+        "url": "https://github.com/build-the-future-11/CA-JEPA/actions/runs/49105841600/job/151054141121",
+        "conclusion": "SUCCESS"
+      }
+    ]
+  },
+  "dispatch": {
+    "kernel": "ryangomez010/ca-jepa-p3-transfer-stage1-slot001-20261213",
+    "privacy": "private",
+    "frozen_slot": "outer-0-frozen-pre-101-forecast-11",
+    "launcher": "scripts/kaggle_p3_transfer_stage1.py",
+    "launcher_sha256": "0973f711858221fc9687ef39aad24849893199dffb291aeeb42c423cf3a91910",
+    "metadata": "configs/conference_ready/p3_transfer_stage1_kaggle_metadata.json",
+    "metadata_sha256": "f2f0510fcd5a04278fd97ca9c230a46f44aa0499895c4d6564faf6e2d84c2a26",
+    "tests": "tests/test_kaggle_p3_transfer_stage1.py",
+    "tests_sha256": "8328ada5a03efa82868b8f21da598a2135640015e1ccdf31fea2ed4d05104ac9",
+    "submission_created": false
+  },
+  "bound_inputs": {
+    "p1_exact_cache_dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+    "p1_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "p3_pretraining_kernel_source": "ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+    "p3_protocol_sha256": "9487d9dd1edfc694c12dd1cb1c852be2f5e6fcc944b0a4d646167bd51b085539",
+    "p3_runner_sha256": "331c5be14bdde10345f2109fb694ad6f708327964c4d0f2fcffc018afe02a805",
+    "unique_pretraining_checkpoints": 5
+  },
+  "historical_blocker": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/external_dispatch_blocker.json",
+  "historical_readiness": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/local_launcher_readiness.json",
+  "truth_boundary": "Authorization and immutable-source publication are complete. No P3 transfer fit has run until a separate private Kaggle submission receipt exists."
+}
