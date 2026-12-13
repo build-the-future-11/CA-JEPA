@@ -2,7 +2,7 @@
 
 **Checklist date:** 8 December 2026  
 **Canonical plan:** [docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md](CONFERENCE_READY_PROJECT_PLANS_20261207.md)  
-**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. `ready`, `planned`, and `externally_blocked` tasks remain unchecked.
+**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. `ready`, `planned`, `externally_queued`, and `externally_blocked` tasks remain unchecked.
 
 ## Status summary
 
@@ -10,7 +10,8 @@
 - Passed: **24**
 - Ready: **0**
 - Planned: **49**
-- Externally blocked: **12**
+- Externally queued: **1**
+- Externally blocked: **11**
 
 ## Execution order
 
@@ -82,9 +83,9 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P3.04 · PASSED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
   - Evidence: `results/conference_ready_20261207/P3/transfer_stage1_v2/p3_transfer_stage1.json`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`
   - Note: Protocol v2 rebinds the unchanged 80-slot transfer matrix to P1 v8 and all five hash-verified P3 checkpoints. The 75 pretrained-policy slots, five scratch controls, 240 inner shadows, policies, seeds, budgets, and outer-test rules are unchanged; 0 transfer slots ran and no outer-test outcome opened.
-- [ ] **P3.05 · EXTERNALLY_BLOCKED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
-  - Evidence: `scripts/run_p3_transfer_stage1.py`, `tests/test_p3_transfer_stage1_runner.py`, `scripts/kaggle_p3_transfer_stage1.py`, `configs/conference_ready/p3_transfer_stage1_kaggle_metadata.json`, `tests/test_kaggle_p3_transfer_stage1.py`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/local_launcher_readiness.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/external_dispatch_blocker.json`
-  - Note: The v2-bound dispatcher and a private-Kaggle first-slot launcher are locally qualified and fail-closed. The launcher binds the exact P1 cache, five hash-verified pretraining checkpoints, frozen P3 protocol/runner bytes, one declared slot and no policy-selection path; it deliberately rejects execution while its immutable source commit remains an authorization placeholder. The external publishing guard rejected disclosure of the protocol's dataset identifiers, checkpoint paths and artifact hashes without specific user authorization, so no workaround or submission occurred. P3.05 remains 0/240 shadows and 0/80 final refits with no outer-test outcome opened.
+- [ ] **P3.05 · EXTERNALLY_QUEUED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
+  - Evidence: `scripts/run_p3_transfer_stage1.py`, `tests/test_p3_transfer_stage1_runner.py`, `scripts/kaggle_p3_transfer_stage1.py`, `configs/conference_ready/p3_transfer_stage1_kaggle_metadata.json`, `tests/test_kaggle_p3_transfer_stage1.py`, `scripts/validate_p3_transfer_slot_export.py`, `tests/test_validate_p3_transfer_slot_export.py`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/local_launcher_readiness.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/external_dispatch_blocker.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/authorization_granted_20261213.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queued.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_01.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_02.json`
+  - Note: The historical protocol-disclosure blocker is resolved: the immutable scientific source was published with authorization, and private Kaggle version 1 was accepted for the first declared slot. Kaggle still reported QUEUED at the two-hour observation, so no fit or scientific result is counted. The launcher binds the exact P1 cache, five hash-verified pretraining checkpoints, frozen P3 protocol/runner bytes, one declared slot and no policy-selection path. The retained-export verifier independently checks every shadow/final artifact hash and refuses partial policy selection. P3.05 remains 0/240 shadows and 0/80 final refits with no observed outer-test opening until terminal output passes admission.
 - [ ] **P3.06 · PLANNED** — Freeze 120-fit transfer stage two (owner: `engineering_and_statistician`; gate: `B`; depends on: P3.05)
 - [ ] **P3.07 · PLANNED** — Run remaining transfer folds (owner: `engineering`; gate: `D`; depends on: P3.06)
 - [ ] **P3.08 · PLANNED** — Analyze representation and forecasting (owner: `engineering_and_statistician`; gate: `D`; depends on: P3.07)
@@ -180,6 +181,6 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## Current execution boundary
 
-The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one is frozen and locally qualified, but its immutable external dispatch is blocked pending explicit protocol-metadata disclosure authorization and an admitted execution channel. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one is frozen and locally qualified. The first immutable private-Kaggle slot was accepted as version 1 and remains provider-queued; no transfer fit, outer-test opening, or policy result is counted before terminal artifacts pass admission. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
 
 This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.

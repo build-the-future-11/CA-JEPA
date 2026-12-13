@@ -10,12 +10,12 @@
 
 The full model program is now represented by one generated 85-task checklist:
 [MODEL_EXECUTION_CHECKLIST_20261208.md](MODEL_EXECUTION_CHECKLIST_20261208.md).
-The ledger currently contains 24 passed, 49 planned, and 12 externally blocked
-tasks. Planning text is not counted as execution.
+The ledger currently contains 24 passed, 49 planned, 11 externally blocked, and
+one externally queued task. Planning or queue state is not counted as execution.
 
 Local engineering verification passed:
 
-- 431 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- 437 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, retained-export admission, resume-integrity, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -38,6 +38,18 @@ Local engineering verification passed:
 These are engineering and artifact-integrity results. They are not evidence of
 model efficacy, independent scientific replication, protected confirmation, or
 conference acceptance.
+
+## 13 December P3.05 dispatch state
+
+The historical protocol-metadata disclosure gate is resolved. The immutable
+scientific source was published with explicit authorization, and private Kaggle
+version 1 was accepted for the first declared transfer slot. The provider still
+reported `QUEUED` at the two-hour observation. Consequently the scientific
+counts remain 0/240 shadow fits and 0/80 final refits, no outer-test opening is
+observed, and no policy result exists. A dedicated one-slot export verifier now
+admits only hash-bound terminal shadow/final artifacts, truthfully retains a
+kernel failure, and refuses policy selection from partial evidence. The full
+P1.05 matrix remains resource-refused at the approved $0 spend cap.
 
 ## Audit repair completed
 
@@ -126,26 +138,28 @@ The program cannot be completed locally because it still requires, in dependency
 order:
 
 - independent second-host restore and refits;
-- admitted provider capacity for the full P1 matrix and authorized private P3 transfer dispatch;
+- admitted provider capacity for the full P1 matrix and terminal, admitted private P3 transfer output;
 - admitted compute and dependency-correct execution/analysis for the frozen P2, P4, and P5 matrices, plus protocol and compute work for P6;
 - P6 source-license/dependency resolution;
 - an untouched cohort, data-owner eligibility, governance/DTA/ethics clearance,
   independent custodian/statistician, blinded annotation, and one-shot P7 review;
 - author/venue decisions, declarations, release approval, and submission actions.
 
-The previously missing P3.05 execution path is now implemented and qualified
-without dispatch: the runner advances three source-only rotations synchronously,
-applies the frozen aggregate patience rule, performs outcome-blind final refits
-with the declared three-block meta rotation, opens outer fold zero once per
-completed slot, retains failures, and refuses policy selection unless all 80
-final slots resolve. Cached shadow receipts, histories, checkpoints, final
-predictions, distributions, and slot summaries are hash-revalidated before
-resume or reconciliation. Ruff, mypy, seven focused tests and live verification
-of all frozen protocol, dataset and checkpoint bindings pass. Nine focused
-freeze/runner tests now pass against the v2 binding. This is engineering
-readiness only: 0/240 shadow fits and 0/80 final refits ran.
+The previously missing P3.05 execution path is implemented, qualified, and
+dispatched once to private Kaggle; that immutable first slot remains provider-
+queued. The runner advances three source-only rotations synchronously, applies
+the frozen aggregate patience rule, performs outcome-blind final refits with the
+declared three-block meta rotation, opens outer fold zero once per completed
+slot, retains failures, and refuses policy selection unless all 80 final slots
+resolve. Cached shadow receipts, histories, checkpoints, final predictions,
+distributions, and slot summaries are hash-revalidated before resume or
+reconciliation. The new retained-export validator adds an independent one-slot
+admission pass and refuses partial policy selection. Ruff, mypy, all maintained
+focused tests, and live verification of frozen protocol, dataset, checkpoint,
+launcher, and export bindings pass. This is engineering readiness plus a queued
+submission only: 0/240 shadow fits and 0/80 final refits are counted.
 
-P1 now has verified 31-experiment parent folds, a source-bound 125-slot v8 protocol, and a locally qualified full-matrix runner/reconciler. The runner covers all five registered arms, 375 synchronized shadows, common-epoch selection, outcome-blind rotating final refits, single outer openings and hash-verified resume/reconciliation; it refuses partial completion. Its exact-cache CUDA/BF16 pilot completed both declared arms on dual Tesla T4 admission: precision parity passed, peak allocated memory was 1.50 GB, and the two-epoch qualification took 31.99 seconds. This passes P1.04 but produces no efficacy evidence and opened no outer-test outcome. The measured 375-shadow projection is 89.86 GPU-hours before final refits, so the full P1.05 matrix is not admitted without a larger approved budget/provider. P3 pretraining is complete and its unchanged 80-slot first transfer stage v2 is frozen against all five checkpoints; P3.05 is externally blocked pending explicit protocol-metadata disclosure authorization and an admitted execution channel. P2.03 v2 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
+P1 now has verified 31-experiment parent folds, a source-bound 125-slot v8 protocol, and a locally qualified full-matrix runner/reconciler. The runner covers all five registered arms, 375 synchronized shadows, common-epoch selection, outcome-blind rotating final refits, single outer openings and hash-verified resume/reconciliation; it refuses partial completion. Its exact-cache CUDA/BF16 pilot completed both declared arms on dual Tesla T4 admission: precision parity passed, peak allocated memory was 1.50 GB, and the two-epoch qualification took 31.99 seconds. This passes P1.04 but produces no efficacy evidence and opened no outer-test outcome. The measured 375-shadow projection is 89.86 GPU-hours before final refits, so the full P1.05 matrix is not admitted without a larger approved budget/provider. P3 pretraining is complete and its unchanged 80-slot first transfer stage v2 is frozen against all five checkpoints; the first P3.05 private slot is provider-queued after authorized immutable publication, with no completed fit or observed outer-test opening. P2.03 v2 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
 
 The four registered P1 deterministic/kernel comparators are now fully specified before outcomes: constant rate, nonincreasing rate, nested ridge and nested RBF use exact grids, the three frozen source-only inner rotations, parent-balanced selection and five outer folds. Their 20 outer evaluations cannot open until all 125 learned slots reconcile. P1.06 is likewise frozen before outcomes: six exact transforms across all 125 final checkpoints (750 evaluations), mandatory clean replay, byte-identical checkpoint/preprocessing reuse, no refit or selection, and artifact hash revalidation.
 
@@ -153,7 +167,7 @@ P1.07 is frozen against those learned, baseline and intervention artifacts. Its 
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,
 or conference submission is claimed complete by this report.
 
-P1.05 is resource-refused rather than negative: its 375 shadows alone project to 89.864 T4 GPU-hours (112.329 with the frozen admission contingency), before 125 final refits, and no full-matrix provider budget is approved. P3.05 also remains undispatched at 0/320 fits. A local private-Kaggle first-slot launcher now verifies the exact P1 cache, all five pretraining checkpoint hashes and the frozen v2 protocol/runner before executing only one declared slot; it is deliberately non-dispatchable while its source commit is an authorization placeholder. The external publishing guard requires specific user authorization before the protocol metadata can be sent to GitHub and used by private Kaggle compute. Neither blocker opened an outer-test outcome.
+P1.05 is resource-refused rather than negative: its 375 shadows alone project to 89.864 T4 GPU-hours (112.329 with the frozen admission contingency), before 125 final refits, and no full-matrix provider budget is approved. P3.05 remains unexecuted at 0/320 fits even though its first immutable private-Kaggle slot was accepted: the provider still reports it queued. The launcher verifies the exact P1 cache, all five pretraining checkpoint hashes and the frozen v2 protocol/runner before executing only one declared slot, and the retained-export verifier rejects any unbound or partial result. Neither gate has produced a P1/P3 scientific outcome.
 
 The existing controlled-access inquiry has now received a DTUA and confirms
 that individual/student access is possible only after personal human review and

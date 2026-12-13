@@ -23,11 +23,16 @@ def render(ledger: dict[str, object]) -> str:
     p3_pretraining = next((task for task in tasks if task["id"] == "P3.03"), None)
     p3_transfer = next((task for task in tasks if task["id"] == "P3.05"), None)
     if p3_pretraining is not None and p3_pretraining["status"] == "passed":
-        if p3_transfer is not None and p3_transfer["status"] == "externally_blocked":
+        if p3_transfer is not None and p3_transfer["status"] == "externally_queued":
+            transfer_boundary = (
+                "P3 transfer stage one is frozen and locally qualified. The first immutable private-"
+                "Kaggle slot was accepted as version 1 and remains provider-queued; no transfer fit, "
+                "outer-test opening, or policy result is counted before terminal artifacts pass admission. "
+            )
+        elif p3_transfer is not None and p3_transfer["status"] == "externally_blocked":
             transfer_boundary = (
                 "P3 transfer stage one is frozen and locally qualified, but its immutable external "
-                "dispatch is blocked pending explicit protocol-metadata disclosure authorization and "
-                "an admitted execution channel. "
+                "dispatch remains blocked on an external prerequisite. "
             )
         else:
             transfer_boundary = (
@@ -53,7 +58,7 @@ def render(ledger: dict[str, object]) -> str:
         "**Checklist date:** 8 December 2026  ",
         f"**Canonical plan:** [{ledger['source_plan']}](CONFERENCE_READY_PROJECT_PLANS_20261207.md)  ",
         "**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. "
-        "`ready`, `planned`, and `externally_blocked` tasks remain unchecked.",
+        "`ready`, `planned`, `externally_queued`, and `externally_blocked` tasks remain unchecked.",
         "",
         "## Status summary",
         "",
@@ -61,6 +66,7 @@ def render(ledger: dict[str, object]) -> str:
         f"- Passed: **{statuses['passed']}**",
         f"- Ready: **{statuses['ready']}**",
         f"- Planned: **{statuses['planned']}**",
+        f"- Externally queued: **{statuses['externally_queued']}**",
         f"- Externally blocked: **{statuses['externally_blocked']}**",
         "",
         "## Execution order",

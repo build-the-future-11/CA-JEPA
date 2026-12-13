@@ -21,7 +21,7 @@ def test_model_checklist_contains_every_canonical_task():
     for task in ledger["tasks"]:
         assert f"**{task['id']} · {task['status'].upper()}**" in rendered
     assert "independently reconciled 5/5 retained outputs" in rendered
-    assert "explicit protocol-metadata disclosure authorization" in rendered
+    assert "accepted as version 1 and remains provider-queued" in rendered
     assert "prepared but not submitted" not in rendered
 
 
@@ -32,6 +32,7 @@ def test_model_checklist_does_not_check_ready_or_blocked_tasks():
             {"id": "P0.01", "project": "P0", "title": "done", "status": "passed", "owner": "eng", "gate": "A", "depends_on": []},
             {"id": "P0.02", "project": "P0", "title": "queued", "status": "ready", "owner": "eng", "gate": "D", "depends_on": ["P0.01"]},
             {"id": "P0.03", "project": "P0", "title": "blocked", "status": "externally_blocked", "owner": "owner", "gate": "F", "depends_on": ["P0.02"]},
+            {"id": "P0.04", "project": "P0", "title": "queued", "status": "externally_queued", "owner": "owner", "gate": "D", "depends_on": ["P0.02"]},
         ],
     }
 
@@ -39,6 +40,7 @@ def test_model_checklist_does_not_check_ready_or_blocked_tasks():
     assert "- [x] **P0.01 · PASSED**" in rendered
     assert "- [ ] **P0.02 · READY**" in rendered
     assert "- [ ] **P0.03 · EXTERNALLY_BLOCKED**" in rendered
+    assert "- [ ] **P0.04 · EXTERNALLY_QUEUED**" in rendered
 
 
 def test_planned_tasks_have_at_least_one_unpassed_dependency():
