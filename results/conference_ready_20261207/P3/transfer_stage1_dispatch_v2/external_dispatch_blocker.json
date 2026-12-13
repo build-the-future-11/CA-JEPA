@@ -13,7 +13,9 @@
   "outcome": "The external GitHub publishing guard rejected the protocol payload because it contains dataset identifiers, checkpoint paths, and artifact hashes without specific user authorization for that payload and destination.",
   "prohibited_followthrough": "No retry, repackaging, indirect upload, or alternate route was attempted after the rejection.",
   "current_execution_channel": "not admitted",
+  "local_launcher_prepared": true,
+  "local_launcher_readiness": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/local_launcher_readiness.json",
   "outer_test_outcomes_opened": false,
-  "next_action": "Obtain explicit user authorization to publish the named P3 protocol metadata to build-the-future-11/CA-JEPA and to use it with the derived public-data checkpoints in a private Kaggle kernel, then rerun immutable source publication and the first frozen slot.",
+  "next_action": "Obtain explicit user authorization to publish the named P3 protocol metadata to build-the-future-11/CA-JEPA and to use it with the derived public-data checkpoints in a private Kaggle kernel. Then publish the immutable source commit, replace the launcher's authorization placeholder with that commit, revalidate its hash, and submit the first frozen slot.",
   "truth_boundary": "The runner remains locally qualified, but no P3 transfer fit ran and no source-only policy result exists."
 }

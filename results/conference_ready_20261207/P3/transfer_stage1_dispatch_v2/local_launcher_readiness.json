@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "status": "prepared_authorization_blocked",
+  "verified_at_utc": "2026-12-13T10:25:00Z",
+  "launcher": "scripts/kaggle_p3_transfer_stage1.py",
+  "launcher_sha256": "f98234c62d507df660e4c9b9e97ca5b2ee868c284e6abe32f4db4278fb9f9842",
+  "metadata": "configs/conference_ready/p3_transfer_stage1_kaggle_metadata.json",
+  "metadata_sha256": "f2f0510fcd5a04278fd97ca9c230a46f44aa0499895c4d6564faf6e2d84c2a26",
+  "tests": "tests/test_kaggle_p3_transfer_stage1.py",
+  "tests_sha256": "86120090bd5ecdeb8bc3e194950d531f666732f8fbeed853bebb37cf5eedadc6",
+  "frozen_slot": "outer-0-frozen-pre-101-forecast-11",
+  "bound_inputs": {
+    "p1_exact_cache_dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+    "p1_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "p3_pretraining_kernel_source": "ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+    "p3_protocol_sha256": "9487d9dd1edfc694c12dd1cb1c852be2f5e6fcc944b0a4d646167bd51b085539",
+    "p3_runner_sha256": "331c5be14bdde10345f2109fb694ad6f708327964c4d0f2fcffc018afe02a805",
+    "unique_pretraining_checkpoints": 5
+  },
+  "fail_closed_controls": [
+    "the launcher rejects dispatch while EXPECTED_COMMIT is AUTHORIZATION_REQUIRED",
+    "the GitHub source must be a fixed 40-character commit",
+    "the exact 31-record P1 cache is verified file by file before training",
+    "the P3 protocol and runner bytes must match their frozen SHA-256 values",
+    "all five pretraining checkpoints are discovered from the prior private kernel output and hash-matched before installation",
+    "only the first frozen slot is run and no policy-selection command exists",
+    "failure receipts report outer-test state as true, false or unknown rather than assuming it remained sealed",
+    "the canonical output is moved into the retained export before the checkout is removed"
+  ],
+  "verification": {
+    "focused_tests": "5 passed",
+    "full_suite": "399 passed",
+    "ruff": "passed",
+    "mypy": "passed",
+    "py_compile": "passed",
+    "metadata_json": "passed"
+  },
+  "submission_created": false,
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "remaining_gate": "Explicit user authorization is required before publishing the P3 v2 protocol metadata to the external GitHub repository. Only after the authorized immutable commit exists may EXPECTED_COMMIT be replaced and the private Kaggle kernel be submitted.",
+  "truth_boundary": "The local launcher is prepared but intentionally non-dispatchable. It is not a queued, running or completed P3 experiment."
+}

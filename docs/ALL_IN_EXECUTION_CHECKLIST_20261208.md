@@ -9,7 +9,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 383 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, explicit FP32-loss, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- [x] Re-run the complete local test suite: 399 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, explicit FP32-loss, full P1 matrix-runner, fail-closed P3 private launcher, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -73,8 +73,11 @@
 - [x] P1.01 source-attributed parent mapping and verified folds for all 31 exposed GigaDB development experiments; this does not confer confirmation eligibility.
 - [x] P1.03 freeze 125 final slots with synchronized three-fold shadow selection, an outcome-blind final refit, and exact source/data/model hashes (v7).
 - [x] P1.04 completed and reconciled both fixed CUDA/BF16 pilot arms on the exact private cache under protocol v8; both precision-parity checks passed, 2/2 pilot slots count, 0 P1.05 scientific slots ran, and no outer-test outcome opened. Versions 1-5 remain retained negative or superseded evidence.
+- [x] Implement and qualify the full P1.05 runner/reconciler for 125 final slots and 375 synchronized shadows; all five registered arms instantiate at their frozen capacities, common-epoch/refit/outer-opening rules are fail-closed, and partial matrices cannot reconcile.
+- [ ] Admit provider-specific capacity for P1.05; the shadow-only floor is 89.864 T4 GPU-hours (112.329 with contingency) before 125 final refits, while 0/500 fits have run.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
-- [ ] P3.05 remains externally blocked at 0/240 shadows and 0/80 final refits: the local v2 runner is qualified, but immutable external dispatch requires explicit authorization to publish the protocol's dataset identifiers, checkpoint paths, and artifact hashes to GitHub and use them in private Kaggle compute. No workaround or outer-test opening occurred.
+- [x] Prepare and qualify a fail-closed private-Kaggle P3.05 first-slot launcher that binds the exact P1 cache, all five pretraining checkpoint hashes, the v2 protocol/runner bytes, and no policy-selection path; its source-commit placeholder intentionally prevents submission.
+- [ ] P3.05 remains externally blocked at 0/240 shadows and 0/80 final refits: immutable dispatch requires explicit authorization to publish the protocol's dataset identifiers, checkpoint paths, and artifact hashes to GitHub and use them in private Kaggle compute. No workaround, submission, or outer-test opening occurred.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
 - [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
 - [x] P2.03 freeze six arms across five parent folds and five seeds without reading outer-test outcomes; dispatch remains gated.
