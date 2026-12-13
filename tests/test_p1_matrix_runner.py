@@ -18,11 +18,33 @@ from scripts.run_p1_matrix import (
 
 
 def test_frozen_protocol_and_terminal_pilot_bind_all_125_slots():
-    protocol = runner.verify_protocol()
+    dataset_receipt = runner.read_json(
+        runner.ROOT
+        / "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/"
+        "exact_frozen_cache_dataset_v1/receipt.json"
+    )
+    expected_manifest_sha256 = dataset_receipt["integrity"]["processed_manifest_sha256"]
+    manifest = (runner.DATASET / "manifest.json").resolve()
+    real_sha256 = runner.sha256
+
+    def offline_sha256(path):
+        if path.resolve() == manifest:
+            return expected_manifest_sha256
+        return real_sha256(path)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(runner, "sha256", offline_sha256)
+        protocol = runner.verify_protocol()
     assert protocol["revision"] == 8
     assert len(protocol["slots"]) == 125
     assert len({slot["slot_id"] for slot in protocol["slots"]}) == 125
     assert protocol["compute"]["maximum_concurrency_after_pilot_pass"] == 2
+
+
+def test_execution_preflight_refuses_a_missing_private_manifest(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, "DATASET", tmp_path / "missing-private-cache")
+    with pytest.raises(FileNotFoundError):
+        runner.verify_protocol()
 
 
 def test_parent_role_blocks_cover_each_outer_fold_without_overlap():

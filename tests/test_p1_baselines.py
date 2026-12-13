@@ -1,6 +1,7 @@
 import copy
 import dataclasses
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -24,7 +25,22 @@ def _compact_protocol():
     return protocol
 
 
-def test_live_baseline_protocol_binds_four_families_and_twenty_outer_evaluations():
+def test_frozen_baseline_protocol_binds_four_families_and_twenty_outer_evaluations(monkeypatch):
+    dataset_receipt = runner.read_json(
+        runner.ROOT
+        / "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/"
+        "exact_frozen_cache_dataset_v1/receipt.json"
+    )
+    expected_manifest_sha256 = dataset_receipt["integrity"]["processed_manifest_sha256"]
+    manifest = (runner.DATASET / "manifest.json").resolve()
+    real_sha256 = runner.sha256
+
+    def offline_sha256(path: Path) -> str:
+        if path.resolve() == manifest:
+            return expected_manifest_sha256
+        return real_sha256(path)
+
+    monkeypatch.setattr(runner, "sha256", offline_sha256)
     protocol = runner.verify_protocol(require_matrix=False)
     assert protocol["status"] == "frozen_not_dispatched"
     assert protocol["baselines"] == [

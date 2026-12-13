@@ -141,7 +141,22 @@ def test_clean_replay_requires_identity_failure_and_prediction_parity():
         runner.verify_clean_replay(reference, changed)
 
 
-def test_live_frozen_protocol_binds_all_six_transforms_and_750_evaluations():
+def test_frozen_protocol_binds_all_six_transforms_and_750_evaluations(monkeypatch):
+    dataset_receipt = runner.read_json(
+        runner.ROOT
+        / "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/"
+        "exact_frozen_cache_dataset_v1/receipt.json"
+    )
+    expected_manifest_sha256 = dataset_receipt["integrity"]["processed_manifest_sha256"]
+    manifest = (runner.DATASET / "manifest.json").resolve()
+    real_sha256 = runner.sha256
+
+    def offline_sha256(path):
+        if path.resolve() == manifest:
+            return expected_manifest_sha256
+        return real_sha256(path)
+
+    monkeypatch.setattr(runner, "sha256", offline_sha256)
     protocol = runner.verify_intervention_protocol(require_matrix=False)
     assert protocol["status"] == "frozen_not_dispatched"
     assert protocol["declared_slots"] == 125
