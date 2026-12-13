@@ -72,9 +72,9 @@
 - [ ] P0.11 independent second-host restore.
 - [x] P1.01 source-attributed parent mapping and verified folds for all 31 exposed GigaDB development experiments; this does not confer confirmation eligibility.
 - [x] P1.03 freeze 125 final slots with synchronized three-fold shadow selection, an outcome-blind final refit, and exact source/data/model hashes (v7).
-- [ ] P1.04 run the fixed numerical and temporal pilot slots before wider dispatch; versions 1-5 are retained terminal or superseded non-scientific attempts with 0/2 slots counted, while protocol v8 is ready for the tested FP32-loss retry against the exact private cache.
+- [x] P1.04 completed and reconciled both fixed CUDA/BF16 pilot arms on the exact private cache under protocol v8; both precision-parity checks passed, 2/2 pilot slots count, 0 P1.05 scientific slots ran, and no outer-test outcome opened. Versions 1-5 remain retained negative or superseded evidence.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
-- [ ] P3.05 admit CUDA compute for the first-fold transfer matrix and source-only policy selection.
+- [ ] P3.05 remains externally blocked at 0/240 shadows and 0/80 final refits: the local v2 runner is qualified, but immutable external dispatch requires explicit authorization to publish the protocol's dataset identifiers, checkpoint paths, and artifact hashes to GitHub and use them in private Kaggle compute. No workaround or outer-test opening occurred.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
 - [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
 - [x] P2.03 freeze six arms across five parent folds and five seeds without reading outer-test outcomes; dispatch remains gated.

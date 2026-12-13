@@ -21,12 +21,23 @@ def render(ledger: dict[str, object]) -> str:
     statuses = Counter(str(task["status"]) for task in tasks)
     projects = sorted({str(task["project"]) for task in tasks})
     p3_pretraining = next((task for task in tasks if task["id"] == "P3.03"), None)
+    p3_transfer = next((task for task in tasks if task["id"] == "P3.05"), None)
     if p3_pretraining is not None and p3_pretraining["status"] == "passed":
+        if p3_transfer is not None and p3_transfer["status"] == "externally_blocked":
+            transfer_boundary = (
+                "P3 transfer stage one is frozen and locally qualified, but its immutable external "
+                "dispatch is blocked pending explicit protocol-metadata disclosure authorization and "
+                "an admitted execution channel. "
+            )
+        else:
+            transfer_boundary = (
+                "P3 transfer stage one is frozen, while P3.05 remains ready but undispatched pending "
+                "admitted CUDA capacity. "
+            )
         p3_boundary = (
             "The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. "
             "The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds "
-            "(sample standard deviation 0.000165). P3 transfer stage one is frozen, while P3.05 "
-            "remains ready but undispatched pending admitted CUDA capacity. The pretraining result "
+            f"(sample standard deviation 0.000165). {transfer_boundary}The pretraining result "
             "is not forecasting or segmentation efficacy. "
         )
     else:

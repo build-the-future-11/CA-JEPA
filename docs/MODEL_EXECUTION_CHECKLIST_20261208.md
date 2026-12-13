@@ -7,10 +7,10 @@
 ## Status summary
 
 - Total tasks: **85**
-- Passed: **23**
-- Ready: **2**
-- Planned: **50**
-- Externally blocked: **10**
+- Passed: **24**
+- Ready: **0**
+- Planned: **49**
+- Externally blocked: **12**
 
 ## Execution order
 
@@ -42,10 +42,12 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P1.03 · PASSED** — Freeze 125-slot protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.01, P1.02)
   - Evidence: `results/conference_ready_20261207/P1/protocol_v8/p1_protocol.json`, `results/conference_ready_20261207/P1/protocol_v8/receipt.json`
   - Note: The source-bound v8 protocol preserves the 125 final slots, 375 synchronized inner shadow fits, selection/refit rules, endpoints, and two pilot slots while adding the explicit FP32 safe-gate BCE boundary already required by the BF16 precision rule. The pre-outcome correction followed Kaggle version 5's autocast failure with 0/2 completed slots and no outer-test outcome opened. v7 and earlier revisions remain immutable superseded evidence.
-- [ ] **P1.04 · READY** — Run two-slot compute pilot (owner: `engineering`; gate: `C`; depends on: P1.03)
-  - Evidence: `results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/p1_compute_pilot.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_04_terminal_error.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_05_diagnostic_superseded.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_06_cpu_portability_terminal.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_07_cpu_pinned_portability_terminal.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/exact_frozen_cache_dataset_v1/receipt.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_08_exact_cache_pilot_terminal_error.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/version_05_exact_cache_bf16_failure/p1_bound_input_verification.json`, `scripts/kaggle_p1_compute_pilot.py`, `configs/conference_ready/p1_kaggle_kernel_metadata.json`
-  - Note: Kaggle versions 1-3 are retained terminal non-scientific failures. Version 4 was superseded after two CPU diagnostics proved that neither the current Kaggle nor current local preprocessing path reproduces the frozen November cache. A private attributed dataset now preserves the exact 31-record v7/v8 cache without weakening the byte gate. Version 5 verified every mounted input hash and admitted dual Tesla T4 BF16, then failed before either arm completed because safe-gate BCE entered autocast instead of the declared FP32 loss boundary. Protocol v8 binds the tested correction. P1.04 remains ready with 0/2 completed slots and no outer-test outcome opened.
-- [ ] **P1.05 · PLANNED** — Execute 125-slot matrix (owner: `engineering`; gate: `D`; depends on: P1.04)
+- [x] **P1.04 · PASSED** — Run two-slot compute pilot (owner: `engineering`; gate: `C`; depends on: P1.03)
+  - Evidence: `results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v3/p1_compute_pilot.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_04_terminal_error.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_05_diagnostic_superseded.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_06_cpu_portability_terminal.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_07_cpu_pinned_portability_terminal.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/exact_frozen_cache_dataset_v1/receipt.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_08_exact_cache_pilot_terminal_error.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/attempt_09_exact_cache_pilot_terminal_pass.json`, `results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/version_06_exact_cache_pass/results/conference_ready_20261207/P1/compute_pilot_cuda_kaggle_v1/p1_compute_pilot.json`, `scripts/kaggle_p1_compute_pilot.py`, `configs/conference_ready/p1_kaggle_kernel_metadata.json`
+  - Note: Kaggle versions 1-3 remain terminal non-scientific failures, version 4 was superseded by exact-cache diagnostics, and version 5 failed pre-outcome at the missing FP32 BCE boundary. Protocol v8 froze that numerical correction without changing data, arms, seeds, budgets, endpoints, or outer-test rules. Version 6 then completed and reconciled both declared arms on the exact private 31-record cache using dual Tesla T4 admission and BF16 model autocast with FP32 loss. Precision parity passed for both arms, peak memory was 1.50 GB, and the two-epoch qualification took 31.99 seconds total. This is compute qualification only: 2/2 pilot slots passed, 0 P1.05 scientific slots ran, and no outer-test outcome was opened.
+- [ ] **P1.05 · EXTERNALLY_BLOCKED** — Execute 125-slot matrix (owner: `engineering`; gate: `D`; depends on: P1.04)
+  - Evidence: `results/conference_ready_20261207/P1/resource_admission_v1/receipt.json`
+  - Note: P1.04 measured 0.239636 T4 GPU-hours per projected 120-epoch shadow. The 375 declared shadows therefore project to 89.864 GPU-hours, or 112.329 with the frozen 1.25 admission contingency, before any of the 125 final refits. No provider-specific full-matrix budget or durable capacity is approved. P1.05 has 0/375 shadow fits and 0/125 final slots; no outer-test outcome was opened. Partial free capacity is not relabelled as full admission.
 - [ ] **P1.06 · PLANNED** — Run frozen image interventions (owner: `engineering`; gate: `D`; depends on: P1.05)
 - [ ] **P1.07 · PLANNED** — Analyze parent-level effects (owner: `engineering_and_statistician`; gate: `D`; depends on: P1.05, P1.06)
 - [ ] **P1.08 · PLANNED** — Independent refit and replay (owner: `independent_reviewer`; gate: `E`; depends on: P1.07)
@@ -76,9 +78,9 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P3.04 · PASSED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
   - Evidence: `results/conference_ready_20261207/P3/transfer_stage1_v2/p3_transfer_stage1.json`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`
   - Note: Protocol v2 rebinds the unchanged 80-slot transfer matrix to P1 v8 and all five hash-verified P3 checkpoints. The 75 pretrained-policy slots, five scratch controls, 240 inner shadows, policies, seeds, budgets, and outer-test rules are unchanged; 0 transfer slots ran and no outer-test outcome opened.
-- [ ] **P3.05 · READY** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
-  - Evidence: `scripts/run_p3_transfer_stage1.py`, `tests/test_p3_transfer_stage1_runner.py`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`
-  - Note: The v2-bound dispatcher enforces synchronized three-rotation source shadows, aggregate early stopping, outcome-blind rotating final refits, one outer opening per completed slot, failure retention, fail-closed source-only policy selection, and hash revalidation before resume or reconciliation. Nine focused runner/freeze tests, Ruff, mypy, and all frozen input/checkpoint hashes pass. Execution still requires admitted CUDA/BF16 capacity for 80 final slots plus 240 inner shadow fits; 0/320 fits ran and no stage-one outcome was opened.
+- [ ] **P3.05 · EXTERNALLY_BLOCKED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
+  - Evidence: `scripts/run_p3_transfer_stage1.py`, `tests/test_p3_transfer_stage1_runner.py`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/external_dispatch_blocker.json`
+  - Note: The v2-bound dispatcher remains locally qualified and fail-closed. The first immutable private-Kaggle dispatch was not launched because the external publishing guard rejected disclosure of the protocol's dataset identifiers, checkpoint paths, and artifact hashes without specific user authorization for that payload and destination. No workaround was attempted. P3.05 remains 0/240 shadows and 0/80 final refits with no outer-test outcome opened; explicit authorization and an admitted execution channel are required.
 - [ ] **P3.06 · PLANNED** — Freeze 120-fit transfer stage two (owner: `engineering_and_statistician`; gate: `B`; depends on: P3.05)
 - [ ] **P3.07 · PLANNED** — Run remaining transfer folds (owner: `engineering`; gate: `D`; depends on: P3.06)
 - [ ] **P3.08 · PLANNED** — Analyze representation and forecasting (owner: `engineering_and_statistician`; gate: `D`; depends on: P3.07)
@@ -174,6 +176,6 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## Current execution boundary
 
-The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one is frozen, while P3.05 remains ready but undispatched pending admitted CUDA capacity. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one is frozen and locally qualified, but its immutable external dispatch is blocked pending explicit protocol-metadata disclosure authorization and an admitted execution channel. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
 
 This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "status": "externally_blocked",
+  "observed_at_utc": "2026-12-13T09:52:00Z",
+  "protocol": "results/conference_ready_20261207/P3/transfer_stage1_v2/p3_transfer_stage1.json",
+  "protocol_sha256": "9487d9dd1edfc694c12dd1cb1c852be2f5e6fcc944b0a4d646167bd51b085539",
+  "declared_final_slots": 80,
+  "declared_shadow_fits": 240,
+  "completed_final_slots": 0,
+  "completed_shadow_fits": 0,
+  "attempted_action": "Publish the minimal v2 protocol and runner revision needed for an immutable private Kaggle dispatch.",
+  "outcome": "The external GitHub publishing guard rejected the protocol payload because it contains dataset identifiers, checkpoint paths, and artifact hashes without specific user authorization for that payload and destination.",
+  "prohibited_followthrough": "No retry, repackaging, indirect upload, or alternate route was attempted after the rejection.",
+  "current_execution_channel": "not admitted",
+  "outer_test_outcomes_opened": false,
+  "next_action": "Obtain explicit user authorization to publish the named P3 protocol metadata to build-the-future-11/CA-JEPA and to use it with the derived public-data checkpoints in a private Kaggle kernel, then rerun immutable source publication and the first frozen slot.",
+  "truth_boundary": "The runner remains locally qualified, but no P3 transfer fit ran and no source-only policy result exists."
+}

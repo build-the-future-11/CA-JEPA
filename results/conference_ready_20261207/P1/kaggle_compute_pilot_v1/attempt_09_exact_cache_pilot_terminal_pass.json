@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "study": "P1 two-arm CUDA/BF16 compute pilot",
+  "designation": "protocol-bound compute qualification",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "kernel_version": 6,
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "submission_stage_created_at_utc": "2026-12-13T09:35:03Z",
+  "completed_at_utc": "2026-12-13T09:36:36.664540+00:00",
+  "terminal_artifacts_download_started_at_utc": "2026-12-13T09:37:10Z",
+  "submission_state": "terminal_complete_reconciled",
+  "submission_evidence": "Kaggle CLI returned: Kernel version 6 successfully pushed.",
+  "latest_observed_status": "KernelWorkerStatus.COMPLETE",
+  "declared_pilot_slots": 2,
+  "completed_pilot_slots": 2,
+  "completed_scientific_matrix_slots": 0,
+  "source_revision": "e8f779c4349367ed2049d22cd1b2e914ee0896ac",
+  "source_revision_checks": {
+    "github_push": "passed",
+    "github_pull_request": "passed"
+  },
+  "kernel_source": "scripts/kaggle_p1_compute_pilot.py",
+  "kernel_source_sha256": "97e089495a544933df88d170814966306626e04e80a9576ecb6164246e9795f1",
+  "kernel_metadata": "configs/conference_ready/p1_kaggle_kernel_metadata.json",
+  "kernel_metadata_sha256": "64611651da5919d25c2a232d80fe62ec5e343aab37deabc5998a8cc839babf52",
+  "input_dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+  "input_dataset_version": 1,
+  "input_dataset_private": true,
+  "input_verification": {
+    "manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "verified_record_count": 31,
+    "all_manifest_file_hashes_match": true,
+    "receipt_sha256": "17531ee1d3e9887e9abb50f99b92ab94e761194b840a3c6562d953a1e3f2e1e3"
+  },
+  "local_verification": {
+    "full_suite": "383 passed",
+    "launcher_and_loss_focused_suite": "21 passed",
+    "ruff": "passed",
+    "mypy": "passed",
+    "py_compile": "passed"
+  },
+  "remote_qualification": {
+    "device_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "torch": "2.11.0+cu130",
+    "precision": "bf16",
+    "bounded_numerical": {
+      "status": "completed",
+      "wall_seconds": 10.431944539,
+      "cuda_peak_memory_bytes": 437316608,
+      "precision_parity_status": "passed",
+      "max_absolute_prediction_difference": 0.000003397007580785427,
+      "checkpoint_sha256": "e966c9680061206606697465d186dcafe9c5894e5c2b711a9d2108911c39ca67"
+    },
+    "bounded_temporal_ca_jepa": {
+      "status": "completed",
+      "wall_seconds": 18.324393067000017,
+      "cuda_peak_memory_bytes": 1499452416,
+      "precision_parity_status": "passed",
+      "max_absolute_prediction_difference": 0.00000252854607757369,
+      "checkpoint_sha256": "7bb841f743f62c753f89f2f01199063a32f3dfa45556b21709793d234390c24c"
+    },
+    "total_wall_seconds": 31.991051241000008,
+    "projected_mean_single_120_epoch_shadow_gpu_hours": 0.23963614671666678,
+    "projected_375_shadow_gpu_hours": 89.86355501875003,
+    "next_dispatch_concurrency": 2
+  },
+  "artifacts": {
+    "directory": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/version_06_exact_cache_pass",
+    "artifact_count": 27,
+    "artifact_manifest_sha256": "446f874648d8bb7bc7c753710527406f08978633fdc73b621cd315b53cf9d993",
+    "kernel_execution_sha256": "d96170e0bf7e24843ed95b801c217190c8bbf88022ca58b71b62dfff9eb1c82a",
+    "pilot_summary_sha256": "0beb38d875fe16ba99391bf1ed1068e1788919564b26ffa19b1fb5652542b433",
+    "environment_sha256": "a7147287246dc6c1e632c1b77eaeb94b164d8b4e250cadb72012021b933a6fcf",
+    "kernel_log_sha256": "225705a3f8a4151980c5aa5a3ef89988c234825e466435f77f9f82e3505a4152",
+    "bounded_numerical_receipt_sha256": "756f201cca3f76c42b151c734265f00082c863d3a09148410b2785333cd04073",
+    "bounded_temporal_receipt_sha256": "ce11fe8115051908f2e01de6f8551c17ff160a534ee2f82903d402b76bc796ff"
+  },
+  "outer_test_outcomes_opened": false,
+  "truth_boundary": "Version 6 completed and reconciled both declared compute-qualification arms on the exact frozen cache. It qualifies the CUDA/BF16 path and produces no efficacy result; no outer-test outcome was opened and no P1.05 scientific matrix slot was completed."
+}

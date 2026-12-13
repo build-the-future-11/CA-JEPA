@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "scripts" / "kaggle_p1_compute_pilot.py"
 METADATA = ROOT / "configs" / "conference_ready" / "p1_kaggle_kernel_metadata.json"
-EXPECTED_SHA256 = "dbb2958069d7a2aa095646ee6cd71c5fe4b15c47a514cf9eebfcb4001922499d"
+EXPECTED_SHA256 = "97e089495a544933df88d170814966306626e04e80a9576ecb6164246e9795f1"
 EXPECTED_METADATA_SHA256 = "64611651da5919d25c2a232d80fe62ec5e343aab37deabc5998a8cc839babf52"
 
 
@@ -25,7 +25,7 @@ def test_kaggle_p1_launcher_is_the_reviewed_submission_source():
 
     assert hashlib.sha256(source).hexdigest() == EXPECTED_SHA256
     assert ast.literal_eval(_assignment("EXPECTED_COMMIT")) == (
-        "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983"
+        "e8f779c4349367ed2049d22cd1b2e914ee0896ac"
     )
 
 

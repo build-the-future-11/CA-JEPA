@@ -1,0 +1,6 @@
+{
+  "epoch": 1,
+  "selection_mae": 0.10164119100487234,
+  "seconds": 5.330120712999985,
+  "test_outcomes_used_for_selection": false
+}

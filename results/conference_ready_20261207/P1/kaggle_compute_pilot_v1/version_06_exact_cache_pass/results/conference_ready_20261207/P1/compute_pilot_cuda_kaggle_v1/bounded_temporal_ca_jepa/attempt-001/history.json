@@ -1,0 +1,270 @@
+[
+  {
+    "epoch": 0,
+    "selection_mae": 0.10160990961506314,
+    "elapsed_seconds": 2.006858350000016,
+    "steps": [
+      {
+        "objective": 2.0863170623779297,
+        "primary": 0.877769947052002,
+        "gradient_norm": 21.790470123291016,
+        "weights": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.15463653206825256,
+          0.018876053392887115,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.15463653206825256,
+          0.018876053392887115,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 0.0,
+        "gate_supervision": 0.01810728758573532,
+        "gate_activation": 0.00897216796875,
+        "mean_correction_gate": 0.00897216796875,
+        "mean_support_score": 1.0
+      },
+      {
+        "objective": 5.731566429138184,
+        "primary": 3.8398382663726807,
+        "gradient_norm": 28.780275344848633,
+        "weights": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.14879442751407623,
+          0.08204291760921478,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.14879442751407623,
+          0.08204291760921478,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 4.820525646209717e-06,
+        "gate_supervision": 1.0189064741134644,
+        "gate_activation": 0.008781695738434792,
+        "mean_correction_gate": 0.008775126188993454,
+        "mean_support_score": 0.9780386090278625
+      },
+      {
+        "objective": 1.5196937322616577,
+        "primary": 0.5063807964324951,
+        "gradient_norm": 12.327312469482422,
+        "weights": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.14733344316482544,
+          0.12961414456367493,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.14733344316482544,
+          0.12961414456367493,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 2.9765069484710693e-06,
+        "gate_supervision": 1.520774245262146,
+        "gate_activation": 0.00894887838512659,
+        "mean_correction_gate": 0.00894472748041153,
+        "mean_support_score": 0.9969415664672852
+      },
+      {
+        "objective": 4.964655876159668,
+        "primary": 3.359252452850342,
+        "gradient_norm": 26.046245574951172,
+        "weights": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.1280592978000641,
+          0.16518650949001312,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.1280592978000641,
+          0.16518650949001312,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 9.909272193908691e-07,
+        "gate_supervision": 2.039580821990967,
+        "gate_activation": 0.008795253001153469,
+        "mean_correction_gate": 0.008794832974672318,
+        "mean_support_score": 0.9802350401878357
+      }
+    ],
+    "selection_diagnostics": {
+      "inference_seconds": 0.29555424800000196,
+      "groups": 8,
+      "failure_count": 0,
+      "eligible_labels": 11,
+      "mean_correction_gate": 0.008968775160610676,
+      "max_correction_gate": 0.0091552734375,
+      "mean_support_score": 0.9958146810531616,
+      "mean_absolute_applied_correction": 5.093403160572052e-06,
+      "effective_rank": 1.7066322747471414,
+      "rank_ceiling": 7,
+      "median_coordinate_std": 0.23179724302890928
+    }
+  },
+  {
+    "epoch": 1,
+    "selection_mae": 0.10163716853245833,
+    "elapsed_seconds": 15.407812529000012,
+    "steps": [
+      {
+        "objective": 4.171782493591309,
+        "primary": 2.1680548191070557,
+        "gradient_norm": 26.931808471679688,
+        "skipped": false,
+        "score": 4.547433853149414,
+        "regularization": 0.004546219017356634,
+        "meta_gradient_norm": 0.0002315080346306786,
+        "inner_objective": 4.171782493591309,
+        "weights": [
+          0.5340155363082886,
+          0.4659844934940338,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.12353184074163437,
+          0.054142169654369354,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.8703276515007019,
+          0.7347300052642822,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 1.231829401149298e-06,
+        "gate_supervision": 3.355497360229492,
+        "gate_activation": 0.008949968963861465,
+        "mean_correction_gate": 0.008992607705295086,
+        "mean_support_score": 0.9971954822540283
+      },
+      {
+        "objective": 6.651553153991699,
+        "primary": 4.47397518157959,
+        "gradient_norm": 53.45557403564453,
+        "skipped": false,
+        "score": 4.079253673553467,
+        "regularization": 0.0001933704479597509,
+        "meta_gradient_norm": 1.5191460079222452e-05,
+        "inner_objective": 6.651553153991699,
+        "weights": [
+          0.5074174404144287,
+          0.4925825893878937,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.12017692625522614,
+          0.013742275536060333,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.8466911315917969,
+          0.18648795783519745,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 8.791685104370117e-07,
+        "gate_supervision": 3.023582935333252,
+        "gate_activation": 0.008937301114201546,
+        "mean_correction_gate": 0.008937301114201546,
+        "mean_support_score": 0.9961137771606445
+      },
+      {
+        "objective": 0.5452128648757935,
+        "primary": -0.3701348304748535,
+        "gradient_norm": 4.836976528167725,
+        "skipped": false,
+        "score": 0.4435531497001648,
+        "regularization": 0.0030430788174271584,
+        "meta_gradient_norm": 0.00018680711218621582,
+        "inner_objective": 0.5452128648757935,
+        "weights": [
+          0.5261556506156921,
+          0.47384434938430786,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.1103629544377327,
+          0.011604897677898407,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.7775480151176453,
+          0.15748293697834015,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 4.952152721671155e-06,
+        "gate_supervision": 2.021514892578125,
+        "gate_activation": 0.008703645318746567,
+        "mean_correction_gate": 0.0088165532797575,
+        "mean_support_score": 0.9775537252426147
+      },
+      {
+        "objective": 4.133059024810791,
+        "primary": 2.6066317558288574,
+        "gradient_norm": 80.76828002929688,
+        "skipped": false,
+        "score": 0.6094435453414917,
+        "regularization": 0.0023871378507465124,
+        "meta_gradient_norm": 0.00016005960060283542,
+        "inner_objective": 4.133059024810791,
+        "weights": [
+          0.5183802247047424,
+          0.48161977529525757,
+          0.0
+        ],
+        "raw_auxiliaries": [
+          0.11255759745836258,
+          0.004584796726703644,
+          0.0
+        ],
+        "normalized_auxiliaries": [
+          0.7930100560188293,
+          0.062217459082603455,
+          0.0
+        ],
+        "representation_batch": 4,
+        "do_no_harm": 1.329183578491211e-05,
+        "gate_supervision": 1.363979697227478,
+        "gate_activation": 0.008602052927017212,
+        "mean_correction_gate": 0.00872298888862133,
+        "mean_support_score": 0.9671642184257507
+      }
+    ],
+    "selection_diagnostics": {
+      "inference_seconds": 0.2969333079999785,
+      "groups": 8,
+      "failure_count": 0,
+      "eligible_labels": 11,
+      "mean_correction_gate": 0.008841518312692642,
+      "max_correction_gate": 0.009016850031912327,
+      "mean_support_score": 0.9791761040687561,
+      "mean_absolute_applied_correction": 2.901628613471985e-05,
+      "effective_rank": 1.1459227656739428,
+      "rank_ceiling": 7,
+      "median_coordinate_std": 0.3654882444577482
+    }
+  }
+]

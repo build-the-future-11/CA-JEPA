@@ -25,7 +25,7 @@ OUTPUT_RELATIVE = Path(
     "results/conference_ready_20261207/P1/compute_pilot_cuda_kaggle_v1"
 )
 OUTPUT = PROJECT / OUTPUT_RELATIVE
-EXPECTED_COMMIT = "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983"
+EXPECTED_COMMIT = "e8f779c4349367ed2049d22cd1b2e914ee0896ac"
 FROZEN_DATASET = Path(
     "/kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213"
 )
