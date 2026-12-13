@@ -9,7 +9,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 380 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- [x] Re-run the complete local test suite: 382 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.

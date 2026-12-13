@@ -15,7 +15,7 @@ blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 380 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- 382 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
