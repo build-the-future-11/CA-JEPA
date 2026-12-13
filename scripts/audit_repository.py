@@ -27,7 +27,11 @@ audit_started_at = datetime.now(timezone.utc).isoformat()
 
 
 def relative(path):
-    return str(path.resolve().relative_to(ROOT))
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(ROOT))
+    except ValueError:
+        return str(resolved)
 
 
 def retained_result(path):
@@ -46,6 +50,12 @@ def problem(path, message):
 
 
 def sha(path):
+    if not path.resolve().is_relative_to(ROOT):
+        problem(path, "Audited artifact leaves repository root")
+        return ""
+    if not path.is_file():
+        problem(path, "Missing audited artifact")
+        return ""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1 << 20), b""):
@@ -55,6 +65,12 @@ def sha(path):
 
 def bind_file(path, raw=None):
     """Retain the digest actually inspected, and reject mutation during the audit."""
+    if not path.resolve().is_relative_to(ROOT):
+        problem(path, "Audited artifact leaves repository root")
+        return
+    if not path.is_file():
+        problem(path, "Missing audited artifact")
+        return
     item = {"path": relative(path), "bytes": len(raw) if raw is not None else path.stat().st_size,
             "sha256": hashlib.sha256(raw).hexdigest() if raw is not None else sha(path)}
     if path in artifact_bindings and artifact_bindings[path] != item:
@@ -555,6 +571,8 @@ for segmentation_registry_path, expected_names in (
                     if not receipt_path.is_relative_to((ROOT/"results").resolve()):
                         raise ValueError("Segmentation receipt must remain below results")
                     receipt = read_json(receipt_path)
+                    if not isinstance(receipt, dict):
+                        raise ValueError("Unreadable segmentation receipt")
                     seen_receipts.add(receipt_path.resolve())
                     if receipt.get("status") != "completed_development_only":
                         raise ValueError("Unexpected segmentation receipt status")
@@ -578,6 +596,8 @@ for segmentation_registry_path, expected_names in (
                         raise ValueError("Compact segmentation metrics differ from the raw receipt")
                     protocol_path = receipt_path.parent/"protocol.json"
                     protocol = read_json(protocol_path)
+                    if not isinstance(protocol, dict):
+                        raise ValueError("Unreadable segmentation protocol")
                     if protocol.get("status") != "frozen_segmentation_development" or protocol.get("archive_sha256") != segmentation_registry["archive_sha256"]:
                         raise ValueError("Segmentation protocol status or archive digest differs")
                     if protocol.get("manifest_sha256") != sha(manifest_path):

@@ -38,3 +38,16 @@ def test_model_checklist_does_not_check_ready_or_blocked_tasks():
     assert "- [x] **P0.01 · PASSED**" in rendered
     assert "- [ ] **P0.02 · READY**" in rendered
     assert "- [ ] **P0.03 · EXTERNALLY_BLOCKED**" in rendered
+
+
+def test_planned_tasks_have_at_least_one_unpassed_dependency():
+    ledger = json.loads((ROOT / MODULE.DEFAULT_LEDGER).read_text())
+    statuses = {task["id"]: task["status"] for task in ledger["tasks"]}
+
+    for task in ledger["tasks"]:
+        if task["status"] != "planned":
+            continue
+        assert any(statuses[dependency] != "passed" for dependency in task["depends_on"]), task["id"]
+
+    p5_matrix = next(task for task in ledger["tasks"] if task["id"] == "P5.06")
+    assert p5_matrix["depends_on"] == ["P5.03", "P5.05"]

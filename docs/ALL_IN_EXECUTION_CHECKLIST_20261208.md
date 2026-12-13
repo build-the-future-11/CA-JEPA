@@ -1,7 +1,8 @@
 # CA-JEPA all-in execution checklist
 
 **Started:** 8 December 2026  
-**Terminal follow-through:** 12 December 2026
+**Terminal follow-through:** 12 December 2026  
+**Additional research follow-through:** 13 December 2026  
 **Canonical task ledger:** `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`  
 **Truth rule:** check an item only after its required artifact or external receipt exists. A prepared, queued, running, blocked, or failed task is not complete.
 
@@ -32,17 +33,24 @@
 
 ## C. Advance every newly unblocked dependent task
 
+- [x] Preserve both queued P1 Kaggle attempts as superseded, pre-execution-invalid evidence with 0/2 completed slots counted.
+- [x] Diagnose version 1's moving-source defect and version 2's repository-relative output-path defect without opening outer-test outcomes.
+- [x] Prepare and hash-bind a science-identical version-3 launcher that keeps canonical output inside the exact commit checkout, exports only receipts/logs, and removes the multi-gigabyte checkout before snapshotting.
+- [x] Retain the rejected version-3 submission receipt after Kaggle reported its two-session GPU limit; do not convert a rejected push into a queued run.
+- [ ] Submit and reconcile P1 Kaggle version 3 only after the two superseded queued sessions release or can be safely identified and stopped.
 - [x] Re-evaluate P3.04 after P3.03 reaches a terminal state; P1.03 is now source-bound and both dependencies pass.
 - [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
 - [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
 - [ ] Run P3.05 only on admitted CUDA capacity; 80 final slots and 240 inner shadow fits remain ready but undispatched.
 - [x] Freeze P2.03 as 150 unique slots with 450 inner shadows, fixed contrasts, cycles-per-pixel claim limits, and no outer-test access.
 - [x] Materialize the corrected v3 segmentation physical-unit registry and freeze P5.05 as 75 slots over five nonoverlapping HUVEC folds with SKOV-3 locked.
+- [x] Bind TorchVision 0.29.2's official ResNet-18 DEFAULT/IMAGENET1K_V1 source and 46,830,571-byte weight file by SHA-256 without deserializing it or dispatching P5.
+- [x] Repair the P5.06 task-graph edge so the out-of-order P5.04-P5.05 engineering passes cannot bypass P5.03; P0.12 remains transitively binding.
 - [x] Preserve fail-closed integration checks while allowing portable CI to skip only source-bound data/checkpoint tests when those intentionally excluded artifacts are absent.
 - [x] Re-evaluate P0-P8 readiness after P1/P3 protocol closure; P1.04 and P3.05 are the admitted compute tasks.
 - [x] Generate a precise external-blocker packet for tasks that still require a second host, data owner, statistician, custodian, ethics/DTA action, licensing, or author decisions.
 - [x] Check existing data-owner correspondence. A controlled-access DTUA exists, but human execution is required and the offered dataset lacks the biological grouping and outcome metadata needed for P7 confirmation.
-- [x] Verify the current PredFormer default branch still lacks a root license and open upstream clarification issue #20. P6.01 remains externally blocked pending an authoritative response.
+- [x] Verify on 13 December that the current PredFormer default branch still lacks a root license and upstream clarification issue #20 remains in Backlog with no assignee, comment, or owner response. P6.01 remains externally blocked pending authoritative terms.
 
 ## D. Deliver the evidence
 
@@ -58,13 +66,13 @@
 - [ ] P0.11 independent second-host restore.
 - [x] P1.01 source-attributed parent mapping and verified folds for all 31 exposed GigaDB development experiments; this does not confer confirmation eligibility.
 - [x] P1.03 freeze 125 final slots with synchronized three-fold shadow selection, an outcome-blind final refit, and exact source/data/model hashes (v7).
-- [ ] P1.04 admit CUDA compute and run the fixed numerical and temporal pilot slots before any wider dispatch.
+- [ ] P1.04 admit CUDA compute and run the fixed numerical and temporal pilot slots before any wider dispatch; versions 1 and 2 remain queued/superseded, and the reviewed version-3 repair was not accepted while both GPU sessions occupied the account limit.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
 - [ ] P3.05 admit CUDA compute for the first-fold transfer matrix and source-only policy selection.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
 - [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
 - [x] P2.03 freeze six arms across five parent folds and five seeds without reading outer-test outcomes; dispatch remains gated.
-- [x] P5.05 freeze three architectures across five corrected physical-unit folds and five seeds without opening SKOV-3 stress outcomes; dispatch remains gated.
+- [x] P5.05 freeze three architectures across five corrected physical-unit folds and five seeds without opening SKOV-3 stress outcomes; official DeepLab weights are digest-bound, while P0.12 and P5.03 still gate dispatch.
 - [ ] P6.01 official-source licensing and dependency resolution.
 - [ ] P7 data-owner eligibility, DTA/ethics clearance, independent custody/statistics, untouched cohort, and blinded annotation.
 - [ ] P8 author/venue/declaration/release/submission decisions after upstream scientific gates close.

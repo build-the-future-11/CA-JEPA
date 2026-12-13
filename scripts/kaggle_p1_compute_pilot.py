@@ -1,0 +1,186 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+import torch
+
+
+WORKING = Path("/kaggle/working")
+PROJECT = WORKING / "project"
+EXPORT = WORKING / "p1_pilot_export_v1"
+OUTPUT_RELATIVE = Path(
+    "results/conference_ready_20261207/P1/compute_pilot_cuda_kaggle_v1"
+)
+OUTPUT = PROJECT / OUTPUT_RELATIVE
+EXPECTED_COMMIT = "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983"
+
+
+def command_output(command: list[str]) -> str:
+    return subprocess.run(command, check=True, text=True, capture_output=True).stdout
+
+
+def write_json(path: Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+
+
+def run_stage(
+    name: str,
+    command: list[str],
+    *,
+    cwd: Path | None = None,
+    env: dict[str, str] | None = None,
+) -> str:
+    completed = subprocess.run(
+        command,
+        cwd=cwd,
+        env=env,
+        text=True,
+        capture_output=True,
+    )
+    (EXPORT / f"{name}_stdout.log").write_text(completed.stdout)
+    (EXPORT / f"{name}_stderr.log").write_text(completed.stderr)
+    if completed.returncode:
+        raise RuntimeError(f"{name} failed with exit code {completed.returncode}")
+    return completed.stdout
+
+
+if PROJECT.exists() or EXPORT.exists():
+    raise FileExistsError("Working output already exists")
+EXPORT.mkdir()
+environment = {
+    "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+    "kernel_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    "python": sys.version,
+    "platform": platform.platform(),
+    "torch": torch.__version__,
+    "cuda_available": torch.cuda.is_available(),
+    "cuda_device_count": torch.cuda.device_count(),
+    "cuda_device_names": [torch.cuda.get_device_name(index) for index in range(torch.cuda.device_count())],
+    "cuda_capabilities": [list(torch.cuda.get_device_capability(index)) for index in range(torch.cuda.device_count())],
+    "bf16_reported_supported": torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False,
+    "nvidia_smi": command_output(["nvidia-smi"]),
+}
+write_json(EXPORT / "p1_kaggle_environment.json", environment)
+stage = "cuda_admission"
+observed_commit: str | None = None
+pilot_stdout = ""
+try:
+    if not torch.cuda.is_available():
+        raise RuntimeError("Kaggle did not allocate CUDA; refusing CPU fallback")
+    PROJECT.mkdir()
+    stage = "git_init"
+    run_stage("git_init", ["git", "-C", str(PROJECT), "init"])
+    run_stage(
+        "git_remote",
+        [
+            "git",
+            "-C",
+            str(PROJECT),
+            "remote",
+            "add",
+            "origin",
+            "https://github.com/build-the-future-11/CA-JEPA.git",
+        ],
+    )
+    stage = "git_fetch"
+    run_stage(
+        "git_fetch",
+        ["git", "-C", str(PROJECT), "fetch", "--depth", "1", "origin", EXPECTED_COMMIT],
+    )
+    run_stage("git_checkout", ["git", "-C", str(PROJECT), "checkout", "--detach", "FETCH_HEAD"])
+    observed_commit = command_output(["git", "-C", str(PROJECT), "rev-parse", "HEAD"]).strip()
+    if observed_commit != EXPECTED_COMMIT:
+        raise RuntimeError(f"Unexpected source commit: {observed_commit}")
+    run_environment = os.environ.copy()
+    run_environment["PYTHONPATH"] = str(PROJECT / "src")
+    stage = "fetch_public_data"
+    run_stage(
+        "fetch_public_data",
+        [
+            sys.executable,
+            str(PROJECT / "scripts/fetch_public_data.py"),
+            "--root",
+            str(PROJECT / "data/public/source"),
+            "--workers",
+            "3",
+            "--refresh-metadata",
+        ],
+        cwd=PROJECT,
+        env=run_environment,
+    )
+    stage = "prepare_public_data"
+    run_stage(
+        "prepare_public_data",
+        [
+            sys.executable,
+            str(PROJECT / "scripts/prepare_public_data.py"),
+            "--source",
+            str(PROJECT / "data/public/source"),
+            "--output",
+            str(PROJECT / "data/public/processed_index_256"),
+            "--image-size",
+            "256",
+            "--clock",
+            "index",
+        ],
+        cwd=PROJECT,
+        env=run_environment,
+    )
+    stage = "p1_compute_pilot"
+    pilot_stdout = run_stage(
+        "p1_compute_pilot",
+        [
+            sys.executable,
+            str(PROJECT / "scripts/run_p1_compute_pilot.py"),
+            "--output",
+            str(OUTPUT),
+            "--device",
+            "cuda",
+            "--precision",
+            "bf16",
+        ],
+        cwd=PROJECT,
+        env=run_environment,
+    )
+    write_json(
+        EXPORT / "kernel_execution.json",
+        {
+            "schema_version": 1,
+            "status": "completed",
+            "source_commit": observed_commit,
+            "kernel_source_sha256": environment["kernel_source_sha256"],
+            "outer_test_outcomes_opened": False,
+        },
+    )
+except Exception as error:
+    write_json(
+        EXPORT / "kernel_failure.json",
+        {
+            "schema_version": 1,
+            "status": "failed_infrastructure",
+            "stage": stage,
+            "source_commit": observed_commit,
+            "kernel_source_sha256": environment["kernel_source_sha256"],
+            "error_type": type(error).__name__,
+            "error": str(error),
+            "outer_test_outcomes_opened": False,
+        },
+    )
+    raise
+finally:
+    if OUTPUT.exists():
+        exported_output = EXPORT / OUTPUT_RELATIVE
+        exported_output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(OUTPUT), str(exported_output))
+    if PROJECT.exists():
+        shutil.rmtree(PROJECT)
+
+print(pilot_stdout)

@@ -11,8 +11,18 @@ or protected-confirmation efficacy. P1 now has source-attributed folds and a
 source-bound 125-slot protocol; P3.04 is frozen against all five verified
 pretraining checkpoints. P2.03 freezes 150 spectral slots and P5.05 freezes 75
 segmentation-architecture slots against the corrected v3 physical-unit map.
+The P5 DeepLab arm now binds TorchVision 0.29.2's official 46,830,571-byte
+ResNet-18 IMAGENET1K_V1 weights by SHA-256 without deserialization; P0.12 and
+P5.03 still block dispatch.
 Those freezes do not authorize dispatch: P1.04 and P3.05 still require terminal
 CUDA evidence, while P2/P4/P5 remain gated by the independent P0 baseline path.
+Two private P1 pilot submissions are retained as queued, superseded,
+pre-execution-invalid attempts: version 1 used a moving branch reference, while
+static inspection found an output-path contract failure in exact-commit version
+2. A science-identical infrastructure repair is reviewed and hash-bound in
+`scripts/kaggle_p1_compute_pilot.py`, but Kaggle rejected its submission while
+the two superseded GPU sessions occupy the account limit. No P1 arm or outcome
+is counted, and P1.04 remains `ready`, not passed.
 The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,

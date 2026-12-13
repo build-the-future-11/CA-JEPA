@@ -1,7 +1,8 @@
 # CA-JEPA model execution report
 
 **Execution date:** 8 December 2026  
-**Terminal follow-through:** 12 December 2026
+**Terminal follow-through:** 12 December 2026  
+**Additional research follow-through:** 13 December 2026  
 **Branch:** `codex/framework-followthrough-20261202`  
 **Starting revision:** `b1b782956708de1d8df1ddc3e93f310ea974cb18`
 
@@ -96,6 +97,35 @@ The 335 MB checkpoint tree is retained locally under the canonical study path
 and intentionally excluded from Git; tracked receipts contain every checkpoint
 digest, but a fresh clone alone does not contain those large model bytes.
 
+## P1 Kaggle compute-pilot follow-through
+
+P1.04 remains `ready`, not passed. The local CPU/FP32 engineering smoke still
+opens no outer-test outcome and cannot substitute for the frozen CUDA/BF16
+qualification. Two private Kaggle versions were verified
+`KernelWorkerStatus.QUEUED` and are retained as superseded,
+pre-execution-invalid evidence with 0/2 completed slots counted:
+
+- version 1 fetched a moving branch reference, so it did not bind execution to
+  one reviewed scientific source revision; and
+- version 2 fetched exact commit
+  `fed3c1a5a96ba568d6e8a9dca3d3c11767a83983`, but static inspection found that
+  it passed an output path outside the repository root to a runner that calls
+  `receipt.json.relative_to(ROOT)`. If scheduled, it would fail while assembling
+  the first arm summary.
+
+The science-identical infrastructure repair keeps the canonical output under
+the exact checkout, moves only that result tree into `/kaggle/working`, records
+the environment and launcher digest, deletes the multi-gigabyte checkout before
+snapshotting, and leaves the outer-test outcomes sealed. Its reviewed source is
+`scripts/kaggle_p1_compute_pilot.py`, SHA-256
+`2389d47e75ce86865c53cc2a6d4e5f9bec62d1b1f260cd43eb9a8cca87b98975`.
+Kaggle rejected the attempted version-3 push because both GPU batch slots were
+already occupied. The public status API does not expose the internal session IDs
+needed for safe cancellation, and the private browser surface was unavailable;
+no unverified numeric cancellation was performed. A rejected push is not a
+queued, running, or completed experiment, and no P1 result, runtime, peak VRAM,
+checkpoint, or precision-parity value is claimed.
+
 ## Scientific boundary and remaining gates
 
 The evidence remains mixed/negative. The combined raw-automation arm remains
@@ -113,7 +143,7 @@ order:
   independent custodian/statistician, blinded annotation, and one-shot P7 review;
 - author/venue decisions, declarations, release approval, and submission actions.
 
-P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations.
+P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,
 or conference submission is claimed complete by this report.
 

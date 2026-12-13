@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "task": "P5.05 DeepLab pretrained-weight source admission",
+  "observed_at_utc": "2026-12-13T03:47:10Z",
+  "architecture": "deeplabv3plus_r18_os16",
+  "backbone": "ResNet-18",
+  "project_lock": {
+    "torchvision_version": "0.29.2",
+    "weights_enum": "ResNet18_Weights.DEFAULT",
+    "resolved_enum": "ResNet18_Weights.IMAGENET1K_V1"
+  },
+  "torchvision_source": {
+    "tag": "v0.29.2",
+    "path": "torchvision/models/resnet.py",
+    "url": "https://raw.githubusercontent.com/pytorch/vision/v0.29.2/torchvision/models/resnet.py",
+    "bytes": 38920,
+    "sha256": "9faf2f321fdaf7edbd791aedc6e3610c7edf9c892112cbd75861beae1e9518d1",
+    "definition_lines": "312-331",
+    "declared_weight_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "default_alias_verified": true
+  },
+  "weights": {
+    "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "resolved_url": "https://download-r2.pytorch.org/models/resnet18-f37072fd.pth",
+    "bytes": 46830571,
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "filename_digest_prefix_matches": true,
+    "etag": "e0b1c919e74f9a193d36871d9964bf7d",
+    "last_modified": "Mon, 19 Jan 2026 16:03:52 GMT",
+    "container_identification": "Zip archive",
+    "deserialization_performed": false
+  },
+  "protocol_binding": {
+    "protocol": "results/conference_ready_20261207/P5/architecture_protocol_v1/p5_architecture_protocol.json",
+    "initialization": "torchvision ResNet18_Weights.DEFAULT / IMAGENET1K_V1",
+    "single_channel_stem": "mean of pretrained RGB stem weights",
+    "weight_digest_gate_satisfied": true
+  },
+  "remaining_dispatch_blockers": [
+    "P0.12",
+    "P5.03"
+  ],
+  "truth_boundary": "This receipt binds official source and weight bytes only. The file was not deserialized, no segmentation training ran, no outcome was opened, and no efficacy or convergence claim is made."
+}
