@@ -157,7 +157,7 @@ with the declared three-block meta rotation, opens outer fold zero once per
 completed slot, retains failures, and refuses policy selection unless all 80
 final slots resolve. Cached shadow receipts, histories, checkpoints, final
 predictions, distributions, and slot summaries are hash-revalidated before
-resume or reconciliation. Ruff, mypy, nine focused tests and live verification
+resume or reconciliation. Ruff, mypy, seven focused tests and live verification
 of all frozen protocol, dataset and checkpoint bindings pass. This is
 engineering readiness only: 0/240 shadow fits and 0/80 final refits ran.
 

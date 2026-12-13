@@ -14,7 +14,7 @@
   "verification": {
     "ruff": "passed",
     "mypy": "passed",
-    "focused_tests": "5 passed",
+    "focused_tests": "7 passed",
     "live_protocol_check": "P3.04 80 240 False"
   },
   "declared_final_slots": 80,
@@ -27,7 +27,8 @@
     "final checkpoint is the outcome-blind last epoch",
     "outer fold zero is opened exactly once per completed final slot",
     "partial or failed matrices cannot select a policy",
-    "policy ties use frozen, then last_two_stages, then full_finetune priority"
+    "policy ties use frozen, then last_two_stages, then full_finetune priority",
+    "cached shadow and final-refit artifacts are hash-revalidated before resume or reconciliation"
   ],
   "dispatch_admitted": false,
   "completed_shadow_fits": 0,
