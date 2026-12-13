@@ -25,6 +25,15 @@ def test_model_checklist_contains_every_canonical_task():
     assert "prepared but not submitted" not in rendered
 
 
+def test_canonical_task_statuses_are_declared_in_vocabulary():
+    ledger = json.loads((ROOT / MODULE.DEFAULT_LEDGER).read_text())
+    declared = set(ledger["status_vocabulary"])
+    observed = {task["status"] for task in ledger["tasks"]}
+
+    assert observed <= declared
+    assert "externally_queued" in declared
+
+
 def test_model_checklist_does_not_check_ready_or_blocked_tasks():
     ledger = {
         "source_plan": "docs/plan.md",

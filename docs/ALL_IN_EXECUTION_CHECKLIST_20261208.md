@@ -9,7 +9,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 431 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- [x] Re-run the complete local test suite: 438 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, retained-export validation, resume-integrity, and ledger-state hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -47,7 +47,7 @@
 - [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
 - [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
 - [x] Implement and qualify the missing P3.05 dispatcher with synchronized three-rotation shadows, aggregate early stopping, outcome-blind rotating final refits, one outer opening per slot, failure retention, fail-closed source-only policy selection, and hash revalidation of every cached receipt and output before resume or reconciliation; 0/320 fits ran.
-- [ ] Run P3.05 only on admitted CUDA capacity; 80 final slots and 240 inner shadow fits remain ready but undispatched.
+- [ ] Complete P3.05 only from admitted, reconciled CUDA evidence; explicit authorization was granted and private Kaggle version 1 accepted the first immutable slot, but the provider still reports it queued, so 0/80 final slots and 0/240 inner shadow fits count.
 - [x] Freeze P2.03 as 150 unique slots with 450 inner shadows, fixed contrasts, cycles-per-pixel claim limits, and no outer-test access.
 - [x] Materialize the corrected v3 segmentation physical-unit registry and freeze P5.05 as 75 slots over five nonoverlapping HUVEC folds with SKOV-3 locked.
 - [x] Bind TorchVision 0.29.2's official ResNet-18 DEFAULT/IMAGENET1K_V1 source and 46,830,571-byte weight file by SHA-256 without deserializing it or dispatching P5.
@@ -80,7 +80,7 @@
 - [ ] Admit provider-specific capacity for P1.05; the shadow-only floor is 89.864 T4 GPU-hours (112.329 with contingency) before 125 final refits, while 0/500 fits have run.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
 - [x] Prepare and qualify a fail-closed private-Kaggle P3.05 first-slot launcher that binds the exact P1 cache, all five pretraining checkpoint hashes, the v2 protocol/runner bytes, and no policy-selection path; its source-commit placeholder intentionally prevents submission.
-- [ ] P3.05 remains externally blocked at 0/240 shadows and 0/80 final refits: immutable dispatch requires explicit authorization to publish the protocol's dataset identifiers, checkpoint paths, and artifact hashes to GitHub and use them in private Kaggle compute. No workaround, submission, or outer-test opening occurred.
+- [ ] P3.05 remains externally queued at 0/240 shadows and 0/80 final refits: explicit publication/compute authorization was granted, the immutable scientific source was published, and private Kaggle version 1 accepted the first frozen slot. The provider has not started or completed it; no duplicate submission, policy selection, or outer-test opening occurred.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
 - [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
 - [x] P2.03 freeze six arms across five parent folds and five seeds without reading outer-test outcomes; dispatch remains gated.
