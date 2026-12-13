@@ -1,0 +1,16 @@
+{
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "cuda_device": "Tesla T4",
+  "cuda_device_count": 2,
+  "cuda_runtime": "13.0",
+  "designation": "engineering pilot only; not a declared P3 scientific slot",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "receipt_sha256": "0451605c8fe442dc609f532a3d6d00f9b16e69631bf5b51df7dd86e6837b5b85",
+  "revision": "901b6f48acec91a8ac1991d07b55ddd2c939fe19",
+  "status": "gpu_admission_started",
+  "torch": "2.11.0+cu130"
+}

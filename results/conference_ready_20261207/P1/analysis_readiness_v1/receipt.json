@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "task": "P1.07",
+  "status": "passed_waiting_for_dependencies",
+  "generated_at_utc": "2026-12-13T10:36:02Z",
+  "dependencies": [
+    "P1.05 all 125 learned slots",
+    "P1.05 all 20 baseline outer evaluations",
+    "P1.06 all 750 intervention evaluations"
+  ],
+  "analysis_started": false,
+  "outcomes_opened_by_p1_07": false,
+  "protocol": "results/conference_ready_20261207/P1/analysis_protocol_v1/p1_analysis.json",
+  "protocol_sha256": "29754e67f61ecfd6f9b08ee002c23220260356f2a4fc77fdbd548f7525c25753",
+  "protocol_receipt": "results/conference_ready_20261207/P1/analysis_protocol_v1/receipt.json",
+  "protocol_receipt_sha256": "d7ba1d257d87fc7c23508896abdb8ea7b150f43c7cacfa34ae3dbd07fb0db836",
+  "runner": "scripts/run_p1_effect_analysis.py",
+  "runner_sha256": "1e2421b4b8007ad0758946f886ad5ad98f82a1e400bfd6fb4dc1d9ab367c58d7",
+  "freeze_script": "scripts/freeze_p1_effect_analysis.py",
+  "freeze_script_sha256": "5b21e033ff8399c0bb388ea4a24f2593b26a8aba7daf2024b202e9a80398289b",
+  "tests": "tests/test_p1_effect_analysis.py",
+  "tests_sha256": "36ab9df7265931367cadc1a71a8380ab10c7d8d1353b954f664eacbf31d46881",
+  "focused_tests": {
+    "status": "passed",
+    "passed": 12,
+    "failed": 0
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "py_compile": "passed",
+    "live_protocol_binding": "passed"
+  },
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 271828,
+  "analysis_unit": "biological parent",
+  "practical_margin": null,
+  "promotion_allowed": false,
+  "claim_boundary": "Analysis readiness only. No P1.07 estimate, interval, or decision has been produced."
+}

@@ -1,0 +1,786 @@
+[
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2al0.jpg",
+    "mask": "TScratch/manual/PC2al0_manual.png",
+    "raw_sha256": "4542f95a0dfa3c2a9f29b17c669f51966baa09369721d97c8d23d31ca5d9699c",
+    "decoded_sha256": "bf11019f2f37946c72ea275491d72da513089d87b071a91e7af4983533a94acb",
+    "mask_sha256": "92bc5f7fdc4171bd38edc21b4286f288b007187f79dba4da5c5ab0540da51dcb",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/PC2al0_manual.png",
+    "reannotation_sha256": "208ea0396bdd308bdcbb09955a10a4ef439a5eea08a538ed2cfb68961c33766e"
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2ar0.jpg",
+    "mask": "TScratch/manual/PC2ar0_manual.png",
+    "raw_sha256": "b1be8249da6e5247ad416d210dddaec2f00d9754f19b4404bedc44f074715273",
+    "decoded_sha256": "2c83e9f8b380c0709aef8b5cdc91cc4430b160dd442f1f15c0cdbdd678345d16",
+    "mask_sha256": "be673c07418dc159487988210c5bae1f9c54f08c0e8d2e2d9fb99a9b02bacf9b",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2ar24.jpg",
+    "mask": "TScratch/manual/PC2ar24_manual.png",
+    "raw_sha256": "2785b72896d65a998c4755ad15dce0c581aa97c628f5b07ade1b64a0d84e34f8",
+    "decoded_sha256": "81fda75506f3ce213cab3293426877d1f9935ca6fcd84bd8e33d0f4fb77fb974",
+    "mask_sha256": "e0f70a7114623afe14cb87eabf099879bb446d481005a2ba219bd71610b1ee12",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2bl0.jpg",
+    "mask": "TScratch/manual/PC2bl0_manual.png",
+    "raw_sha256": "104dd3294cc45a7e09e5fa8d4bd30d48c0f5ba3529e71782c942c7e39468dae4",
+    "decoded_sha256": "a37d6d36792c0e5103ce81ff844892019309f22c924206f4618ddae9b4ce6e3f",
+    "mask_sha256": "c335cad0968e837b9bbe0c32b44b8f68306e63dbbbfa7ff0cc50357c575ee85a",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2bl24.jpg",
+    "mask": "TScratch/manual/PC2bl24_manual.png",
+    "raw_sha256": "a351f8fc7011f5792c309097c49c3273b3c292acf6e1390430f7cdcad96b8fd6",
+    "decoded_sha256": "57d030ed15420cd4fa1e90c3cedf548e6c6dc916f4f46054ed5e0ce5cb2fe701",
+    "mask_sha256": "445bab706620791521c5329b424511f49da72a705f76cd66a097d5995c56202a",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/PC2bl24_manual.png",
+    "reannotation_sha256": "ee75e31d44e3db1b834f3135020eaca8d93ab1b73e98a1f235ced1507f869c74"
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2br0.jpg",
+    "mask": "TScratch/manual/PC2br0_manual.png",
+    "raw_sha256": "5078c02cad07edcd6b89f27f7df03b06313d2a2ff282131fb19054da9933652b",
+    "decoded_sha256": "002a90bfa3f6bfd94e103d881e0e9ed1e8a4da87555478f79d7690df239d2598",
+    "mask_sha256": "bd9799a51c5256a8d8363ed2a82e20641ecc6d217f6dbfb3e9e5c9cca2b193ed",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2br24.jpg",
+    "mask": "TScratch/manual/PC2br24_manual.png",
+    "raw_sha256": "7f2c659c5aec138e2d037f7c704b1bdbef304ca3c73aae99c2431711df3ae41b",
+    "decoded_sha256": "3901d95bbc5ad9a974331eb880296dbf93797d442ab91ba1a4191f23c138a53c",
+    "mask_sha256": "aa0ecb50db6d8f7e7a9087da80a1d1704591609fc5c54d4b15f4690e1284bc55",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2cl.jpg",
+    "mask": "TScratch/manual/PC2cl_manual.png",
+    "raw_sha256": "bb48f38cc43b9093175723d442c733c3b017cdd371ef1ecaa8ddff251b252ebe",
+    "decoded_sha256": "95ceff82d6b478f47be4f723f274f0f96cbaa96672190dce9a3ae3346cd927ce",
+    "mask_sha256": "2cb32c445288a53a842a3e8a869752529c6ba8ba525a1d478bacb6bf3e3e8a7f",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2cl24.jpg",
+    "mask": "TScratch/manual/PC2cl24_manual.png",
+    "raw_sha256": "6c421fcf2368a3a150fbbb93651c15dba782a64e483eb39a6f1d9a5260596ff7",
+    "decoded_sha256": "8fa8e2613d097f4c533602d03058459a464052efe4626b6e5429c89926690476",
+    "mask_sha256": "f7431219389f9c4f6b08bc1797882f08d88e36ee005a598c47edaa99cc0d0c6f",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/PC2cl24_manual.png",
+    "reannotation_sha256": "547d1efce2878c4c3812c1516ebd4cb8492af3e00e162a67e20f40e9c60e4830"
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2cr0.jpg",
+    "mask": "TScratch/manual/PC2cr0_manual.png",
+    "raw_sha256": "5e8ee78f8cda28a0924e9441c5d9da0eee4eb019f760b4b5623298591410b6e8",
+    "decoded_sha256": "b7e658d2290d915851a01b45b8e7231638a681f65188d4acd64fb7bf2f93f90c",
+    "mask_sha256": "54b8f80c5a48516c84bb68a91f62a9e56cafae4fd70d49d81a799a53afa85fe4",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2cr24.jpg",
+    "mask": "TScratch/manual/PC2cr24_manual.png",
+    "raw_sha256": "4db8033dc0fe8298be1ef5a43a09e45d18fcbdd81402747c36c7d6517b5c868e",
+    "decoded_sha256": "f7a32e5fbc34c6243f78ba56e8f064481bb598ac7f0dd12a9b45a751cd0ee0b5",
+    "mask_sha256": "9bf2dfdce36701b15ba7e7d611c998fec9552fe3d01776643359654cc54a350c",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/PC2l24.jpg",
+    "mask": "TScratch/manual/PC2l24_manual.png",
+    "raw_sha256": "9f8ee3f7f5e9df5575053b4470c502a6289bb8983c3ab2dcb7ec1634b198bfe5",
+    "decoded_sha256": "c8078d53bfe30948bb561b24ce92471d6992e222c22fd000bef2d2894831cba8",
+    "mask_sha256": "3d112c821afcd6a92f6910eff443797565e93aa9368457041ae39f8b93acc9c4",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starveal0.jpg",
+    "mask": "TScratch/manual/starveal0_manual.png",
+    "raw_sha256": "f1947cf5757c471512233c294188738701325cd34466fd0f3a0637ce4ffd6d8a",
+    "decoded_sha256": "d8d44bc77d87cd95a5bea08dba14c0d261e58c0810be7256e399e7ebe08e59b2",
+    "mask_sha256": "ebeb694e5e0829c4db80520c5d37196883d5045e790ded99823856b902b646d6",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/starveal0_manual.png",
+    "reannotation_sha256": "21ae354435885ec23c7feeb057db63932c7d4157490e0719b4701a1735361bc2"
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starveal24.jpg",
+    "mask": "TScratch/manual/starveal24_manual.png",
+    "raw_sha256": "6aa3c8ea7385d5b56b69337aab136d990d7c078d38f704becba7d5c1b989dbd0",
+    "decoded_sha256": "3972ab39b581aeb324a9ff7c522b3b9bbd06ac4f35c543e1c14630496cbf0380",
+    "mask_sha256": "401920df3b6fa5e317506879a0b75d23737594305443d7b8671a7120c064ce80",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvear0.jpg",
+    "mask": "TScratch/manual/starvear0_manual.png",
+    "raw_sha256": "6928e0a54d4013b21fc999f1e12fce82955ac39cbb0a1681b952513071e3d4f8",
+    "decoded_sha256": "36c4272eb796f8daa1bdb5cd8683b872f42690a44767dc4c57fdc6b21681674d",
+    "mask_sha256": "ef7fad127a0c5b3803a94d70c8cc02f46daa2431b94036df22e617ab8b74dbe4",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvear24.jpg",
+    "mask": "TScratch/manual/starvear24_manual.png",
+    "raw_sha256": "27d6a30cc58ab1f411c12da8836da914fb0aac18c432f7c1d3a7ff7e7bd15060",
+    "decoded_sha256": "318be2299a87c0ab3d21231916fe64718578ac2526a72b6198664fe93a5ee570",
+    "mask_sha256": "8a5bcf0f1d1a2dc9e819ae36fc22f070ba9bfb7c9f7adbfa66e7d3ffffbda299",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvebl0.jpg",
+    "mask": "TScratch/manual/starvebl0_manual.png",
+    "raw_sha256": "51d2dbdc9e5c47ceca6136f3ee11969cdbb467a08e257e955239112b11798687",
+    "decoded_sha256": "8b4a3f44c17e4429a170c747dbcd910793c818337eb392e9f80ca5e9172f1b9a",
+    "mask_sha256": "8b06537cbe7c31b9eac84a5a7fd9ee69fce9447856f8edf58e39f7294385681c",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/starvebl0_manual.png",
+    "reannotation_sha256": "2875d35dbbaeafb20f8302a7a3683f6875386bd00d5267a7ce1fc29df15fa046"
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvebl24.jpg",
+    "mask": "TScratch/manual/starvebl24_manual.png",
+    "raw_sha256": "7024344f4b53a39fc7991edb316fb1410a0c4478c1659465be62977e310f05d7",
+    "decoded_sha256": "40511a293a692419fa16dd1474d77b87121a93e4ffef4633b844019a5556c50d",
+    "mask_sha256": "8279c6d916671bc7393e60e237b55eaae6bd2cf013bc2fdcdfe8bb17c224b19f",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvebr0.jpg",
+    "mask": "TScratch/manual/starvebr0_manual.png",
+    "raw_sha256": "bf9f5f4e835fed974eb39e28b6f7989e061b9a249ca5597f3945ef41d3fb802d",
+    "decoded_sha256": "464f396a5baf27cb8a0a7df94071ffb92dd055aa46f9f4554c4d7816b9a57f0f",
+    "mask_sha256": "b62fe17f1c940c113b4569ec9f009d5c87c6005626216245ca1f38952f48646e",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvebr24.jpg",
+    "mask": "TScratch/manual/starvebr24_manual.png",
+    "raw_sha256": "f3ab2caa58b412d35c0f1e879e66addef0bbb21853916c1da21b288653016d2c",
+    "decoded_sha256": "e899ffe028bf60923be7f3b8e31a1c2e0db5b786cc8a1fd8be628680ad32fc99",
+    "mask_sha256": "6af872b15681419c881d58489b0c4ad57e44bec5edf383918b6ce4d9e9e65ba4",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvecl0.jpg",
+    "mask": "TScratch/manual/starvecl0_manual.png",
+    "raw_sha256": "5c12735aee27f1bed09b1082d1fd0aa167b9a20810f85a3a91aa7065a23e6cb1",
+    "decoded_sha256": "050e675c9ea09c8c99799fe5bfa5d1b68b6119709af70e95ca9c5435d91cfc65",
+    "mask_sha256": "0a46cebcff43c0fe3efb0ef9fdae654dea9f1305512da9df428e27201d9a276b",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/starvecl0_manual.png",
+    "reannotation_sha256": "68b0305686bec46f074368365f831d59bc1c3bc8315b486ac530c629c97db2a9"
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvecl24.jpg",
+    "mask": "TScratch/manual/starvecl24_manual.png",
+    "raw_sha256": "99e6743b7db43914b1d50aee0d52854d3142ba32d857330b97495bb8476d6859",
+    "decoded_sha256": "c65fc9d240c0fd01a13544c1f4788ea0ea8909d3883b2888074497cbd7afdad7",
+    "mask_sha256": "3e82d18b1e8ebb0a815e5690468d3283e4decd225be2c3d89f59b8f212eed176",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvecr0.jpg",
+    "mask": "TScratch/manual/starvecr0_manual.png",
+    "raw_sha256": "0549b8087e6eabdc9b840d69aa09c84d4c412368566bca7bbf0ee0cbd487f116",
+    "decoded_sha256": "6d151633678b0d737e5a8fe07d7c4ea98180752e507d5d677e6df83769370196",
+    "mask_sha256": "403baa7bda06e2b55083e360ee599c887cd6e603dae47a5ea5d2f3e15b9c53f7",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "TScratch",
+    "image": "TScratch/images/starvecr24.jpg",
+    "mask": "TScratch/manual/starvecr24_manual.png",
+    "raw_sha256": "391f77b6a0ba9605b6fc85d8f7bb1354ab2accefa1b15019a3b15a20ea7454d3",
+    "decoded_sha256": "c2667787b8c024234bb9680633e6efb1f0d998660ac87d5c5f570bb1d03d6fd7",
+    "mask_sha256": "36764d6a5190a57161dfd8960b9ef5ccced8e530687db96f3f5535c899c57493",
+    "size": [
+      1384,
+      1028
+    ],
+    "reannotation": "TScratch/reannotation/starvecr24_manual.png",
+    "reannotation_sha256": "ac6947a0bfab124f0fce03c066622043898c7acfb56d7eea9519376161d61644"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP1_1_0HRS_001.tif",
+    "mask": "Melanoma/manual/EXP1_1_0HRS_001_manual.png",
+    "raw_sha256": "aa34b7300e409fab119d4dda04e5d218e60d1281ab85dc15ab4afdee8ce3dbfe",
+    "decoded_sha256": "a1a0ac2432be24272d2923051db63e64e2b5d00c0f167584ca7194259d369846",
+    "mask_sha256": "e34fe3bccd85897066e327c1e7e7e61003528119ffa3393819be372e76dd600a",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP1_1_0HRS_001_manual.png",
+    "reannotation_sha256": "aaf0a0ce72b08810c62a2bf923d158ed7c91258e839ef92ae3a8771ad22b592f"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP1_1_24HRS_001.tif",
+    "mask": "Melanoma/manual/EXP1_1_24HRS_001_manual.png",
+    "raw_sha256": "6d1d2fab3d69af243c31a1a68941d66e3fe6e70b1cb7dfd415dbe43d07d8f2a7",
+    "decoded_sha256": "f76f49373fe184719f4a4299b344a5b90b5513a61c1820a97d5229e08d50b534",
+    "mask_sha256": "29065f374802b78afe2b70037d0943ecff2e508f738cd43d2039ae36731b2b14",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP1_1_24HRS_001_manual.png",
+    "reannotation_sha256": "152e06f7fa8d09fdfad3f169bd90ed84b08cf873c9fb8a6c95d24ae82a106d60"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP1_2_27HRS_001.tif",
+    "mask": "Melanoma/manual/EXP1_2_27HRS_001_manual.png",
+    "raw_sha256": "8b9addca9a3f1f68e101dbbe19d13c3e84b206398e26bf03aa9a6332884f5e82",
+    "decoded_sha256": "c609aab8ee615fe4c7ceab97189a1673ea5bea1cd8c6cbc3ff1838a8130c8a10",
+    "mask_sha256": "d27584eb7d3d268aa7541b8c375462377f905e2a029681f2c3d9865badcc7030",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP1_2_27HRS_001_manual.png",
+    "reannotation_sha256": "de5a0a2d7c6879433c9d11fdaea1a58e5c0e188d77a8475e23dbdc4fb2c19928"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP1_2_4HRS_001.tif",
+    "mask": "Melanoma/manual/EXP1_2_4HRS_001_manual.png",
+    "raw_sha256": "473fe9ca9679e33806780ef0bb7dd38c3b0d36911ef9f688ba32102c6d4752f2",
+    "decoded_sha256": "cbf7f59c2436e5f4faf6a5648d35ff2729dec0eac275c4d8553a2b1e6f49460f",
+    "mask_sha256": "928c0e6f7d132f783b8c8bb9ff0b86ef1e2e69ec308d77dbb8d24952b2328016",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP1_2_4HRS_001_manual.png",
+    "reannotation_sha256": "d1d37f58b9f409b2315d574e520330373b9ed6297b220728dd460b52f58f7898"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP2_1_28HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP2_1_28HRS_002_manual.png",
+    "raw_sha256": "5849968de1069aba1a697c98b3c104707f800229ffe6ff98b04b11cf02444013",
+    "decoded_sha256": "37f132780f4c99815b7eb350622e9aef177d8cd3b9e5202d2e3aac87dd641142",
+    "mask_sha256": "36632c5a1cc2f1a9aef15dd7e53f1ae4df56233b6fabaf20226c349dd8c9adab",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP2_1_28HRS_002_manual.png",
+    "reannotation_sha256": "406196df075f3cedf606291ec3473633c14bd02813b551c51f95db5d4edfcf4e"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP2_1_4HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP2_1_4HRS_002_manual.png",
+    "raw_sha256": "a7415c005ee9898e199b539fb669ca9d1c8463ad05a3bd0c7de4bdb2c0224e4c",
+    "decoded_sha256": "58c3d8544132facab58993c86fad45b0253e606bfcc15c208f5dc711d23cdee3",
+    "mask_sha256": "d2388cbc452f590716e3957cd423cbd216537e69921d8ddad6a52e76282e32fc",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP2_1_4HRS_002_manual.png",
+    "reannotation_sha256": "8dd772f26c054e7c899b991cf7e4557a8369bab716750583a67a2c41ca39cc90"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP2_2_0HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP2_2_0HRS_002_manual.png",
+    "raw_sha256": "d635bed1b232f4b4d9c9ea4d6b4a340b4e10e82d7fd959dadabd195d75628a92",
+    "decoded_sha256": "f2e0caf812a5da11e549bb9bc321fca169a9db00d670ca6ea004d6ad50400818",
+    "mask_sha256": "e57d10a2ca343032e5757cc7045de0657478d23b7707e0355a4a52cc268725d3",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP2_2_0HRS_002_manual.png",
+    "reannotation_sha256": "27c13b0e9de0154c1573c37ca9ec13f7a0db2448b9b6c06e8983a4c935bc8d98"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP2_2_20HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP2_2_20HRS_002_manual.png",
+    "raw_sha256": "3a5d3763faa246892c9e2377a26f66113f19db8349a65ab32c694b2860929b00",
+    "decoded_sha256": "7f7c194d08aa28f0590210348abc7484dca979a215d999f1f11d72fc7edb6e55",
+    "mask_sha256": "9fe7845d00b156c5426ea308b72e7437ecfe3d0f42671233eaaca1f2aa226871",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP2_2_20HRS_002_manual.png",
+    "reannotation_sha256": "368687f1f7b496decab3d09ba9d0761d953bbe33016b24f42a4b694ef7d19df5"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP3_1_0HRS_003.jpg",
+    "mask": "Melanoma/manual/EXP3_1_0HRS_003_manual.png",
+    "raw_sha256": "8b46a43cd9a942eab5f5d8e39d24c6a0f678762f5382bb40b7da870dbafcf737",
+    "decoded_sha256": "aef44cdb562681c4ae9d6b935a08ac207ba28faf1320aa3aff2480124fb3c641",
+    "mask_sha256": "bc89b6f70f0af6a99c81c975f2b1f6f55be5f00d9aa2eaa4f65e2e01f339f022",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP3_1_0HRS_003_manual.png",
+    "reannotation_sha256": "5a8a654fc946d33ba81e5942366fabde72776bb948ef125bcda129cbc6e55a8b"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP3_1_24HRS_003.jpg",
+    "mask": "Melanoma/manual/EXP3_1_24HRS_003_manual.png",
+    "raw_sha256": "6eb40c82e4a092199676c9e3b48b50e03081973d410d8aa413927b13142d2fe8",
+    "decoded_sha256": "e6be91445eafa2674a317a895955d5f551a1d643349bb82982c51f4688bc21ae",
+    "mask_sha256": "4921168d375bbf375b93baa81cbb449e4d915bb57d32c90e4b903601af6421d3",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP3_1_24HRS_003_manual.png",
+    "reannotation_sha256": "ccedd7538f6f88ccfce0e6e989778bb0e01845e5af907afae20bb89b565640d7"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP3_2_29HRS_003.jpg",
+    "mask": "Melanoma/manual/EXP3_2_29HRS_003_manual.png",
+    "raw_sha256": "6cc8611ad7453ea7915ded66240c134b62ab66ac98edbdd3ed16c98bf5a9e626",
+    "decoded_sha256": "514c51cd0c4169e67b9bf7d2b68e9b7cdfc79f845e3a1b9d0f1c9acf12b8d7a4",
+    "mask_sha256": "0f1cfc86c18f1c7d5c00c61edefadaac30b8166c929514c1791e5bfe7b6ee446",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP3_2_29HRS_003_manual.png",
+    "reannotation_sha256": "acadcc8310b5ccd63d89579e48cbebfd1a04e7b06744cb4be3dbba97bae42b75"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP3_2_4HRS_003.tif",
+    "mask": "Melanoma/manual/EXP3_2_4HRS_003_manual.png",
+    "raw_sha256": "32f994569c5e33458bcf97026765bb1100c6d33e2c1c0a1d219908d85c1ed559",
+    "decoded_sha256": "812b2e7a60720b9fccee8461a5263eb4a81a45c57f2ec1ae1bf71eecc07c6866",
+    "mask_sha256": "81c7f443aeab11ab54feef5aad94bfac12459861d282c24d6677cc3e2c746ed5",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP3_2_4HRS_003_manual.png",
+    "reannotation_sha256": "a696cb899d784e5d85360b988476d195fdfcac8efb55c53a6e125b4fdc18e09d"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP4_1_26HRS_001.jpg",
+    "mask": "Melanoma/manual/EXP4_1_26HRS_001_manual.png",
+    "raw_sha256": "3b1fb14d0d1008cb5bbe4d90a44b2000a05720b0406b03f8a055ce421f8b69d0",
+    "decoded_sha256": "6d67a02caaf0804bac4368f6cc0feb979693b4424fbcb84409bdaeb58284c59d",
+    "mask_sha256": "239eed4bc27d55be41489b9533560c9d3475853dd549806b9d36dea0e914f313",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP4_1_26HRS_001_manual.png",
+    "reannotation_sha256": "fc240bf60081dd1bcf82500917e7cb73b212413b9f8a0c70e3e7021ec04c6003"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP4_1_4HRS_001.jpg",
+    "mask": "Melanoma/manual/EXP4_1_4HRS_001_manual.png",
+    "raw_sha256": "8cbc176ef77c61ee5bf4efcb55f5dc9a60588ca946a788f74dfeeb55cbbbaa90",
+    "decoded_sha256": "423a0af459b5a36622bc66d96b008b146f3fa00b44b8250d560d5b399907259c",
+    "mask_sha256": "17346cc6971ad6a66edad46a6e41109d524180b0966e9b32f913d46abcd8050e",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP4_1_4HRS_001_manual.png",
+    "reannotation_sha256": "b33aa1cf2c45a628e08939845ac0015e4117096a2213ce1208dfb1124a3b8e1f"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP4_2_0HRS_001.tif",
+    "mask": "Melanoma/manual/EXP4_2_0HRS_001_manual.png",
+    "raw_sha256": "cfbf7844e4d234eca261d387f1dec957539471f6a7a3f292fd71463553bd71ae",
+    "decoded_sha256": "7a238edee71aa588090bd27134803f355bc61395e551db7f8c0ee4f1c2f3dcba",
+    "mask_sha256": "12fdf41ccaea20ed983f5b02294a9023f46ce8be112156a1c76fe0f59ad4fd79",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP4_2_0HRS_001_manual.png",
+    "reannotation_sha256": "69c4ff45c5dbd28881c1fa7758177b1879749fc532b1dca9f98c2a845536bb38"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP4_2_24HRS_001.jpg",
+    "mask": "Melanoma/manual/EXP4_2_24HRS_001_manual.png",
+    "raw_sha256": "5d39e262abbc562dfeb359fa3485fdbe4efcdcf7abca0e600f22811ef453a33d",
+    "decoded_sha256": "ca6d2233ad5ad1e8d41b0b402dc9d42580812799808c8934abf4a77645c4ec23",
+    "mask_sha256": "00b121136ab67788f1fadafebc5e7a50c8c3ea905f3d79a7cc4fff75ae658042",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP4_2_24HRS_001_manual.png",
+    "reannotation_sha256": "c3a4866b6bca297cfd7cafe82952fc5ca252a33caae3d861f6f23fa780e10a2b"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP5_1_0HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP5_1_0HRS_002_manual.png",
+    "raw_sha256": "616d78ee99a335e700d170b8e8763c9df6dd45f5faa2af7e7e848226db37b106",
+    "decoded_sha256": "fe5287b02ec2e2706732db22a6c7f8e7379d60aded1b56f39fbfd0c5e004d032",
+    "mask_sha256": "9f8d587802e649e8570ddbb93cbeb7ec651ac215304c98d8b2670c25addd2d74",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP5_1_0HRS_002_manual.png",
+    "reannotation_sha256": "67cb7195a2ef09b055916c2aadd56305255077eed4c3d311b76a8ae2f088cf96"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP5_1_24HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP5_1_24HRS_002_manual.png",
+    "raw_sha256": "485d60d12076f235bd08940fa1b47e42461cb50f4d1084b5944d2da3be2ade35",
+    "decoded_sha256": "996c62489c5abe294b39139b24957cf0d119ee33b30b4cb053bec691a1160e0a",
+    "mask_sha256": "3ca79d19fe6bd79f6d58725610000bf7a5cded6582bac9f44bbdb832a11ac7c3",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP5_1_24HRS_002_manual.png",
+    "reannotation_sha256": "4bbfe326ecac536581d0024ff81b5468c7dc5c58b117d4735e4908d5374a9904"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP5_2_26HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP5_2_26HRS_002_manual.png",
+    "raw_sha256": "cbbea27e0d5c0bc4bd609ae9965863cc451cfa1c9ec4c00685488cefeb7e1283",
+    "decoded_sha256": "7816e3760b9fac75459df4021e1243687f4a86d58c31913126d848db04921c2e",
+    "mask_sha256": "400dae5fe44f72c84d296ba33750059bd6393065950e07986548bdd160f12877",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP5_2_26HRS_002_manual.png",
+    "reannotation_sha256": "c431ca6616e59cf3b8364737ea2363e113cb502c84e029e1e603401476b66f5a"
+  },
+  {
+    "subset": "Melanoma",
+    "image": "Melanoma/images/EXP5_2_4HRS_002.jpg",
+    "mask": "Melanoma/manual/EXP5_2_4HRS_002_manual.png",
+    "raw_sha256": "a76fa48fc845811f93914d5dc90b47e112354a449323654b1544a6c70aa9ea49",
+    "decoded_sha256": "35cb8f6c97608bd7785ba8fc59d1414a0016a0c393b2245ed703185956dbfe35",
+    "mask_sha256": "a3c50a678906dead6892fb03c87cb223e09f9224e0adb1b12b79c504dd70c885",
+    "size": [
+      1280,
+      1024
+    ],
+    "reannotation": "Melanoma/reannotation/EXP5_2_4HRS_002_manual.png",
+    "reannotation_sha256": "b1306fe0b7199f11f6f616bdfe6d7e4a6bf41e9e6741310fe57d8fd5c0889c59"
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L10_Sum055.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L10_Sum055_manual.png",
+    "raw_sha256": "811b06098ee65c44c2ef4375a045f954f1f1ccfe913376141db25edccb93b034",
+    "decoded_sha256": "b5f281f3c1d655ba6af05a117f877540d18dd19962240dc624e34ef7e56331e8",
+    "mask_sha256": "e53893d798cc9d039fdf2294c913170a21b804ccaa31cfc45062c79b08aeef9c",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L12_Sum030.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L12_Sum030_manual.png",
+    "raw_sha256": "f90083a81fac53df6f88fbf37fdda1369e5ae9f38ec746f270f106a1ec99aea0",
+    "decoded_sha256": "45d1e4b7aea147f6a7551231aec740124a483fd4695c10556b7bb88fcf900e89",
+    "mask_sha256": "a7776c55bb96f273d01002cba502b5260336a3fa98e728a652fd15534f1c530b",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L15_Sum030.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L15_Sum030_manual.png",
+    "raw_sha256": "8615afa609154dece0ea954686ddd009d870fa4b4610569e70ad22ec088b73ab",
+    "decoded_sha256": "542004f8d0538427be841be724a4995ae34e748194abdf030e15ff0a069406a4",
+    "mask_sha256": "6449239388358ea66814cd79856d38d1f315fb1121e373e5b73f4b1d089d7399",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": "HEK293/reannotation/Yaniv__dic_L15_Sum030_manual.png",
+    "reannotation_sha256": "82dd7738ecd45512e138705909f1130b61aa7a498f0742e66d5c492f5e765b5d"
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L18_Sum030.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L18_Sum030_manual.png",
+    "raw_sha256": "8cbe5cbb204e6ddbfe394789649e288b939b2d179c3d5e01c9309b3aea59ccf7",
+    "decoded_sha256": "0cfc7d5730969e4cede0ecb02a52851cbbb698f660f06666b9ac2ac8dcddfb41",
+    "mask_sha256": "bd071ad2a4ea3fc18301c57bda0abd3907a65f39d3d7d68f6eead83a44825868",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L1_Sum001.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L1_Sum001_manual.png",
+    "raw_sha256": "dbc33468ffbda327d1f01738ad7bb141138e37e691712bfee2631faf7ef87c9a",
+    "decoded_sha256": "0d5dab1d2048a6bb08521b55890f29af6c6a96cdd25fd374004c3f057a2b6408",
+    "mask_sha256": "06412dffdd053f9524489fdf9b5cdd61af7450767a3e1e246d212ffe004d185d",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": "HEK293/reannotation/Yaniv__dic_L1_Sum001_manual.png",
+    "reannotation_sha256": "2d639c12c9381dff7b31ae58783d1cc8d329e30dcd62ba61af5b704b3f38bb2d"
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L21_Sum001.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L21_Sum001_manual.png",
+    "raw_sha256": "d9b44d61891f5f52a31b9e396ebaa71a2194977a16e3a1df7520f6c84a07a5c9",
+    "decoded_sha256": "bee7c624c2580121dcc6986dc3a57e5e18feed10fc930d490dab997d2fbea9db",
+    "mask_sha256": "0f1281950d794b0cc0f91ff9fb2084124896ba4a43f1ed7b13b918ae885ad922",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L23_Sum001.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L23_Sum001_manual.png",
+    "raw_sha256": "a79cedd134826271d79c126ded22e768f7c79e22462d89adc2e533eae784bb85",
+    "decoded_sha256": "8acf81250530080cc915a70a9b743f4817049bd75975b61b7593fd0a8336b150",
+    "mask_sha256": "f2aa5e58cc7ae5a30b8a6da4fa9b482a1e79a0615eda5840a674da7e59f471b9",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": "HEK293/reannotation/Yaniv__dic_L23_Sum001_manual.png",
+    "reannotation_sha256": "7b1229a4115f6ef797c8a13d5f4ac08c743a37c95a0a8c710856ddd43d5f5a35"
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L25_Sum055.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L25_Sum055_manual.png",
+    "raw_sha256": "253eef0d2a08fc6fbd22542db5f36adadb71915ef0e229571ae6083d18e10ba8",
+    "decoded_sha256": "18488bad47659ac6f7c1a22f1e774e88cf3e1ac2ebb0205e9d0fad590c2dbb3b",
+    "mask_sha256": "3584322a32091d357266253d3cf60845a1ca9c23a90f60d8ee479f5fa23ecafd",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L29_Sum020.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L29_Sum020_manual.png",
+    "raw_sha256": "00631de23d04b1419898a340c1dde0408f31d1411d8fc47e36d2444c82b43b7b",
+    "decoded_sha256": "cfbfb33ccfec0060c650f71bbdcf00e61c8a480dffd62bd5d9ea1ba499e7ba0c",
+    "mask_sha256": "04c273988d7b1adf1d2cca44ae388249e263dc6b3aa14a14a11fe8d8cbcec5f6",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L5_Sum010.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L5_Sum010_manual.png",
+    "raw_sha256": "8e1268229f7bac6d65a09499a50307e603b503b362e5a03692fe4877c69c3e4b",
+    "decoded_sha256": "1d69fe095eb4adbbd94bd4aad2178bd9f43f082b762e9abe2217d767b02adc0a",
+    "mask_sha256": "a17c0c9dd936547c141680af1b1b7aec61db1a4e36cf37711171adb8b18c7b61",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L7_Sum020.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L7_Sum020_manual.png",
+    "raw_sha256": "5fb45e62e851470e4648d8b32d069eec7ad03f53552b9a2042e93c3e7d7f0e1c",
+    "decoded_sha256": "5ab447b2758aef65ce1ec85a7aa3cc2b873803b0506089f17195fa3d0f6cf22e",
+    "mask_sha256": "d1f39d838e05fdddb2faabdfd50368e8c36e3da3bde008c1d8e45f62efbe08e5",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": null,
+    "reannotation_sha256": null
+  },
+  {
+    "subset": "HEK293",
+    "image": "HEK293/images/Yaniv__dic_L8_Sum055.tif",
+    "mask": "HEK293/manual/Yaniv__dic_L8_Sum055_manual.png",
+    "raw_sha256": "77ed6526c42481c1dd4edfd7cf516997812bd17fe238f2c992c4813b98a53531",
+    "decoded_sha256": "8d9a31c0a969288e835c91b2d107f5a207ab20bfd1f1f52816221e4c6a8cd4cb",
+    "mask_sha256": "711549cd1b4917312b92f267ea537abc0b990d01c8b82a39c35c270abef7fbca",
+    "size": [
+      512,
+      512
+    ],
+    "reannotation": "HEK293/reannotation/Yaniv__dic_L8_Sum055_manual.png",
+    "reannotation_sha256": "a9e9f962008151a9f97e9232c634c2c424b4cc5a829f6f1861e1a08c50dc895b"
+  }
+]

@@ -46,9 +46,9 @@ def prefix_features(masks, areas, times, future, *, image):
 
 
 def spatial_baselines(masks, areas, times, future):
-    masks = np.asarray(masks, bool)
     # The established predictor validates the causal contract.
     result = {"uniform_linear": coarse_occupancy(forecast_boundary(masks, areas, times, future, "uniform_linear"))}
+    masks = np.asarray(masks, bool)
     last = masks[-1].astype(float)
     horizon = (future - times[-1]) / (times[-1] - times[-2])
     result["empty"] = np.zeros((8, 8))

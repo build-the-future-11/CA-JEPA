@@ -1,0 +1,19 @@
+{
+  "admitted_receipt_sha256": "34897676dfd600641d5e8e0b3ff0c330f143fdb6055b3378a220412d6edc4ece",
+  "completed_slots": 5,
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "cuda_device": "Tesla T4",
+  "cuda_device_count": 2,
+  "cuda_runtime": "13.0",
+  "designation": "representation development only",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "revision": "4aa1997a7ef4287cb95ce43f1d82daf6c7ca1b4d",
+  "status": "completed",
+  "torch": "2.11.0+cu130",
+  "truth_boundary": "Representation-development evidence only; no forecasting or segmentation efficacy claim.",
+  "wall_seconds": 2036.071080366
+}

@@ -1,5 +1,21 @@
 # Portfolio execution — 2 December 2026
 
+## Later verification and packaging correction
+
+GitHub Actions run `46863687754` passed at exact current revision
+`a677d66c9b8279531f821737c7d95c25c9b410c6`: fresh install, scoped Ruff and
+mypy, 296 tests, and 84% aggregate statement-plus-branch coverage. Checklist
+item I08 is therefore DONE; the current CA-JEPA totals are 104 DONE, 21 OPEN and
+27 EXTERNAL. This is hosted engineering evidence, not independent scientific
+replication.
+
+The earlier portfolio ZIP contains locally recovered PredFormer source from an
+inspected upstream tree with no root license. It is retained as an internal
+historical artifact but is not suitable for redistribution. The sanitized
+framework handoff excludes all recovered third-party source and substitutes
+pinned revisions, file digests and retrieval instructions. No external Percy
+send, formal release, deployment or submission occurred.
+
 **The full portfolio remains incomplete. This pass completed engineering repairs, source recovery, path reconciliation and two development diagnostics. No model was promoted, official neural fit launched, protected study opened, product released or paper submitted.**
 
 The [mega checklist](ALL_PROJECTS_MEGACHECKLIST_20261202.md) retains 5,591 overlapping task/inventory records. They are not distinct projects or independent research obligations. This execution report adds evidence; it does not turn source checkboxes into research completion.

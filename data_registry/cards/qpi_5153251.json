@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset_id": "qpi_zenodo_5153251",
+  "source": "https://doi.org/10.5281/zenodo.5153251",
+  "version": "5153251; admitted Hugging Face mirror revision ed89d1d0e2761e3fe650593fd4a87a937cfeb981",
+  "role": ["representation pretraining development"],
+  "license": {
+    "status": "verified",
+    "dataset": "CC BY 4.0",
+    "evidence": ["data_registry/qpi_source_20261126.json", "data_registry/canonical_20261126/hf_pretraining.json"]
+  },
+  "computation_allowed": true,
+  "redistribution": "Only verified CC BY 4.0 QPI members and derived representations may be included with attribution.",
+  "biological_parent_status": "unverified",
+  "confirmation_eligible": false,
+  "reasons_not_confirmation": [
+    "representation source is not the forecasting endpoint",
+    "source test images were intentionally not admitted",
+    "laboratory and biological-preparation independence unresolved"
+  ]
+}

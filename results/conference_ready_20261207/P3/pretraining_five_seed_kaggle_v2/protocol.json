@@ -1,0 +1,70 @@
+{
+  "amendment": "Kaggle T4 primary contingency frozen after a two-epoch resource-only admission pilot",
+  "amendment_guard": "pilot validation loss was not used to alter architecture, seeds, epochs, optimizer, schedule, masking, or selection",
+  "amendment_reason": "Daytona H100 account capacity and spend remain unadmitted; the free Kaggle account supplied a hash-valid Tesla T4 run",
+  "architecture": {
+    "decoder": "128 to 256 GELU to 256, reshaped to 16 by 16",
+    "encoder": "exact P1 ImageEncoder, widths [32, 64, 128, 256], two residual blocks per stage, 128-dimensional latent",
+    "masking": "40 percent independent nonoverlapping 16 by 16 blocks per image and epoch",
+    "objective": "masked-pixel MSE only"
+  },
+  "designation": "representation-development-only",
+  "frozen_utc": "2026-12-07T14:55:20.131239+00:00",
+  "input": {
+    "normalization": "per-image percentile 1 to 99, clipped to 0 to 1",
+    "shape": [
+      1,
+      256,
+      256
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "optimization": {
+    "batch_size": 32,
+    "epochs": 100,
+    "gradient_clip": 1.0,
+    "learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "precision": "PyTorch CUDA BF16 autocast with FP32 masked loss, as qualified on Tesla T4",
+    "schedule": "10-epoch linear warmup then cosine decay to zero",
+    "weight_decay": 0.05
+  },
+  "primary_compute": "Kaggle Tesla T4, one sequential slot at a time in one private kernel",
+  "project": "P3",
+  "qualified_pilot": {
+    "admitted_receipt_sha256": "34897676dfd600641d5e8e0b3ff0c330f143fdb6055b3378a220412d6edc4ece",
+    "cuda_capability": [
+      7,
+      5
+    ],
+    "cuda_device": "Tesla T4",
+    "kernel": "ryangomez010/ca-jepa-p3-gpu-admission-20261207",
+    "peak_bytes": 252744192,
+    "revision": "901b6f48acec91a8ac1991d07b55ddd2c939fe19",
+    "two_epoch_training_seconds": 7.9387034960000165
+  },
+  "research_question": "Does source-separated QPI pretraining improve matched forecasting transfer across pretraining seeds?",
+  "schema_version": 1,
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "selection": "lowest equal-weight mean validation-group masked MSE",
+  "source_record": "https://doi.org/10.5281/zenodo.5153251",
+  "source_test_fields_used": 0,
+  "stop_rules": [
+    "nonfinite loss is a scientific failure and is retained",
+    "changed data source or reference-index hash blocks dispatch",
+    "no forecasting outcome or source-test image may enter selection",
+    "any accelerator change requires a new amendment and pilot"
+  ],
+  "study_id": "p3-qpi-pretraining-five-seed-kaggle-v2",
+  "task": "P3.03",
+  "train_fields": 448,
+  "truth_boundary": "Reconstruction is representation evidence only and cannot establish forecasting or segmentation efficacy.",
+  "validation_fields": 48,
+  "verified_biological_parents": 0
+}

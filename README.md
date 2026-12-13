@@ -1,5 +1,71 @@
 # CA-JEPA
 
+**13 December P3 transfer dispatch:** the immutable first P3.05 transfer slot
+was published with explicit authorization and accepted as private Kaggle version
+1. The provider still reported `QUEUED` at the seven-hour observation; therefore
+0/240 shadow fits and 0/80 final refits are counted, no outer-test opening is
+observed, and no policy result exists. The launcher binds the exact P1 cache,
+five pretraining checkpoints, protocol and runner hashes. A separate retained-
+export verifier now checks every one-slot receipt and artifact digest and refuses
+policy selection from partial evidence. The full P1.05 matrix remains resource-
+refused at the approved $0 spend cap: 375 shadows alone require a measured
+112.329 T4 GPU-hours with contingency, before 125 final refits.
+
+**12 December terminal model follow-through:** private Kaggle kernel version 2
+completed all five declared P3 pretraining seeds in 34m29s on Tesla T4. The
+322,475,363-byte archive, five histories, ten checkpoints, transcripts, and
+receipts independently reconcile 5/5 with unchanged frozen source/data inputs.
+Selected validation-balanced self-supervised MSE is 0.015323 mean across seeds
+(sample standard deviation 0.000165). This closes P3.03 as representation
+development only; it does not establish forecasting, segmentation, biological,
+or protected-confirmation efficacy. P1 now has source-attributed folds and a
+source-bound 125-slot protocol; P3.04 is frozen against all five verified
+pretraining checkpoints. P2.03 freezes 150 spectral slots and P5.05 freezes 75
+segmentation-architecture slots against the corrected v3 physical-unit map.
+The P5 DeepLab arm now binds TorchVision 0.29.2's official 46,830,571-byte
+ResNet-18 IMAGENET1K_V1 weights by SHA-256 without deserialization; P0.12 and
+P5.03 still block dispatch.
+Those freezes do not establish efficacy. P1.04 passed only its exact-cache
+compute-qualification gate after five retained failure/diagnostic versions;
+version 6 reconciled both declared pilot arms on dual Tesla T4 admission. The
+full P1.05 matrix remains resource-refused and ran 0/375 shadows and 0/125 final
+slots. P3.05 has a qualified end-to-end dispatcher with fail-closed hash
+revalidation on resume and retained-export admission. Its first private slot is
+provider-queued, so 0/240 shadows and 0/80 final refits are still counted. P2,
+P4, and P5 remain gated by the independent P0 baseline path.
+The canonical 85-task
+[model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
+the conference-readiness ledger. It preserves dependency gates, failed attempts,
+and external blockers; an unchecked task is not implied complete by planning text.
+The [execution report](docs/MODEL_EXECUTION_REPORT_20261208.md) records the local
+verification, retained version-1 failure, terminal version-2 reconciliation, and
+remaining external gates.
+
+**3 December raw-image automation revision:** all 12 matched segmentation fits,
+13-model external/stress evaluation, and 323 tests are complete. The combined
+change lowers three-seed SKOV-3 Dice from 0.6374 to 0.5549 and is not promoted.
+The exact distance-transform repair gives 8.39× component acceleration with
+408/408 historical arrays unchanged. [Execution report](docs/RAW_AUTOMATION_REPORT_20261203.md),
+[complete revised paper](output/pdf/CA_JEPA_Raw_Automation_20261203.pdf),
+[code and inference](docs/RAW_AUTOMATION_IMPLEMENTATION_20261203.md), and
+[data plan](docs/RAW_AUTOMATION_DATA_PLAN_20261203.md) retain all failures and limits.
+Both full-width architectures pass synthetic GPU qualification; their 36-fit
+scientific matrix remains unexecuted. Independent confirmation and submission
+remain open. Historical entries below retain their dated scope.
+The original `.venv` became absent during closeout. The separately restored,
+verified local runtime is documented in
+[Run locally](output/raw_automation_20261203/RUN_LOCALLY.md).
+
+**2 December verification follow-through:** the whole local suite and hosted
+GitHub Actions both pass 296 tests at source revision
+`a677d66c9b8279531f821737c7d95c25c9b410c6`; hosted aggregate
+statement-plus-branch coverage is 84%. The exact hosted receipt and a sanitized
+framework handoff are under `results/framework_followthrough_20261202/` and
+`output/portfolio/`. This is engineering verification, not independent
+scientific replication. The research remains mixed/negative and
+development-only; no official SimVP/PredFormer fit, protected confirmation,
+formal release or submission occurred.
+
 **Latest execution follow-through, 1 December:** [mega-checklist](docs/PROJECT_MEGACHECKLIST_20261201.md)
 now contains 152 tasks: 103 complete, 21 open and 28 external. Seven new
 engineering tasks are complete; the original 49 unfinished scientific/external
@@ -121,7 +187,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-`requirements-tested.txt` records older dependency versions. The November 26 investigation uses `requirements-preprint.in` and the hash-locked `requirements-preprint.lock`; see the reproduction guide for the freshly tested environment. CI is configured in `.github/workflows/tests.yml`; local test receipts do not imply hosted CI has run. Do not copy the local `.venv` to another computer.
+`requirements-tested.txt` records older dependency versions. The November 26 investigation uses `requirements-preprint.in` and the hash-locked `requirements-preprint.lock`; see the reproduction guide for the freshly tested environment. CI is configured in `.github/workflows/tests.yml`; the current exact hosted run receipt is `results/framework_followthrough_20261202/HOSTED_CI_RECEIPT.json`. A local receipt alone must not be generalized to later revisions. Do not copy the local `.venv` to another computer.
 
 ## Run experiments
 
@@ -216,4 +282,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/diagnose_fouri
 make paper
 ```
 
-The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. This workspace has not been pushed to a remote service or submitted to a journal.
+The Fourier generators require every declared slot to resolve and reject stale analysis inputs. The current result section is generated from retained JSON and distribution artifacts; the earlier continuation tables remain preserved. `make paper` writes `output/pdf/CA_JEPA_Revised_v4.pdf`. Render and inspect the PDF before distribution; the release build receipt records the actual checks. Prior manuscript sources and build scripts are retained under `reference/release_20261119_residual/`. The research branch is present on the public Git remote under draft PR review; no formal GitHub release or journal/conference submission is claimed.

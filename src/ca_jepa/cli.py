@@ -55,6 +55,7 @@ def run_baselines(trajectories,splits,cfg,out):
         metric=regression_metrics(ridge.predict(selection),selection["target"],selection["target_mask"],selection["group_ids"])
         ridge_trials.append({"penalty":penalty,"selection_mae":metric["mae"]})
         if best_ridge is None or metric["mae"]<best_ridge[0]:best_ridge=(metric["mae"],ridge)
+    assert best is not None and best_ridge is not None
     result={}
     for name,prediction in (("persistence",persistence(test)),("constant_rate",constant_rate(test)),
                             ("exponential_decay",exponential_decay(test)),("ridge_residual",best_ridge[1].predict(test)),

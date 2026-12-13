@@ -1,0 +1,13 @@
+{
+  "id": "ryangomez010/ca-jepa-p1-data-portability-diagnostic-20261213",
+  "title": "CA-JEPA P1 data portability diagnostic 20261213",
+  "code_file": "diagnostic.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

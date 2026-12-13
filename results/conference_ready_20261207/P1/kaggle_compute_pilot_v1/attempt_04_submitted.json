@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "study": "P1 two-arm CUDA/BF16 compute pilot",
+  "designation": "reviewed infrastructure-only repair",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "kernel_version": 3,
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "recorded_at_utc": "2026-12-13T04:25:11Z",
+  "last_observed_at_utc": "2026-12-13T04:56:12Z",
+  "submission_state": "accepted_queued",
+  "submission_evidence": "Kaggle CLI returned: Kernel version 3 successfully pushed.",
+  "latest_observed_status": "KernelWorkerStatus.QUEUED",
+  "bounded_watcher_checks": 20,
+  "declared_slots": 2,
+  "completed_slots": 0,
+  "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source": "scripts/kaggle_p1_compute_pilot.py",
+  "kernel_source_sha256": "2389d47e75ce86865c53cc2a6d4e5f9bec62d1b1f260cd43eb9a8cca87b98975",
+  "kernel_metadata": "configs/conference_ready/p1_kaggle_kernel_metadata.json",
+  "kernel_metadata_sha256": "d60d4525d3c1323a08bb8761ac7ad00517998506c1a81bb3f5737be1de549d92",
+  "privacy": "private",
+  "accelerator_request": "NvidiaTeslaT4",
+  "science_changed_from_version_2": false,
+  "outer_test_outcomes_opened": false,
+  "predecessor_statuses": {
+    "version_1": "KernelWorkerStatus.ERROR",
+    "version_2": "KernelWorkerStatus.ERROR"
+  },
+  "truth_boundary": "An accepted queued submission is not an executed experiment. No pilot slot, CUDA/BF16 claim, VRAM measurement, parity result, or scientific outcome is counted until version 3 reaches COMPLETE and its exported receipts pass reconciliation."
+}

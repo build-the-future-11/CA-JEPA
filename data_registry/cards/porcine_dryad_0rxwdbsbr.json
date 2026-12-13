@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset_id": "porcine_dryad_0rxwdbsbr",
+  "source": "https://doi.org/10.5061/dryad.0rxwdbsbr",
+  "version": "official metadata recorded; requested image archive not acquired",
+  "role": ["separate candidate animal study"],
+  "license": {
+    "status": "not_admitted_for_requested_files",
+    "dataset": null,
+    "evidence": ["data_registry/porcine_access_status_20261126.json", "data_registry/porcine_access_recheck_20261126.json"]
+  },
+  "computation_allowed": false,
+  "redistribution": "prohibited_without_successful acquisition and rights review",
+  "biological_parent_status": "unknown",
+  "confirmation_eligible": false,
+  "blockers": [
+    "requested archive returned HTTP 403/401",
+    "no images or endpoints admitted",
+    "animal unit, outcome and ethics mapping unresolved",
+    "existing inquiry has no observed response"
+  ]
+}

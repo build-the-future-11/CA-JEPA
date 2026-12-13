@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "designation": "processed-data portability diagnostic only",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-data-portability-diagnostic-20261213",
+  "kernel_version": 1,
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-data-portability-diagnostic-20261213",
+  "submitted_at_utc": "2026-12-13T07:22:30Z",
+  "submission_state": "terminal_complete_diagnostic",
+  "submission_evidence": "Kaggle CLI returned: Kernel version 1 successfully pushed.",
+  "latest_observed_status": "KernelWorkerStatus.COMPLETE",
+  "terminal_observed_at_utc": "2026-12-13T07:31:44Z",
+  "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source": "scripts/kaggle_p1_data_portability_cpu.py",
+  "kernel_source_sha256": "27bbbdf02c5b334bc9b487e7b0e81261f6f0d1af5848fde656304764215e4be0",
+  "kernel_metadata": "configs/conference_ready/p1_kaggle_cpu_portability_metadata.json",
+  "kernel_metadata_sha256": "673bc144a2f897247a1417d57bc1acfdd256278a6cb3fcedce931df569e8a970",
+  "expected_local_semantic_dataset_sha256": "e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a",
+  "observed_semantic_dataset_sha256": "6f91d5061e591e3e4807409c6f7f41aa77cae4b68298f333c85ad9d2d62a827a",
+  "semantic_match": false,
+  "source_archives_match": true,
+  "record_count": 31,
+  "records_with_semantic_differences": 31,
+  "changed_array_counts": {
+    "images": 31,
+    "image_mask": 1
+  },
+  "amendment_eligible": false,
+  "artifacts": {
+    "environment": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/environment.json",
+      "sha256": "a2cb704cf33027d75990ebfed0b4ed108c0c641988074c0017755ab68722c56f"
+    },
+    "execution": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/execution.json",
+      "sha256": "2a9d7460d9922b8b1c593acc3cf5943e14b7578fc6587034b260a22e03cfeee7"
+    },
+    "remote_diagnostic": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/p1_dataset_rebuild_diagnostic.json",
+      "sha256": "7945dfeb5902f00163cfbef3b477ee00ec8fd09a2420572fb0ca983b35041712"
+    },
+    "semantic_comparison": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/semantic_comparison.json",
+      "sha256": "ae1b6e765bf9cfd0b0ab73f46246850c5aa35da2fac26d2f5fa8421d5cb727f8"
+    },
+    "fetch_log": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/fetch_public_data_stdout.log",
+      "sha256": "5c1b6d3824e00c550b1fbc1e528a9fe63ccaf93229e0ed878662d85da3e8c9bd"
+    },
+    "preparation_stderr": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/prepare_public_data_stderr.log",
+      "sha256": "5997f17bd8428a0e16090a38c4f4a65e8a5fe93cd9060a9731017543e96e1863"
+    },
+    "kernel_log": {
+      "path": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v1/kernel.log",
+      "sha256": "902b1041e1afaf554ed15cca865adcbd32a239f153cf118c3b61642a71658a08"
+    }
+  },
+  "declared_scientific_slots": 0,
+  "completed_scientific_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "science_changed": false,
+  "truth_boundary": "The separate CPU job completed its diagnostic but falsified a container-only explanation in the unpinned environment. It cannot satisfy CUDA/BF16 admission or complete P1.04, and its semantic mismatch forbids a portability amendment from this attempt."
+}

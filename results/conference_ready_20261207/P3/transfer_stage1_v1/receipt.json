@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task": "P3.04",
+  "status": "passed",
+  "protocol": "results/conference_ready_20261207/P3/transfer_stage1_v1/p3_transfer_stage1.json",
+  "protocol_file_sha256": "5cd2a6b1da3c6db4cff6f8bfaf2d7c878e9f037eb401f7095bd53de32e4de813",
+  "protocol_content_sha256": "e86aa87d8b3dbd86c6f460280d48842cb2f434d93e0a44a1d371cb96a5e29b86",
+  "declared_final_slots": 80,
+  "declared_shadow_fits": 240,
+  "pretraining_checkpoints": 5,
+  "outer_test_outcomes_opened": false,
+  "dispatch_started": false
+}

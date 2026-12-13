@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-07",
   "studies": [
     {
       "id": "historical-audited-matrices-20261119",
@@ -177,7 +177,144 @@
         "results/series_sensitivity_20261126/receipt.json",
         "output/pdf/CA_JEPA_Incremental_Image_Audit_20261126.pdf"
       ]
+    },
+    {
+      "id": "raw-image-automation-20261203",
+      "designation": "historical public development with external stress tests",
+      "status": "COMPLETE_DEVELOPMENT_NEGATIVE",
+      "revision_basis": "committed raw-automation revision 3207e08d97e98adc56683b9c50cb02081b708ee5",
+      "scope": "Frozen raw-image automation, BBBC019 segmentation stress tests, and official-video recovery attempts",
+      "result": "Combined candidate failed the predeclared promotion criteria; 0/36 official-video fits completed because admissible official inputs remained unavailable.",
+      "evidence": [
+        "docs/RAW_AUTOMATION_REPORT_20261203.md",
+        "output/raw_automation_20261203/research_package/MANIFEST.json",
+        "results/portfolio_execution_20261202/official_sources_attempt02/RECOVERY.json"
+      ],
+      "limitations": [
+        "development outcomes were repeatedly inspected",
+        "official-video scientific validation did not run",
+        "same-host artifact verification is not independent restoration"
+      ]
+    },
+    {
+      "id": "conference-readiness-foundation-20261207",
+      "designation": "engineering foundation",
+      "status": "IN_PROGRESS",
+      "scope": "Immutable study runtime, concurrent matrix ledger, data and license cards, and fail-closed public distribution filter",
+      "result": "Local full suite passes at 344 tests and 84% branch-aware coverage. The commit-bound v2 portable archive passes a fresh same-host restore, public distribution v2 passes with zero findings and zero generated-cache files, and the prior pushed head passed two hosted Linux CI checks. Independent restore remains open.",
+      "evidence": [
+        "docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md",
+        "docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json",
+        "results/conference_ready_20261207/P0/foundation_v1/hosted_delivery_receipt.json",
+        "results/conference_ready_20261207/P0/foundation_v1/portable_package_receipt.json",
+        "results/conference_ready_20261207/P0/public_distribution_v2_final_audit.json"
+      ],
+      "limitations": [
+        "no new scientific experiment was executed",
+        "portable restore used the same host and pre-existing dependency runtime",
+        "independent second-host restoration is pending"
+      ]
+    },
+    {
+      "id": "p1-model-registry-20261207",
+      "designation": "engineering admission",
+      "status": "VERIFIED_NO_SCIENTIFIC_FITS",
+      "scope": "Five learned arms, four deterministic/kernel baselines, six frozen interventions, and 125-slot arithmetic",
+      "result": "Every declared P1 code path instantiates and exact parameter counts match the registry; the biological-parent fold gate remains externally blocked.",
+      "evidence": [
+        "configs/conference_ready/p1_model_registry.json",
+        "results/conference_ready_20261207/P1/model_registry_v1/receipt.json"
+      ],
+      "limitations": [
+        "no P1 fit ran",
+        "no verified biological-parent folds exist",
+        "compact CNN-GRU and ConvLSTM are not official SimVP or PredFormer reproductions"
+      ]
+    },
+    {
+      "id": "p3-qpi-pretraining-five-seed-v1-20261207",
+      "designation": "frozen representation-development study",
+      "status": "SUBMITTED_QUEUED_0_OF_5",
+      "scope": "Five QPI pretraining seeds at 100 epochs with masked-only reconstruction and acquisition-separated validation",
+      "result": "The original H100 study remains retained. A resource-only amendment freezes the unchanged five-seed matrix for Kaggle Tesla T4 after a two-epoch pilot completed in 7.9387 training seconds with 252,744,192 peak CUDA bytes. Kaggle kernel version 1 was submitted at 2026-12-07T15:00:44.270000Z and remained queued at 2026-12-07T15:58:55Z. The exact admitted receipt is reproducible from public pinned inputs; 0/5 declared slots have completed.",
+      "evidence": [
+        "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
+        "results/conference_ready_20261207/P3/pretraining_five_seed_v1/freeze_receipt.json",
+        "results/conference_ready_20261207/P3/pretraining_five_seed_v1/reconciliation.json",
+        "results/conference_ready_20261207/P3/compute_admission_v1/receipt.json",
+        "results/conference_ready_20261207/P3/kaggle_gpu_admission_v1/p3_kaggle_admission_seed101/admission_receipt.json",
+        "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/freeze_receipt.json",
+        "results/conference_ready_20261207/P3/kaggle_five_seed_matrix_v2/submission_receipt.json"
+      ],
+      "limitations": [
+        "QPI groups are cell-line acquisition groups, not biological parents",
+        "reconstruction is not forecasting efficacy",
+        "Daytona H100 capacity and spend remain unadmitted",
+        "the T4 amendment changes compute only and pilot validation loss was not used for tuning",
+        "the submitted matrix remains queued, so submission is not represented as a started or completed experiment"
+      ]
+    },
+    {
+      "id": "p6-official-model-admission-20261207",
+      "designation": "source-license and dependency admission",
+      "status": "EXTERNALLY_BLOCKED",
+      "scope": "Pinned OpenSTL/SimVP and PredFormer source, license, dependency, and synthetic qualification evidence",
+      "result": "OpenSTL has a hash-bound Apache-2.0 license. The pinned PredFormer tree has no root license file, so redistribution and the scientific matrix remain blocked; 0/36 scientific fits ran.",
+      "evidence": [
+        "results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json",
+        "results/official_qualification_20261203/summary.json"
+      ],
+      "limitations": [
+        "setup.py metadata is not treated as authoritative pinned-source licensing",
+        "synthetic optimizer qualification is not scientific validation",
+        "H100 capacity and budget are not admitted"
+      ]
+    },
+    {
+      "id": "p2-spatial-control-qualification-20261207",
+      "designation": "engineering control qualification",
+      "status": "VERIFIED_ENGINEERING_NO_FITS",
+      "scope": "Capacity-matched Fourier, identity-composition, and fixed Gaussian/Laplacian spatial decompositions",
+      "result": "All three arms have 2,149 total and 2,146 trainable parameters; maximum synthetic reconstruction error was 2.980232238769531e-07 with finite gradients.",
+      "evidence": [
+        "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json"
+      ],
+      "limitations": [
+        "no P2 scientific fit ran",
+        "FFT and physical scale metadata remain unverified",
+        "synthetic reconstruction parity does not establish predictive benefit"
+      ]
+    },
+    {
+      "id": "p4-boundary-mass-parity-20261207",
+      "designation": "mathematical implementation audit",
+      "status": "PASSED_MATHEMATICAL_PARITY",
+      "scope": "Exact projected-mass, independent slow-reference, D4 equivariance, and coarse-occupancy parity",
+      "result": "384 transformed comparisons passed; reference and D4 errors were zero and maximum mass error was 2.2737367544323206e-13.",
+      "evidence": [
+        "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json"
+      ],
+      "limitations": [
+        "synthetic mathematical fixtures only",
+        "no forecasting fold or biological outcome was evaluated",
+        "P0 independent restoration remains blocked"
+      ]
+    },
+    {
+      "id": "p5-segmentation-architecture-qualification-20261207",
+      "designation": "synthetic architecture qualification",
+      "status": "IMPLEMENTED_SYNTHETIC_ONLY",
+      "scope": "Compact U-Net, UNet-GN16, and one-channel output-stride-16 DeepLabV3+-ResNet18",
+      "result": "All three architectures produced shape-preserving finite forward/backward results; exact parameter counts are 29,777, 1,963,809, and 13,448,993.",
+      "evidence": [
+        "results/conference_ready_20261207/P5/architecture_qualification_v1/receipt.json"
+      ],
+      "limitations": [
+        "random synthetic inputs only",
+        "no pretrained weights were downloaded",
+        "no convergence, held-out Dice, calibration, or external stress result exists"
+      ]
     }
   ],
-  "updated_utc": "2026-11-26T14:19:55.370121+00:00"
+  "updated_utc": "2026-12-07T20:28:17+05:30"
 }

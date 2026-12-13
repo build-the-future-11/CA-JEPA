@@ -2,7 +2,7 @@ import math
 import pytest
 import torch
 
-from ca_jepa.spectral import FourierBands, ChannelFrequencyComposer
+from ca_jepa.spectral import FourierBands, ChannelFrequencyComposer, spatial_filter_bands
 
 
 @pytest.mark.parametrize('shape,padding', [((2, 1, 32, 32), 0), ((1, 3, 31, 47), 7),
@@ -107,3 +107,19 @@ def test_invalid_observed_pixels_and_channel_identity_fail():
         model(torch.zeros(1, 2, 32, 32))
     with pytest.raises(ValueError):
         FourierBands(cutoffs=(0.2, 0.1))
+
+
+def test_spatial_filter_control_is_sum_preserving_and_capacity_matched():
+    torch.manual_seed(17)
+    values = torch.randn(2, 2, 32, 40, dtype=torch.float64)
+    bands = spatial_filter_bands(values)
+    torch.testing.assert_close(bands.sum(1), values, atol=2e-12, rtol=2e-12)
+    spatial = ChannelFrequencyComposer(('a', 'b'), decomposition='spatial').double()
+    fourier = ChannelFrequencyComposer(('a', 'b'), decomposition='fourier').double()
+    assert sum(parameter.numel() for parameter in spatial.parameters()) == sum(
+        parameter.numel() for parameter in fourier.parameters()
+    )
+    output = spatial(values)
+    torch.testing.assert_close(output['reconstruction'], values, atol=2e-12, rtol=2e-12)
+    output['embedding'].square().mean().backward()
+    assert all(parameter.grad is None or torch.isfinite(parameter.grad).all() for parameter in spatial.parameters())

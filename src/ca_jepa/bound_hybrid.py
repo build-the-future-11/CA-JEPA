@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from typing import Any
 from zipfile import BadZipFile
 
 import numpy as np
@@ -104,7 +105,7 @@ def issue_batch(manifest_path, model_folder, output):
     """Retain per-case failures; refuse overwrite and never drop an admitted case."""
     manifest_path, output = Path(manifest_path), Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    receipt = {"status": "failed_input_contract", "protected_confirmation": False,
+    receipt: dict[str, Any] = {"status": "failed_input_contract", "protected_confirmation": False,
                "annotation_validity_verified": False, "contract": CONTRACT,
                "model_artifacts": MODEL_HASHES, "cases": [], "complete": False}
     try:

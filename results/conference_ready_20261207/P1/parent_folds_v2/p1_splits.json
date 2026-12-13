@@ -1,0 +1,1011 @@
+{
+  "schema_version": 1,
+  "project": "P1",
+  "task": "P1.01",
+  "status": "passed",
+  "purpose": "development",
+  "parent_axis": "source-named independent experiment",
+  "allocation_rule": "sort conditions and experiment ids; within each condition assign to the fold with the fewest members of that condition, then the smallest total fold, then the lowest fold index",
+  "outcome_blind": true,
+  "experiment_count": 31,
+  "outer_fold_count": 5,
+  "inner_fold_count": 3,
+  "folds": [
+    {
+      "outer_fold": 0,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN29_L8",
+        "SN29_L9",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L40"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L3",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN77_L33",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 4,
+        "DA3_cell-line_PHA": 4,
+        "DA3_cell-line_PHA+HGF/SF": 4,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 2,
+        "DA3_cell-line_PHA+HGF/SF": 2,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L15",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L19",
+            "DKWH7_L5",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L2",
+            "SN77_L20",
+            "SN77_L29",
+            "SN77_L30",
+            "SN77_L36",
+            "SN77_L38"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L4",
+            "SN29_L11",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L35",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 3,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L10",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L4",
+            "SN29_L11",
+            "SN29_L6",
+            "SN29_L8",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L28",
+            "SN77_L30",
+            "SN77_L35",
+            "SN77_L38",
+            "SN77_L40"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L5",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L36"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 3,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L4",
+            "DKWH7_L5",
+            "SN29_L11",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L29",
+            "SN77_L35",
+            "SN77_L36",
+            "SN77_L40"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L20",
+            "SN77_L30",
+            "SN77_L38"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 1,
+      "train_experiment_ids": [
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L12",
+        "SN29_L6",
+        "SN29_L8",
+        "SN29_L9",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L18",
+        "SN29_L11",
+        "SN29_L5",
+        "SN77_L20",
+        "SN77_L35"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L5",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L12",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L30",
+            "SN77_L36",
+            "SN77_L38",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "SN29_L10",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L33",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L6",
+            "SN29_L8",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L30",
+            "SN77_L33",
+            "SN77_L38",
+            "SN77_L40",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L12",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L36",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L15",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L12",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L29",
+            "SN77_L33",
+            "SN77_L36",
+            "SN77_L40",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L6",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L30",
+            "SN77_L38",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 2,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L11",
+        "SN29_L5",
+        "SN29_L8",
+        "SN29_L9",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L38",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L10",
+        "DKWH7_L19",
+        "SN29_L12",
+        "SN29_L6",
+        "SN77_L28",
+        "SN77_L36"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L5",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L11",
+            "SN29_L5",
+            "SN29_L8",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L30",
+            "SN77_L35",
+            "SN77_L38",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "SN29_L10",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L33",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L5",
+            "SN29_L8",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L30",
+            "SN77_L33",
+            "SN77_L38",
+            "SN77_L40",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L11",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L35",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L15",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L11",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L2",
+            "SN77_L20",
+            "SN77_L29",
+            "SN77_L33",
+            "SN77_L35",
+            "SN77_L40",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L6",
+            "SN29_L5",
+            "SN29_L8",
+            "SN77_L30",
+            "SN77_L38",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 3,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN29_L9",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L15",
+        "DKWH7_L4",
+        "SN29_L8",
+        "SN77_L1",
+        "SN77_L29",
+        "SN77_L38"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L5",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L11",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L30",
+            "SN77_L35",
+            "SN77_L36",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "SN29_L10",
+            "SN29_L6",
+            "SN29_L9",
+            "SN77_L20",
+            "SN77_L33",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L6",
+            "SN29_L9",
+            "SN77_L20",
+            "SN77_L30",
+            "SN77_L33",
+            "SN77_L36",
+            "SN77_L40",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L11",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L35",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L10",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L11",
+            "SN29_L6",
+            "SN29_L9",
+            "SN77_L2",
+            "SN77_L20",
+            "SN77_L28",
+            "SN77_L33",
+            "SN77_L35",
+            "SN77_L40",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L6",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L30",
+            "SN77_L36",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 4,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN29_L8",
+        "SN77_L1",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L16",
+        "DKWH7_L5",
+        "SN29_L9",
+        "SN77_L2",
+        "SN77_L30",
+        "SN77_L40"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L4",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L11",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L29",
+            "SN77_L35",
+            "SN77_L36",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "SN29_L10",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L20",
+            "SN77_L33",
+            "SN77_L38"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L20",
+            "SN77_L29",
+            "SN77_L33",
+            "SN77_L36",
+            "SN77_L38",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L4",
+            "SN29_L1",
+            "SN29_L11",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L35",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L10",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L11",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L28",
+            "SN77_L33",
+            "SN77_L35",
+            "SN77_L38",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L6",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L29",
+            "SN77_L36",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    }
+  ]
+}

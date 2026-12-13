@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "submission_state": "queued",
+  "observed_at_utc": "2026-12-13T12:57:39Z",
+  "seconds_since_recorded_submission": 3533,
+  "provider": "Kaggle",
+  "kernel_version": 1,
+  "actual_kernel_slug": "ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "provider_status": "KernelWorkerStatus.QUEUED",
+  "provider_configuration_verification": {
+    "kernel_id_no": 151827449,
+    "is_private": true,
+    "enable_gpu": true,
+    "machine_shape": "NvidiaTeslaT4",
+    "enable_internet": true,
+    "dataset_sources": [
+      "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213"
+    ],
+    "kernel_sources": [
+      "ryangomez010/ca-jepa-p3-five-seed-training-20261207"
+    ],
+    "downloaded_source_sha256": "0973f711858221fc9687ef39aad24849893199dffb291aeeb42c423cf3a91910"
+  },
+  "paid_spend_cap_usd": 0,
+  "duplicate_submission_created": false,
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false,
+  "submission_receipt": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queued.json",
+  "truth_boundary": "This is a nonterminal provider-queue observation, not execution evidence and not a P3 result."
+}

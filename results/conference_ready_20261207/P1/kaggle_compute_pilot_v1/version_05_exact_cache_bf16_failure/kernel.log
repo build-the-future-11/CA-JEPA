@@ -1,0 +1,17 @@
+[{"stream_name":"stderr","time":40.129723961,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":40.130362218,"data":"  File \"/kaggle/src/script.py\", line 248, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":40.130379502,"data":"    pilot_stdout = run_stage(\n"}
+,{"stream_name":"stderr","time":40.130384194,"data":"        \"p1_compute_pilot\",\n"}
+,{"stream_name":"stderr","time":40.130390041,"data":"    ...\u003c11 lines\u003e...\n"}
+,{"stream_name":"stderr","time":40.130398566,"data":"        env=run_environment,\n"}
+,{"stream_name":"stderr","time":40.130401159,"data":"    )\n"}
+,{"stream_name":"stderr","time":40.130403628,"data":"  File \"/kaggle/src/script.py\", line 183, in run_stage\n"}
+,{"stream_name":"stderr","time":40.130406273,"data":"    raise RuntimeError(f\"{name} failed with exit code {completed.returncode}\")\n"}
+,{"stream_name":"stderr","time":40.130408943,"data":"RuntimeError: p1_compute_pilot failed with exit code 1\n"}
+,{"stream_name":"stderr","time":42.793027036,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":42.793060696,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":43.029488018,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":43.029514608,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":43.855441512,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":44.766832089,"data":"[NbConvertApp] Writing 319322 bytes to __results__.html\n"}
+]

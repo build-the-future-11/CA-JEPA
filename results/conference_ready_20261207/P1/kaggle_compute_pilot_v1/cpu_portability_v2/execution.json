@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "completed_diagnostic",
+  "source_commit": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source_sha256": "be640ca5cef1ec395834e8efb89767c61b266a9fa6a6bfed716750deed6cfc94",
+  "local_semantic_dataset_sha256": "e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a",
+  "observed_semantic_dataset_sha256": "6f91d5061e591e3e4807409c6f7f41aa77cae4b68298f333c85ad9d2d62a827a",
+  "semantic_match": false,
+  "pinned_preprocessing_versions": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "scipy": "1.17.1",
+    "tifffile": "2026.3.3"
+  },
+  "scientific_slots_completed": 0,
+  "outer_test_outcomes_opened": false,
+  "truth_boundary": "CPU preprocessing evidence only. This is not CUDA/BF16 admission, a compute pilot, a scientific refit, or a protocol amendment."
+}

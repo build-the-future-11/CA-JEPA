@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset_id": "bbbc019_v2",
+  "source": "https://bbbc.broadinstitute.org/BBBC019",
+  "version": "v2 source ZIPs admitted by retained hashes",
+  "role": ["external segmentation challenge", "annotation sensitivity"],
+  "license": {
+    "status": "verified",
+    "dataset": "CC BY 3.0",
+    "evidence": "data_registry/bbbc019_automation_20261203/receipt.json"
+  },
+  "computation_allowed": true,
+  "redistribution": "Source images/masks and derived cache require BBBC and paper attribution under CC BY 3.0.",
+  "biological_parent_status": "unknown",
+  "confirmation_eligible": false,
+  "reasons_not_confirmation": [
+    "not a longitudinal forecasting cohort",
+    "parent identities unavailable",
+    "near-duplicate and alternate-annotation structure remains a sensitivity issue"
+  ]
+}

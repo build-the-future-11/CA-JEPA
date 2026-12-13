@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task": "P1.06",
+  "status": "passed_waiting_for_dependency",
+  "generated_at_utc": "2026-12-13T10:20:47Z",
+  "dependency": "P1.05 complete 125-slot matrix reconciliation",
+  "dispatch_started": false,
+  "completed_slots": 0,
+  "completed_intervention_evaluations": 0,
+  "outer_test_outcomes_opened_by_p1_06": false,
+  "protocol": "results/conference_ready_20261207/P1/intervention_protocol_v1/p1_interventions.json",
+  "protocol_sha256": "98232c94144839ddc71bf60f23bcc153714ee7b1ed317ed9b3c59ef84248a3d4",
+  "protocol_receipt": "results/conference_ready_20261207/P1/intervention_protocol_v1/receipt.json",
+  "protocol_receipt_sha256": "b3863cf7f3b6da19899d515e2433bf78bdc7a384ba062657f2753cf13b78a869",
+  "runner": "scripts/run_p1_interventions.py",
+  "runner_sha256": "426260bbe044d867af9554a6c491118496a6917b9501cd11b90899f645c4044e",
+  "freeze_script": "scripts/freeze_p1_interventions.py",
+  "freeze_script_sha256": "c2eaf69c27ae37774d63bc30f90bcbc5e27eedc64ba1b2b6c5c2f561998c8b25",
+  "tests": "tests/test_p1_interventions.py",
+  "tests_sha256": "960234c7d63a348cd31769d4732ffd609e6b75ecee7e84eb1e200037f7259036",
+  "focused_tests": {
+    "status": "passed",
+    "passed": 10,
+    "failed": 0
+  },
+  "full_suite": {
+    "status": "passed",
+    "passed": 409,
+    "failed": 0,
+    "seconds": 43.55
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "py_compile": "passed",
+    "live_protocol_binding": "passed"
+  },
+  "declared_slots": 125,
+  "conditions_per_slot": 6,
+  "declared_intervention_evaluations": 750,
+  "checkpoint_refits_allowed": false,
+  "model_selection_allowed": false,
+  "effect_analysis_completed": false,
+  "claim_boundary": "Engineering and protocol readiness only. P1.06 remains dependency-blocked by P1.05 and contains no intervention outcome."
+}

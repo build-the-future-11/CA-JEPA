@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-07T18:00:06+05:30",
+  "status": "externally_blocked",
+  "task": "P3.03",
+  "local_cli": {"daytona": "not_installed", "kaggle": "not_installed"},
+  "daytona": {
+    "surface": "https://app.daytona.io",
+    "state": "signed_out",
+    "available_login": "Google account chooser",
+    "gpu_quota_observed": false,
+    "sandbox_created": false,
+    "spend_incurred": 0
+  },
+  "kaggle": {
+    "surface": "https://www.kaggle.com/settings",
+    "state": "signed_out",
+    "available_login": "Google sign-in",
+    "accelerator_quota_observed": false,
+    "notebook_created": false,
+    "quota_consumed": 0
+  },
+  "frozen_study": {
+    "path": "results/conference_ready_20261207/P3/pretraining_five_seed_v1",
+    "declared_slots": 5,
+    "completed_slots": 0,
+    "input_problems": 0
+  },
+  "required_authority": [
+    "explicit consent to use the offered Google identity to sign into Daytona and Kaggle",
+    "a maximum Daytona GPU spend or GPU-hour cap after account pricing and quota are observed"
+  ],
+  "truth_boundary": "No login identity was transmitted, no GPU availability was inferred from marketing documentation, and no job or paid resource was launched."
+}

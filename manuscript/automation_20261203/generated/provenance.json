@@ -1,0 +1,10 @@
+{
+  "evidence_sources": {
+    "results/image_rescue_20261126/fixed_split/predictions.json": "2ce89fdde37bf72463d5494f8ba73bdc36ca966810c72258c5d334df8052afdb",
+    "results/image_rescue_20261126/nested/predictions.json": "a6ff0a6342732951de26bac938c95e09a8f62f6f36bea85ba6cdca7cce2fa1e9",
+    "results/motion_rescue_v2_20261126/predictions.json": "f8dc7789152e00b2cef0a9c59656819ff49dd6b8de787c75365e8b3f62fab291",
+    "results/pixel_rescue_v2_20261126/predictions.json": "febe312a5ce805e73625f7bf345693ff4227345a0c24ed961121a1f79c7cbed0",
+    "results/series_sensitivity_20261126/predictions.json": "3162afd197cc91785cd81c9a5bfc359a55f149574febe398047498a190fb9d85"
+  },
+  "scope": "Generated results; no manual score transcription"
+}

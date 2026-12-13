@@ -1,0 +1,2037 @@
+{
+  "schema_version": 1,
+  "project": "P2",
+  "task": "P2.03",
+  "revision": 2,
+  "status": "frozen_not_dispatched",
+  "frozen_date": "2026-12-13",
+  "supersedes": "results/conference_ready_20261207/P2/protocol_v1/p2_protocol.json",
+  "amendment": {
+    "classification": "upstream pre-outcome numerical implementation correction",
+    "change": "Rebind to P1 protocol v8 and its explicit FP32 safe-gate BCE boundary. The six arms, folds, seeds, budgets, contrasts, endpoints, and dispatch blockers are unchanged.",
+    "scientific_design_changed": false,
+    "completed_spectral_slots_before_amendment": 0,
+    "outer_test_outcomes_opened_before_amendment": false
+  },
+  "designation": "exposed source-development mechanism study",
+  "research_question": "Does phase-preserving multiband morphology improve forecasting beyond the same raw-image encoder and capacity-matched composition controls?",
+  "claim_boundary": "Frequencies are cycles per pixel. No biological wavelength, physical-scale, confirmation, or mechanistic-causality claim is authorized.",
+  "bindings": {
+    "p1_protocol_sha256": "ea6f0bd067e6de3ae95b1dcc4432cdd7af7ee377a99cf7994b31470f82d8d0ae",
+    "p1_splits_sha256": "de5d61ca47d004a0a228ac63c65c0b8096a67db94a71ae912313cde2b0deda6e",
+    "p2_control_receipt_sha256": "462fe7adb39608a049fbbe3361169c78e826ea23ed70da18fd96f0594e979f3d",
+    "spectral_source_sha256": "60447b0cd606c42e1ed128482d3711d058198ed57407a502595e9e360b4ac051",
+    "model_source_sha256": "4ca001c3dcff5f6c6a76de499253243884ba9cd89c3149896ca1396fd5657789",
+    "training_source_sha256": "09a2817f143619646270bcef0df5670e5ac7ad30e6b543942ab5fa9764d815d3",
+    "freeze_script_sha256": "df0dc8bdbd0b8d34ace8f15dbbd42958fc5a368b375616720a24d39997befd00",
+    "superseded_protocol_sha256": "024411241a89d4655b153ac39a494819c3424706ff3d5106d67713235c559e07",
+    "superseded_receipt_sha256": "cf7a8bb082421045ce98dbc0c7d913ffbfc9be416184d222e934099958648242"
+  },
+  "outer_folds": [
+    {
+      "outer_fold": 0,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN29_L8",
+        "SN29_L9",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L40"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L3",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN77_L33",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 4,
+        "DA3_cell-line_PHA": 4,
+        "DA3_cell-line_PHA+HGF/SF": 4,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 2,
+        "DA3_cell-line_PHA+HGF/SF": 2,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L15",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L19",
+            "DKWH7_L5",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L2",
+            "SN77_L20",
+            "SN77_L29",
+            "SN77_L30",
+            "SN77_L36",
+            "SN77_L38"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L4",
+            "SN29_L11",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L35",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 3,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L10",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L4",
+            "SN29_L11",
+            "SN29_L6",
+            "SN29_L8",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L28",
+            "SN77_L30",
+            "SN77_L35",
+            "SN77_L38",
+            "SN77_L40"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L5",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L36"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 3,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L4",
+            "DKWH7_L5",
+            "SN29_L11",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L29",
+            "SN77_L35",
+            "SN77_L36",
+            "SN77_L40"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L20",
+            "SN77_L30",
+            "SN77_L38"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 1,
+      "train_experiment_ids": [
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L12",
+        "SN29_L6",
+        "SN29_L8",
+        "SN29_L9",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L18",
+        "SN29_L11",
+        "SN29_L5",
+        "SN77_L20",
+        "SN77_L35"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L5",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L12",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L30",
+            "SN77_L36",
+            "SN77_L38",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "SN29_L10",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L33",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L6",
+            "SN29_L8",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L30",
+            "SN77_L33",
+            "SN77_L38",
+            "SN77_L40",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L12",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L36",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L15",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L12",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L29",
+            "SN77_L33",
+            "SN77_L36",
+            "SN77_L40",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L16",
+            "DKWH7_L19",
+            "DKWH7_L6",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L30",
+            "SN77_L38",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 2,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L15",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L11",
+        "SN29_L5",
+        "SN29_L8",
+        "SN29_L9",
+        "SN77_L1",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L29",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L38",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L10",
+        "DKWH7_L19",
+        "SN29_L12",
+        "SN29_L6",
+        "SN77_L28",
+        "SN77_L36"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L5",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L11",
+            "SN29_L5",
+            "SN29_L8",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L30",
+            "SN77_L35",
+            "SN77_L38",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "SN29_L10",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L33",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L5",
+            "SN29_L8",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L30",
+            "SN77_L33",
+            "SN77_L38",
+            "SN77_L40",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L11",
+            "SN77_L2",
+            "SN77_L29",
+            "SN77_L35",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L15",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L11",
+            "SN29_L9",
+            "SN77_L1",
+            "SN77_L2",
+            "SN77_L20",
+            "SN77_L29",
+            "SN77_L33",
+            "SN77_L35",
+            "SN77_L40",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L6",
+            "SN29_L5",
+            "SN29_L8",
+            "SN77_L30",
+            "SN77_L38",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 3,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L16",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L5",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN29_L9",
+        "SN77_L2",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L30",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L40",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L15",
+        "DKWH7_L4",
+        "SN29_L8",
+        "SN77_L1",
+        "SN77_L29",
+        "SN77_L38"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L5",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L11",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L30",
+            "SN77_L35",
+            "SN77_L36",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "SN29_L10",
+            "SN29_L6",
+            "SN29_L9",
+            "SN77_L20",
+            "SN77_L33",
+            "SN77_L40"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L6",
+            "SN29_L9",
+            "SN77_L20",
+            "SN77_L30",
+            "SN77_L33",
+            "SN77_L36",
+            "SN77_L40",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L11",
+            "SN77_L2",
+            "SN77_L28",
+            "SN77_L35",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L10",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L5",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L11",
+            "SN29_L6",
+            "SN29_L9",
+            "SN77_L2",
+            "SN77_L20",
+            "SN77_L28",
+            "SN77_L33",
+            "SN77_L35",
+            "SN77_L40",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L16",
+            "DKWH7_L18",
+            "DKWH7_L6",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L30",
+            "SN77_L36",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    },
+    {
+      "outer_fold": 4,
+      "train_experiment_ids": [
+        "DKWH7_L1",
+        "DKWH7_L10",
+        "DKWH7_L15",
+        "DKWH7_L18",
+        "DKWH7_L19",
+        "DKWH7_L3",
+        "DKWH7_L4",
+        "DKWH7_L6",
+        "SN29_L1",
+        "SN29_L10",
+        "SN29_L11",
+        "SN29_L12",
+        "SN29_L5",
+        "SN29_L6",
+        "SN29_L8",
+        "SN77_L1",
+        "SN77_L20",
+        "SN77_L28",
+        "SN77_L29",
+        "SN77_L33",
+        "SN77_L35",
+        "SN77_L36",
+        "SN77_L38",
+        "SN77_L41",
+        "SN77_L8"
+      ],
+      "test_experiment_ids": [
+        "DKWH7_L16",
+        "DKWH7_L5",
+        "SN29_L9",
+        "SN77_L2",
+        "SN77_L30",
+        "SN77_L40"
+      ],
+      "train_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 4,
+        "DA3_cell-line_Control": 5,
+        "DA3_cell-line_PHA": 3,
+        "DA3_cell-line_PHA+HGF/SF": 5,
+        "MDCK_cell-line_+HGF/SF": 4,
+        "MDCK_cell-line_Control": 4
+      },
+      "test_condition_counts": {
+        "DA3_cell-line_+HGF/SF": 1,
+        "DA3_cell-line_Control": 1,
+        "DA3_cell-line_PHA": 1,
+        "DA3_cell-line_PHA+HGF/SF": 1,
+        "MDCK_cell-line_+HGF/SF": 1,
+        "MDCK_cell-line_Control": 1
+      },
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "fit_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L4",
+            "DKWH7_L6",
+            "SN29_L1",
+            "SN29_L11",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L29",
+            "SN77_L35",
+            "SN77_L36",
+            "SN77_L41",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "SN29_L10",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L20",
+            "SN77_L33",
+            "SN77_L38"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 4,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 2
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 2,
+            "DA3_cell-line_Control": 1,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 2
+          }
+        },
+        {
+          "inner_fold": 1,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L6",
+            "SN29_L10",
+            "SN29_L12",
+            "SN29_L5",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L20",
+            "SN77_L29",
+            "SN77_L33",
+            "SN77_L36",
+            "SN77_L38",
+            "SN77_L8"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L10",
+            "DKWH7_L4",
+            "SN29_L1",
+            "SN29_L11",
+            "SN77_L1",
+            "SN77_L28",
+            "SN77_L35",
+            "SN77_L41"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 3,
+            "MDCK_cell-line_+HGF/SF": 3,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 2,
+            "MDCK_cell-line_+HGF/SF": 1,
+            "MDCK_cell-line_Control": 1
+          }
+        },
+        {
+          "inner_fold": 2,
+          "fit_experiment_ids": [
+            "DKWH7_L1",
+            "DKWH7_L10",
+            "DKWH7_L19",
+            "DKWH7_L3",
+            "DKWH7_L4",
+            "SN29_L1",
+            "SN29_L10",
+            "SN29_L11",
+            "SN29_L6",
+            "SN29_L8",
+            "SN77_L1",
+            "SN77_L20",
+            "SN77_L28",
+            "SN77_L33",
+            "SN77_L35",
+            "SN77_L38",
+            "SN77_L41"
+          ],
+          "select_experiment_ids": [
+            "DKWH7_L15",
+            "DKWH7_L18",
+            "DKWH7_L6",
+            "SN29_L12",
+            "SN29_L5",
+            "SN77_L29",
+            "SN77_L36",
+            "SN77_L8"
+          ],
+          "fit_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 3,
+            "DA3_cell-line_Control": 3,
+            "DA3_cell-line_PHA": 2,
+            "DA3_cell-line_PHA+HGF/SF": 4,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 3
+          },
+          "select_condition_counts": {
+            "DA3_cell-line_+HGF/SF": 1,
+            "DA3_cell-line_Control": 2,
+            "DA3_cell-line_PHA": 1,
+            "DA3_cell-line_PHA+HGF/SF": 1,
+            "MDCK_cell-line_+HGF/SF": 2,
+            "MDCK_cell-line_Control": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outer_test_outcomes_opened_during_freeze": false,
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    71
+  ],
+  "arms": [
+    "bounded_numerical",
+    "bounded_temporal_ca_jepa",
+    "composition_control_ca",
+    "fourier_fixed_ca",
+    "fourier_learned_ca",
+    "spatial_filter_ca"
+  ],
+  "spectral_contract": {
+    "input_resolution": [
+      256,
+      256
+    ],
+    "reflection_padding_pixels": 8,
+    "fft_normalization": "ortho",
+    "phase_preserved": true,
+    "initial_cutoffs_cycles_per_pixel": [
+      0.06,
+      0.18
+    ],
+    "mask_temperature_cycles_per_pixel": 0.015,
+    "fixed_spatial_sigmas_pixels": [
+      1.0,
+      3.0
+    ],
+    "token_dimension": 32,
+    "gain_rule": "1 + 0.5 * tanh(logit)",
+    "feature_projection_initialization": "zero"
+  },
+  "nested_selection": {
+    "shadow_models_per_final_slot": 3,
+    "shadow_split_rule": "For inner rotation k, inner fold k is select. The other two inner folds alternate fit and meta roles by epoch. No outer-test parent is opened.",
+    "shadow_training_rule": "Advance the three rotations synchronously. At each epoch compute parent-balanced select MAE for every rotation and its equal-weight mean.",
+    "checkpoint_rule": "Choose the earliest eligible epoch with the lowest finite equal-weight mean inner-fold parent-balanced MAE; ties go to the earlier epoch. Stop after 25 later aggregate epochs without improvement or at epoch 120.",
+    "hyperparameter_rule": "No target-dependent architecture, optimizer, augmentation, or loss search is permitted. The inner loop selects only the common epoch.",
+    "failed_shadow_rule": "A nonfinite or infrastructure-failed shadow is retained. A final slot is a scientific failure unless all three rotations produce a finite common-epoch curve."
+  },
+  "final_refit": {
+    "parents": "all parents outside the outer test fold",
+    "fit_meta_schedule": "At epoch e, inner fold e mod 3 is meta and the other two are fit; the assignment rotates every epoch so every parent is used without opening the outer test fold.",
+    "epochs": "selected common epoch plus one, using zero-based epoch numbering",
+    "checkpoint": "last epoch only; no refit checkpoint is selected by an outcome",
+    "outer_test_openings": 1
+  },
+  "optimization": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "controller_learning_rate": 0.0005,
+    "maximum_epochs": 120,
+    "update_blocks_per_epoch": 4,
+    "batch_size": 4,
+    "gradient_clip": 1.0,
+    "selection_eligible_after_epoch": 12,
+    "aggregate_patience": 25,
+    "precision": "BF16 autocast with FP32 loss on admitted CUDA hardware",
+    "random_stream_rule": "arm, outer fold and seed determine all model and sampler streams"
+  },
+  "paired_random_stream_rule": "All image arms share fold/seed sampler and initialization streams wherever tensor shapes permit; numerical is the separately fitted anchor.",
+  "primary_contrast": "fourier_learned_ca minus bounded_temporal_ca_jepa",
+  "hierarchical_secondary_contrasts": [
+    "fourier_fixed_ca minus bounded_temporal_ca_jepa",
+    "composition_control_ca minus bounded_temporal_ca_jepa",
+    "spatial_filter_ca minus bounded_temporal_ca_jepa"
+  ],
+  "primary_endpoint": "parent-balanced outer-fold absolute wound-area error",
+  "secondary_endpoints": [
+    "NLL",
+    "CRPS",
+    "90% interval coverage and width",
+    "band cutoffs",
+    "bounded gains",
+    "attention entropy",
+    "projection norm",
+    "phase-preserving reconstruction error",
+    "blur and frequency-occlusion sensitivity",
+    "failure and completeness"
+  ],
+  "reuse_policy": {
+    "eligible_p1_slots": 50,
+    "arms": [
+      "bounded_numerical",
+      "bounded_temporal_ca_jepa"
+    ],
+    "rule": "Reuse only after P1.05 and only when source, fold, seed, architecture, optimizer, random streams, selected epoch, and artifact hashes are identical.",
+    "reuse_assumed_during_freeze": false
+  },
+  "execution": {
+    "canonical": "admitted CUDA after P0.12 and P1.04",
+    "fixed_band_replay": "second admitted CUDA host",
+    "dispatch_admitted": false,
+    "dispatch_blockers": [
+      "P0.12",
+      "P1.04"
+    ]
+  },
+  "declared_final_slots": 150,
+  "declared_shadow_fits": 450,
+  "declared_final_refits": 150,
+  "slots": [
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-11",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-23",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-37",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-51",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-71",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-composition_control_ca-seed-11",
+      "outer_fold": 0,
+      "arm": "composition_control_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-composition_control_ca-seed-23",
+      "outer_fold": 0,
+      "arm": "composition_control_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-composition_control_ca-seed-37",
+      "outer_fold": 0,
+      "arm": "composition_control_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-composition_control_ca-seed-51",
+      "outer_fold": 0,
+      "arm": "composition_control_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-composition_control_ca-seed-71",
+      "outer_fold": 0,
+      "arm": "composition_control_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-fourier_fixed_ca-seed-11",
+      "outer_fold": 0,
+      "arm": "fourier_fixed_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-fourier_fixed_ca-seed-23",
+      "outer_fold": 0,
+      "arm": "fourier_fixed_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-fourier_fixed_ca-seed-37",
+      "outer_fold": 0,
+      "arm": "fourier_fixed_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-fourier_fixed_ca-seed-51",
+      "outer_fold": 0,
+      "arm": "fourier_fixed_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-fourier_fixed_ca-seed-71",
+      "outer_fold": 0,
+      "arm": "fourier_fixed_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-fourier_learned_ca-seed-11",
+      "outer_fold": 0,
+      "arm": "fourier_learned_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-fourier_learned_ca-seed-23",
+      "outer_fold": 0,
+      "arm": "fourier_learned_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-fourier_learned_ca-seed-37",
+      "outer_fold": 0,
+      "arm": "fourier_learned_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-fourier_learned_ca-seed-51",
+      "outer_fold": 0,
+      "arm": "fourier_learned_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-fourier_learned_ca-seed-71",
+      "outer_fold": 0,
+      "arm": "fourier_learned_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-spatial_filter_ca-seed-11",
+      "outer_fold": 0,
+      "arm": "spatial_filter_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-spatial_filter_ca-seed-23",
+      "outer_fold": 0,
+      "arm": "spatial_filter_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-spatial_filter_ca-seed-37",
+      "outer_fold": 0,
+      "arm": "spatial_filter_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-spatial_filter_ca-seed-51",
+      "outer_fold": 0,
+      "arm": "spatial_filter_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-spatial_filter_ca-seed-71",
+      "outer_fold": 0,
+      "arm": "spatial_filter_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-11",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-23",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-37",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-51",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-71",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-composition_control_ca-seed-11",
+      "outer_fold": 1,
+      "arm": "composition_control_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-composition_control_ca-seed-23",
+      "outer_fold": 1,
+      "arm": "composition_control_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-composition_control_ca-seed-37",
+      "outer_fold": 1,
+      "arm": "composition_control_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-composition_control_ca-seed-51",
+      "outer_fold": 1,
+      "arm": "composition_control_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-composition_control_ca-seed-71",
+      "outer_fold": 1,
+      "arm": "composition_control_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-fourier_fixed_ca-seed-11",
+      "outer_fold": 1,
+      "arm": "fourier_fixed_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-fourier_fixed_ca-seed-23",
+      "outer_fold": 1,
+      "arm": "fourier_fixed_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-fourier_fixed_ca-seed-37",
+      "outer_fold": 1,
+      "arm": "fourier_fixed_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-fourier_fixed_ca-seed-51",
+      "outer_fold": 1,
+      "arm": "fourier_fixed_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-fourier_fixed_ca-seed-71",
+      "outer_fold": 1,
+      "arm": "fourier_fixed_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-fourier_learned_ca-seed-11",
+      "outer_fold": 1,
+      "arm": "fourier_learned_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-fourier_learned_ca-seed-23",
+      "outer_fold": 1,
+      "arm": "fourier_learned_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-fourier_learned_ca-seed-37",
+      "outer_fold": 1,
+      "arm": "fourier_learned_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-fourier_learned_ca-seed-51",
+      "outer_fold": 1,
+      "arm": "fourier_learned_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-fourier_learned_ca-seed-71",
+      "outer_fold": 1,
+      "arm": "fourier_learned_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-spatial_filter_ca-seed-11",
+      "outer_fold": 1,
+      "arm": "spatial_filter_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-spatial_filter_ca-seed-23",
+      "outer_fold": 1,
+      "arm": "spatial_filter_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-spatial_filter_ca-seed-37",
+      "outer_fold": 1,
+      "arm": "spatial_filter_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-spatial_filter_ca-seed-51",
+      "outer_fold": 1,
+      "arm": "spatial_filter_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-spatial_filter_ca-seed-71",
+      "outer_fold": 1,
+      "arm": "spatial_filter_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-11",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-23",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-37",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-51",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-71",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-composition_control_ca-seed-11",
+      "outer_fold": 2,
+      "arm": "composition_control_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-composition_control_ca-seed-23",
+      "outer_fold": 2,
+      "arm": "composition_control_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-composition_control_ca-seed-37",
+      "outer_fold": 2,
+      "arm": "composition_control_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-composition_control_ca-seed-51",
+      "outer_fold": 2,
+      "arm": "composition_control_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-composition_control_ca-seed-71",
+      "outer_fold": 2,
+      "arm": "composition_control_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-fourier_fixed_ca-seed-11",
+      "outer_fold": 2,
+      "arm": "fourier_fixed_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-fourier_fixed_ca-seed-23",
+      "outer_fold": 2,
+      "arm": "fourier_fixed_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-fourier_fixed_ca-seed-37",
+      "outer_fold": 2,
+      "arm": "fourier_fixed_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-fourier_fixed_ca-seed-51",
+      "outer_fold": 2,
+      "arm": "fourier_fixed_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-fourier_fixed_ca-seed-71",
+      "outer_fold": 2,
+      "arm": "fourier_fixed_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-fourier_learned_ca-seed-11",
+      "outer_fold": 2,
+      "arm": "fourier_learned_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-fourier_learned_ca-seed-23",
+      "outer_fold": 2,
+      "arm": "fourier_learned_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-fourier_learned_ca-seed-37",
+      "outer_fold": 2,
+      "arm": "fourier_learned_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-fourier_learned_ca-seed-51",
+      "outer_fold": 2,
+      "arm": "fourier_learned_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-fourier_learned_ca-seed-71",
+      "outer_fold": 2,
+      "arm": "fourier_learned_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-spatial_filter_ca-seed-11",
+      "outer_fold": 2,
+      "arm": "spatial_filter_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-spatial_filter_ca-seed-23",
+      "outer_fold": 2,
+      "arm": "spatial_filter_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-spatial_filter_ca-seed-37",
+      "outer_fold": 2,
+      "arm": "spatial_filter_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-spatial_filter_ca-seed-51",
+      "outer_fold": 2,
+      "arm": "spatial_filter_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-spatial_filter_ca-seed-71",
+      "outer_fold": 2,
+      "arm": "spatial_filter_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-11",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-23",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-37",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-51",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-71",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-composition_control_ca-seed-11",
+      "outer_fold": 3,
+      "arm": "composition_control_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-composition_control_ca-seed-23",
+      "outer_fold": 3,
+      "arm": "composition_control_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-composition_control_ca-seed-37",
+      "outer_fold": 3,
+      "arm": "composition_control_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-composition_control_ca-seed-51",
+      "outer_fold": 3,
+      "arm": "composition_control_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-composition_control_ca-seed-71",
+      "outer_fold": 3,
+      "arm": "composition_control_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-fourier_fixed_ca-seed-11",
+      "outer_fold": 3,
+      "arm": "fourier_fixed_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-fourier_fixed_ca-seed-23",
+      "outer_fold": 3,
+      "arm": "fourier_fixed_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-fourier_fixed_ca-seed-37",
+      "outer_fold": 3,
+      "arm": "fourier_fixed_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-fourier_fixed_ca-seed-51",
+      "outer_fold": 3,
+      "arm": "fourier_fixed_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-fourier_fixed_ca-seed-71",
+      "outer_fold": 3,
+      "arm": "fourier_fixed_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-fourier_learned_ca-seed-11",
+      "outer_fold": 3,
+      "arm": "fourier_learned_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-fourier_learned_ca-seed-23",
+      "outer_fold": 3,
+      "arm": "fourier_learned_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-fourier_learned_ca-seed-37",
+      "outer_fold": 3,
+      "arm": "fourier_learned_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-fourier_learned_ca-seed-51",
+      "outer_fold": 3,
+      "arm": "fourier_learned_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-fourier_learned_ca-seed-71",
+      "outer_fold": 3,
+      "arm": "fourier_learned_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-spatial_filter_ca-seed-11",
+      "outer_fold": 3,
+      "arm": "spatial_filter_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-spatial_filter_ca-seed-23",
+      "outer_fold": 3,
+      "arm": "spatial_filter_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-spatial_filter_ca-seed-37",
+      "outer_fold": 3,
+      "arm": "spatial_filter_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-spatial_filter_ca-seed-51",
+      "outer_fold": 3,
+      "arm": "spatial_filter_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-spatial_filter_ca-seed-71",
+      "outer_fold": 3,
+      "arm": "spatial_filter_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-11",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-23",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-37",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-51",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-71",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-composition_control_ca-seed-11",
+      "outer_fold": 4,
+      "arm": "composition_control_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-composition_control_ca-seed-23",
+      "outer_fold": 4,
+      "arm": "composition_control_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-composition_control_ca-seed-37",
+      "outer_fold": 4,
+      "arm": "composition_control_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-composition_control_ca-seed-51",
+      "outer_fold": 4,
+      "arm": "composition_control_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-composition_control_ca-seed-71",
+      "outer_fold": 4,
+      "arm": "composition_control_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-fourier_fixed_ca-seed-11",
+      "outer_fold": 4,
+      "arm": "fourier_fixed_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-fourier_fixed_ca-seed-23",
+      "outer_fold": 4,
+      "arm": "fourier_fixed_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-fourier_fixed_ca-seed-37",
+      "outer_fold": 4,
+      "arm": "fourier_fixed_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-fourier_fixed_ca-seed-51",
+      "outer_fold": 4,
+      "arm": "fourier_fixed_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-fourier_fixed_ca-seed-71",
+      "outer_fold": 4,
+      "arm": "fourier_fixed_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-fourier_learned_ca-seed-11",
+      "outer_fold": 4,
+      "arm": "fourier_learned_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-fourier_learned_ca-seed-23",
+      "outer_fold": 4,
+      "arm": "fourier_learned_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-fourier_learned_ca-seed-37",
+      "outer_fold": 4,
+      "arm": "fourier_learned_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-fourier_learned_ca-seed-51",
+      "outer_fold": 4,
+      "arm": "fourier_learned_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-fourier_learned_ca-seed-71",
+      "outer_fold": 4,
+      "arm": "fourier_learned_ca",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-spatial_filter_ca-seed-11",
+      "outer_fold": 4,
+      "arm": "spatial_filter_ca",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-spatial_filter_ca-seed-23",
+      "outer_fold": 4,
+      "arm": "spatial_filter_ca",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-spatial_filter_ca-seed-37",
+      "outer_fold": 4,
+      "arm": "spatial_filter_ca",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-spatial_filter_ca-seed-51",
+      "outer_fold": 4,
+      "arm": "spatial_filter_ca",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-spatial_filter_ca-seed-71",
+      "outer_fold": 4,
+      "arm": "spatial_filter_ca",
+      "seed": 71
+    }
+  ],
+  "protocol_content_sha256": "230b0704f1b6c1c00c97b5c8c2dd53818e5c7de4d5e97232c940412ecd3cb458"
+}

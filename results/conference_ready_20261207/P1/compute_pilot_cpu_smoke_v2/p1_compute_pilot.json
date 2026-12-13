@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "status": "engineering_smoke_completed",
+  "completed_at_utc": "2026-12-12T15:15:59.375698+00:00",
+  "claim_boundary": "Compute qualification only. No outer-test outcome was opened and no scientific efficacy result was produced.",
+  "protocol": "results/conference_ready_20261207/P1/protocol_v6/p1_protocol.json",
+  "protocol_sha256": "dce87607d514a97db4dea83890a89b270ebe615d2a0591da0861e500452e3ef8",
+  "model_registry_sha256": "cbba28fdd2bdd7e9119265f13f95f9da31161b9c038186e4886de9a837b68e9e",
+  "data_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+  "runner_sha256": "1a42fb862eb9ea4f212a37dda229aa0175b460898f6f9519dbd94893a64a8435",
+  "source_tree_sha256": "04b084b62452768170656271c5817fcb9cbbcc333a829b4561d551babc58c406",
+  "device": "cpu",
+  "precision": "fp32",
+  "pilot_epochs": 1,
+  "update_blocks_per_epoch": 1,
+  "outer_test_outcomes_opened": false,
+  "evaluated_roles": [
+    "select"
+  ],
+  "arms": {
+    "bounded_numerical": {
+      "status": "completed",
+      "slot_id": "outer-0-bounded_numerical-seed-11",
+      "rotation": 0,
+      "receipt": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_numerical/attempt-001/receipt.json",
+      "checkpoint_sha256": "5bae73bfd2070a87b802c4e6f54850dbc39d4abc68cea7c6e1120443ad9c8126",
+      "parameters_total": 19090,
+      "parameters_optimized": 12959,
+      "epochs_run": 1,
+      "wall_seconds": 4.020086917000299,
+      "cuda_peak_memory_bytes": null,
+      "precision_parity": {
+        "status": "not_run",
+        "reason": "CPU smoke cannot qualify BF16 parity"
+      },
+      "projected_single_120_epoch_shadow_gpu_hours": 0.1340028972333433
+    },
+    "bounded_temporal_ca_jepa": {
+      "status": "completed",
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-11",
+      "rotation": 0,
+      "receipt": "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v2/bounded_temporal_ca_jepa/attempt-001/receipt.json",
+      "checkpoint_sha256": "496b310e8be3cd84d7c74ed477905bb6942062748234dfdbee7161665e7e2dbf",
+      "parameters_total": 19347,
+      "parameters_optimized": 13216,
+      "epochs_run": 1,
+      "wall_seconds": 0.6744733329996961,
+      "cuda_peak_memory_bytes": null,
+      "precision_parity": {
+        "status": "not_run",
+        "reason": "CPU smoke cannot qualify BF16 parity"
+      },
+      "projected_single_120_epoch_shadow_gpu_hours": 0.022482444433323204
+    }
+  },
+  "total_wall_seconds": 4.937631458000396,
+  "projected_mean_single_120_epoch_shadow_gpu_hours": 0.07824267083333325,
+  "projected_375_shadow_gpu_hours": 29.34100156249997,
+  "monetary_cost": "not_calculated_without_an_admitted_provider_rate",
+  "next_dispatch_concurrency": 0
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task": "P1.05",
+  "status": "externally_blocked",
+  "assessed_at_utc": "2026-12-13T09:50:00Z",
+  "source_pilot": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/version_06_exact_cache_pass/results/conference_ready_20261207/P1/compute_pilot_cuda_kaggle_v1/p1_compute_pilot.json",
+  "source_pilot_sha256": "0beb38d875fe16ba99391bf1ed1068e1788919564b26ffa19b1fb5652542b433",
+  "pilot_status": "passed",
+  "declared_final_slots": 125,
+  "declared_shadow_fits": 375,
+  "completed_final_slots": 0,
+  "completed_shadow_fits": 0,
+  "measured_projection": {
+    "mean_single_120_epoch_shadow_gpu_hours": 0.23963614671666678,
+    "375_shadow_gpu_hours_before_contingency": 89.86355501875003,
+    "375_shadow_gpu_hours_with_1_25_contingency": 112.32944377343754,
+    "final_refit_gpu_hours_included": false,
+    "interpretation": "This is a conservative admission floor for the declared shadows, not a total matrix estimate; 125 outcome-blind final refits add provider time after common-epoch selection."
+  },
+  "admission": {
+    "full_matrix_provider_admitted": false,
+    "provider_specific_budget_approved": false,
+    "durable_capacity_reserved": false,
+    "partial_free_capacity_relabelled_as_full_admission": false
+  },
+  "protocol_rule": "The GPU admission protocol requires explicit budget approval when the measured estimate exceeds free or previously authorized capacity.",
+  "outer_test_outcomes_opened": false,
+  "next_action": "Admit and approve a provider-specific budget after a fresh device-specific pilot. The admission must cover the complete 375-shadow matrix, 125 final refits, contingency, and durable artifacts; partial free capacity is not a completed P1.05 result.",
+  "truth_boundary": "P1.04 qualifies the implementation on Tesla T4. It does not authorize or complete the P1.05 efficacy matrix. No scientific P1.05 slot ran."
+}

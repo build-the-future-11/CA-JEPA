@@ -20,7 +20,7 @@ def validate_folds(cases, folds):
     transfer = set(range(len(cases))) - source
     if not source or not transfer:
         raise ValueError("Source and transfer cases must both be present")
-    seen = set()
+    seen: set[int] = set()
     for number, fold in enumerate(folds):
         for role in ("train", "test"):
             values = fold.get(role)

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "project": "P1",
+  "task": "P1.07",
+  "revision": 1,
+  "status": "frozen_not_executed",
+  "frozen_date": "2026-12-13",
+  "dependencies": [
+    "P1.05 all 125 learned slots",
+    "P1.05 all four baseline families across five outer folds",
+    "P1.06 all 750 intervention evaluations"
+  ],
+  "claim_boundary": "Parent-level exposed-source development analysis only. It cannot establish independent replication, cross-laboratory transfer, protected confirmation, causal image attribution, or deployment efficacy.",
+  "bindings": {
+    "p1_protocol_sha256": "ea6f0bd067e6de3ae95b1dcc4432cdd7af7ee377a99cf7994b31470f82d8d0ae",
+    "p1_units_sha256": "9e7ea4d39ca2c6d591fed7694cf6bdf4b5017c34caa3caa6132bd1e3bf7b6cba",
+    "matrix_runner_sha256": "eec32bef95b7af419cab2511e85d10318d6af73f333d056cf4ae2470c12072e4",
+    "baseline_protocol_sha256": "4799f3fb135d4610ca6e94ef6304c3231aab3f343ace80bed40a26251c7bc689",
+    "baseline_runner_sha256": "db31abd2aecde4ba2a4b31915dea0a3733d9c50a4d86b057bd6d1117bfdfc742",
+    "intervention_protocol_sha256": "98232c94144839ddc71bf60f23bcc153714ee7b1ed317ed9b3c59ef84248a3d4",
+    "intervention_runner_sha256": "426260bbe044d867af9554a6c491118496a6917b9501cd11b90899f645c4044e",
+    "analysis_runner_sha256": "1e2421b4b8007ad0758946f886ad5ad98f82a1e400bfd6fb4dc1d9ab367c58d7",
+    "freeze_script_sha256": "5b21e033ff8399c0bb388ea4a24f2593b26a8aba7daf2024b202e9a80398289b"
+  },
+  "primary": {
+    "question": "Does the bounded temporal causal image model reduce parent-balanced absolute wound-area error versus the separately fitted bounded numerical anchor?",
+    "candidate": "bounded_temporal_ca_jepa",
+    "comparator": "bounded_numerical",
+    "endpoint": "absolute wound-area error",
+    "contrast": "candidate minus comparator; negative favors candidate",
+    "analysis_unit": "biological parent",
+    "within_parent_aggregation": "equal mean over eligible horizons and five paired seeds",
+    "seed_role": "optimization repeat within parent, never an independent replicate"
+  },
+  "failure_rule": {
+    "all_declared_attempts_count": true,
+    "any_eligible_candidate_or_comparator_failure": "primary completeness fails and decision retains numerical; accepted-case analysis cannot rescue it",
+    "missing_target": "excluded only by the frozen target mask",
+    "missing_parent_effect": "primary completeness fails"
+  },
+  "bootstrap": {
+    "method": "percentile cluster bootstrap over 31 biological parents",
+    "repetitions": 10000,
+    "seed": 271828,
+    "interval": 0.95,
+    "resampled_object": "complete parent-level paired effects"
+  },
+  "practical_margin": {
+    "value": null,
+    "reason": "No independent pilot/domain-relevance margin exists; historical 0.01 is not inherited.",
+    "consequence": "P1.07 cannot authorize promotion even if its development interval is favorable"
+  },
+  "intervention_gate": {
+    "candidate_arm": "bounded_temporal_ca_jepa",
+    "required_conditions": [
+      "missing_image",
+      "image_shuffled"
+    ],
+    "effect": "condition absolute error minus clean absolute error; positive means image disruption harms",
+    "pass": "both complete 95% parent-bootstrap intervals have lower bound greater than zero",
+    "failure": "image-utility hypothesis is falsified for this architecture"
+  },
+  "decision_rules_in_order": [
+    "incomplete primary -> retain_numerical_incomplete",
+    "primary interval lower bound > 0 -> retain_numerical_harm",
+    "primary interval upper bound >= 0 -> retain_numerical_inconclusive",
+    "incomplete required interventions -> retain_numerical_incomplete_intervention_gate",
+    "required intervention lower bound <= 0 -> retain_numerical_image_utility_falsified",
+    "otherwise -> development_signal_no_promotion_margin"
+  ],
+  "default_after_analysis": "bounded_numerical",
+  "promotion_allowed": false,
+  "secondary": {
+    "hierarchy": "descriptive/exploratory; no secondary result can rescue the primary",
+    "absolute_performance": "parent-balanced MAE for all five learned and four baseline families",
+    "learned_metrics": [
+      "NLL",
+      "CRPS",
+      "90 percent coverage",
+      "90 percent interval width",
+      "horizon-specific MAE"
+    ],
+    "crps_method": "midpoint quantile-loss integral using the retained exact hurdle mixture",
+    "crps_quantile_midpoints": 1000,
+    "paired_harm": "number of parents with candidate-minus-comparator MAE greater than zero and worst effect",
+    "interventions": [
+      "image_shuffled",
+      "mean_image",
+      "blurred_image",
+      "missing_image",
+      "repeated_first_frame",
+      "time_permuted"
+    ],
+    "cell_line_treatment": "descriptive mean primary effect and parent count",
+    "laboratory_contrast": "unavailable because all 31 admitted parents come from one source laboratory",
+    "multiplicity_adjustment": null
+  },
+  "integrity": {
+    "cached_artifacts_hash_revalidated": true,
+    "analysis_output_overwrite_allowed": false,
+    "model_refit_allowed": false,
+    "model_selection_allowed": false,
+    "outcome_driven_protocol_change_allowed": false
+  },
+  "analysis_started_during_freeze": false,
+  "protocol_content_sha256": "29ed6fbc37483658a7eac7b204e3b7b6ad96b97dcafee362e7003f1c0cdf9d6b"
+}

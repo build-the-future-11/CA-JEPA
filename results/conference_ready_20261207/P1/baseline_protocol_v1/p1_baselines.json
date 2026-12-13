@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "project": "P1",
+  "task": "P1.05",
+  "component": "deterministic_and_kernel_baselines",
+  "revision": 1,
+  "status": "frozen_not_dispatched",
+  "frozen_date": "2026-12-13",
+  "dependency": "all 125 learned P1.05 slots reconcile before any baseline outer fold opens",
+  "claim_boundary": "Source-cohort development comparators only. Baseline results cannot create independent replication, protected confirmation, or physical-time claims.",
+  "bindings": {
+    "p1_protocol_sha256": "ea6f0bd067e6de3ae95b1dcc4432cdd7af7ee377a99cf7994b31470f82d8d0ae",
+    "p1_splits_sha256": "de5d61ca47d004a0a228ac63c65c0b8096a67db94a71ae912313cde2b0deda6e",
+    "model_registry_sha256": "cbba28fdd2bdd7e9119265f13f95f9da31161b9c038186e4886de9a837b68e9e",
+    "data_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "matrix_runner_sha256": "eec32bef95b7af419cab2511e85d10318d6af73f333d056cf4ae2470c12072e4",
+    "baseline_runner_sha256": "db31abd2aecde4ba2a4b31915dea0a3733d9c50a4d86b057bd6d1117bfdfc742",
+    "freeze_script_sha256": "8fbce39e07fd9380433909e7ee0bfd3b827b69486452c50769130ea0e06fcade"
+  },
+  "baselines": [
+    "constant_rate",
+    "nonincreasing_rate",
+    "nested_ridge",
+    "nested_rbf"
+  ],
+  "data_contract": {
+    "cutoff": 12.0,
+    "future_times": [
+      24.0,
+      36.0
+    ],
+    "outer_folds": 5,
+    "inner_folds_per_outer": 3,
+    "selection_uses_outer_test": false,
+    "parent_overlap_allowed": false
+  },
+  "methods": {
+    "constant_rate": {
+      "implementation": "ca_jepa.baselines.constant_rate",
+      "fit": "per-parent least-squares linear rate from observed prefix only",
+      "hyperparameters": null
+    },
+    "nonincreasing_rate": {
+      "implementation": "ca_jepa.baselines.exponential_decay",
+      "fit": "per-parent log-linear prefix fit with slope clamped at zero maximum",
+      "epsilon": 1e-06,
+      "hyperparameters": null
+    },
+    "nested_ridge": {
+      "implementation": "ca_jepa.baselines.RidgeResidualBaseline",
+      "penalty_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "selection": "three frozen inner rotations; mean parent-balanced MAE",
+      "tie_break": "largest penalty",
+      "final_fit": "all outer-development parents"
+    },
+    "nested_rbf": {
+      "implementation": "ca_jepa.baselines.GaussianProcessBaseline",
+      "length_scale_grid": [
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "noise_grid": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "selection": "three frozen inner rotations; mean parent-balanced MAE",
+      "tie_break": "largest length scale, then largest noise",
+      "final_fit": "all outer-development parents"
+    }
+  },
+  "scoring": {
+    "selection_endpoint": "parent-balanced absolute wound-area error",
+    "ineligible_targets": "excluded only by the frozen target mask",
+    "nonfinite_prediction": "candidate hyperparameter receives infinite selection score",
+    "outer_openings": "one per baseline family and outer fold after complete learned matrix"
+  },
+  "execution": {
+    "device": "CPU",
+    "precision": "repository tensor dtype and NumPy float64 linear algebra",
+    "overwrite_allowed": false,
+    "declared_outer_folds": 5,
+    "declared_baseline_families": 4,
+    "declared_outer_evaluations": 20
+  },
+  "outer_test_outcomes_opened_during_freeze": false,
+  "protocol_content_sha256": "f30304a72999b93b4967889c4de0ed6f050ed664bc2336a96eb2a40aaea29296"
+}

@@ -109,7 +109,8 @@ class ResidualKernel:
     def predict(self, xn, xi, anchor):
         if not all(np.isfinite(v).all() for v in [xn, xi, anchor]):
             raise ValueError('Finite prediction inputs required')
-        return self.predict_parts(*self.parts(xn, xi), anchor)
+        kn, ki = self.parts(xn, xi)
+        return self.predict_parts(kn, ki, anchor)
 
     def save(self, path):
         path = Path(path)

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "P1.05",
+  "component": "deterministic_and_kernel_baselines",
+  "status": "passed_waiting_for_learned_matrix",
+  "generated_at_utc": "2026-12-13T10:28:42Z",
+  "dependency": "all 125 learned P1.05 slots reconcile before any baseline outer fold opens",
+  "dispatch_started": false,
+  "completed_outer_folds": 0,
+  "completed_outer_evaluations": 0,
+  "outer_test_outcomes_opened": false,
+  "protocol": "results/conference_ready_20261207/P1/baseline_protocol_v1/p1_baselines.json",
+  "protocol_sha256": "4799f3fb135d4610ca6e94ef6304c3231aab3f343ace80bed40a26251c7bc689",
+  "protocol_receipt": "results/conference_ready_20261207/P1/baseline_protocol_v1/receipt.json",
+  "protocol_receipt_sha256": "d5a03516a023a92c27e3c883b303ece479885fb4d7a235239b8ef085c3e7bebf",
+  "runner": "scripts/run_p1_baselines.py",
+  "runner_sha256": "db31abd2aecde4ba2a4b31915dea0a3733d9c50a4d86b057bd6d1117bfdfc742",
+  "freeze_script": "scripts/freeze_p1_baselines.py",
+  "freeze_script_sha256": "8fbce39e07fd9380433909e7ee0bfd3b827b69486452c50769130ea0e06fcade",
+  "tests": "tests/test_p1_baselines.py",
+  "tests_sha256": "b2cf7a6149572be70c4a04bf0acee5494dcd937487f17ef4f5e43b2fc23ae86a",
+  "focused_tests": {
+    "status": "passed",
+    "passed": 7,
+    "failed": 0
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "py_compile": "passed",
+    "live_protocol_binding": "passed"
+  },
+  "declared_outer_folds": 5,
+  "declared_baseline_families": 4,
+  "declared_outer_evaluations": 20,
+  "claim_boundary": "Engineering and protocol readiness only. No baseline outer-test outcome has opened."
+}

@@ -299,7 +299,7 @@ def _matrix(values):
 
 
 def _role_manifest(roles):
-    result, seen = [], set()
+    result, seen = [], set[str]()
     for role, groups in roles.items():
         groups = tuple(map(str, groups))
         if len(groups) != len(set(groups)) or seen.intersection(groups):
@@ -413,7 +413,11 @@ def support_error_report(predictions, targets, group_ids, supported, *, eligible
         row_values = [float(rows[i, masks[i]].mean()) if masks[i].any() else None for i in range(len(rows))]
         values = []
         for group in sorted(set(groups)):
-            selected_rows = [row_values[i] for i in range(len(rows)) if groups[i] == group and row_values[i] is not None]
+            selected_rows: list[float] = []
+            for i in range(len(rows)):
+                value = row_values[i]
+                if groups[i] == group and value is not None:
+                    selected_rows.append(value)
             if selected_rows:
                 values.append(float(np.mean(selected_rows)))
         return float(np.mean(values)) if values else None

@@ -47,7 +47,7 @@ def hierarchical_mean(values, valid, batch):
     groups = _ids(batch, "group_ids", n)
     specimens = _ids(batch, "specimen_ids", n)
     fields = _ids(batch, "field_ids", n)
-    hierarchy = {}
+    hierarchy: dict[str, dict[str, dict[str, list[int]]]] = {}
     for i in range(n):
         if bool(valid[i]):
             hierarchy.setdefault(groups[i], {}).setdefault(specimens[i], {}).setdefault(fields[i], []).append(i)
@@ -226,7 +226,14 @@ def loss_bundle(model, batch, output=None, *, config=None, weight_mode="context"
         proposed = output["baseline_point"] + output["proposed_correction"]
         helpful = ((proposed-target).abs()+cfg.gate_help_margin*scale < (output["baseline_point"]-target).abs()).to(target)
         normalized_gate = (output["correction_gate"]/model.config.safe_gate_max).clamp(1e-6,1-1e-6)
-        gate_bce = masked_mean(F.binary_cross_entropy(normalized_gate, helpful, reduction="none"), target_mask)
+        # The frozen CUDA protocol declares BF16 model autocast with FP32 losses.
+        # PyTorch rejects probability-space BCE inside CUDA autocast even when
+        # its inputs are cast, so make the loss boundary explicit here.
+        with torch.autocast(device_type=target.device.type, enabled=False):
+            gate_bce_values = F.binary_cross_entropy(
+                normalized_gate.float(), helpful.float(), reduction="none"
+            )
+        gate_bce = masked_mean(gate_bce_values, target_mask)
         gate_supervision = hierarchical_mean(gate_bce, primary_valid, batch)
         activation = masked_mean(output["correction_gate"], target_mask)
         gate_activation = hierarchical_mean(activation, primary_valid, batch)
