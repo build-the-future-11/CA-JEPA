@@ -2,7 +2,7 @@
 
 **13 December P3 transfer dispatch:** the immutable first P3.05 transfer slot
 was published with explicit authorization and accepted as private Kaggle version
-1. The provider still reported `QUEUED` at the six-hour observation; therefore
+1. The provider still reported `QUEUED` at the seven-hour observation; therefore
 0/240 shadow fits and 0/80 final refits are counted, no outer-test opening is
 observed, and no policy result exists. The launcher binds the exact P1 cache,
 five pretraining checkpoints, protocol and runner hashes. A separate retained-
