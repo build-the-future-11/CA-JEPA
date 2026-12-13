@@ -3,6 +3,7 @@ import dataclasses
 import numpy as np
 import pytest
 import torch
+import torch.nn.functional as F
 from ca_jepa.data import make_synthetic,make_batch,corrupt_prefix,split_groups
 from ca_jepa.preprocessing import Standardizer
 from ca_jepa.model import CAJEPA,ModelConfig,mixture_quantile,ImageEncoder
@@ -135,6 +136,24 @@ def test_safe_gate_loss_terms_are_finite_and_differentiable():
     assert all(torch.isfinite(bundle[name]) for name in ('objective','do_no_harm','gate_supervision','gate_activation'))
     bundle['objective'].backward()
     assert any(p.grad is not None and p.grad.abs().sum()>0 for p in model.gate.parameters())
+
+
+def test_safe_gate_bce_is_fp32_outside_autocast(monkeypatch):
+    data=make_synthetic(n_groups=4,n_frames=11,image_size=16)
+    raw=make_batch(data,2.,[5.,8.,10.]);scaler=Standardizer.fit(raw)
+    model=CAJEPA(ModelConfig.compact(metadata_dim=3,context_dim=1,residual_prior=True,
+                                     safe_residual_gate=True,stem_stride=2))
+    observed=[];original=F.binary_cross_entropy
+
+    def guarded(values, targets, *args, **kwargs):
+        observed.append((values.dtype,targets.dtype,torch.is_autocast_enabled(values.device.type)))
+        return original(values,targets,*args,**kwargs)
+
+    monkeypatch.setattr(F,'binary_cross_entropy',guarded)
+    with torch.autocast(device_type='cpu',dtype=torch.bfloat16):
+        bundle=loss_bundle(model,scaler.transform(raw))
+    assert torch.isfinite(bundle['objective'])
+    assert observed==[(torch.float32,torch.float32,False)]
 
 
 def test_evolved_temporal_path_starts_as_safe_model_and_learns_from_change():

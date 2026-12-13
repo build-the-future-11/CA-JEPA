@@ -27,8 +27,8 @@ from ca_jepa.training import evaluate, move_batch, seed_all, train_run
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json"
-PROTOCOL_RECEIPT = ROOT / "results/conference_ready_20261207/P1/protocol_v7/receipt.json"
+PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v8/p1_protocol.json"
+PROTOCOL_RECEIPT = ROOT / "results/conference_ready_20261207/P1/protocol_v8/receipt.json"
 SPLITS = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/p1_splits.json"
 UNITS = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/biological_units.json"
 MODEL_REGISTRY = ROOT / "configs/conference_ready/p1_model_registry.json"

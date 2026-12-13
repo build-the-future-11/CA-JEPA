@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze the exact P1 125-slot nested-development protocol."""
+"""Freeze the exact P1 125-slot nested-development protocol revision 8."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,9 @@ PARENT_RECEIPT = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/re
 MODEL_REGISTRY = ROOT / "configs/conference_ready/p1_model_registry.json"
 MODEL_RECEIPT = ROOT / "results/conference_ready_20261207/P1/model_registry_v3/receipt.json"
 DATA_MANIFEST = ROOT / "data/public/processed_index_256/manifest.json"
-DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P1/protocol_v7"
+SUPERSEDED_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json"
+SUPERSEDED_RECEIPT = ROOT / "results/conference_ready_20261207/P1/protocol_v7/receipt.json"
+DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P1/protocol_v8"
 
 ARMS = [
     "bounded_numerical",
@@ -54,6 +56,8 @@ def freeze(output: Path) -> dict:
     model_registry = json.loads(MODEL_REGISTRY.read_text())
     model_receipt = json.loads(MODEL_RECEIPT.read_text())
     data_manifest = json.loads(DATA_MANIFEST.read_text())
+    superseded_protocol = json.loads(SUPERSEDED_PROTOCOL.read_text())
+    superseded_receipt = json.loads(SUPERSEDED_RECEIPT.read_text())
 
     if parent_receipt["status"] != "passed" or parent_receipt["verified_parent_count"] != 31:
         raise ValueError("P1.01 parent admission is not passed for all 31 experiments")
@@ -74,6 +78,14 @@ def freeze(output: Path) -> dict:
         raise ValueError("P1 seed registry changed")
     if len(data_manifest["records"]) != 31:
         raise ValueError("P1 source manifest is not the 31-experiment cohort")
+    if superseded_receipt.get("status") != "passed" or superseded_receipt.get("dispatch_started"):
+        raise ValueError("P1 protocol v7 is not an undispatched passed predecessor")
+    if superseded_receipt.get("protocol_file_sha256") != file_sha256(SUPERSEDED_PROTOCOL):
+        raise ValueError("P1 protocol v7 receipt does not bind its protocol bytes")
+    if superseded_protocol.get("protocol_content_sha256") != superseded_receipt.get(
+        "protocol_content_sha256"
+    ):
+        raise ValueError("P1 protocol v7 content binding changed")
 
     slots = [
         {
@@ -97,13 +109,38 @@ def freeze(output: Path) -> dict:
         "data_manifest_sha256": file_sha256(DATA_MANIFEST),
         "source_tree_sha256": source_tree_sha256(),
         "freeze_script_sha256": file_sha256(Path(__file__)),
+        "superseded_protocol_sha256": file_sha256(SUPERSEDED_PROTOCOL),
+        "superseded_receipt_sha256": file_sha256(SUPERSEDED_RECEIPT),
     }
     protocol: dict[str, Any] = {
         "schema_version": 1,
         "project": "P1",
         "task": "P1.03",
+        "revision": 8,
         "status": "frozen_not_dispatched",
-        "frozen_date": "2026-12-12",
+        "frozen_date": "2026-12-13",
+        "supersedes": "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json",
+        "amendment": {
+            "classification": "pre-outcome numerical implementation correction",
+            "trigger": (
+                "Kaggle kernel version 5 admitted the exact frozen cache and dual T4 BF16, "
+                "then failed before either pilot arm completed because probability-space "
+                "safe-gate BCE entered CUDA autocast."
+            ),
+            "change": (
+                "Run safe-gate probability-space BCE explicitly in FP32 outside autocast, "
+                "as already required by the frozen precision rule."
+            ),
+            "scientific_design_changed": False,
+            "data_changed": False,
+            "arms_changed": False,
+            "seeds_changed": False,
+            "optimization_budget_changed": False,
+            "endpoints_changed": False,
+            "outer_test_rules_changed": False,
+            "completed_scientific_slots_before_amendment": 0,
+            "outer_test_outcomes_opened_before_amendment": False,
+        },
         "research_question": (
             "Does the causal image branch improve future wound-area prediction over an "
             "equal-information numerical anchor on source-verified independent experiments?"
@@ -247,6 +284,11 @@ def freeze(output: Path) -> dict:
         "pilot_slot_ids": protocol["compute"]["pilot_slot_ids"],
         "outcomes_opened_during_freeze": False,
         "dispatch_started": False,
+        "revision": 8,
+        "supersedes_protocol_sha256": file_sha256(SUPERSEDED_PROTOCOL),
+        "amendment_classification": protocol["amendment"]["classification"],
+        "scientific_design_changed": False,
+        "completed_scientific_slots_before_amendment": 0,
         "claim_boundary": protocol["claim_boundary"],
     }
     (output / "receipt.json").write_text(
