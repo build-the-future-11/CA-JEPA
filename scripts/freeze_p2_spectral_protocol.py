@@ -10,10 +10,12 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-P1_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json"
+P1_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v8/p1_protocol.json"
 P1_SPLITS = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/p1_splits.json"
 P2_CONTROL = ROOT / "results/conference_ready_20261207/P2/spatial_control_v1/receipt.json"
-DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P2/protocol_v1"
+SUPERSEDED_PROTOCOL = ROOT / "results/conference_ready_20261207/P2/protocol_v1/p2_protocol.json"
+SUPERSEDED_RECEIPT = ROOT / "results/conference_ready_20261207/P2/protocol_v1/receipt.json"
+DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P2/protocol_v2"
 SEEDS = [11, 23, 37, 51, 71]
 ARMS = [
     "bounded_numerical",
@@ -42,12 +44,24 @@ def freeze(output: Path) -> dict[str, Any]:
     p1 = json.loads(P1_PROTOCOL.read_text())
     splits = json.loads(P1_SPLITS.read_text())
     control = json.loads(P2_CONTROL.read_text())
+    superseded_protocol = json.loads(SUPERSEDED_PROTOCOL.read_text())
+    superseded_receipt = json.loads(SUPERSEDED_RECEIPT.read_text())
     if p1.get("status") != "frozen_not_dispatched" or p1.get("declared_final_slots") != 125:
         raise ValueError("P2 requires the passed 125-slot P1 protocol")
     if control.get("status") != "passed" or not control.get("same_total_and_trainable_capacity"):
         raise ValueError("P2 requires the passed capacity-matched spatial control")
     if splits.get("outcome_blind") is not True or len(splits.get("folds", [])) != 5:
         raise ValueError("P2 requires five outcome-blind parent folds")
+    if superseded_receipt.get("status") != "passed" or superseded_receipt.get(
+        "dispatch_admitted"
+    ):
+        raise ValueError("P2 protocol v1 is not a passed undispatched predecessor")
+    if superseded_receipt.get("protocol_file_sha256") != sha256(SUPERSEDED_PROTOCOL):
+        raise ValueError("P2 protocol v1 receipt does not bind its protocol bytes")
+    if superseded_protocol.get("protocol_content_sha256") != superseded_receipt.get(
+        "protocol_content_sha256"
+    ):
+        raise ValueError("P2 protocol v1 content binding changed")
     slots = [
         {
             "slot_id": f"outer-{fold['outer_fold']}-{arm}-seed-{seed}",
@@ -65,8 +79,21 @@ def freeze(output: Path) -> dict[str, Any]:
         "schema_version": 1,
         "project": "P2",
         "task": "P2.03",
+        "revision": 2,
         "status": "frozen_not_dispatched",
-        "frozen_date": "2026-12-12",
+        "frozen_date": "2026-12-13",
+        "supersedes": "results/conference_ready_20261207/P2/protocol_v1/p2_protocol.json",
+        "amendment": {
+            "classification": "upstream pre-outcome numerical implementation correction",
+            "change": (
+                "Rebind to P1 protocol v8 and its explicit FP32 safe-gate BCE boundary. "
+                "The six arms, folds, seeds, budgets, contrasts, endpoints, and dispatch "
+                "blockers are unchanged."
+            ),
+            "scientific_design_changed": False,
+            "completed_spectral_slots_before_amendment": 0,
+            "outer_test_outcomes_opened_before_amendment": False,
+        },
         "designation": "exposed source-development mechanism study",
         "research_question": (
             "Does phase-preserving multiband morphology improve forecasting beyond the same "
@@ -84,6 +111,8 @@ def freeze(output: Path) -> dict[str, Any]:
             "model_source_sha256": sha256(ROOT / "src/ca_jepa/model.py"),
             "training_source_sha256": sha256(ROOT / "src/ca_jepa/training.py"),
             "freeze_script_sha256": sha256(Path(__file__)),
+            "superseded_protocol_sha256": sha256(SUPERSEDED_PROTOCOL),
+            "superseded_receipt_sha256": sha256(SUPERSEDED_RECEIPT),
         },
         "outer_folds": splits["folds"],
         "outer_test_outcomes_opened_during_freeze": False,
@@ -164,6 +193,10 @@ def freeze(output: Path) -> dict[str, Any]:
         "declared_shadow_fits": len(slots) * 3,
         "outer_test_outcomes_opened": False,
         "dispatch_admitted": False,
+        "revision": 2,
+        "supersedes_protocol_sha256": sha256(SUPERSEDED_PROTOCOL),
+        "scientific_design_changed": False,
+        "completed_spectral_slots_before_amendment": 0,
     }
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
     return receipt

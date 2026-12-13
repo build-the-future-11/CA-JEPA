@@ -45,16 +45,16 @@ from ca_jepa.training import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v1/p3_transfer_stage1.json"
-PROTOCOL_RECEIPT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json"
-P1_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json"
+PROTOCOL = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v2/p3_transfer_stage1.json"
+PROTOCOL_RECEIPT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json"
+P1_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v8/p1_protocol.json"
 P1_SPLITS = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/p1_splits.json"
 P1_UNITS = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/biological_units.json"
 P1_PARENT_RECEIPT = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/receipt.json"
 P1_REGISTRY = ROOT / "configs/conference_ready/p1_model_registry.json"
 P1_MODEL_RECEIPT = ROOT / "results/conference_ready_20261207/P1/model_registry_v3/receipt.json"
 DATASET = ROOT / "data/public/processed_index_256"
-DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_execution_v1"
+DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_execution_v2"
 POLICY_PRIORITY = ("frozen", "last_two_stages", "full_finetune")
 
 

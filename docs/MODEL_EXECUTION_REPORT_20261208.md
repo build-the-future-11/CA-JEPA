@@ -15,7 +15,7 @@ blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 382 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- 383 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, explicit FP32-loss, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -99,39 +99,34 @@ digest, but a fresh clone alone does not contain those large model bytes.
 
 ## P1 Kaggle compute-pilot follow-through
 
-P1.04 remains `ready`, not passed. The local CPU/FP32 engineering smoke still
-opens no outer-test outcome and cannot substitute for the frozen CUDA/BF16
-qualification. Two private Kaggle versions reached terminal
-`KernelWorkerStatus.ERROR` and are retained as superseded,
-pre-execution-invalid evidence with 0/2 completed slots counted:
+P1.04 remains `ready`, not passed. Versions 1–3 remain terminal non-scientific
+failures with 0/2 completed slots. Version 4 was superseded after separate CPU
+diagnostics showed that the same raw archives rebuild to three distinct semantic
+datasets: the frozen November cache
+`e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a`,
+the current local path
+`e80b4ad157624d8ff2bb848c41953ccc4f2e92d5bf356e058e011e2dd5fbce37`,
+and the pinned Kaggle path
+`6f91d5061e591e3e4807409c6f7f41aa77cae4b68298f333c85ad9d2d62a827a`.
+The frozen cache lacks sufficient preprocessing-environment provenance to be
+reconstructed, so the byte gate was preserved rather than weakened.
 
-- version 1 fetched a moving branch reference, so it did not bind execution to
-  one reviewed scientific source revision; and
-- version 2 fetched exact commit
-  `fed3c1a5a96ba568d6e8a9dca3d3c11767a83983`, but static inspection found that
-  it passed an output path outside the repository root to a runner that calls
-  `receipt.json.relative_to(ROOT)`. If scheduled, it would fail while assembling
-  the first arm summary.
+An attributed private Kaggle dataset now carries the exact 31-record frozen
+cache as compute-only input. Kaggle metadata reports `isPrivate=true`; local
+staging matched all manifest and trajectory hashes, and the remote 35-file
+inventory matches local names and sizes. Version 5 verified the mounted manifest
+and all 31 files, admitted two Tesla T4 devices and BF16, then failed before
+either arm completed because probability-space safe-gate BCE entered CUDA
+autocast instead of the protocol-declared FP32 loss boundary. No outer-test
+outcome was opened.
 
-The science-identical infrastructure repair keeps the canonical output under
-the exact checkout, moves only that result tree into `/kaggle/working`, records
-the environment and launcher digest, deletes the multi-gigabyte checkout before
-snapshotting, and leaves the outer-test outcomes sealed. Its reviewed source is
-`scripts/kaggle_p1_compute_pilot.py`, SHA-256
-`9f1619650cba43bc8516df7ab8420698ada09f3dbbf97698a494756771f9b9c7`.
-Kaggle first rejected the attempted version-3 push because both GPU batch slots
-were occupied. No unverified numeric cancellation was performed. After versions
-1 and 2 reached terminal `ERROR`, authenticated quota showed 29.92 of 30 GPU
-hours remaining and Kaggle accepted exact kernel version 3. The run admitted two
-Tesla T4 devices and reported BF16 support, then failed closed before training:
-the processed-data manifest rebuilt under Kaggle did not match the frozen byte
-digest. The outer test remained sealed and 0/2 pilot slots completed. Exact
-version 4 is queued as a portability diagnostic that records container-byte and
-per-array semantic hashes before repeating the same fail-closed check. The
-frozen local semantic dataset SHA-256 is
-`e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a`.
-No binding will be changed unless that diagnostic proves semantic identity; no
-P1 result, runtime, peak VRAM, checkpoint or precision-parity value is claimed.
+The safe-gate BCE now runs explicitly in FP32 outside autocast and has a direct
+autocast regression test. P1 protocol v8 freezes this pre-outcome numerical
+implementation correction without changing data, arms, seeds, budgets,
+selection, endpoints, or outer-test rules. The unchanged P2 and P3 matrices are
+rebound as protocol v2 revisions. No P1 runtime, peak VRAM, checkpoint,
+precision-parity value, or efficacy result is claimed until a terminal retry is
+downloaded and reconciled.
 
 ## Scientific boundary and remaining gates
 
@@ -158,10 +153,11 @@ completed slot, retains failures, and refuses policy selection unless all 80
 final slots resolve. Cached shadow receipts, histories, checkpoints, final
 predictions, distributions, and slot summaries are hash-revalidated before
 resume or reconciliation. Ruff, mypy, seven focused tests and live verification
-of all frozen protocol, dataset and checkpoint bindings pass. This is
-engineering readiness only: 0/240 shadow fits and 0/80 final refits ran.
+of all frozen protocol, dataset and checkpoint bindings pass. Nine focused
+freeze/runner tests now pass against the v2 binding. This is engineering
+readiness only: 0/240 shadow fits and 0/80 final refits ran.
 
-P1 now has verified 31-experiment parent folds and a source-bound 125-slot v7 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its 80-slot first transfer stage is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
+P1 now has verified 31-experiment parent folds and a source-bound 125-slot v8 protocol; a two-arm CPU smoke passed without opening outer-test outcomes, but it does not satisfy the CUDA/BF16 pilot. P3 pretraining is complete and its unchanged 80-slot first transfer stage v2 is frozen against all five checkpoints; P3.05 is ready but undispatched pending admitted CUDA capacity. P2.03 v2 is frozen as 150 final slots plus 450 inner shadows with exact P1 reuse rules and no biological-wavelength claim. P5.05 is frozen as 75 final slots over five nonoverlapping folds of 128 corrected HUVEC physical units, with 24 SKOV-3 units locked for later stress evaluation; physical units are not claimed to be independent biological preparations. TorchVision 0.29.2 resolves `ResNet18_Weights.DEFAULT` to IMAGENET1K_V1. The official 46,830,571-byte weight file and exact tagged ResNet source are now SHA-256 bound without deserialization, closing the weight-digest prerequisite. P5.06 now explicitly depends on P5.03 as well as P5.05 so the out-of-order architecture engineering passes cannot bypass the Stage A decision; P0.12 also remains transitively binding.
 No P1/P2/P3-transfer/P4/P5/P6 efficacy matrix, P7 confirmation, public release,
 or conference submission is claimed complete by this report.
 

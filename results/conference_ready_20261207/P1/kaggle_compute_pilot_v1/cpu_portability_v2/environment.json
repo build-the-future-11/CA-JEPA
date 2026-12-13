@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-13T07:33:06.446371+00:00",
+  "designation": "processed-data portability diagnostic only",
+  "kernel_source_sha256": "be640ca5cef1ec395834e8efb89767c61b266a9fa6a6bfed716750deed6cfc94",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "pillow": "13.0.0",
+  "tifffile": "2026.10.15",
+  "zlib": "1.3",
+  "preprocessing_version_request": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pillow": "13.0.0",
+    "tifffile": "2026.3.3"
+  },
+  "scientific_slots_completed": 0,
+  "outer_test_outcomes_opened": false
+}

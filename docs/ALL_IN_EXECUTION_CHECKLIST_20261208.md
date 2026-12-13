@@ -9,7 +9,7 @@
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 382 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
+- [x] Re-run the complete local test suite: 383 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, portability-audit, explicit FP32-loss, transfer-policy, dispatcher, resume-integrity, and ledger-state hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -39,7 +39,10 @@
 - [x] Retain the rejected version-3 submission receipt after Kaggle reported its two-session GPU limit; do not convert a rejected push into a queued run.
 - [x] Submit the hash-verified P1 Kaggle version 3 after versions 1 and 2 reached terminal `ERROR`; Kaggle accepted the private Nvidia T4 request.
 - [x] Reconcile terminal-error version 3: two Tesla T4 devices and BF16 were admitted, but the regenerated data-manifest byte digest failed closed before training; retain 0/2 slots and no outer-test opening.
-- [ ] Reconcile exact version 4 after its current `KernelWorkerStatus.QUEUED` diagnostic records per-array semantic hashes; do not weaken the frozen binding unless semantic identity is proved.
+- [x] Reconcile the version-4/CPU portability diagnostics: raw archives match, but current Kaggle and current local preprocessing both differ from the frozen November cache. Preserve all three semantic digests and do not weaken the frozen byte binding.
+- [x] Upload an attributed private compute-only copy of the exact 31-record frozen cache; verify `isPrivate=true`, all names/sizes, the manifest digest, and every per-record byte hash.
+- [x] Reconcile terminal-error version 5: the exact private cache, dual Tesla T4, and BF16 were admitted, but safe-gate probability BCE entered autocast instead of the declared FP32 loss boundary. Retain 0/2 slots and no outer-test opening.
+- [x] Add and test the explicit FP32 safe-gate BCE boundary, freeze P1 protocol v8 as a pre-outcome numerical correction, and rebind unchanged P2/P3 matrices to protocol v2 revisions.
 - [x] Re-evaluate P3.04 after P3.03 reaches a terminal state; P1.03 is now source-bound and both dependencies pass.
 - [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
 - [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
@@ -69,7 +72,7 @@
 - [ ] P0.11 independent second-host restore.
 - [x] P1.01 source-attributed parent mapping and verified folds for all 31 exposed GigaDB development experiments; this does not confer confirmation eligibility.
 - [x] P1.03 freeze 125 final slots with synchronized three-fold shadow selection, an outcome-blind final refit, and exact source/data/model hashes (v7).
-- [ ] P1.04 admit CUDA compute and run the fixed numerical and temporal pilot slots before any wider dispatch; versions 1-3 are terminal non-scientific failures with 0/2 slots counted, while version 4 is a queued data-portability diagnostic.
+- [ ] P1.04 run the fixed numerical and temporal pilot slots before wider dispatch; versions 1-5 are retained terminal or superseded non-scientific attempts with 0/2 slots counted, while protocol v8 is ready for the tested FP32-loss retry against the exact private cache.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
 - [ ] P3.05 admit CUDA compute for the first-fold transfer matrix and source-only policy selection.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.

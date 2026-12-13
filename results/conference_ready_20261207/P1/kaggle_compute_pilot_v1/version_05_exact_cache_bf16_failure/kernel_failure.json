@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "failed_infrastructure",
+  "stage": "p1_compute_pilot",
+  "source_commit": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source_sha256": "dbb2958069d7a2aa095646ee6cd71c5fe4b15c47a514cf9eebfcb4001922499d",
+  "error_type": "RuntimeError",
+  "error": "p1_compute_pilot failed with exit code 1",
+  "outer_test_outcomes_opened": false
+}

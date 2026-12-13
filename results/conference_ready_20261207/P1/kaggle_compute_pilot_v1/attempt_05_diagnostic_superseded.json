@@ -9,9 +9,11 @@
   "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-compute-pilot-20261212",
   "staged_at_utc": "2026-12-13T06:38:26Z",
   "last_observed_at_utc": "2026-12-13T07:02:44Z",
-  "submission_state": "accepted_queued",
+  "superseded_at_utc": "2026-12-13T07:59:14Z",
+  "submission_state": "superseded_without_per_version_terminal_observation",
   "submission_evidence": "Kaggle CLI returned: Kernel version 4 successfully pushed.",
   "latest_observed_status": "KernelWorkerStatus.QUEUED",
+  "superseded_by_kernel_version": 5,
   "declared_scientific_slots": 2,
   "completed_scientific_slots": 0,
   "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
@@ -34,5 +36,5 @@
   "diagnostic_rule": "Compare per-record and per-array semantic hashes before the unchanged v7 byte-manifest verifier fails closed.",
   "science_changed_from_version_3": false,
   "outer_test_outcomes_opened": false,
-  "truth_boundary": "Version 4 is a queued diagnostic, not a pilot result. It cannot complete either scientific slot or authorize a portability amendment until its exact terminal artifacts are downloaded and compared against the frozen local dataset."
+  "truth_boundary": "Version 4 was last observed queued and was superseded by version 5 after separate CPU diagnostics established the portability mismatch. No version-4 terminal artifact or scientific outcome was observed; it completes zero slots and authorizes no amendment."
 }

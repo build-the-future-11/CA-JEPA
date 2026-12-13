@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "scripts" / "kaggle_p1_compute_pilot.py"
 METADATA = ROOT / "configs" / "conference_ready" / "p1_kaggle_kernel_metadata.json"
-EXPECTED_SHA256 = "9f1619650cba43bc8516df7ab8420698ada09f3dbbf97698a494756771f9b9c7"
-EXPECTED_METADATA_SHA256 = "d60d4525d3c1323a08bb8761ac7ad00517998506c1a81bb3f5737be1de549d92"
+EXPECTED_SHA256 = "dbb2958069d7a2aa095646ee6cd71c5fe4b15c47a514cf9eebfcb4001922499d"
+EXPECTED_METADATA_SHA256 = "64611651da5919d25c2a232d80fe62ec5e343aab37deabc5998a8cc839babf52"
 
 
 def _assignment(name: str) -> ast.AST:
@@ -29,7 +29,7 @@ def test_kaggle_p1_launcher_is_the_reviewed_submission_source():
     )
 
 
-def test_kaggle_p1_metadata_is_private_gpu_and_source_minimal():
+def test_kaggle_p1_metadata_is_private_gpu_and_exact_cache_bound():
     source = METADATA.read_bytes()
     metadata = json.loads(source)
 
@@ -38,8 +38,11 @@ def test_kaggle_p1_metadata_is_private_gpu_and_source_minimal():
     assert metadata["is_private"] is True
     assert metadata["enable_gpu"] is True
     assert metadata["enable_internet"] is True
-    for source_type in ("dataset_sources", "competition_sources", "kernel_sources"):
-        assert metadata[source_type] == []
+    assert metadata["dataset_sources"] == [
+        "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213"
+    ]
+    assert metadata["competition_sources"] == []
+    assert metadata["kernel_sources"] == []
 
 
 def test_kaggle_p1_launcher_keeps_canonical_output_inside_checkout():
@@ -63,12 +66,14 @@ def test_kaggle_p1_launcher_is_fail_closed_and_outcome_blind():
     assert ".relative_to(ROOT)" not in source
 
 
-def test_kaggle_p1_launcher_exports_rebuild_semantics_before_training():
+def test_kaggle_p1_launcher_verifies_frozen_bytes_before_training():
     source = SCRIPT.read_text()
 
-    assert "def canonical_dataset_digest" in source
-    assert '"semantic_dataset_sha256"' in source
-    assert '"p1_dataset_rebuild_diagnostic.json"' in source
-    assert source.index('stage = "diagnose_processed_data"') < source.index(
+    assert "def verify_bound_dataset" in source
+    assert "EXPECTED_MANIFEST_SHA256" in source
+    assert '"all_manifest_file_hashes_match": True' in source
+    assert '"p1_bound_input_verification.json"' in source
+    assert "processed_data.symlink_to(FROZEN_DATASET" in source
+    assert source.index('stage = "verify_frozen_dataset"') < source.index(
         'stage = "p1_compute_pilot"'
     )

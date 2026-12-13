@@ -26,6 +26,13 @@ OUTPUT_RELATIVE = Path(
 )
 OUTPUT = PROJECT / OUTPUT_RELATIVE
 EXPECTED_COMMIT = "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983"
+FROZEN_DATASET = Path(
+    "/kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213"
+)
+EXPECTED_MANIFEST_SHA256 = (
+    "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a"
+)
+EXPECTED_RECORD_COUNT = 31
 
 
 def command_output(command: list[str]) -> str:
@@ -34,6 +41,57 @@ def command_output(command: list[str]) -> str:
 
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_bound_dataset(directory: Path) -> dict[str, object]:
+    if not directory.is_dir():
+        raise FileNotFoundError(f"Missing frozen Kaggle dataset: {directory}")
+    manifest_path = directory / "manifest.json"
+    observed_manifest_sha256 = file_sha256(manifest_path)
+    if observed_manifest_sha256 != EXPECTED_MANIFEST_SHA256:
+        raise RuntimeError(
+            "Frozen dataset manifest mismatch: "
+            f"expected {EXPECTED_MANIFEST_SHA256}, observed {observed_manifest_sha256}"
+        )
+    manifest = json.loads(manifest_path.read_text())
+    records = manifest.get("records", [])
+    if len(records) != EXPECTED_RECORD_COUNT:
+        raise RuntimeError(
+            f"Expected {EXPECTED_RECORD_COUNT} frozen records, observed {len(records)}"
+        )
+    mismatches = []
+    for record in records:
+        path = directory / str(record["file"])
+        observed = file_sha256(path) if path.is_file() else None
+        expected = str(record["sha256"])
+        if observed != expected:
+            mismatches.append(
+                {
+                    "file": str(record["file"]),
+                    "expected_sha256": expected,
+                    "observed_sha256": observed,
+                }
+            )
+    if mismatches:
+        raise RuntimeError(f"Frozen dataset file mismatches: {mismatches}")
+    return {
+        "schema_version": 1,
+        "dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+        "dataset_version": 1,
+        "mount": str(directory),
+        "manifest_sha256": observed_manifest_sha256,
+        "verified_record_count": len(records),
+        "all_manifest_file_hashes_match": True,
+        "outer_test_outcomes_opened": False,
+    }
 
 
 def canonical_dataset_digest(directory: Path) -> dict[str, object]:
@@ -180,44 +238,12 @@ try:
         raise RuntimeError(f"Unexpected source commit: {observed_commit}")
     run_environment = os.environ.copy()
     run_environment["PYTHONPATH"] = str(PROJECT / "src")
-    stage = "fetch_public_data"
-    run_stage(
-        "fetch_public_data",
-        [
-            sys.executable,
-            str(PROJECT / "scripts/fetch_public_data.py"),
-            "--root",
-            str(PROJECT / "data/public/source"),
-            "--workers",
-            "3",
-            "--refresh-metadata",
-        ],
-        cwd=PROJECT,
-        env=run_environment,
-    )
-    stage = "prepare_public_data"
-    run_stage(
-        "prepare_public_data",
-        [
-            sys.executable,
-            str(PROJECT / "scripts/prepare_public_data.py"),
-            "--source",
-            str(PROJECT / "data/public/source"),
-            "--output",
-            str(PROJECT / "data/public/processed_index_256"),
-            "--image-size",
-            "256",
-            "--clock",
-            "index",
-        ],
-        cwd=PROJECT,
-        env=run_environment,
-    )
-    stage = "diagnose_processed_data"
-    write_json(
-        EXPORT / "p1_dataset_rebuild_diagnostic.json",
-        canonical_dataset_digest(PROJECT / "data/public/processed_index_256"),
-    )
+    stage = "verify_frozen_dataset"
+    input_verification = verify_bound_dataset(FROZEN_DATASET)
+    write_json(EXPORT / "p1_bound_input_verification.json", input_verification)
+    processed_data = PROJECT / "data/public/processed_index_256"
+    processed_data.parent.mkdir(parents=True, exist_ok=True)
+    processed_data.symlink_to(FROZEN_DATASET, target_is_directory=True)
     stage = "p1_compute_pilot"
     pilot_stdout = run_stage(
         "p1_compute_pilot",
@@ -241,6 +267,7 @@ try:
             "status": "completed",
             "source_commit": observed_commit,
             "kernel_source_sha256": environment["kernel_source_sha256"],
+            "input_verification": input_verification,
             "outer_test_outcomes_opened": False,
         },
     )

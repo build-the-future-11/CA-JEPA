@@ -15,11 +15,13 @@ from ca_jepa.training import METHODS
 
 
 ROOT = Path(__file__).resolve().parents[1]
-P1_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json"
+P1_PROTOCOL = ROOT / "results/conference_ready_20261207/P1/protocol_v8/p1_protocol.json"
 P1_SPLITS = ROOT / "results/conference_ready_20261207/P1/parent_folds_v2/p1_splits.json"
 P1_REGISTRY = ROOT / "configs/conference_ready/p1_model_registry.json"
 P3_STUDY = ROOT / "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2"
-DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v1"
+SUPERSEDED_PROTOCOL = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v1/p3_transfer_stage1.json"
+SUPERSEDED_RECEIPT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json"
+DEFAULT_OUTPUT = ROOT / "results/conference_ready_20261207/P3/transfer_stage1_v2"
 PRETRAINING_SEEDS = [101, 211, 307, 401, 503]
 FORECAST_SEEDS = [11, 23, 37, 51, 71]
 POLICIES = ["frozen", "full_finetune", "last_two_stages"]
@@ -104,12 +106,22 @@ def freeze(output: Path) -> dict[str, Any]:
     p1_splits = json.loads(P1_SPLITS.read_text())
     reconciliation = json.loads((P3_STUDY / "reconciliation.json").read_text())
     execution = json.loads((P3_STUDY / "kaggle_execution_receipt.json").read_text())
+    superseded_protocol = json.loads(SUPERSEDED_PROTOCOL.read_text())
+    superseded_receipt = json.loads(SUPERSEDED_RECEIPT.read_text())
     if p1.get("status") != "frozen_not_dispatched" or p1.get("bindings", {}).get("source_tree_sha256") != source_tree_sha256():
         raise ValueError("Current source is not bound by the P1 protocol")
     if reconciliation.get("status") != "complete" or reconciliation.get("completed_slots") != 5:
         raise ValueError("P3.03 five-seed matrix is not reconciled")
     if execution.get("status") != "completed" or execution.get("completed_slots") != 5:
         raise ValueError("P3.03 Kaggle execution receipt is incomplete")
+    if superseded_receipt.get("status") != "passed" or superseded_receipt.get("dispatch_started"):
+        raise ValueError("P3 transfer protocol v1 is not an undispatched passed predecessor")
+    if superseded_receipt.get("protocol_file_sha256") != sha256(SUPERSEDED_PROTOCOL):
+        raise ValueError("P3 transfer protocol v1 receipt does not bind its protocol bytes")
+    if superseded_protocol.get("protocol_content_sha256") != superseded_receipt.get(
+        "protocol_content_sha256"
+    ):
+        raise ValueError("P3 transfer protocol v1 content binding changed")
     outer = next(fold for fold in p1_splits["folds"] if fold["outer_fold"] == 0)
     checkpoints = checkpoint_records()
     checkpoint_by_seed = {item["pretraining_seed"]: item for item in checkpoints}
@@ -152,8 +164,21 @@ def freeze(output: Path) -> dict[str, Any]:
         "schema_version": 1,
         "project": "P3",
         "task": "P3.04",
+        "revision": 2,
         "status": "frozen_not_dispatched",
-        "frozen_date": "2026-12-12",
+        "frozen_date": "2026-12-13",
+        "supersedes": "results/conference_ready_20261207/P3/transfer_stage1_v1/p3_transfer_stage1.json",
+        "amendment": {
+            "classification": "upstream pre-outcome numerical implementation correction",
+            "change": (
+                "Rebind to P1 protocol v8 and its explicit FP32 safe-gate BCE boundary. "
+                "The transfer matrix, checkpoints, policies, seeds, budgets, selection, and "
+                "outer-test rules are unchanged."
+            ),
+            "scientific_design_changed": False,
+            "completed_transfer_slots_before_amendment": 0,
+            "outer_test_outcomes_opened_before_amendment": False,
+        },
         "designation": "representation-transfer development only",
         "research_question": "Does source-separated QPI pretraining improve matched P1 forecasting across pretraining seeds?",
         "claim_boundary": "First exposed GigaDB development fold only; no confirmation, clinical or independent-replication claim.",
@@ -166,6 +191,8 @@ def freeze(output: Path) -> dict[str, Any]:
             "p3_execution_receipt_sha256": sha256(P3_STUDY / "kaggle_execution_receipt.json"),
             "source_tree_sha256": source_tree_sha256(),
             "freeze_script_sha256": sha256(Path(__file__)),
+            "superseded_protocol_sha256": sha256(SUPERSEDED_PROTOCOL),
+            "superseded_receipt_sha256": sha256(SUPERSEDED_RECEIPT),
         },
         "outer_fold": 0,
         "outer_test_experiment_ids": outer["test_experiment_ids"],
@@ -221,6 +248,10 @@ def freeze(output: Path) -> dict[str, Any]:
         "pretraining_checkpoints": len(checkpoints),
         "outer_test_outcomes_opened": False,
         "dispatch_started": False,
+        "revision": 2,
+        "supersedes_protocol_sha256": sha256(SUPERSEDED_PROTOCOL),
+        "scientific_design_changed": False,
+        "completed_transfer_slots_before_amendment": 0,
     }
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
     return receipt
