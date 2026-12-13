@@ -15,7 +15,7 @@ blocked tasks. Planning text is not counted as execution.
 
 Local engineering verification passed:
 
-- 367 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, and transfer-policy hardening.
+- 372 tests passed in the final full suite after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot, transfer-policy, and ledger-state hardening.
 - Combined statement-plus-branch coverage is 84%, above the 80% gate.
 - Source-wide Ruff passed across `src`, `tests`, and `experiments`; the existing
   task-specific script checks also passed. Full-package mypy passed all 40
@@ -101,8 +101,8 @@ digest, but a fresh clone alone does not contain those large model bytes.
 
 P1.04 remains `ready`, not passed. The local CPU/FP32 engineering smoke still
 opens no outer-test outcome and cannot substitute for the frozen CUDA/BF16
-qualification. Two private Kaggle versions were verified
-`KernelWorkerStatus.QUEUED` and are retained as superseded,
+qualification. Two private Kaggle versions reached terminal
+`KernelWorkerStatus.ERROR` and are retained as superseded,
 pre-execution-invalid evidence with 0/2 completed slots counted:
 
 - version 1 fetched a moving branch reference, so it did not bind execution to
@@ -119,12 +119,15 @@ the environment and launcher digest, deletes the multi-gigabyte checkout before
 snapshotting, and leaves the outer-test outcomes sealed. Its reviewed source is
 `scripts/kaggle_p1_compute_pilot.py`, SHA-256
 `2389d47e75ce86865c53cc2a6d4e5f9bec62d1b1f260cd43eb9a8cca87b98975`.
-Kaggle rejected the attempted version-3 push because both GPU batch slots were
-already occupied. The public status API does not expose the internal session IDs
-needed for safe cancellation, and the private browser surface was unavailable;
-no unverified numeric cancellation was performed. A rejected push is not a
-queued, running, or completed experiment, and no P1 result, runtime, peak VRAM,
-checkpoint, or precision-parity value is claimed.
+Kaggle first rejected the attempted version-3 push because both GPU batch slots
+were occupied. No unverified numeric cancellation was performed. After versions
+1 and 2 reached terminal `ERROR`, authenticated quota showed 29.92 of 30 GPU
+hours remaining and Kaggle accepted exact kernel version 3 with an Nvidia T4
+request. The exact-version endpoint continues to report
+`KernelWorkerStatus.QUEUED`. An accepted queued submission is not an executed
+experiment: 0/2 pilot slots are counted, and no P1 result, runtime, peak VRAM,
+checkpoint, or precision-parity value is claimed until the exported receipts
+pass reconciliation.
 
 ## Scientific boundary and remaining gates
 

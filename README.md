@@ -16,13 +16,14 @@ ResNet-18 IMAGENET1K_V1 weights by SHA-256 without deserialization; P0.12 and
 P5.03 still block dispatch.
 Those freezes do not authorize dispatch: P1.04 and P3.05 still require terminal
 CUDA evidence, while P2/P4/P5 remain gated by the independent P0 baseline path.
-Two private P1 pilot submissions are retained as queued, superseded,
+Two private P1 pilot submissions are retained as terminal `ERROR`, superseded,
 pre-execution-invalid attempts: version 1 used a moving branch reference, while
 static inspection found an output-path contract failure in exact-commit version
 2. A science-identical infrastructure repair is reviewed and hash-bound in
-`scripts/kaggle_p1_compute_pilot.py`, but Kaggle rejected its submission while
-the two superseded GPU sessions occupy the account limit. No P1 arm or outcome
-is counted, and P1.04 remains `ready`, not passed.
+`scripts/kaggle_p1_compute_pilot.py`. After the invalid sessions released,
+Kaggle accepted private Nvidia T4 kernel version 3; it remains queued with 0/2
+slots counted. No P1 arm or outcome is counted, and P1.04 remains `ready`, not
+passed.
 The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,
