@@ -44,7 +44,7 @@ conference acceptance.
 The historical protocol-metadata disclosure gate is resolved. The immutable
 scientific source was published with explicit authorization, and private Kaggle
 version 1 was accepted for the first declared transfer slot. The provider still
-reported `QUEUED` at the two-hour observation. Consequently the scientific
+reported `QUEUED` at the three-hour observation. Consequently the scientific
 counts remain 0/240 shadow fits and 0/80 final refits, no outer-test opening is
 observed, and no policy result exists. A dedicated one-slot export verifier now
 admits only hash-bound terminal shadow/final artifacts, truthfully retains a
