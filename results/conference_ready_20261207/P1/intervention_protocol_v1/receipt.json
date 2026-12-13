@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "P1.06",
+  "status": "passed",
+  "protocol_path": "results/conference_ready_20261207/P1/intervention_protocol_v1/p1_interventions.json",
+  "protocol_file_sha256": "98232c94144839ddc71bf60f23bcc153714ee7b1ed317ed9b3c59ef84248a3d4",
+  "protocol_content_sha256": "31a76fa1ada810029164a71808b22a9abf7448914f96b73b6ac3b0a522e0640f",
+  "declared_slots": 125,
+  "conditions_per_slot": 6,
+  "declared_intervention_evaluations": 750,
+  "outcomes_opened_during_freeze": false,
+  "dispatch_started": false,
+  "checkpoint_refit_performed": false,
+  "model_selection_performed": false,
+  "claim_boundary": "Inference-only source-cohort sensitivity analysis. These interventions cannot create independent replication, protected confirmation, or causal attribution."
+}

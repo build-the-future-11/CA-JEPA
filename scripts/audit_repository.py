@@ -15,10 +15,14 @@ import time
 import numpy as np
 import yaml
 
+from audit_p1_pilot import TERMINAL as P1_PILOT_TERMINAL
+from audit_p1_pilot import validate as validate_p1_pilot
+
 ROOT = Path(__file__).resolve().parents[1]
 problems, limitations, suites, verified, failures, snapshots = [], [], [], {}, [], []
 verified_segmentation_receipts = []
 verified_automation_receipts = []
+verified_compute_pilot_receipts = []
 pending_completion_reports = []
 seen_receipts, seen_failures, validated_files, dataset_registry = set(), set(), set(), {}
 declared_run_dirs, published_during_audit = set(), []
@@ -675,6 +679,14 @@ if automation_directory.exists():
 
 # Classify other receipt schemas rather than silently counting/skipping them.
 other_receipts = []
+try:
+    p1_pilot_rows = validate_p1_pilot(ROOT)
+    p1_pilot_by_receipt = {
+        (row["run"] / "receipt.json").resolve(): row for row in p1_pilot_rows
+    }
+except (KeyError, OSError, TypeError, ValueError) as error:
+    problem(ROOT / P1_PILOT_TERMINAL, str(error))
+    p1_pilot_by_receipt = {}
 for path in sorted(path for path in (ROOT/"results").rglob("receipt.json") if retained_result(path)):
     if path.resolve() in seen_receipts: continue
     if path.parent.resolve() in declared_run_dirs:
@@ -707,6 +719,24 @@ for path in sorted(path for path in (ROOT/"results").rglob("receipt.json") if re
             bind_file(checkpoint)
             bind_file(path)
             other_receipts.append(relative_path)
+    elif path.resolve() in p1_pilot_by_receipt:
+        pilot = p1_pilot_by_receipt[path.resolve()]
+        try:
+            audit_history(pilot["run"], value, value["configuration"])
+            audit_predictions(
+                pilot["run"],
+                value,
+                value["configuration"],
+                value["splits"],
+                None,
+                False,
+            )
+            for artifact in pilot["artifacts"]:
+                bind_file(artifact)
+            verified_compute_pilot_receipts.append(relative_path)
+            other_receipts.append(relative_path)
+        except (KeyError, OSError, TypeError, ValueError) as error:
+            problem(path, f"Invalid P1 CUDA compute-qualification receipt: {error}")
     elif isinstance(value, dict) and ("model_config" in value or (path.parent/"checkpoint.pt").exists()):
         problem(path, "Training receipt is outside any declared method/seed matrix")
     else:
@@ -1077,6 +1107,7 @@ report = {"status": status, "problems": sorted(set(problems)), "limitations": so
           "verified_training_receipts": len(verified), "source_snapshots_verified": len(snapshots),
           "verified_segmentation_receipts": len(verified_segmentation_receipts),
           "verified_automation_receipts": len(verified_automation_receipts),
+          "verified_compute_pilot_receipts": verified_compute_pilot_receipts,
           "provenance_counts": dict(Counter(value["provenance"] for value in verified.values())),
           "non_smoke_completed_training_runs": len(non_smoke), "invalidated_training_runs": len(invalidated),
           "usable_non_smoke_training_runs": len(non_smoke-invalidated),

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task": "P1.07",
+  "status": "passed",
+  "protocol_path": "results/conference_ready_20261207/P1/analysis_protocol_v1/p1_analysis.json",
+  "protocol_file_sha256": "29754e67f61ecfd6f9b08ee002c23220260356f2a4fc77fdbd548f7525c25753",
+  "protocol_content_sha256": "29ed6fbc37483658a7eac7b204e3b7b6ad96b97dcafee362e7003f1c0cdf9d6b",
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 271828,
+  "practical_margin": null,
+  "promotion_allowed": false,
+  "analysis_started": false,
+  "outcomes_opened_during_freeze": false,
+  "claim_boundary": "Parent-level exposed-source development analysis only. It cannot establish independent replication, cross-laboratory transfer, protected confirmation, causal image attribution, or deployment efficacy."
+}

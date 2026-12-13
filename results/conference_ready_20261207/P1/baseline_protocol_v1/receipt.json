@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task": "P1.05",
+  "component": "deterministic_and_kernel_baselines",
+  "status": "passed",
+  "protocol_path": "results/conference_ready_20261207/P1/baseline_protocol_v1/p1_baselines.json",
+  "protocol_file_sha256": "4799f3fb135d4610ca6e94ef6304c3231aab3f343ace80bed40a26251c7bc689",
+  "protocol_content_sha256": "f30304a72999b93b4967889c4de0ed6f050ed664bc2336a96eb2a40aaea29296",
+  "declared_outer_folds": 5,
+  "declared_baseline_families": 4,
+  "declared_outer_evaluations": 20,
+  "outcomes_opened_during_freeze": false,
+  "dispatch_started": false,
+  "claim_boundary": "Source-cohort development comparators only. Baseline results cannot create independent replication, protected confirmation, or physical-time claims."
+}
