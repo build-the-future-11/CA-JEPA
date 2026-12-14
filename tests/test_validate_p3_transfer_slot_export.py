@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 
 import pytest
 
@@ -256,7 +257,7 @@ def test_truthfully_reports_retained_kernel_failure(tmp_path):
         {
             "schema_version": 1,
             "status": "failed_attempt_retained",
-            "stage": "p3_transfer_slot",
+            "stage": "verify_frozen_dataset",
             "source_commit": EXPECTED_COMMIT,
             "kernel_source_sha256": EXPECTED_KERNEL_SOURCE_SHA256,
             "slot_id": EXPECTED_SLOT_ID,
@@ -270,3 +271,99 @@ def test_truthfully_reports_retained_kernel_failure(tmp_path):
     assert report["status"] == "failed_attempt_retained"
     assert report["outer_test_outcomes_opened"] is False
     assert report["policy_selection_completed"] is False
+
+
+def test_validates_three_retained_source_shadow_failures(tmp_path):
+    export, _ = build_success_export(tmp_path)
+    execution = export / OUTPUT_RELATIVE
+    shutil.rmtree(execution)
+    (export / "kernel_execution.json").unlink()
+    for rotation, completed_epochs in enumerate((7, 6, 6)):
+        write_json(
+            execution
+            / "slots"
+            / EXPECTED_SLOT_ID
+            / "shadows"
+            / f"rotation-{rotation}"
+            / "attempt-001/failure.json",
+            {
+                "schema_version": 1,
+                "task": "P3.05",
+                "slot_id": EXPECTED_SLOT_ID,
+                "rotation": rotation,
+                "status": "failed_attempt_retained",
+                "error_type": "RuntimeError",
+                "error": "non-finite controller gradients",
+                "completed_epochs": completed_epochs,
+                "outer_test_outcomes_opened": False,
+            },
+        )
+    write_json(
+        export / "kernel_failure.json",
+        {
+            "schema_version": 1,
+            "status": "failed_attempt_retained",
+            "stage": "p3_transfer_slot",
+            "source_commit": EXPECTED_COMMIT,
+            "kernel_source_sha256": EXPECTED_KERNEL_SOURCE_SHA256,
+            "slot_id": EXPECTED_SLOT_ID,
+            "error_type": "RuntimeError",
+            "error": "p3_transfer_slot failed with exit code 1",
+            "outer_test_outcomes_opened": False,
+            "policy_selection_completed": False,
+        },
+    )
+
+    report = validate_export(export)
+    assert report["status"] == "failed_attempt_retained"
+    assert report["completed_shadow_fits"] == 0
+    assert report["completed_final_slots"] == 0
+    assert [item["completed_epochs"] for item in report["failed_shadow_rotations"]] == [7, 6, 6]
+    assert report["outer_test_outcomes_opened"] is False
+
+
+def test_failed_slot_refuses_downstream_selection_artifact(tmp_path):
+    export, _ = build_success_export(tmp_path)
+    (export / "kernel_execution.json").unlink()
+    write_json(
+        export / "kernel_failure.json",
+        {
+            "schema_version": 1,
+            "status": "failed_attempt_retained",
+            "stage": "p3_transfer_slot",
+            "source_commit": EXPECTED_COMMIT,
+            "kernel_source_sha256": EXPECTED_KERNEL_SOURCE_SHA256,
+            "slot_id": EXPECTED_SLOT_ID,
+            "error_type": "RuntimeError",
+            "error": "retained failure",
+            "outer_test_outcomes_opened": False,
+            "policy_selection_completed": False,
+        },
+    )
+    for rotation in range(3):
+        attempt = (
+            export
+            / OUTPUT_RELATIVE
+            / "slots"
+            / EXPECTED_SLOT_ID
+            / "shadows"
+            / f"rotation-{rotation}"
+            / "attempt-001"
+        )
+        write_json(
+            attempt / "failure.json",
+            {
+                "schema_version": 1,
+                "task": "P3.05",
+                "slot_id": EXPECTED_SLOT_ID,
+                "rotation": rotation,
+                "status": "failed_attempt_retained",
+                "error_type": "RuntimeError",
+                "error": "retained failure",
+                "completed_epochs": 1,
+                "outer_test_outcomes_opened": False,
+            },
+        )
+
+    with pytest.raises(ValueError, match="forbidden downstream artifacts"):
+        validate_export(export)

@@ -1,15 +1,20 @@
 # CA-JEPA
 
-**13 December P3 transfer dispatch:** the immutable first P3.05 transfer slot
-was published with explicit authorization and accepted as private Kaggle version
-1. The provider still reported `QUEUED` at the seven-hour observation; therefore
-0/240 shadow fits and 0/80 final refits are counted, no outer-test opening is
-observed, and no policy result exists. The launcher binds the exact P1 cache,
-five pretraining checkpoints, protocol and runner hashes. A separate retained-
-export verifier now checks every one-slot receipt and artifact digest and refuses
-policy selection from partial evidence. The full P1.05 matrix remains resource-
-refused at the approved $0 spend cap: 375 shadows alone require a measured
-112.329 T4 GPU-hours with contingency, before 125 final refits.
+**14 December terminal P3 transfer result:** the immutable first P3.05 transfer
+slot reached terminal negative execution evidence. Private Kaggle version 1
+failed before training because the attached dataset was not visible at the
+legacy fixed mount path. An infrastructure-only version-2 repair discovered the
+single manifest matching the frozen SHA-256, admitted all 31 cache records and
+five bound pretraining checkpoints, and started the frozen BF16 slot. All three
+synchronized source-only rotations then failed on non-finite controller-gradient
+norms after 7/6/6 completed epochs. The protocol's frozen failed-shadow rule
+makes the slot and every policy ineligible, so P3.05 is `failed`: 0/240 completed
+shadows, 0/80 final refits, no outer-test opening, and no policy result. The
+independent retained-export validator binds all three failure receipts and
+refuses downstream selection artifacts. No third same-protocol retry was launched.
+The full P1.05 matrix remains resource-refused at the approved $0 spend cap:
+375 shadows alone require a measured 112.329 T4 GPU-hours with contingency,
+before 125 final refits.
 
 **12 December terminal model follow-through:** private Kaggle kernel version 2
 completed all five declared P3 pretraining seeds in 34m29s on Tesla T4. The
@@ -30,15 +35,15 @@ compute-qualification gate after five retained failure/diagnostic versions;
 version 6 reconciled both declared pilot arms on dual Tesla T4 admission. The
 full P1.05 matrix remains resource-refused and ran 0/375 shadows and 0/125 final
 slots. P3.05 has a qualified end-to-end dispatcher with fail-closed hash
-revalidation on resume and retained-export admission. Its first private slot is
-provider-queued, so 0/240 shadows and 0/80 final refits are still counted. P2,
-P4, and P5 remain gated by the independent P0 baseline path.
+revalidation on resume and retained-export admission, but its first private slot
+is now a retained frozen-protocol failure at 0/240 completed shadows and 0/80
+final refits. P2, P4, and P5 remain gated by the independent P0 baseline path.
 The canonical 85-task
 [model checklist](docs/MODEL_EXECUTION_CHECKLIST_20261208.md) is generated from
 the conference-readiness ledger. It preserves dependency gates, failed attempts,
 and external blockers; an unchecked task is not implied complete by planning text.
 The [execution report](docs/MODEL_EXECUTION_REPORT_20261208.md) records the local
-verification, retained version-1 failure, terminal version-2 reconciliation, and
+verification, reconciled P3 pretraining, terminal P3 transfer failure, and
 remaining external gates.
 
 **3 December raw-image automation revision:** all 12 matched segmentation fits,

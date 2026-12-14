@@ -20,13 +20,15 @@ Preparation dates, plate identifiers and well identifiers remain unpublished and
 
 ## P3.05 — Admitted transfer compute
 
-P3.04 is frozen: 75 pretrained-policy slots plus five scratch controls, backed by all five reconciled pretraining checkpoints and 240 inner shadow fits. No outer-test outcome was opened. P3.05 now requires admitted CUDA capacity and immutable per-slot receipts. A queued or partially completed matrix cannot select a policy, and policy selection may use only the three source inner folds from outer fold zero.
+P3.04 is frozen: 75 pretrained-policy slots plus five scratch controls, backed by all five reconciled pretraining checkpoints and 240 inner shadow fits. No outer-test outcome was opened. At initial dispatch P3.05 required admitted CUDA capacity and immutable per-slot receipts. A queued or partially completed matrix could not select a policy, and policy selection could use only the three source inner folds from outer fold zero.
+
+**14 December terminal update:** admitted private Kaggle version 2 verified the exact 31-record cache and five checkpoint hashes, then all three synchronized source-only rotations failed on non-finite controller-gradient norms after 7/6/6 completed epochs. The frozen failed-shadow rule makes the first slot and every policy ineligible. P3.05 is `failed` at 0/240 completed shadows and 0/80 final refits, with no outer-test opening or policy result. It is no longer an external compute blocker; any successor would require an explicitly authorized author/statistician protocol decision rather than a same-protocol retry.
 
 ## P6.01 — Official-model licensing and inputs
 
 **Owner needed:** author/rights reviewer, and PredFormer owner if upstream terms remain absent.  
 **Current evidence:** OpenSTL is hash-bound to Apache-2.0; pinned PredFormer revision `a1493c4` has no root license file even though setup metadata says Apache-2.0. Synthetic qualification is complete, but 0/36 scientific fits ran.  
-**Upstream coordination:** [PredFormer issue #20](https://github.com/yyyujintang/PredFormer/issues/20) requests authoritative license clarification. At the 13 December follow-up it remained open with no assignee, comments, or authoritative response. The inquiry is not permission and does not change the blocked status.
+**Upstream coordination:** [PredFormer issue #20](https://github.com/yyyujintang/PredFormer/issues/20) requests authoritative license clarification. At the 14 December GitHub API follow-up it remained open, unassigned, unlabeled, unchanged since creation, and without comments or an authoritative response. The inquiry is not permission and does not change the blocked status.
 **Required receipt:** authoritative license or written owner permission covering the pinned PredFormer revision and intended redistribution, plus admitted official scientific inputs and dependency/build identities.  
 **Compute decision:** approve a measured H100 pilot budget only after P6.02 is dependency-correct.  
 **Unblocks:** P6.02–P6.08.

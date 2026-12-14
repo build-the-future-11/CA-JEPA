@@ -21,7 +21,8 @@ def test_model_checklist_contains_every_canonical_task():
     for task in ledger["tasks"]:
         assert f"**{task['id']} · {task['status'].upper()}**" in rendered
     assert "independently reconciled 5/5 retained outputs" in rendered
-    assert "accepted as version 1 and remains provider-queued" in rendered
+    assert "all three source-only shadow rotations produced non-finite controller gradients" in rendered
+    assert "- Failed: **1**" in rendered
     assert "prepared but not submitted" not in rendered
 
 

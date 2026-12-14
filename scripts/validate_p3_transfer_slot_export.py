@@ -313,6 +313,55 @@ def _validate_completed_slot(
     return selection, final, summary
 
 
+def _validate_failed_slot(
+    execution: Path, slot: dict[str, Any]
+) -> list[dict[str, Any]]:
+    slot_root = execution / "slots" / EXPECTED_SLOT_ID
+    failures = []
+    for rotation in range(3):
+        path = slot_root / "shadows" / f"rotation-{rotation}" / "attempt-001/failure.json"
+        failure = read_json(path)
+        if not isinstance(failure, dict):
+            raise ValueError(f"Shadow failure {rotation} is malformed")
+        expected = {
+            "schema_version": 1,
+            "task": "P3.05",
+            "slot_id": EXPECTED_SLOT_ID,
+            "rotation": rotation,
+            "status": "failed_attempt_retained",
+            "outer_test_outcomes_opened": False,
+        }
+        for key, expected_value in expected.items():
+            _require_equal(failure.get(key), expected_value, f"Shadow failure {rotation} {key}")
+        completed_epochs = failure.get("completed_epochs")
+        if not isinstance(completed_epochs, int) or completed_epochs < 0:
+            raise ValueError(f"Shadow failure {rotation} has invalid completed epochs")
+        if not isinstance(failure.get("error_type"), str) or not failure["error_type"]:
+            raise ValueError(f"Shadow failure {rotation} has no error type")
+        if not isinstance(failure.get("error"), str) or not failure["error"]:
+            raise ValueError(f"Shadow failure {rotation} has no error message")
+        failures.append(
+            {
+                "rotation": rotation,
+                "completed_epochs": completed_epochs,
+                "error_type": failure["error_type"],
+                "error": failure["error"],
+                "path": str(path.relative_to(execution)),
+                "sha256": sha256(path),
+            }
+        )
+    forbidden = [
+        slot_root / "shadow_selection.json",
+        slot_root / "final_refit/attempt-001/receipt.json",
+        slot_root / "slot_summary.json",
+        execution / "p3_stage1_analysis.json",
+    ]
+    present = [str(path.relative_to(execution)) for path in forbidden if path.exists()]
+    if present:
+        raise ValueError(f"Failed P3 slot contains forbidden downstream artifacts: {present}")
+    return failures
+
+
 def _inventory(directory: Path) -> list[dict[str, object]]:
     return [
         {
@@ -367,7 +416,7 @@ def validate_export(export: Path) -> dict[str, Any]:
             raise ValueError("Kernel failure has no error type")
         if not isinstance(failure.get("error"), str) or not failure["error"]:
             raise ValueError("Kernel failure has no error message")
-        return {
+        report = {
             "schema_version": 1,
             "status": "failed_attempt_retained",
             "validated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -380,6 +429,28 @@ def validate_export(export: Path) -> dict[str, Any]:
             "file_count": len(inventory),
             "inventory": inventory,
         }
+        if failure["stage"] == "p3_transfer_slot":
+            _require_equal(
+                failure.get("outer_test_outcomes_opened"),
+                False,
+                "Failed P3 slot outer-test state",
+            )
+            input_verification = read_json(export / "p1_bound_input_verification.json")
+            checkpoint_verification = read_json(export / "p3_checkpoint_verification.json")
+            _validate_input_verification(input_verification)
+            _validate_checkpoint_verification(checkpoint_verification, protocol)
+            execution = export / OUTPUT_RELATIVE
+            if not execution.is_dir():
+                raise FileNotFoundError(f"Missing retained failed P3 execution tree: {execution}")
+            shadow_failures = _validate_failed_slot(execution, slot)
+            report.update(
+                input_verification=input_verification,
+                checkpoint_verification=checkpoint_verification,
+                failed_shadow_rotations=shadow_failures,
+                completed_shadow_fits=0,
+                completed_final_slots=0,
+            )
+        return report
     kernel = read_json(execution_receipt)
     input_verification = read_json(export / "p1_bound_input_verification.json")
     checkpoint_verification = read_json(export / "p3_checkpoint_verification.json")
@@ -438,8 +509,9 @@ def main() -> int:
     report = validate_export(args.export)
     rendered = json.dumps(report, indent=2, allow_nan=False) + "\n"
     if args.receipt is not None:
-        args.receipt.parent.mkdir(parents=True, exist_ok=False)
-        args.receipt.write_text(rendered, encoding="utf-8")
+        args.receipt.parent.mkdir(parents=True, exist_ok=True)
+        with args.receipt.open("x", encoding="utf-8") as handle:
+            handle.write(rendered)
     sys.stdout.write(rendered)
     return 0 if report["status"] == "passed" else 2
 

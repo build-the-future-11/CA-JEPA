@@ -1,16 +1,21 @@
 # CA-JEPA model execution checklist
 
-**Checklist date:** 8 December 2026  
+**Checklist started:** 8 December 2026
+**Latest evidence update:** 14 December 2026
 **Canonical plan:** [docs/CONFERENCE_READY_PROJECT_PLANS_20261207.md](CONFERENCE_READY_PROJECT_PLANS_20261207.md)  
-**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. `ready`, `planned`, `externally_queued`, and `externally_blocked` tasks remain unchecked.
+**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. Non-passed states, including negative, inconclusive, failed, ready, planned, running, queued, and blocked tasks, remain unchecked.
 
 ## Status summary
 
 - Total tasks: **85**
 - Passed: **24**
+- Negative: **0**
+- Inconclusive: **0**
+- Failed: **1**
 - Ready: **0**
+- Running: **0**
 - Planned: **49**
-- Externally queued: **1**
+- Externally queued: **0**
 - Externally blocked: **11**
 
 ## Execution order
@@ -83,9 +88,9 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 - [x] **P3.04 · PASSED** — Freeze 80-fit transfer stage one (owner: `engineering_and_statistician`; gate: `B`; depends on: P1.03, P3.03)
   - Evidence: `results/conference_ready_20261207/P3/transfer_stage1_v2/p3_transfer_stage1.json`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`
   - Note: Protocol v2 rebinds the unchanged 80-slot transfer matrix to P1 v8 and all five hash-verified P3 checkpoints. The 75 pretrained-policy slots, five scratch controls, 240 inner shadows, policies, seeds, budgets, and outer-test rules are unchanged; 0 transfer slots ran and no outer-test outcome opened.
-- [ ] **P3.05 · EXTERNALLY_QUEUED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
-  - Evidence: `scripts/run_p3_transfer_stage1.py`, `tests/test_p3_transfer_stage1_runner.py`, `scripts/kaggle_p3_transfer_stage1.py`, `configs/conference_ready/p3_transfer_stage1_kaggle_metadata.json`, `tests/test_kaggle_p3_transfer_stage1.py`, `scripts/validate_p3_transfer_slot_export.py`, `tests/test_validate_p3_transfer_slot_export.py`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/local_launcher_readiness.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/external_dispatch_blocker.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/authorization_granted_20261213.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queued.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_01.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_02.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_03.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_04.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_05.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_06.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_07.json`
-  - Note: The historical protocol-disclosure blocker is resolved: the immutable scientific source was published with authorization, and private Kaggle version 1 was accepted for the first declared slot. Kaggle still reported QUEUED at the seven-hour observation, so no fit or scientific result is counted. The launcher binds the exact P1 cache, five hash-verified pretraining checkpoints, frozen P3 protocol/runner bytes, one declared slot and no policy-selection path. The retained-export verifier independently checks every shadow/final artifact hash and refuses partial policy selection. P3.05 remains 0/240 shadows and 0/80 final refits with no observed outer-test opening until terminal output passes admission.
+- [ ] **P3.05 · FAILED** — Run stage one and select policy (owner: `engineering`; gate: `D`; depends on: P3.04)
+  - Evidence: `scripts/run_p3_transfer_stage1.py`, `tests/test_p3_transfer_stage1_runner.py`, `scripts/kaggle_p3_transfer_stage1.py`, `configs/conference_ready/p3_transfer_stage1_kaggle_metadata.json`, `tests/test_kaggle_p3_transfer_stage1.py`, `scripts/validate_p3_transfer_slot_export.py`, `tests/test_validate_p3_transfer_slot_export.py`, `results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/authorization_granted_20261213.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queued.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_terminal_failure.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_submitted.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_terminal_failure.json`, `results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_validation_v2/receipt.json`
+  - Note: Kaggle version 1 terminated before training because the attached private dataset was not visible at the legacy fixed mount path. The infrastructure-only version-2 repair discovered only the manifest with the frozen SHA-256, admitted all 31 cache records and five bound pretraining checkpoints, and began the first frozen slot. All three synchronized source-only rotations then failed on non-finite controller-gradient norms after 7/6/6 completed epochs. The frozen failed-shadow rule makes the slot and every policy ineligible; no same-protocol retry is authorized. P3.05 is failed at 0/240 completed shadows and 0/80 final refits, with no outer-test opening or policy result.
 - [ ] **P3.06 · PLANNED** — Freeze 120-fit transfer stage two (owner: `engineering_and_statistician`; gate: `B`; depends on: P3.05)
 - [ ] **P3.07 · PLANNED** — Run remaining transfer folds (owner: `engineering`; gate: `D`; depends on: P3.06)
 - [ ] **P3.08 · PLANNED** — Analyze representation and forecasting (owner: `engineering_and_statistician`; gate: `D`; depends on: P3.07)
@@ -127,8 +132,8 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 ## P6
 
 - [ ] **P6.01 · EXTERNALLY_BLOCKED** — Resolve official source licenses and dependencies (owner: `engineering_and_author`; gate: `B`; depends on: P0.10)
-  - Evidence: `results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_followup_20261212.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_followup_20261213.json`
-  - Note: PredFormer still lacks an authoritative root license. Upstream issue #20 remained open in Backlog with no assignee, comment, or owner response on 13 December; setup.py metadata does not grant permission, so redistribution and scientific execution remain blocked.
+  - Evidence: `results/conference_ready_20261207/P6/license_dependency_admission_v1/receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_receipt.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_followup_20261212.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_followup_20261213.json`, `results/conference_ready_20261207/P6/license_dependency_admission_v1/owner_inquiry_followup_20261214.json`
+  - Note: PredFormer still lacks an authoritative root license. A fresh GitHub API check on 14 December found upstream issue #20 open, unassigned, unlabeled, unchanged since creation, and without comments or an owner response. setup.py metadata does not grant permission, so redistribution and scientific execution remain blocked.
 - [ ] **P6.02 · PLANNED** — Freeze 36-fit official-model protocol (owner: `engineering_and_statistician`; gate: `B`; depends on: P5.11, P6.01)
 - [ ] **P6.03 · PLANNED** — Qualify H100 and run pilots (owner: `engineering`; gate: `C`; depends on: P6.02)
 - [ ] **P6.04 · PLANNED** — Approve measured resource budget (owner: `author`; gate: `C`; depends on: P6.03)
@@ -181,6 +186,6 @@ P0 foundation → P1–P6 development studies → P7 protected confirmation → 
 
 ## Current execution boundary
 
-The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one is frozen and locally qualified. The first immutable private-Kaggle slot was accepted as version 1 and remains provider-queued; no transfer fit, outer-test opening, or policy result is counted before terminal artifacts pass admission. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
+The five-seed P3 pretraining matrix completed and independently reconciled 5/5 retained outputs. The selected validation-balanced self-supervised MSE is 0.015323 mean across seeds (sample standard deviation 0.000165). P3 transfer stage one reached terminal negative execution evidence: after the dataset-mount repair admitted the exact cache and checkpoints, all three source-only shadow rotations produced non-finite controller gradients. The frozen failure rule makes the slot and policy ineligible; no outer-test outcome opened. The pretraining result is not forecasting or segmentation efficacy. P0 second-host restore, P6 licensing/dependencies, and P7 data/governance/custody inputs remain external gates. The P1 parent folds are verified for exposed development only. No GPU-heavy matrix, confirmation run, release, or submission is complete merely because it appears here.
 
 This file is generated from `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`. Update the ledger only when the required evidence exists, then rerun this generator.

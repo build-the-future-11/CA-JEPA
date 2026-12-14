@@ -22,8 +22,8 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-12-13T15:40:56.490316+00:00",
-  "audit_completed_at_utc": "2026-12-13T15:53:56.390226+00:00",
+  "audit_started_at_utc": "2026-12-14T11:01:12.037221+00:00",
+  "audit_completed_at_utc": "2026-12-14T11:11:44.393215+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -4229,6 +4229,7 @@
     "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/receipt.json",
     "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/receipt.json",
     "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
+    "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_validation_v2/receipt.json",
     "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json",
     "results/conference_ready_20261207/P3/transfer_stage1_v2/receipt.json",
     "results/conference_ready_20261207/P4/mass_parity_v1/receipt.json",
@@ -4288,6 +4289,9 @@
     "results/anatomy_rescue_v2_20261127/failure.json",
     "results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_v1/failure.json",
     "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/version_05_exact_cache_bf16_failure/results/conference_ready_20261207/P1/compute_pilot_cuda_kaggle_v1/failure.json",
+    "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export/p3_transfer_stage1_export_v1/results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-0/attempt-001/failure.json",
+    "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export/p3_transfer_stage1_export_v1/results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-1/attempt-001/failure.json",
+    "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export/p3_transfer_stage1_export_v1/results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-2/attempt-001/failure.json",
     "results/future_shape_fallback_gigadb_20261127_decode_failed/failure.json",
     "results/future_shape_fallback_gigadb_20261127_exact_signflip_interrupted/failure.json",
     "results/future_shape_fallback_gigadb_20261127_incomplete/failure.json",
@@ -5349,6 +5353,26 @@
       "path": "results/conference_ready_20261207/P3/qpi_audit_v1/receipt.json",
       "bytes": 1626,
       "sha256": "adf2e5264ec77bfc617e623b96dd6ddc3859a5b6db8b4be9df558e07059eda02"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export/p3_transfer_stage1_export_v1/results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-0/attempt-001/failure.json",
+      "bytes": 470,
+      "sha256": "8969fc9734c016908c5fa24982151bc5d5b52817205a14254270ef00fc727009"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export/p3_transfer_stage1_export_v1/results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-1/attempt-001/failure.json",
+      "bytes": 470,
+      "sha256": "46732eda5fb5090c1ebcbef5083eebcfc399058585a9c6cda49196e8c3100c78"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export/p3_transfer_stage1_export_v1/results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-2/attempt-001/failure.json",
+      "bytes": 470,
+      "sha256": "55af7c8facbd4e406f7991fa6288976548988f5648647574e8217da66e0d7f40"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_validation_v2/receipt.json",
+      "bytes": 8254,
+      "sha256": "67df10b28aeaa48427a1e2cd7185c76c222b5431f3c362b63b8a7135ccba5d0d"
     },
     {
       "path": "results/conference_ready_20261207/P3/transfer_stage1_v1/receipt.json",

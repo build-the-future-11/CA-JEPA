@@ -2,14 +2,14 @@
 
 **Started:** 8 December 2026  
 **Terminal follow-through:** 12 December 2026  
-**Additional research follow-through:** 13 December 2026  
+**Additional research follow-through:** 14 December 2026
 **Canonical task ledger:** `docs/CONFERENCE_READY_EXECUTION_LEDGER_20261207.json`  
 **Truth rule:** check an item only after its required artifact or external receipt exists. A prepared, queued, running, blocked, or failed task is not complete.
 
 ## A. Reconcile and harden the current workspace
 
 - [x] Inventory the branch, remote relationship, modified files, and untracked evidence.
-- [x] Re-run the complete local test suite: 438 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, retained-export validation, resume-integrity, and ledger-state hardening.
+- [x] Re-run the complete local test suite: 441 tests passed after parent-fold, P1/P2/P3/P4/P5 protocol, compute-pilot registration, portability-audit, explicit FP32-loss, full P1 matrix/baseline/intervention/analysis runners, fail-closed P3 private launcher, transfer-policy, dispatcher, scientific-failure export validation, resume-integrity, and ledger-state hardening.
 - [x] Re-run the repository integrity audit: zero problems; all declared jobs resolved; failed jobs retained.
 - [x] Re-run CI-scoped Ruff and mypy checks.
 - [x] Repair the four additional typing errors exposed by a broader confirmation-module mypy check.
@@ -47,16 +47,21 @@
 - [x] Freeze the 80-slot P3 transfer stage against five verified pretraining checkpoints, three encoder policies, five forecast seeds, and the sealed P1 outer fold.
 - [x] Implement and test the previously missing last-two-encoder-stage transfer policy before freezing P3.04.
 - [x] Implement and qualify the missing P3.05 dispatcher with synchronized three-rotation shadows, aggregate early stopping, outcome-blind rotating final refits, one outer opening per slot, failure retention, fail-closed source-only policy selection, and hash revalidation of every cached receipt and output before resume or reconciliation; 0/320 fits ran.
-- [ ] Complete P3.05 only from admitted, reconciled CUDA evidence; explicit authorization was granted and private Kaggle version 1 accepted the first immutable slot, but the provider still reports it queued, so 0/80 final slots and 0/240 inner shadow fits count.
+- [x] Monitor P3.05 version 1 to terminal `ERROR`, retain its exact export, and classify the missing legacy mount path as a pre-training infrastructure failure with 0/240 completed shadows, 0/80 final refits, and no outer-test opening.
+- [x] Repair only Kaggle mount discovery by matching the frozen dataset-manifest SHA-256, retain the input inventory, and fail on zero or ambiguous matches without changing the source commit, protocol, runner, checkpoints, slot, budgets, privacy, or spend cap.
+- [x] Submit private Kaggle version 2, pull back the exact source and metadata, and independently verify its launcher hash and declared inputs.
+- [x] Reconcile version 2 as a frozen-protocol shadow failure: all 31 cache files and five checkpoint hashes passed admission, but all three source-only rotations hit non-finite controller-gradient norms after 7/6/6 completed epochs; no shadow receipt, final refit, outer-test opening, or policy result exists.
+- [x] Harden the retained-export validator to bind all three shadow-failure receipts, admitted input/checkpoint hashes, zero completed fits, and absence of downstream selection/refit artifacts.
+- [ ] P3.05 is terminal `FAILED`, not complete: the frozen failed-shadow rule makes the first slot and every policy ineligible at 0/240 completed shadows and 0/80 final refits. No same-protocol retry is authorized.
 - [x] Freeze P2.03 as 150 unique slots with 450 inner shadows, fixed contrasts, cycles-per-pixel claim limits, and no outer-test access.
 - [x] Materialize the corrected v3 segmentation physical-unit registry and freeze P5.05 as 75 slots over five nonoverlapping HUVEC folds with SKOV-3 locked.
 - [x] Bind TorchVision 0.29.2's official ResNet-18 DEFAULT/IMAGENET1K_V1 source and 46,830,571-byte weight file by SHA-256 without deserializing it or dispatching P5.
 - [x] Repair the P5.06 task-graph edge so the out-of-order P5.04-P5.05 engineering passes cannot bypass P5.03; P0.12 remains transitively binding.
 - [x] Preserve fail-closed integration checks while allowing portable CI to skip only source-bound data/checkpoint tests when those intentionally excluded artifacts are absent.
-- [x] Re-evaluate P0-P8 readiness after P1/P3 protocol closure; P1.04 and P3.05 are the admitted compute tasks.
+- [x] Re-evaluate P0-P8 readiness after P1/P3 protocol closure; P1.04 and P3.05 were the admitted compute tasks, after which P1.04 passed qualification and P3.05 reached terminal failure.
 - [x] Generate a precise external-blocker packet for tasks that still require a second host, data owner, statistician, custodian, ethics/DTA action, licensing, or author decisions.
 - [x] Check existing data-owner correspondence. A controlled-access DTUA exists, but human execution is required and the offered dataset lacks the biological grouping and outcome metadata needed for P7 confirmation.
-- [x] Verify on 13 December that the current PredFormer default branch still lacks a root license and upstream clarification issue #20 remains in Backlog with no assignee, comment, or owner response. P6.01 remains externally blocked pending authoritative terms.
+- [x] Verify through 14 December that the current PredFormer default branch still lacks a root license and upstream clarification issue #20 remains open, unchanged, unassigned, unlabeled, and without comments or an owner response. P6.01 remains externally blocked pending authoritative terms.
 
 ## D. Deliver the evidence
 
@@ -65,6 +70,7 @@
 - [x] Commit the completed local foundation to `codex/framework-followthrough-20261202` (`47daf62`).
 - [x] Push the branch and verify draft PR #1 reflects the new head.
 - [x] Verify hosted CI on the pushed revision (workflow run `48009375647`, success).
+- [ ] Push the 14 December terminal-failure commits to `https://github.com/build-the-future-11/CA-JEPA.git`; the local branch is ahead of origin and this new private-repository code/evidence egress requires explicit user approval.
 - [x] Leave the PR as draft until independent restore, scientific gates, and author review are complete.
 
 ## External gates that cannot be self-certified
@@ -80,7 +86,7 @@
 - [ ] Admit provider-specific capacity for P1.05; the shadow-only floor is 89.864 T4 GPU-hours (112.329 with contingency) before 125 final refits, while 0/500 fits have run.
 - [x] P3.04 freeze 80 first-fold transfer slots; no outer-test outcome opened.
 - [x] Prepare and qualify a fail-closed private-Kaggle P3.05 first-slot launcher that binds the exact P1 cache, all five pretraining checkpoint hashes, the v2 protocol/runner bytes, and no policy-selection path; its source-commit placeholder intentionally prevents submission.
-- [ ] P3.05 remains externally queued at 0/240 shadows and 0/80 final refits: explicit publication/compute authorization was granted, the immutable scientific source was published, and private Kaggle version 1 accepted the first frozen slot. The provider has not started or completed it; no duplicate submission, policy selection, or outer-test opening occurred.
+- [ ] P3.05 is terminal `FAILED` at 0/240 completed shadows and 0/80 final refits. Version 1 failed before training on the legacy mount path; version 2 admitted the exact dataset/checkpoints but all three source-only rotations produced non-finite controller gradients. The frozen failure rule makes policy selection ineligible; no outer-test outcome opened and no same-protocol retry is authorized.
 - [x] P4.02 freeze five source-parent folds, 12 mass-conserving rule configurations, fixed comparators, endpoints, and stress-use rules without reading outcomes.
 - [ ] P4.03 remains blocked by P0.12; do not open outcomes under the new protocol before the independent restore and baseline freeze.
 - [x] P2.03 freeze six arms across five parent folds and five seeds without reading outer-test outcomes; dispatch remains gated.

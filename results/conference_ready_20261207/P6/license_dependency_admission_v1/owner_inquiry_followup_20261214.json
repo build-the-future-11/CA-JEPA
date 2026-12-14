@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task": "P6.01",
+  "observed_at_utc": "2026-12-14T10:50:50Z",
+  "source": "GitHub API",
+  "repository": "yyyujintang/PredFormer",
+  "issue_number": 20,
+  "url": "https://github.com/yyyujintang/PredFormer/issues/20",
+  "state": "OPEN",
+  "created_at": "2026-12-08T07:25:52Z",
+  "updated_at": "2026-12-08T07:25:52Z",
+  "assignees": [],
+  "labels": [],
+  "comments": [],
+  "authoritative_license_response": false,
+  "status_change": false,
+  "blocker_remains": "The pinned PredFormer revision still lacks authoritative repository license terms or written owner permission. P6.01 remains externally blocked.",
+  "truth_boundary": "An open, unanswered inquiry is neither permission nor a license grant."
+}

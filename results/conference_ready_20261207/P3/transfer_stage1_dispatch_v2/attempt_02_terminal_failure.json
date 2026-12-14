@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "submission_state": "terminal_error",
+  "observed_at_utc": "2026-12-14T10:53:38Z",
+  "provider": "Kaggle",
+  "kernel_version": 2,
+  "actual_kernel_slug": "ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "provider_status": "KernelWorkerStatus.ERROR",
+  "privacy": "private",
+  "allocated_accelerator": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "paid_spend_cap_usd": 0,
+  "source_commit": "4f0607c0432c073cea28d1242666713453378291",
+  "launcher_sha256": "98609ee35eaaf93e9099ce6044fb22b98bae6307576c40732f097d3f115d0fe2",
+  "failure_stage": "p3_transfer_slot",
+  "failure_type": "RuntimeError",
+  "failure_message": "All synchronized source-only shadow rotations encountered non-finite controller-gradient norms after the warm-up boundary.",
+  "classification": "frozen_protocol_shadow_failure",
+  "input_admission": {
+    "dataset_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "verified_records": 31,
+    "all_manifest_file_hashes_match": true,
+    "installed_checkpoint_count": 5,
+    "protocol_sha256": "9487d9dd1edfc694c12dd1cb1c852be2f5e6fcc944b0a4d646167bd51b085539",
+    "runner_sha256": "331c5be14bdde10345f2109fb694ad6f708327964c4d0f2fcffc018afe02a805"
+  },
+  "failed_shadow_rotations": [
+    {
+      "rotation": 0,
+      "completed_epochs": 7,
+      "failure_receipt_sha256": "8969fc9734c016908c5fa24982151bc5d5b52817205a14254270ef00fc727009"
+    },
+    {
+      "rotation": 1,
+      "completed_epochs": 6,
+      "failure_receipt_sha256": "46732eda5fb5090c1ebcbef5083eebcfc399058585a9c6cda49196e8c3100c78"
+    },
+    {
+      "rotation": 2,
+      "completed_epochs": 6,
+      "failure_receipt_sha256": "55af7c8facbd4e406f7991fa6288976548988f5648647574e8217da66e0d7f40"
+    }
+  ],
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false,
+  "retained_export": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_failed_export",
+  "provider_log_sha256": "9c7418cda9004876bc2fa4ccc31b4ab48c0a2b4800e9587c9dc4619f0851bf0c",
+  "independent_validation": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_validation_v2/receipt.json",
+  "independent_validation_sha256": "67df10b28aeaa48427a1e2cd7185c76c222b5431f3c362b63b8a7135ccba5d0d",
+  "validator_sha256": "1a3eada3bf21a3298f5f7207b4c8c98a7e71ec68744806a8d26233e66ddd1511",
+  "protocol_disposition": "The frozen failed-shadow rule retains a non-finite shadow as a failed slot; a policy with any unresolved or non-finite slot is ineligible. No same-protocol retry is authorized.",
+  "truth_boundary": "This is negative execution evidence for the frozen P3.05 slot, not forecasting efficacy. It remains 0/240 completed shadows and 0/80 final refits, with no outer-test opening or policy result."
+}

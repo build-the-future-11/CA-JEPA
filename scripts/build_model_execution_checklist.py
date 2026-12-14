@@ -34,6 +34,13 @@ def render(ledger: dict[str, object]) -> str:
                 "P3 transfer stage one is frozen and locally qualified, but its immutable external "
                 "dispatch remains blocked on an external prerequisite. "
             )
+        elif p3_transfer is not None and p3_transfer["status"] == "failed":
+            transfer_boundary = (
+                "P3 transfer stage one reached terminal negative execution evidence: after the "
+                "dataset-mount repair admitted the exact cache and checkpoints, all three source-only "
+                "shadow rotations produced non-finite controller gradients. The frozen failure rule "
+                "makes the slot and policy ineligible; no outer-test outcome opened. "
+            )
         else:
             transfer_boundary = (
                 "P3 transfer stage one is frozen, while P3.05 remains ready but undispatched pending "
@@ -55,16 +62,22 @@ def render(ledger: dict[str, object]) -> str:
     lines = [
         "# CA-JEPA model execution checklist",
         "",
-        "**Checklist date:** 8 December 2026  ",
+        "**Checklist started:** 8 December 2026",
+        "**Latest evidence update:** 14 December 2026",
         f"**Canonical plan:** [{ledger['source_plan']}](CONFERENCE_READY_PROJECT_PLANS_20261207.md)  ",
         "**Truth rule:** a checked box means the ledger has evidence-backed `passed` status. "
-        "`ready`, `planned`, `externally_queued`, and `externally_blocked` tasks remain unchecked.",
+        "Non-passed states, including negative, inconclusive, failed, ready, planned, running, queued, "
+        "and blocked tasks, remain unchecked.",
         "",
         "## Status summary",
         "",
         f"- Total tasks: **{len(tasks)}**",
         f"- Passed: **{statuses['passed']}**",
+        f"- Negative: **{statuses['negative']}**",
+        f"- Inconclusive: **{statuses['inconclusive']}**",
+        f"- Failed: **{statuses['failed']}**",
         f"- Ready: **{statuses['ready']}**",
+        f"- Running: **{statuses['running']}**",
         f"- Planned: **{statuses['planned']}**",
         f"- Externally queued: **{statuses['externally_queued']}**",
         f"- Externally blocked: **{statuses['externally_blocked']}**",
