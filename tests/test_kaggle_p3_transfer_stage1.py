@@ -12,9 +12,9 @@ METADATA = (
     / "conference_ready"
     / "p3_transfer_stage1_kaggle_metadata.json"
 )
-EXPECTED_SHA256 = "0973f711858221fc9687ef39aad24849893199dffb291aeeb42c423cf3a91910"
+EXPECTED_SHA256 = "98609ee35eaaf93e9099ce6044fb22b98bae6307576c40732f097d3f115d0fe2"
 EXPECTED_METADATA_SHA256 = (
-    "f2f0510fcd5a04278fd97ca9c230a46f44aa0499895c4d6564faf6e2d84c2a26"
+    "6864ec48449f1980ab22ccfba048b0a68db09989acb66bfed800959f16070807"
 )
 
 
@@ -78,6 +78,20 @@ def test_launcher_binds_exact_protocol_runner_and_five_checkpoints():
     assert source.index('stage = "install_pretraining_checkpoints"') < source.index(
         'stage = "p3_transfer_slot"'
     )
+
+
+def test_launcher_discovers_the_one_hash_bound_dataset_mount():
+    source = SCRIPT.read_text()
+
+    assert "def kaggle_input_inventory" in source
+    assert "def discover_bound_dataset" in source
+    assert 'root.rglob("manifest.json")' in source
+    assert "file_sha256(manifest) == EXPECTED_MANIFEST_SHA256" in source
+    assert "if len(candidates) != 1" in source
+    assert source.index('stage = "discover_frozen_dataset"') < source.index(
+        'stage = "verify_frozen_dataset"'
+    )
+    assert '"mounted_directory": str(directory)' in source
 
 
 def test_launcher_runs_only_the_first_frozen_slot_and_never_selects_policy():

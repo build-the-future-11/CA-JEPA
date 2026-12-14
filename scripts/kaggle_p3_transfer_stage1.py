@@ -26,9 +26,8 @@ OUTPUT = PROJECT / OUTPUT_RELATIVE
 # published and the scientific runner passed local and hosted verification.
 EXPECTED_COMMIT = "4f0607c0432c073cea28d1242666713453378291"
 SLOT_ID = "outer-0-frozen-pre-101-forecast-11"
-FROZEN_DATASET = Path(
-    "/kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213"
-)
+INPUT_ROOT = Path("/kaggle/input")
+FROZEN_DATASET_SLUG = "ca-jepa-p1-frozen-processed-cache-20261213"
 EXPECTED_MANIFEST_SHA256 = (
     "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a"
 )
@@ -70,6 +69,33 @@ def validate_expected_commit() -> str:
     return EXPECTED_COMMIT
 
 
+def kaggle_input_inventory(root: Path) -> dict[str, object]:
+    directories = sorted(path.name for path in root.iterdir() if path.is_dir())
+    manifests = sorted(str(path.relative_to(root)) for path in root.rglob("manifest.json"))
+    return {
+        "schema_version": 1,
+        "input_root": str(root),
+        "top_level_directories": directories,
+        "manifest_candidates": manifests,
+    }
+
+
+def discover_bound_dataset(root: Path) -> Path:
+    preferred = root / FROZEN_DATASET_SLUG
+    candidates = []
+    for manifest in sorted(root.rglob("manifest.json")):
+        if file_sha256(manifest) == EXPECTED_MANIFEST_SHA256:
+            candidates.append(manifest.parent)
+    if preferred in candidates:
+        return preferred
+    if len(candidates) != 1:
+        raise FileNotFoundError(
+            "Expected exactly one mounted frozen dataset with manifest "
+            f"{EXPECTED_MANIFEST_SHA256}; observed {[str(path) for path in candidates]}"
+        )
+    return candidates[0]
+
+
 def verify_bound_dataset(directory: Path) -> dict[str, object]:
     if not directory.is_dir():
         raise FileNotFoundError(f"Missing frozen Kaggle dataset: {directory}")
@@ -105,6 +131,7 @@ def verify_bound_dataset(directory: Path) -> dict[str, object]:
         "schema_version": 1,
         "dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
         "dataset_version": 1,
+        "mounted_directory": str(directory),
         "manifest_sha256": observed_manifest_sha256,
         "verified_record_count": len(records),
         "all_manifest_file_hashes_match": True,
@@ -244,10 +271,12 @@ environment = {
     "nvidia_smi": command_output(["nvidia-smi"]),
 }
 write_json(EXPORT / "p3_kaggle_environment.json", environment)
-stage = "authorization_gate"
+stage = "inventory_kaggle_inputs"
 observed_commit: str | None = None
 runner_stdout = ""
 try:
+    write_json(EXPORT / "kaggle_input_inventory.json", kaggle_input_inventory(INPUT_ROOT))
+    stage = "authorization_gate"
     expected_commit = validate_expected_commit()
     if not torch.cuda.is_available():
         raise RuntimeError("Kaggle did not allocate CUDA; refusing CPU fallback")
@@ -278,12 +307,14 @@ try:
     if observed_commit != expected_commit:
         raise RuntimeError(f"Unexpected source commit: {observed_commit}")
 
+    stage = "discover_frozen_dataset"
+    frozen_dataset = discover_bound_dataset(INPUT_ROOT)
     stage = "verify_frozen_dataset"
-    input_verification = verify_bound_dataset(FROZEN_DATASET)
+    input_verification = verify_bound_dataset(frozen_dataset)
     write_json(EXPORT / "p1_bound_input_verification.json", input_verification)
     processed_data = PROJECT / "data/public/processed_index_256"
     processed_data.parent.mkdir(parents=True, exist_ok=True)
-    processed_data.symlink_to(FROZEN_DATASET, target_is_directory=True)
+    processed_data.symlink_to(frozen_dataset, target_is_directory=True)
 
     stage = "install_pretraining_checkpoints"
     checkpoint_verification = install_bound_checkpoints(PROJECT, Path("/kaggle/input"))

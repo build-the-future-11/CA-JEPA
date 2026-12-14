@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "failed_attempt_retained",
+  "stage": "verify_frozen_dataset",
+  "source_commit": "4f0607c0432c073cea28d1242666713453378291",
+  "kernel_source_sha256": "0973f711858221fc9687ef39aad24849893199dffb291aeeb42c423cf3a91910",
+  "slot_id": "outer-0-frozen-pre-101-forecast-11",
+  "error_type": "FileNotFoundError",
+  "error": "Missing frozen Kaggle dataset: /kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213",
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false
+}
