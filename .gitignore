@@ -26,6 +26,7 @@ results/*
 !results/external_endpoint_image_ablation_v2_20261125/
 !results/external_endpoint_image_ablation_v2_20261125/**
 work/
+.ci-protocol-check/
 *.pt
 data/public/source/*.tar.gz
 data/public/source/recheck/

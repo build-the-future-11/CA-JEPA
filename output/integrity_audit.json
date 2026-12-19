@@ -22,8 +22,8 @@
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: manuscript/main.tex; the retained v3 PDF hash remains checked and v4 inputs are bound separately",
     "results/manuscript_build_v3.json: historical manuscript input changed after the v3 receipt: scripts/update_fourier_summary.py; the retained v3 PDF hash remains checked and v4 inputs are bound separately"
   ],
-  "audit_started_at_utc": "2026-12-14T11:01:12.037221+00:00",
-  "audit_completed_at_utc": "2026-12-14T11:11:44.393215+00:00",
+  "audit_started_at_utc": "2026-12-19T14:06:02.404891+00:00",
+  "audit_completed_at_utc": "2026-12-19T14:12:33.124156+00:00",
   "execution_complete": true,
   "verified_training_receipts": 485,
   "source_snapshots_verified": 31,
@@ -4191,6 +4191,7 @@
     "results/completion_diagnostics_20261201/receipt.json",
     "results/completion_refit_baselines_20261201/receipt.json",
     "results/completion_refit_neural_20261201/receipt.json",
+    "results/conference_ready_20261207/P0/local_verification_20261219/receipt.json",
     "results/conference_ready_20261207/P1/analysis_protocol_v1/receipt.json",
     "results/conference_ready_20261207/P1/analysis_readiness_v1/receipt.json",
     "results/conference_ready_20261207/P1/baseline_protocol_v1/receipt.json",
@@ -5003,6 +5004,11 @@
       "path": "results/completion_refit_neural_20261201/receipt.json",
       "bytes": 6578,
       "sha256": "4413d6ccd719caf2881a0355d79d5cee83b4635742d183b059ae28285aee9cc2"
+    },
+    {
+      "path": "results/conference_ready_20261207/P0/local_verification_20261219/receipt.json",
+      "bytes": 2603,
+      "sha256": "fdb3dcc38044ad28d5e1dc0d5b89d706f80b34ea257f63dc79c6fc7ea60e1625"
     },
     {
       "path": "results/conference_ready_20261207/P1/analysis_protocol_v1/receipt.json",
