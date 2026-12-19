@@ -70,7 +70,7 @@
 - [x] Commit the completed local foundation to `codex/framework-followthrough-20261202` (`47daf62`).
 - [x] Push the branch and verify draft PR #1 reflects the new head.
 - [x] Verify hosted CI on the pushed revision (workflow run `48009375647`, success).
-- [ ] Push the 14 December terminal-failure commits to `https://github.com/build-the-future-11/CA-JEPA.git`; the local branch is ahead of origin and this new private-repository code/evidence egress requires explicit user approval.
+- [ ] Push the retained terminal-failure and verification commits to `https://github.com/build-the-future-11/CA-JEPA.git`; the local branch is ahead of the authenticated public origin and code/evidence publication still requires explicit user approval.
 - [x] Leave the PR as draft until independent restore, scientific gates, and author review are complete.
 
 ## External gates that cannot be self-certified

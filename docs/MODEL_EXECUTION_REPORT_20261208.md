@@ -28,7 +28,7 @@ Local engineering verification passed:
   training receipts, 459 usable non-smoke training runs, 12 separately verified
   raw-automation receipts, two separately verified P1 CUDA qualification arms,
   no missing declared runs, and retained failed runs.
-- Draft PR [#1](https://github.com/build-the-future-11/CA-JEPA/pull/1) remains open at the prior remote head. The 14 December terminal-failure commits are local-only because publishing new private-repository code and evidence to `origin` requires explicit user approval.
+- Draft PR [#1](https://github.com/build-the-future-11/CA-JEPA/pull/1) remains open at the prior remote head. The retained terminal-failure and verification commits are local-only because publishing code and evidence to the authenticated public `origin` requires explicit user approval.
   Two duplicate hosted runs at the P4 protocol revision failed because seven
   integration tests attempted to load source-bound manifests, caches, and
   pretrained checkpoints intentionally excluded from a portable checkout. The

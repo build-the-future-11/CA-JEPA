@@ -12,8 +12,8 @@ count as completed research. Retain failures and do not open sealed outcomes ear
 - The canonical ledger contains 85 tasks: 24 `passed`, 49 `planned`, 11
   `externally_blocked`, and one `failed` (P3.05).
 - The working tree was clean and `git diff --check` passed on 19 December.
-- The branch is two commits ahead of `origin/codex/framework-followthrough-20261202`:
-  `57327e9` and `2cbd6d6`, both retaining the P3 terminal failure evidence.
+- The unpushed set includes `57327e9` and `2cbd6d6`, which retain the P3
+  terminal-failure evidence, plus the 19 December verification record.
 - A fresh Python 3.11 environment was recreated from `uv.lock` on 19 December.
   The full suite passed 441 tests in 183.47 seconds with 84% combined
   statement/branch coverage. Source-wide and CI-scoped Ruff passed, mypy passed
@@ -26,7 +26,7 @@ count as completed research. Retain failures and do not open sealed outcomes ear
 
 | Priority | Gate | Owner | Exact action | Required evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Publish retained record | Ryan/release authority | Authorize push of the two local commits to the existing private origin; keep PR #1 draft. | Remote commit SHAs and PR head. |
+| 1 | Publish retained record | Ryan/release authority | Authorize push of the unpushed commits to the authenticated public origin; keep PR #1 draft. | Remote commit SHAs and PR head. |
 | 2 | P0.11 independent restore | Independent reviewer | Restore the committed portable package on a clean, separately administered host. | Host identity, package/manifest hashes, install/test/audit transcripts, coverage, and independence statement. |
 | 3 | P0.12 baseline freeze | Author | Freeze the baseline only after P0.11 succeeds. | Signed decision recording commit, lockfile, package/data hashes, and protocol versions. |
 | 4 | P1.05 capacity | Provider + budget authority | Admit durable private capacity for the frozen 500-fit P1 matrix. | Provider, spend cap, privacy/storage terms, job receipt, and authorization. |
