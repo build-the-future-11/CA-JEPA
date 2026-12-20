@@ -34,7 +34,14 @@ def test_frozen_protocol_and_terminal_pilot_bind_all_125_slots():
 
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(runner, "sha256", offline_sha256)
+        frozen_source = runner.read_json(runner.PROTOCOL)["bindings"]["source_tree_sha256"]
+        # Test historical artifacts against their declared source fixture;
+        # updated development code must never inherit admission to this freeze.
+        patch.setattr(runner, "source_tree_sha256", lambda: frozen_source)
         protocol = runner.verify_protocol()
+        patch.setattr(runner, "source_tree_sha256", lambda: "changed-source")
+        with pytest.raises(ValueError, match="source-tree binding changed"):
+            runner.verify_protocol()
     assert protocol["revision"] == 8
     assert len(protocol["slots"]) == 125
     assert len({slot["slot_id"] for slot in protocol["slots"]}) == 125

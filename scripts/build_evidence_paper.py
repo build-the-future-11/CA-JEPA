@@ -35,7 +35,8 @@ INPUTS = {
     "pretraining_protocol": EVIDENCE / "P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/protocol.json",
     "transfer": EVIDENCE / "P3/transfer_stage1_dispatch_v2/attempt_02_terminal_failure.json",
     "transfer_validation": EVIDENCE / "P3/transfer_stage1_dispatch_v2/attempt_02_validation_v2/receipt.json",
-    "verification": EVIDENCE / "P0/final_review_20261220/verification.json",
+    "verification": EVIDENCE / "P0/model_hardening_20261220/verification.json",
+    "numerics": EVIDENCE / "P0/model_hardening_20261220/attempt_001.json",
 }
 
 
@@ -94,6 +95,26 @@ def build(output: Path) -> dict:
     require(evidence["p6_inquiry"]["comments"] == [], "License inquiry requires fresh review")
     verification = evidence["verification"]
     require(verification["status"] == "passed", "Engineering checks incomplete")
+    numerics = evidence["numerics"]
+    require(numerics["status"] == "passed", "Numerical qualification incomplete")
+    require(numerics["evidence_type"] == "synthetic_cpu_numerical_qualification_only",
+            "Numerical qualification evidence type changed")
+    require(not numerics["outer_test_outcomes_opened"] and not numerics["scientific_dispatch_admitted"],
+            "Numerical qualification must not admit a scientific study")
+    cases = numerics["training_cases"]
+    expected_cases = {(capacity, policy, precision, seed)
+                      for capacity, seeds in (("compact", (11, 23, 37)), ("full", (11,)))
+                      for policy in ("all", "frozen", "last_two_stages")
+                      for precision in ("fp32", "bf16") for seed in seeds}
+    require(len(cases) == 24 and {(c["capacity"], c["encoder_policy"], c["precision"], c["seed"])
+                                for c in cases} == expected_cases, "Numerical qualification matrix changed")
+    require(all(c["status"] == "passed" and len(c["steps"]) == c["steps_planned"] for c in cases)
+            and sum(len(c["steps"]) for c in cases) == 102, "Incomplete numerical update accounting")
+    require(all(c["parameters"] == 6021391 for c in cases if c["capacity"] == "full"),
+            "Full-capacity numerical qualification has changed")
+    require(len(numerics["likelihood_cases"]) == 8 and all(c["first_finite"] and c["second_finite"]
+            for c in numerics["likelihood_cases"]), "Likelihood derivative checks incomplete")
+    require(numerics["gradient_norm_case"]["passed"], "Gradient norm qualification failed")
 
     output.mkdir(parents=True, exist_ok=True)
     source_files = sorted(p for p in PREVIOUS.rglob("*") if p.suffix in {".tex", ".png"})
@@ -184,7 +205,8 @@ def build(output: Path) -> dict:
     result = {"schema_version": 1, "status": "generated_development_manuscript",
               "date": "2026-12-20", "input_sha256": bindings, "output_sha256": artifact_hashes,
               "ledger_counts": dict(counts), "scientific_program_complete": False,
-              "new_fits_executed_by_build": 0, "outer_outcomes_opened_by_build": False}
+              "new_fits_executed_by_build": 0, "outer_outcomes_opened_by_build": False,
+              "synthetic_numerical_configurations": len(cases), "synthetic_paired_updates": 102}
     (output / "evidence_bindings.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result
 

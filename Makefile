@@ -1,9 +1,17 @@
-.PHONY: test engineering public full-public fourier paper audit package preprint replay-preprint
+.PHONY: test check qualify-numerics engineering public full-public fourier paper paper-current audit package preprint replay-preprint
 PYTHON ?= .venv/bin/python
 OUT ?= results/reproduced_engineering
 FOURIER_OUT ?= results/reproduced_fourier
+NUMERICS_OUT ?= results/reproduced_training_numerics/report.json
 test:
 	$(PYTHON) -m pytest -q
+check:
+	$(PYTHON) -m ruff check src tests experiments scripts/qualify_training_numerics.py
+	$(PYTHON) -m mypy src/ca_jepa
+	OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 $(PYTHON) -m coverage run -m pytest -q
+	$(PYTHON) -m coverage report --fail-under=80
+qualify-numerics:
+	$(PYTHON) scripts/qualify_training_numerics.py --output $(NUMERICS_OUT)
 engineering:
 	$(PYTHON) -m ca_jepa.cli suite --config configs/engineering.yaml --output $(OUT)
 	$(PYTHON) scripts/summarize_suite.py $(OUT)
@@ -18,6 +26,10 @@ paper:
 	$(PYTHON) scripts/update_fourier_summary.py
 	cd manuscript && tectonic --keep-logs --outdir ../output/pdf main.tex
 	cp output/pdf/main.pdf output/pdf/CA_JEPA_Revised_v4.pdf
+paper-current:
+	$(PYTHON) scripts/build_evidence_paper.py
+	cd manuscript/evidence_20261220 && tectonic --keep-logs --outdir ../../output/pdf main.tex
+	cp output/pdf/main.pdf output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf
 audit:
 	$(PYTHON) scripts/audit_repository.py
 package:

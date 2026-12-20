@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "pages": 26,
+  "all_pages_rendered_and_visually_inspected": true,
+  "visual_findings": "No clipping, overlaps, missing figures, or unreadable table layout observed",
+  "latex_warnings": 0,
+  "portable_bundle_rebuild_text_identical": true,
+  "source_regeneration_identical": true,
+  "pdf": "output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf",
+  "pdf_sha256": "b14159843292f70ab840bb9f86461b979e3f0e0562679e938b00b15c4ecb9c37",
+  "tex_bundle": "output/paper/CA_JEPA_Consolidated_Development_20261220_TeX.zip",
+  "tex_bundle_sha256": "d4397ebd12b7da21f721586e09c5033f62b2cd26c006286ec42753cf117fb6c3",
+  "source_binding_sha256": "ba7115ca2b102dcb0302ec7a6f5bd21b08a7be6d236dd592f738ef338aed20ec",
+  "page_text_sha256": "20edf115a9ada199da24ab3a1b2a063b0ee5d2f0d0f49af18dc296a3b37ef5a0",
+  "source_files": 25,
+  "pdf_bytes": 305074,
+  "tex_bundle_bytes": 174333
+}

@@ -64,22 +64,39 @@ def hierarchical_mean(values, valid, batch):
 
 def outcome_nll(output, target, *, scale=1.0, hurdle=True, raw_scale=True):
     """Full hurdle lognormal mixture NLL and separately anchored branch NLLs."""
+    # Likelihood arithmetic needs at least FP32 even under model autocast.
+    # Keep FP64 inputs in FP64 for numerical verification and high precision use.
+    dtype = torch.promote_types(target.dtype, torch.float32)
+    for name in ("mu", "sigma", "weights", "zero_logit"):
+        if name in output:
+            dtype = torch.promote_types(dtype, output[name].dtype)
+    target = target.to(dtype=dtype)
+    mu, sigma = output["mu"].to(dtype=dtype), output["sigma"].to(dtype=dtype)
     positive = target > 0
     safe_target = target.clamp_min(torch.finfo(target.dtype).tiny)
+    if hurdle:
+        # At zero only the atom's log probability is defined. Evaluating the
+        # unused positive density at log(tiny) can overflow before torch.where
+        # masks it, poisoning first/second derivatives of an otherwise finite
+        # zero-outcome loss. Use benign operands on that inactive branch.
+        safe_target = torch.where(positive, safe_target, torch.full_like(target, scale))
+        mu = torch.where(positive[..., None], mu, torch.zeros_like(mu))
+        sigma = torch.where(positive[..., None], sigma, torch.ones_like(sigma))
     transformed = (safe_target / scale).log()
-    z = (transformed[..., None] - output["mu"]) / output["sigma"]
-    log_density = -0.5 * z.square() - output["sigma"].log() - 0.5 * math.log(2 * math.pi)
+    z = (transformed[..., None] - mu) / sigma
+    log_density = -0.5 * z.square() - sigma.log() - 0.5 * math.log(2 * math.pi)
     if raw_scale:
         log_density = log_density - safe_target.log()[..., None]
-    weights = output["weights"]
+    weights = output["weights"].to(dtype=dtype)
     fallback = torch.zeros_like(weights)
     fallback[..., 0] = 1
     weights = torch.where(weights.sum(-1, keepdim=True) > 0, weights, fallback)
     log_weights = torch.where(weights > 0, weights.clamp_min(torch.finfo(target.dtype).tiny).log(), -torch.inf)
     mixture = torch.logsumexp(log_weights + log_density, -1)
     if hurdle:
-        log_zero = F.logsigmoid(output["zero_logit"])
-        log_positive = F.logsigmoid(-output["zero_logit"])
+        zero_logit = output["zero_logit"].to(dtype=dtype)
+        log_zero = F.logsigmoid(zero_logit)
+        log_positive = F.logsigmoid(-zero_logit)
         mix_nll = -torch.where(positive, log_positive + mixture, log_zero)
         branch_nll = -torch.where(positive[..., None], log_positive[..., None] + log_density,
                                   log_zero[..., None])
@@ -89,7 +106,7 @@ def outcome_nll(output, target, *, scale=1.0, hurdle=True, raw_scale=True):
 
 
 def primary_components(model, batch, output):
-    raw_target = batch["target"].to(output["mu"])
+    raw_target = batch["target"].to(device=output["mu"].device)
     mask = batch["target_mask"].bool()
     if (~torch.isfinite(raw_target) & mask).any():
         raise ValueError("Observed outcomes must be finite; missing values need a false mask")
@@ -122,10 +139,12 @@ def protected_score(model, batch, output=None, config=None):
 
 def branch_point_error(model, output, target, mask):
     """Exact component medians; this auxiliary point score is not a mixture median."""
-    p0=output["zero_logit"].sigmoid() if model.config.hurdle else torch.zeros_like(target)
+    dtype = torch.promote_types(torch.promote_types(target.dtype, output["mu"].dtype), torch.float32)
+    target = target.to(dtype=dtype)
+    p0=output["zero_logit"].to(dtype=dtype).sigmoid() if model.config.hurdle else torch.zeros_like(target)
     q=((.5-p0)/(1-p0).clamp_min(1e-7)).clamp(1e-6,1-1e-6)
     z=math.sqrt(2)*torch.erfinv(2*q-1)
-    positive=model.config.outcome_scale*torch.exp((output["mu"]+output["sigma"]*z[...,None]).clamp(-30,30))
+    positive=model.config.outcome_scale*torch.exp((output["mu"].to(dtype=dtype)+output["sigma"].to(dtype=dtype)*z[...,None]).clamp(-30,30))
     medians=torch.where((p0<.5)[...,None],positive,0.)
     per_horizon=masked_mean((medians-target[...,None]).abs()/model.config.outcome_scale,
                            output["available"][:,None,:].expand_as(medians))
@@ -161,7 +180,7 @@ def loss_bundle(model, batch, output=None, *, config=None, weight_mode="context"
     auxiliary = [zero, zero, zero]
     eligible = torch.zeros(b, 3, device=target.device, dtype=torch.bool)
     if enabled_aux[0] and "future_images" in batch:
-        future_images = torch.nan_to_num(batch["future_images"].to(target))
+        future_images = torch.nan_to_num(batch["future_images"].to(batch["images"]))
         future_mask = batch.get("future_image_mask", torch.ones(b, k, device=target.device, dtype=torch.bool)).bool()
         future_mask = future_mask & output["available"][:, 0, None]
         with torch.no_grad():

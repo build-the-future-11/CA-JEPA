@@ -125,6 +125,43 @@ a separate development study requiring a newly frozen, reviewed decision.
 The present paper makes no claim about the failure's unique causal mechanism.
 Its failure records and failed-protocol identity remain immutable.
 
+\subsection{Post-freeze numerical qualification}
+Subsequent implementation checks reproduce a zero-outcome derivative defect:
+the float16 hurdle loss is finite while its first and second derivatives are
+non-finite at positive-component scale 0.01. The inactive lognormal density
+was evaluated at a tiny surrogate target before masking. The revised loss
+evaluates likelihood arithmetic in at least FP32 and gives the inactive
+positive branch benign operands, preserving the zero-atom likelihood and
+zero gradients into its unused component parameters. All eight combinations
+of zero/positive targets and FP16/BF16/FP32/FP64 inputs now have finite first
+and second derivatives. Separate FP64 finite-difference checks verify first
+and second derivatives on a mixed zero/positive batch.
+
+A second constructed case uses finite FP32 gradients $(3,4)\times10^{30}$.
+The standard FP32 norm overflows; FP64 accumulation gives a finite norm near
+$5\times10^{30}$ and clips to $(0.6,0.8)$. The controller update now uses this
+stable accumulation and explicitly rejects non-finite entries. Additional
+checks identify whether failure first occurs in the inner objective, inner
+gradient, look-ahead parameters, outer score, or controller gradient. Invalid
+updates stop before the controller optimizer step.
+
+The retained CPU-only synthetic qualification covers 24 configurations and
+102 paired model/controller updates. Compact models use seeds 11, 23, and 37
+for five updates each; the registered 6,021,391-parameter temporal model uses
+seed 11 for two updates each. Both capacities cross FP32/BF16 with frozen,
+last-two-stage, and fully trainable encoders. Every configuration completes
+with finite checked losses and gradients and retains the configured residual
+bound. Fitting and meta groups are disjoint and swap roles between updates.
+Inputs are synthetic $16\times16$ fields; full parameter capacity does not
+mean full-resolution biological validation.
+
+These tests establish the stated local numerical behavior, not improved
+forecasting accuracy, CUDA stability, or the unique cause of the retained P3
+failure. They use random initialization rather than the QPI checkpoints.
+The original P1/P3 source hashes and failed P3 records remain unchanged;
+their dispatchers reject this changed implementation. A reviewed successor
+freeze and admitted compute are still required for a new scientific run.
+
 \subsection{Remaining experiments and interpretation}
 The spectral design declares 150 final slots and 450 inner shadows, with
 exact P1 baseline-reuse checks and matched spatial filters. Its frequency

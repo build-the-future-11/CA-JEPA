@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+import scripts.run_p1_compute_pilot as pilot_runner
 from ca_jepa.biological import read_units
 from scripts.run_p1_compute_pilot import (
     DATASET,
@@ -17,7 +18,11 @@ from scripts.run_p1_compute_pilot import (
     not (DATASET / "manifest.json").exists(),
     reason="source-bound 256px data manifest is intentionally absent from the portable checkout",
 )
-def test_p1_pilot_inputs_bind_current_protocol_and_registry():
+def test_p1_pilot_inputs_bind_frozen_protocol_and_registry(monkeypatch):
+    frozen = json.loads(pilot_runner.PROTOCOL.read_text())["bindings"]["source_tree_sha256"]
+    # Isolate historical artifact validation from later development code.
+    # Production verify_inputs still enforces the exact frozen source digest.
+    monkeypatch.setattr(pilot_runner, "source_tree_sha256", lambda: frozen)
     protocol, _, registry = verify_inputs()
     assert protocol["status"] == "frozen_not_dispatched"
     assert registry["model_config"]["metadata_dim"] == 3
@@ -26,6 +31,9 @@ def test_p1_pilot_inputs_bind_current_protocol_and_registry():
         "outer-0-bounded_numerical-seed-11",
         "outer-0-bounded_temporal_ca_jepa-seed-11",
     }
+    monkeypatch.setattr(pilot_runner, "source_tree_sha256", lambda: "changed-source")
+    with pytest.raises(ValueError, match="source tree changed"):
+        verify_inputs()
 
 
 def test_p1_pilot_rotation_seals_outer_test():

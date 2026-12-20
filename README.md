@@ -1,14 +1,27 @@
 # CA-JEPA
 
-**20 December consolidated development manuscript:** the
-[26-page paper](output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf) now
+**20 December model numerics and repository revision:** the hurdle likelihood
+now avoids NaN derivatives at zero outcomes in low precision. Controller
+clipping uses stable norm accumulation and reports the first invalid stage.
+All 24 synthetic CPU configurations pass (102 paired updates), including
+the full 6,021,391-parameter temporal model, three encoder policies, and
+FP32/BF16. These checks do not establish biological efficacy or resolve the
+earlier P3 failure. The unchanged frozen dispatchers reject the new source
+until a successor protocol is reviewed. See the
+[implementation, results, and reproduction guide](docs/REPOSITORY_READINESS_20261220.md).
+CI now uses `uv.lock`; run `make check`, `make qualify-numerics`, and
+`make paper-current` for the maintained verification paths.
+
+**Consolidated development manuscript:** the
+[paper](output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf) now
 integrates the historical area, shape, and raw-image experiments with all five
-completed QPI pretraining seeds and the terminal P3 transfer failure. The
+completed QPI pretraining seeds, the terminal P3 transfer failure, and the
+post-freeze numerical qualification. The
 [editable TeX](manuscript/evidence_20261220/main.tex),
 [evidence-bound generator](scripts/build_evidence_paper.py), and
 [delivery and reproduction notes](docs/PAPER_AND_CODE_DELIVERY_20261220.md)
 retain the distinction between completed, failed, and unexecuted studies.
-Fresh local verification passes 441 tests at 84% aggregate statement/branch
+Fresh local verification passes 465 tests at 84.179% aggregate statement/branch
 coverage, plus Ruff and mypy. This is a development paper: the full experimental
 program remains incomplete (24 passed, 49 planned, 11 externally blocked,
 and one failed ledger task). No new scientific fit or outer outcome opening

@@ -22,9 +22,10 @@
     "manuscript/automation_20261203/generated/nested.tex": "da190949059553e2911c44179d6f0d033989092d079fe9d232cb6930cbed9066",
     "manuscript/automation_20261203/generated/series.tex": "ac3fd6debeea26dffd80c767456f1dabb0e16dbc29c048a1422f62039e01a4ec",
     "manuscript/automation_20261203/main.tex": "d207b84c66fe38e9d23c76f3e7c750b52e52ee5b980008a938c37b0e192c5f39",
-    "manuscript/templates/evidence_20261220.tex": "e90a61cd38055db6a8257fe9f17cf3b6ca1e1f74b911ffa066ad95c2890b1440",
+    "manuscript/templates/evidence_20261220.tex": "1a75045041ec8785481d30895eb16aafe5f1478ad0e2163dc0a7abdd70a33ac7",
     "results/conference_ready_20261207/P0/final_review_20261220/license_inquiry.json": "3157e6a79909dd119936fe4efd961c2dd3ebf7bcb3fd46e984db0a790dc5f406",
-    "results/conference_ready_20261207/P0/final_review_20261220/verification.json": "44f1bd0e6412a972f144498ff17b737093c829bb6d2ee4feae01cfb2f69d73d9",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/attempt_001.json": "bda48672f20d3dd1329812572bf297cb55d8d49d2d448c943d9f0fcd4aba3d66",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/verification.json": "8c61c8495dfe11503121d98844c5393f98cbeddfc280adc53e15b7a423e45861",
     "results/conference_ready_20261207/P1/analysis_protocol_v1/p1_analysis.json": "29754e67f61ecfd6f9b08ee002c23220260356f2a4fc77fdbd548f7525c25753",
     "results/conference_ready_20261207/P1/intervention_protocol_v1/p1_interventions.json": "98232c94144839ddc71bf60f23bcc153714ee7b1ed317ed9b3c59ef84248a3d4",
     "results/conference_ready_20261207/P1/parent_folds_v2/receipt.json": "b5f74ee0674234e0f199de82b9da6c7352a7a5ec6583d5f46fdd954e4f43268e",
@@ -37,7 +38,7 @@
     "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_02_validation_v2/receipt.json": "67df10b28aeaa48427a1e2cd7185c76c222b5431f3c362b63b8a7135ccba5d0d",
     "results/conference_ready_20261207/P4/protocol_v1/p4_protocol.json": "9f968651f5e5cd40f11b648a7ad03ecb388bab3242e87c7f908e9456be819164",
     "results/conference_ready_20261207/P5/architecture_protocol_v1/p5_architecture_protocol.json": "f1c37ce18734b32779a56bdb287674ca913e6d5f062018333378dc69b9476362",
-    "scripts/build_evidence_paper.py": "235cda4aa74badd3c8bccef71bfe06aa6d2e750436eeee9acd9b1d464d76ad0c"
+    "scripts/build_evidence_paper.py": "3ee893de5f93d9e40dc7d730b6dd5d1588312f4a13cadaff96f48c1add44f43d"
   },
   "ledger_counts": {
     "externally_blocked": 11,
@@ -49,7 +50,7 @@
   "outer_outcomes_opened_by_build": false,
   "output_sha256": {
     "automation_methods.tex": "74b4836fbb5b1cad738d59accac7a9290038a9124a7602509bf159cd86d36e2f",
-    "current_evidence.tex": "e90a61cd38055db6a8257fe9f17cf3b6ca1e1f74b911ffa066ad95c2890b1440",
+    "current_evidence.tex": "1a75045041ec8785481d30895eb16aafe5f1478ad0e2163dc0a7abdd70a33ac7",
     "generated/automation_ablation.tex": "7de11306a108f1bbeb943c1d40221f2269120a9f6c35d9883dfc105893dfc196",
     "generated/automation_all_seeds.tex": "ebef167f2f81559753fb182ef0aa1081eefcf116d315c12a135f9a07226e81e9",
     "generated/automation_bbbc.tex": "4fa8a49b58fa686e18305c2715142ecbbb7d2436b505849ae9d34c7154c08726",
@@ -60,7 +61,7 @@
     "generated/completion.tex": "38b552585ebc0db83b3515d4d5a1f91d07d633fe57a7839ec9b19c12c7697d14",
     "generated/conditions.tex": "720167129f2aa08dd984cbf7c173d35ee7cebf0cf5cc543acd37565d6acfaa16",
     "generated/contrasts.png": "30df4ab09766b0d8ad5747db55aa14bb337eb6e3a5384f316ea9982d8c8626ea",
-    "generated/current_numbers.tex": "b3b0350d18454f6ec7242d658970297625eab1e786c35ff2e3433070ee76e718",
+    "generated/current_numbers.tex": "54471937ae491fba1ba105436dde930a7f7140b593119c18efde2907a4174334",
     "generated/future_shape.tex": "8295169a1190f94fa3c5752eff3956ac42dc839c5d05fc09d759ac5f7b05470f",
     "generated/historical.tex": "f502e7c3e070ad74b84f1568f5b1f4e14ffe1fae53f3d5572aa476d8b5206d1c",
     "generated/horizons.tex": "1b362d7970270d98267141313c46f7ca9c1ccc5ef6404f77b648347b21be762f",
@@ -75,5 +76,7 @@
   },
   "schema_version": 1,
   "scientific_program_complete": false,
-  "status": "generated_development_manuscript"
+  "status": "generated_development_manuscript",
+  "synthetic_numerical_configurations": 24,
+  "synthetic_paired_updates": 102
 }

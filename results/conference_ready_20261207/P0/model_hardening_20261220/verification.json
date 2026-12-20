@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "baseline_commit": "9bc44ad7ca22de46c17ef656314a74adc5774af9",
+  "evidence_type": "engineering_verification_not_scientific_completion",
+  "tests": {
+    "passed": 465,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "covered_lines": 4315,
+    "num_statements": 4885,
+    "percent_covered": 84.17901511749739,
+    "percent_covered_display": "84",
+    "missing_lines": 570,
+    "excluded_lines": 2,
+    "percent_statements_covered": 88.33162743091096,
+    "percent_statements_covered_display": "88",
+    "num_branches": 1796,
+    "num_partial_branches": 413,
+    "covered_branches": 1309,
+    "missing_branches": 487,
+    "percent_branches_covered": 72.88418708240535,
+    "percent_branches_covered_display": "73",
+    "rounded_percent": 84
+  },
+  "checks": [
+    {
+      "name": "ruff",
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "src",
+        "tests",
+        "experiments",
+        "scripts/qualify_training_numerics.py",
+        "scripts/build_evidence_paper.py"
+      ],
+      "exit_code": 0,
+      "log": "results/conference_ready_20261207/P0/model_hardening_20261220/ruff.log"
+    },
+    {
+      "name": "mypy",
+      "command": [
+        ".venv/bin/mypy",
+        "src/ca_jepa"
+      ],
+      "exit_code": 0,
+      "log": "results/conference_ready_20261207/P0/model_hardening_20261220/mypy.log"
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "env",
+        "OMP_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        ".venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/Volumes/PRO-BLADE/Stanford-Ben/tmp/model_hardening_20261220/pytest.xml"
+      ],
+      "exit_code": 0,
+      "log": "results/conference_ready_20261207/P0/model_hardening_20261220/pytest.log"
+    },
+    {
+      "name": "coverage",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--fail-under=80"
+      ],
+      "exit_code": 0,
+      "log": "results/conference_ready_20261207/P0/model_hardening_20261220/coverage.log"
+    },
+    {
+      "name": "coverage_json",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "-o",
+        "/Volumes/PRO-BLADE/Stanford-Ben/tmp/model_hardening_20261220/coverage.json"
+      ],
+      "exit_code": 0,
+      "log": "results/conference_ready_20261207/P0/model_hardening_20261220/coverage_json.log"
+    },
+    {
+      "name": "locked_environment",
+      "command": [
+        "env",
+        "UV_CACHE_DIR=/private/tmp/ca-jepa-uv-cache",
+        "uv",
+        "sync",
+        "--locked",
+        "--all-extras",
+        "--offline",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "results/conference_ready_20261207/P0/model_hardening_20261220/locked_environment.log"
+    }
+  ],
+  "frozen_dispatch_guards": {
+    "P1": {
+      "status": "changed_source_rejected",
+      "message": "Frozen P1 source-tree binding changed"
+    },
+    "P3": {
+      "status": "changed_source_rejected",
+      "message": "Frozen P3 source-tree binding changed"
+    }
+  },
+  "initial_full_suite": {
+    "passed": 461,
+    "failed": 2,
+    "failure_cause": "Historical P3 freeze tests assumed development source still matched the original P1 protocol",
+    "resolution": "Historical source fixture isolated; explicit source-mismatch rejection tests added; production guards unchanged"
+  },
+  "source_tree_sha256": "e421f12783bc9b80c70b2cffc95070db3b4cb3b974c0c885fd948d498cffd153",
+  "artifact_sha256": {
+    "results/conference_ready_20261207/P0/model_hardening_20261220/attempt_001.json": "bda48672f20d3dd1329812572bf297cb55d8d49d2d448c943d9f0fcd4aba3d66",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/coverage.log": "fadd6ffdbe4464edde9b83316028afc98f5057cbe1336b73aec1cea5104c4035",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/coverage_json.log": "dba171f022a3beadd50b2744425622d775a39982899df3546ca8adaa2e80ac56",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/likelihood_before.jsonl": "012010c4127f4c8695fd14e74d3ea9a69192dc4b7cb3dcb337bb43c3951bdbb1",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/likelihood_probe.py": "df37a7ff639e6b6e73d3db5b52bb9aab47d15e2a5fc0159a3a6826d172314563",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/locked_environment.log": "f3c7393485074c98be04d53a5c189c50d708b0d5c606ff5106c4e36d7df985cd",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/mypy.log": "ecc16c0564b42e826048bd3cc3026ed6f52b5dc94d3419716c4a1f1ab458ac8d",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/pytest.log": "aa4d753f266787541703c983c69e683c53096248b359e154338c0b0ef72e412d",
+    "results/conference_ready_20261207/P0/model_hardening_20261220/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  }
+}
