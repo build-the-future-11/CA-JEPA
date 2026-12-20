@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "study": "P3 QPI five-seed representation pretraining",
+  "designation": "representation development only",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+  "kernel_version": 2,
+  "submitted_at_utc": "2026-12-08T07:00:08Z",
+  "initial_scheduler_state": "KernelWorkerStatus.QUEUED",
+  "privacy": "private",
+  "accelerator_request": "NvidiaTeslaT4",
+  "declared_slots": 5,
+  "completed_slots_at_submission": 0,
+  "source_revision": "4aa1997a7ef4287cb95ce43f1d82daf6c7ca1b4d",
+  "source_sha256": "e72e2b97fb021783e294bd09709a73e4c99ff1843310eb57b98b85c3bae90a70",
+  "metadata_sha256": "9f99779afa25f02848499b09519bf8dd3f4cf3ee2172d0e8d7c47bf47c6a5814",
+  "expected_admitted_receipt_sha256": "34897676dfd600641d5e8e0b3ff0c330f143fdb6055b3378a220412d6edc4ece",
+  "change_from_version_1": "Infrastructure-only: set PYTHONPATH to the frozen repository src directory for the admission subprocess and reuse that environment for training.",
+  "scientific_protocol_changed": false,
+  "truth_boundary": "A queued kernel is not a running or completed experiment. No declared slot is counted until immutable run receipts reconcile successfully."
+}

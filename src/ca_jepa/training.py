@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import random
 import time
+from typing import Any
 
 import numpy as np
 import torch
@@ -16,12 +17,12 @@ from .data import make_batch, select_groups, corrupt_prefix
 from .distributions import HurdleLogNormalMixture
 from .losses import LossConfig, loss_bundle, freeze_auxiliary_scales, primary_components, hierarchical_mean
 from .meta import meta_step
-from .model import CAJEPA, ModelConfig, bounded_simplex
+from .model import CAJEPA, ModelConfig, ResidualBlock, bounded_simplex
 from .preprocessing import Standardizer
 from .vision_baselines import ConvLSTMForecaster
 
 
-METHODS = {
+METHODS: dict[str, dict[str, Any]] = {
     "ca_jepa": {"mode":"context"},
     "fixed_jepa": {"mode":"fixed"},
     "fixed_role_matched": {"mode":"fixed", "role_matched":True},
@@ -46,6 +47,7 @@ METHODS = {
     "composition_control_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"composition_control"},
     "fourier_fixed_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"fourier_fixed"},
     "fourier_learned_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"fourier_learned"},
+    "spatial_filter_ca": {"mode":"context", "residual_prior":True, "image_encoder_type":"spatial_filter"},
     "safe_residual_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True},
     "evolved_safe_ca_jepa": {"mode":"context", "residual_prior":True, "safe_residual_gate":True,
                               "temporal_delta_fusion":True},
@@ -90,6 +92,48 @@ def subset_batch(batch, indices):
                  else value) for key,value in batch.items()}
 
 
+def move_batch(batch, device):
+    """Move tensor leaves without changing identifiers or metadata containers."""
+    device=torch.device(device)
+    return {key:(value.to(device,non_blocking=device.type=="cuda")
+                 if torch.is_tensor(value) else value) for key,value in batch.items()}
+
+
+def resolve_device(requested="cpu"):
+    requested=str(requested).lower()
+    if requested=="auto":
+        requested="cuda" if torch.cuda.is_available() else (
+            "mps" if hasattr(torch.backends,"mps") and torch.backends.mps.is_available() else "cpu")
+    if requested=="cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA was requested but no CUDA device is available")
+    if requested=="mps" and not (hasattr(torch.backends,"mps") and torch.backends.mps.is_available()):
+        raise RuntimeError("MPS was requested but no MPS device is available")
+    if requested not in {"cpu","cuda","mps"}:raise ValueError(f"Unsupported device: {requested}")
+    return torch.device(requested)
+
+
+def configure_encoder_trainability(model, policy, blocks_per_stage):
+    """Apply one declared P3 transfer policy without relying on name prefixes."""
+    if policy not in {"all", "frozen", "last_two_stages"}:
+        raise ValueError(f"Unknown encoder trainability policy: {policy}")
+    model.encoder.requires_grad_(policy == "all")
+    if policy != "last_two_stages":
+        return
+    body = getattr(model.encoder, "body", None)
+    if body is None:
+        raise ValueError("Last-two-stage transfer requires the raw P1 ImageEncoder")
+    blocks = [module for module in body if isinstance(module, ResidualBlock)]
+    expected = blocks_per_stage * len(model.config.widths)
+    if len(blocks) != expected or len(blocks) < blocks_per_stage * 2:
+        raise ValueError("ImageEncoder stage layout does not match the frozen P1 registry")
+    for block in blocks[-2 * blocks_per_stage:]:
+        block.requires_grad_(True)
+    projections = [module for module in body if isinstance(module, nn.Linear)]
+    if len(projections) != 1:
+        raise ValueError("ImageEncoder must expose exactly one final latent projection")
+    projections[0].requires_grad_(True)
+
+
 def group_indices(batch, groups):
     groups=set(groups)
     return [i for i,g in enumerate(batch["group_ids"]) if g in groups]
@@ -114,7 +158,11 @@ def model_distribution(output, config):
 
 @torch.no_grad()
 def evaluate(model,batch):
-    model.eval(); start=time.perf_counter(); output=model(batch)
+    model.eval()
+    device=next(model.parameters()).device
+    if device.type=="cuda":torch.cuda.synchronize(device)
+    start=time.perf_counter(); output=model(batch)
+    if device.type=="cuda":torch.cuda.synchronize(device)
     elapsed=time.perf_counter()-start
     distribution,failure=model_distribution(output,model.config)
     valid_indices=np.flatnonzero(~failure)
@@ -164,13 +212,13 @@ def summarize_rows(rows):
     eligible=[r for r in rows if r["eligible"]]
     good=[r for r in eligible if not r["failure"]]
     def grouped(metric):
-        groups={}
+        groups: dict[tuple[str, str, str], list[float]] = {}
         for r in good:
             key=(r["group"],r["specimen"],r["field"])
             groups.setdefault(key,[]).append(metric(r))
-        specimens={}
+        specimens: dict[tuple[str, str], list[float]] = {}
         for (g,s,f),vals in groups.items(): specimens.setdefault((g,s),[]).append(float(np.mean(vals)))
-        experiments={}
+        experiments: dict[str, list[float]] = {}
         for (g,s),vals in specimens.items(): experiments.setdefault(g,[]).append(float(np.mean(vals)))
         return {g:float(np.mean(vals)) for g,vals in experiments.items()}
     metrics={"mae":grouped(lambda r:abs(r["target"]-r["prediction"])),
@@ -196,8 +244,8 @@ class AuxiliaryBalancer:
     These keep the paper's primary anchors and simplex constraints, so they are
     budgeted adaptations of the original algorithms, not exact reproductions.
     """
-    def __init__(self,mode,lr=1e-3):
-        self.mode=mode; self.logits=nn.Parameter(torch.zeros(3))
+    def __init__(self,mode,lr=1e-3,device="cpu"):
+        self.mode=mode; self.logits=nn.Parameter(torch.zeros(3,device=device))
         self.optimizer=torch.optim.Adam([self.logits],lr=lr); self.initial=None
 
     def weights(self,eligible):
@@ -234,6 +282,13 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     if (output_dir/"receipt.json").exists():raise FileExistsError("Run receipt exists; use a new run directory")
     output_dir.mkdir(parents=True,exist_ok=True)
     seed_all(seed,configuration.get("cpu_threads",1)); spec=METHODS[method]; started=time.perf_counter()
+    device=resolve_device(configuration.get("device","cpu"))
+    precision=configuration.get("precision","fp32").lower()
+    if precision not in {"fp32","bf16"}:raise ValueError("Precision must be fp32 or bf16")
+    if precision=="bf16" and device.type not in {"cpu","cuda"}:
+        raise ValueError("BF16 autocast is qualified only on CPU or CUDA")
+    autocast_enabled=precision=="bf16"
+    if device.type=="cuda":torch.cuda.reset_peak_memory_stats(device)
     cutoff=configuration.get("cutoff",2.); future=configuration.get("future_times",[5.,8.,10.])
     development=splits["fit"]+splits["meta"]
     raw=make_batch(select_groups(trajectories,development),cutoff,future)
@@ -244,7 +299,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         full["metadata"].zero_();selection["metadata"].zero_()
     if spec.get("metadata")=="shuffle":
         full["metadata"]=shuffle_metadata_rows(full["metadata"],seed)
-    base=dict(image_channels=full["images"].shape[2],numerical_dim=full["numerical"].shape[-1],metadata_dim=full["metadata"].shape[-1],
+    base: dict[str, Any] = dict(image_channels=full["images"].shape[2],numerical_dim=full["numerical"].shape[-1],metadata_dim=full["metadata"].shape[-1],
               context_dim=full["context"].shape[-1],hurdle=configuration.get("hurdle",True),
               gate_mode=spec.get("gate_mode","learned"))
     base.update(configuration.get("model",{}))
@@ -256,6 +311,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     if spec.get("image_encoder_type"):base["image_encoder_type"]=spec["image_encoder_type"]
     if spec.get("latent_persistence"):base["latent_persistence"]=True
     cfg=ModelConfig.compact(**base) if configuration.get("capacity","compact")=="compact" else ModelConfig(**base)
+    model: Any
     if method=="convlstm":
         model=ConvLSTMForecaster(cfg.metadata_dim,hurdle=cfg.hurdle);model.config=cfg
         parameters=list(model.parameters())
@@ -274,16 +330,24 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
             raise ValueError("Pretraining data hash must match the frozen configuration")
         model.encoder.load_state_dict(pretrained["encoder_state"])
         model.target_encoder.load_state_dict(pretrained["encoder_state"])
-        if configuration.get("freeze_encoder",False):model.encoder.requires_grad_(False)
+        legacy_policy = "frozen" if configuration.get("freeze_encoder",False) else "all"
+        policy = configuration.get("encoder_trainable_policy",legacy_policy)
+        if configuration.get("freeze_encoder",False) and policy != "frozen":
+            raise ValueError("freeze_encoder conflicts with encoder_trainable_policy")
+        configure_encoder_trainability(model,policy,cfg.blocks_per_stage)
         parameters=model.online_parameters()
         initialization={"encoder_path":str(path),"sha256":checkpoint_digest,
-                        "frozen_encoder":configuration.get("freeze_encoder",False),
+                        "encoder_trainable_policy":policy,
+                        "frozen_encoder":policy=="frozen",
                         "pretraining_data_sha256":pretrained["data_sha256"]}
     if configuration.get("warm_start_suite"):
         checkpoint_path=Path(configuration["warm_start_suite"])/method/f"seed_{seed}"/"checkpoint.pt"
         initial=torch.load(checkpoint_path,map_location="cpu",weights_only=True)
         model.load_state_dict(initial["model_state"])
         initialization={"path":str(checkpoint_path),"sha256":hashlib.sha256(checkpoint_path.read_bytes()).hexdigest(),"selected_epoch":initial["best_epoch"]}
+    model=model.to(device)
+    full=move_batch(full,device);selection=move_batch(selection,device)
+    parameters=list(model.parameters()) if method=="convlstm" else model.online_parameters()
     optimizer=torch.optim.AdamW(parameters,lr=configuration.get("learning_rate",3e-4),weight_decay=1e-4)
     controller_optimizer=None if method=="convlstm" else torch.optim.Adam(model.controller.parameters(),lr=configuration.get("controller_lr",1e-4))
     loss_cfg=LossConfig(**configuration.get("loss",{}))
@@ -291,7 +355,7 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     if spec.get("supervised"):
         enabled=(False,False,False)
         loss_cfg.variance_weight=0.;loss_cfg.covariance_weight=0.;loss_cfg.auxiliary_budget=0.
-    balancer=AuxiliaryBalancer(spec["balancer"]) if "balancer" in spec else None
+    balancer=AuxiliaryBalancer(spec["balancer"],device=device) if "balancer" in spec else None
     epochs=configuration.get("epochs",30);warmup=configuration.get("warmup_epochs",5)
     steps=configuration.get("steps_per_epoch",2);batch_size=configuration.get("batch_size",16)
     history=[];warmup_records=[];best=float("inf");best_epoch=-1;best_state=None
@@ -314,26 +378,28 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         for step in range(steps):
             fit_index=sample_groups(full,fit_groups,batch_size,rng)
             fit=subset_batch(full,fit_index);meta_log={}
-            if epoch>=warmup and spec["mode"] in {"context","global"}:
-                meta_index=sample_groups(full,meta_groups,batch_size,meta_rng)
-                meta_log=meta_step(model,fit,subset_batch(full,meta_index),controller_optimizer,
-                                   inner_lr=configuration.get("learning_rate",3e-4),loss_config=loss_cfg,
-                                   weight_mode=spec["mode"],enabled_aux=enabled)
-            optimizer.zero_grad(set_to_none=True)
-            if method=="convlstm":
-                output=model(fit);primary,branch,valid,_,_=primary_components(model,fit,output)
-                objective=hierarchical_mean(primary+.25*branch,valid,fit)
-                bundle={"objective":objective,"primary":hierarchical_mean(primary,valid,fit)}
-            else:
-                fixed_override=configuration.get("fixed_auxiliary_weights") if spec["mode"]=="fixed" and epoch>=warmup else None
-                bundle=loss_bundle(model,fit,config=loss_cfg,weight_mode="fixed" if epoch<warmup else spec["mode"],enabled_aux=enabled,aux_override=fixed_override)
-                if balancer is not None and epoch>=warmup:
-                    balancer.step(model,bundle)
-                    optimizer.zero_grad(set_to_none=True)
-                    bundle=loss_bundle(model,fit,config=loss_cfg,weight_mode="fixed",enabled_aux=enabled,
-                                       aux_override=balancer.weights(bundle["eligible"]).detach())
-                if epoch<warmup:
-                    warmup_records.append({**{k:bundle[k].detach().clone() for k in ("auxiliaries","eligible")},"hierarchy":bundle["hierarchy"]})
+            with torch.autocast(device_type=device.type,dtype=torch.bfloat16,enabled=autocast_enabled):
+                if epoch>=warmup and spec["mode"] in {"context","global"}:
+                    meta_index=sample_groups(full,meta_groups,batch_size,meta_rng)
+                    meta_log=meta_step(model,fit,subset_batch(full,meta_index),controller_optimizer,
+                                       inner_lr=configuration.get("learning_rate",3e-4),loss_config=loss_cfg,
+                                       weight_mode=spec["mode"],enabled_aux=enabled)
+                optimizer.zero_grad(set_to_none=True)
+                bundle: dict[str, Any]
+                if method=="convlstm":
+                    output=model(fit);primary,branch,valid,_,_=primary_components(model,fit,output)
+                    objective=hierarchical_mean(primary+.25*branch,valid,fit)
+                    bundle={"objective":objective,"primary":hierarchical_mean(primary,valid,fit)}
+                else:
+                    fixed_override=configuration.get("fixed_auxiliary_weights") if spec["mode"]=="fixed" and epoch>=warmup else None
+                    bundle=loss_bundle(model,fit,config=loss_cfg,weight_mode="fixed" if epoch<warmup else spec["mode"],enabled_aux=enabled,aux_override=fixed_override)
+                    if balancer is not None and epoch>=warmup:
+                        balancer.step(model,bundle)
+                        optimizer.zero_grad(set_to_none=True)
+                        bundle=loss_bundle(model,fit,config=loss_cfg,weight_mode="fixed",enabled_aux=enabled,
+                                           aux_override=balancer.weights(bundle["eligible"]).detach())
+                    if epoch<warmup:
+                        warmup_records.append({**{k:bundle[k].detach().clone() for k in ("auxiliaries","eligible")},"hierarchy":bundle["hierarchy"]})
             if not torch.isfinite(bundle["objective"]):raise FloatingPointError(f"Nonfinite training objective at epoch {epoch}")
             bundle["objective"].backward();grad=torch.nn.utils.clip_grad_norm_(parameters,1.,error_if_nonfinite=True)
             optimizer.step()
@@ -352,7 +418,8 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
                            mean_support_score=float(bundle["output"]["support_score"].detach().mean()))
             logs.append(log)
         if epoch==warmup-1 and method!="convlstm":freeze_auxiliary_scales(model,warmup_records,configuration.get("auxiliary_scale_floor",1e-6));warmup_records=[]
-        selection_rows,diagnostic,_=evaluate(model,selection)
+        with torch.autocast(device_type=device.type,dtype=torch.bfloat16,enabled=autocast_enabled):
+            selection_rows,diagnostic,_=evaluate(model,selection)
         score=summarize_rows(selection_rows)["all_case_mae"]
         if score is None:raise RuntimeError("Selection forecast failure")
         history.append({"epoch":epoch,"selection_mae":score,"elapsed_seconds":time.perf_counter()-epoch_start,
@@ -362,6 +429,8 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
         if epoch>=selection_start and score<best:
             best=score;best_epoch=epoch;best_state={k:v.detach().clone() for k,v in model.state_dict().items()}
         if best_state is not None and configuration.get("patience",15)>0 and epoch-best_epoch>=configuration.get("patience",15):break
+    if best_state is None:
+        raise RuntimeError("No finite selection checkpoint was produced")
     model.load_state_dict(best_state)
     checkpoint=output_dir/"checkpoint.pt"
     torch.save({"model_state":best_state,"model_config":dataclasses.asdict(cfg),"method":method,
@@ -370,14 +439,14 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
     for role in configuration.get("evaluation_roles",("select","calibration","test")):
         if role not in {"select","calibration","test"}:raise ValueError("Unknown evaluation role")
         raw_role=make_batch(select_groups(trajectories,splits[role]),cutoff,future)
-        conditions={"clean":{}}
+        conditions: dict[str, dict[str, Any]] = {"clean":{}}
         if role=="test":conditions.update(image_missing={"image_missing":.5},image_absent={"image_missing":1.},
                                          numerical_delayed={"numerical_missing":.5},blur={"blur":True},
                                          both_absent={"image_missing":1.,"numerical_missing":1.})
         if role=="test" and configuration.get("image_interventions", False):
             conditions.update(image_shuffled={}, temporal_static={})
         for condition,corruption in conditions.items():
-            batch=scaler.transform(corrupt_prefix(raw_role,seed=90210,**corruption))
+            batch=move_batch(scaler.transform(corrupt_prefix(raw_role,seed=90210,**corruption)),device)
             if condition=="image_shuffled":
                 groups=sorted(set(batch["group_ids"]))
                 if len(groups)<2:raise ValueError("Image shuffle requires two held-out groups")
@@ -392,7 +461,8 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
                     observed=torch.where(batch["image_mask"][i])[0]
                     if len(observed):batch["images"][i,observed]=batch["images"][i,observed[0]].clone()
             if spec.get("metadata")=="zero":batch["metadata"].zero_()
-            rows,diagnostics,raw_output=evaluate(model,batch)
+            with torch.autocast(device_type=device.type,dtype=torch.bfloat16,enabled=autocast_enabled):
+                rows,diagnostics,raw_output=evaluate(model,batch)
             key=f"{role}_{condition}"
             json_write(output_dir/f"predictions_{key}.json",rows)
             retained_names=["mu","sigma","weights","zero_logit","failure"]
@@ -402,12 +472,16 @@ def train_run(trajectories,splits,configuration,method,seed,output_dir):
                 name:raw_output[name].detach().cpu().numpy() for name in retained_names})
             evaluations[key]={**summarize_rows(rows),"diagnostics":diagnostics}
             prediction_files[key]=f"predictions_{key}.json"
+    if device.type=="cuda":torch.cuda.synchronize(device)
     receipt={"status":"completed","evidence_type":configuration["evidence_type"],"method":method,"seed":seed,
              "configuration":configuration,"model_config":dataclasses.asdict(cfg),"loss_config":dataclasses.asdict(loss_cfg),
              "parameters_total":sum(p.numel() for p in model.parameters()),
              "parameters_optimized":sum(p.numel() for p in parameters),"epochs_run":len(history),"selected_epoch":best_epoch,
              "selection_mae":best,"training_and_evaluation_seconds":time.perf_counter()-started,
-             "device":"cpu","torch_version":torch.__version__,"numpy_version":np.__version__,
+             "device":str(device),"precision":precision,
+             "cuda_device_name":torch.cuda.get_device_name(device) if device.type=="cuda" else None,
+             "cuda_peak_memory_bytes":torch.cuda.max_memory_allocated(device) if device.type=="cuda" else None,
+             "torch_version":torch.__version__,"numpy_version":np.__version__,
              "checkpoint_sha256":hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
              "preprocessing":scaler.to_dict(),"splits":splits,"evaluations":evaluations,
              "initialization":initialization,"cpu_threads":torch.get_num_threads(),

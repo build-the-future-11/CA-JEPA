@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "designation": "pinned processed-data portability diagnostic only",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-data-portability-diagnostic-20261213",
+  "kernel_version": 2,
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-data-portability-diagnostic-20261213",
+  "submitted_at_utc": "2026-12-13T07:33:15Z",
+  "terminal_observed_at_utc": "2026-12-13T07:55:48Z",
+  "submission_state": "terminal_complete_negative",
+  "submission_evidence": "Kaggle CLI returned: Kernel version 2 successfully pushed.",
+  "latest_observed_status": "KernelWorkerStatus.COMPLETE",
+  "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source": "scripts/kaggle_p1_data_portability_cpu.py",
+  "kernel_source_sha256": "be640ca5cef1ec395834e8efb89767c61b266a9fa6a6bfed716750deed6cfc94",
+  "kernel_metadata": "configs/conference_ready/p1_kaggle_cpu_portability_metadata.json",
+  "kernel_metadata_sha256": "673bc144a2f897247a1417d57bc1acfdd256278a6cb3fcedce931df569e8a970",
+  "preprocessing_pins": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pillow": "13.0.0",
+    "tifffile": "2026.3.3"
+  },
+  "expected_local_semantic_dataset_sha256": "e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a",
+  "observed_kaggle_semantic_dataset_sha256": "6f91d5061e591e3e4807409c6f7f41aa77cae4b68298f333c85ad9d2d62a827a",
+  "semantic_match": false,
+  "artifacts": {
+    "directory": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/cpu_portability_v2",
+    "environment_sha256": "6070c703d1b6f8da649040e4ca5b9565363f36777f37155ee037e7494b486e7a",
+    "execution_sha256": "3bc2ccd3ac24c7b44100830f85aee72592772e29a1ec0363d0c3ad12133a13f3",
+    "semantic_diagnostic_sha256": "7945dfeb5902f00163cfbef3b477ee00ec8fd09a2420572fb0ca983b35041712"
+  },
+  "declared_scientific_slots": 0,
+  "completed_scientific_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "science_changed_from_version_1": false,
+  "conclusion": "The exact audited local preprocessing package versions installed successfully, but the rebuilt Kaggle cache retained the same semantic digest as version 1 and did not match the frozen local cache. Package-version pinning therefore did not recover the protocol-bound bytes.",
+  "truth_boundary": "Version 2 changes only preprocessing package versions to the exact local audited versions. It is terminal negative portability evidence, not CUDA/BF16 admission, a compute pilot, a scientific refit, or a protocol amendment."
+}

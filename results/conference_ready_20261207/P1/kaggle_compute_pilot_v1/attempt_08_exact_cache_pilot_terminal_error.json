@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "study": "P1 two-arm CUDA/BF16 compute pilot",
+  "designation": "protocol-bound compute pilot",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "kernel_version": 5,
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "submitted_at_utc": "2026-12-13T07:59:14Z",
+  "terminal_observed_at_utc": "2026-12-13T09:13:03Z",
+  "submission_state": "terminal_error_retained",
+  "submission_evidence": "Kaggle CLI returned: Kernel version 5 successfully pushed.",
+  "latest_observed_status": "KernelWorkerStatus.ERROR",
+  "declared_scientific_slots": 2,
+  "completed_scientific_slots": 0,
+  "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source": "scripts/kaggle_p1_compute_pilot.py",
+  "kernel_source_sha256": "dbb2958069d7a2aa095646ee6cd71c5fe4b15c47a514cf9eebfcb4001922499d",
+  "kernel_metadata": "configs/conference_ready/p1_kaggle_kernel_metadata.json",
+  "kernel_metadata_sha256": "64611651da5919d25c2a232d80fe62ec5e343aab37deabc5998a8cc839babf52",
+  "input_dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+  "input_dataset_version": 1,
+  "input_dataset_private": true,
+  "expected_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+  "local_verification": {
+    "staged_manifest_and_trajectory_files": "31 of 31 exact byte matches",
+    "ruff": "passed",
+    "mypy": "passed",
+    "py_compile": "passed",
+    "focused_portability_tests": "2 passed"
+  },
+  "remote_input_verification": {
+    "manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "verified_record_count": 31,
+    "all_manifest_file_hashes_match": true,
+    "receipt_sha256": "17531ee1d3e9887e9abb50f99b92ab94e761194b840a3c6562d953a1e3f2e1e3"
+  },
+  "failure": {
+    "stage": "p1_compute_pilot",
+    "error_type": "RuntimeError",
+    "error": "torch.nn.functional.binary_cross_entropy is unsafe to autocast",
+    "cause": "The declared BF16-autocast path entered safe-gate BCE without the protocol-declared FP32 loss boundary.",
+    "completed_arms": {},
+    "completed_scientific_slots": 0,
+    "outer_test_outcomes_opened": false
+  },
+  "artifacts": {
+    "directory": "results/conference_ready_20261207/P1/kaggle_compute_pilot_v1/version_05_exact_cache_bf16_failure",
+    "kernel_failure_sha256": "d1ee41054d77f30f40962457d384c1d3762a0c8b84c345b42c6981cb75e55b30",
+    "pilot_failure_sha256": "ee750beb7c66bd39fcf6c214c23ec980b2f280b671ca664062067f15f22a3c7e",
+    "pilot_stderr_sha256": "3f6129ac1cbbb90f639ba877583f2936375318d70e9945db08eead8c2594f939",
+    "environment_sha256": "62ba81c1ff3a3a344805bb3f54f041885a4ffda46e9c2317223c2978bd7babb0",
+    "kernel_log_sha256": "e2eab09f58594553320d0cc0f0c16dc15dacdf7711ad7ef56b182dafaf0cafa3"
+  },
+  "outer_test_outcomes_opened": false,
+  "protocol_amended": false,
+  "truth_boundary": "Version 5 proved the private input is the exact frozen P1 v7 cache and admitted dual T4 CUDA/BF16, but failed before completing either arm because the safe-gate BCE lacked the declared FP32 loss boundary. It completes zero slots, opened no outer-test outcomes, and is not efficacy evidence."
+}

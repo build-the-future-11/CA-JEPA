@@ -1,0 +1,1404 @@
+{
+  "schema_version": 1,
+  "status": "verified_physical_unit_registry",
+  "created_date": "2026-12-12",
+  "dataset_id": "huvec_skov3_23453791_v3",
+  "source": {
+    "repository": "https://github.com/nykemariotto/scratch-assay-segmentation",
+    "commit": "56e0ec660e9eee02c868b79a0d0dff8e84cc7ad8",
+    "path": "data/mapping_dataset_v3_poco.csv",
+    "git_blob_sha1": "b9df7b91ec444a1fd42f32cc731da142091d5e73",
+    "file_sha256": "71e088e4731000398af652d9b83a510534883aabe8d2515973a83aa63046f5a7",
+    "license": "CC BY 4.0"
+  },
+  "counts": {
+    "mapping_rows": 1369,
+    "active_rows": 1363,
+    "active_physical_units": 152,
+    "active_rows_by_source_label": {
+      "HUVEC": 1030,
+      "SKOV": 333
+    },
+    "active_units_by_source_label": {
+      "HUVEC": 128,
+      "SKOV": 24
+    },
+    "partition_crossing_units": 0
+  },
+  "units": [
+    {
+      "unit_id": "Controle+Saudavel||None||A1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||A2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 14
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||A3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 6
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||A4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 9
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 22
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 23
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 3
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 2
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 2
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "Controle+Saudavel||None||B8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 5
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+GB||A3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP+GB"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+GB||A7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+GB"
+      ],
+      "active_image_count": 5
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+GB||B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP+GB"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+GB||B7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+GB"
+      ],
+      "active_image_count": 6
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+GB||E5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+GB"
+      ],
+      "active_image_count": 6
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+GB||E6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+GB"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MCC||A4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MCC"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MCC||A8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MCC"
+      ],
+      "active_image_count": 6
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MCC||B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP+MCC"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MCC||B8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP+MCC"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MCC||E7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MCC"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MCC||E8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MCC"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MET3||A2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MET3"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MET3||A6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP+MET3"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MET3||B2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MET3"
+      ],
+      "active_image_count": 4
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MET3||B6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MET3"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MET3||E3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP+MET3"
+      ],
+      "active_image_count": 6
+    },
+    {
+      "unit_id": "LUIS RAW||PEP+MET3||E4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP+MET3"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP||A1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 4
+    },
+    {
+      "unit_id": "LUIS RAW||PEP||A5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PEP||B1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP||B5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP||E1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PEP||E2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "LUIS RAW||PET||C1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PET||C5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 4
+    },
+    {
+      "unit_id": "LUIS RAW||PET||D1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "LUIS RAW||PET||D5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 3
+    },
+    {
+      "unit_id": "LUIS RAW||PET||F1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 5
+    },
+    {
+      "unit_id": "LUIS RAW||PET||F2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 4
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP + NEB 1uM||C3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP + NEB 1uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP + NEB 1uM||C4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP + NEB 1uM"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP + NEB 5uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP + NEB 5uM||D4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP + NEB 5uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP||B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP||B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PEP||B5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||B6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET + NEB 1uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET + NEB 1uM||C5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PET + NEB 1uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET + NEB 5uM||D5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PET + NEB 5uM"
+      ],
+      "active_image_count": 5
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET + NEB 5uM||E6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET + NEB 5uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET||E3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET||E4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n1 - RAW||PET||E5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 6
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP + NEB 1uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP + NEB 1uM||B2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP + NEB 1uM"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP + NEB 5uM||B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP + NEB 5uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP + NEB 5uM||B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PEP + NEB 5uM"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP||A1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP||A2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PEP||A3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PEP"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET + NEB 1uM||D1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET + NEB 1uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET + NEB 1uM||D2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PET + NEB 1uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|PET + NEB 5uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET + NEB 5uM||D4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET + NEB 5uM"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET||C1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET||C2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n2 - RAW||PET||C3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|PET"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||A1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||A2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||A3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||B1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||B2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||C1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||C2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||C3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||D1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||D2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||D3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Migração (PET e PEP) n3 - RAW||None||D4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Originais (1)||None||C1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Originais (1)||None||C8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "P1|CT|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "val",
+      "source_strata": [
+        "P1|CT"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|CT|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|CT"
+      ],
+      "active_image_count": 14
+    },
+    {
+      "unit_id": "P1|CT|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|CT"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "P1|GEO+PTX|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "test",
+      "source_strata": [
+        "P1|GEO+PTX"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|GEO+PTX|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|GEO+PTX"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|GEO+PTX|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|GEO+PTX"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|GEO|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "val",
+      "source_strata": [
+        "P1|GEO"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|GEO|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|GEO"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|GEO|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|GEO"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "P1|PTX|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|PTX"
+      ],
+      "active_image_count": 15
+    },
+    {
+      "unit_id": "P1|PTX|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "test",
+      "source_strata": [
+        "P1|PTX"
+      ],
+      "active_image_count": 15
+    },
+    {
+      "unit_id": "P1|PTX|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P1|PTX"
+      ],
+      "active_image_count": 15
+    },
+    {
+      "unit_id": "P2|CARBO+GEO|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|CARBO+GEO"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "P2|CARBO+GEO|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|CARBO+GEO"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "P2|CARBO+GEO|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "test",
+      "source_strata": [
+        "P2|CARBO+GEO"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "P2|CARBO|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "val",
+      "source_strata": [
+        "P2|CARBO"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "P2|CARBO|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|CARBO"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "P2|CARBO|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|CARBO"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "P2|CT|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|CT"
+      ],
+      "active_image_count": 14
+    },
+    {
+      "unit_id": "P2|CT|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|CT"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "P2|CT|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "test",
+      "source_strata": [
+        "P2|CT"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "P2|GEO|well1",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|GEO"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "P2|GEO|well2",
+      "cell_line_label": "SKOV",
+      "source_partition": "val",
+      "source_strata": [
+        "P2|GEO"
+      ],
+      "active_image_count": 11
+    },
+    {
+      "unit_id": "P2|GEO|well3",
+      "cell_line_label": "SKOV",
+      "source_partition": "train",
+      "source_strata": [
+        "P2|GEO"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||A5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 2
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 2
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 3
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 5
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||B8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||C1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 1
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||C2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 1
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||C7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 5
+    },
+    {
+      "unit_id": "Pré-Eclâmpsia||None||C8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 3
+    },
+    {
+      "unit_id": "SHARED__A1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "SHARED__A2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 11
+    },
+    {
+      "unit_id": "SHARED__A3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "SHARED__A4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "SHARED__A5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 13
+    },
+    {
+      "unit_id": "SHARED__A6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 15
+    },
+    {
+      "unit_id": "SHARED__A7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "SHARED__A8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 15
+    },
+    {
+      "unit_id": "SHARED__B1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "SHARED__B2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "SHARED__B3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "SHARED__B4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 14
+    },
+    {
+      "unit_id": "SHARED__B5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 11
+    },
+    {
+      "unit_id": "SHARED__B6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 11
+    },
+    {
+      "unit_id": "SHARED__B7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 9
+    },
+    {
+      "unit_id": "SHARED__B8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 12
+    },
+    {
+      "unit_id": "SHARED__D1",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "SHARED__D2",
+      "cell_line_label": "HUVEC",
+      "source_partition": "val",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "SHARED__D3",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 16
+    },
+    {
+      "unit_id": "originais||None||D4",
+      "cell_line_label": "HUVEC",
+      "source_partition": "test",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "originais||None||D5",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 7
+    },
+    {
+      "unit_id": "originais||None||D6",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "originais||None||D7",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    },
+    {
+      "unit_id": "originais||None||D8",
+      "cell_line_label": "HUVEC",
+      "source_partition": "train",
+      "source_strata": [
+        "HUVEC|None"
+      ],
+      "active_image_count": 8
+    }
+  ],
+  "claim_boundary": "The pinned source establishes conservative physical-unit grouping for exposed segmentation development. It does not establish independent biological preparations.",
+  "source_caveats": [
+    "Nineteen repeated EA.hy926 well labels from two raw-export batches are conservatively merged.",
+    "Three SKOV-3 validation images have a published well-assignment ambiguity; source test is unaffected.",
+    "Physical wells are not verified biological preparation identifiers."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "commit": "3207e08d97e98adc56683b9c50cb02081b708ee5",
+  "tree": "355fff4c1dd0087866715572873e9c9684ce302d",
+  "parent": "681d1844bf645cf375ed5aa9bfa5e3531c016ea4",
+  "branch": "codex/framework-followthrough-20261202",
+  "subject": "Add raw-image automation negative-result revision",
+  "files_changed": 56,
+  "insertions": 4905,
+  "deletions": 10,
+  "scope": [
+    "raw-image segmentation and forecasting implementation",
+    "12-fit negative-result study and 13-model external/stress evaluation",
+    "BBBC019 admitted development cache and receipts",
+    "automation manuscript, generated tables, figures and PDF",
+    "raw-automation documentation, tests, audit and packaging scripts",
+    "CI admission for the raw-automation paths"
+  ],
+  "excluded_from_this_commit": [
+    "conference-readiness plans",
+    "conference-readiness study runtime",
+    "conference-readiness execution receipts"
+  ],
+  "verification": {
+    "staged_diff_check": "passed",
+    "local_tests_before_commit": "323 passed",
+    "same_host_research_package_sha256": "04959192f7aa5818cf40daeaef69f24a005026371e00c301acf1c3cfb5a90358",
+    "paper_sha256": "c02058c772f726498c1060aa7ad15c96e6cbd5cdc4658ac274e241f8bfe7b9a5",
+    "hosted_ci_for_commit": false
+  },
+  "claim_boundary": "This commit freezes the completed local development revision. It does not add independent confirmation, official-model scientific fits, a release or a submission."
+}

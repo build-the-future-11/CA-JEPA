@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import math
 from dataclasses import dataclass
+from typing import Any
 
 import torch
 from torch import Tensor, nn
@@ -59,9 +60,9 @@ class ModelConfig:
 
     @classmethod
     def compact(cls, **kwargs):
-        values = dict(widths=(8, 16), blocks_per_stage=1, latent_dim=16,
-                      numerical_hidden=12, metadata_hidden=8,
-                      dynamics_hidden=32, controller_hidden=16, adapter_rank=2)
+        values: dict[str, Any] = dict(widths=(8, 16), blocks_per_stage=1, latent_dim=16,
+                                      numerical_hidden=12, metadata_hidden=8,
+                                      dynamics_hidden=32, controller_hidden=16, adapter_rank=2)
         values.update(kwargs)
         return cls(**values)
 
@@ -76,7 +77,9 @@ class ModelConfig:
             raise ValueError("Invalid encoder stem/chunk configuration")
         if self.residual_bound <= 0 or self.prior_sigma <= self.sigma_min:
             raise ValueError("Invalid residual prior scales")
-        if self.image_encoder_type not in {"raw","composition_control","fourier_fixed","fourier_learned"}:
+        if self.image_encoder_type not in {
+            "raw", "composition_control", "fourier_fixed", "fourier_learned", "spatial_filter"
+        }:
             raise ValueError("Unknown image encoder type")
         if self.fourier_token_pool not in (1,2,4) or self.fourier_padding<0:
             raise ValueError("Invalid Fourier pooling/padding")
@@ -162,7 +165,7 @@ class AdapterLinear(nn.Linear):
     @torch.no_grad()
     def reset_adapter(self):
         self.adapter_A.zero_()
-        self.adapter_B.copy_(self.initial_B)
+        self.adapter_B.copy_(self.get_buffer("initial_B"))
 
     @torch.no_grad()
     def project_adapter(self, relative_cap=0.02):
@@ -197,8 +200,8 @@ class CAJEPA(nn.Module):
         super().__init__()
         self.config = config or ModelConfig()
         c = self.config
-        self.encoder = ImageEncoder(c)
-        self.target_encoder = copy.deepcopy(self.encoder).requires_grad_(False)
+        self.encoder: nn.Module = ImageEncoder(c)
+        self.target_encoder: nn.Module = copy.deepcopy(self.encoder).requires_grad_(False)
         self.metadata_encoder = nn.Sequential(nn.Linear(max(1, c.metadata_dim), c.metadata_hidden),
                                               nn.GELU(), nn.Linear(c.metadata_hidden, c.metadata_hidden))
         conditioning = c.metadata_hidden + c.context_dim
@@ -219,8 +222,8 @@ class CAJEPA(nn.Module):
                                   nn.Linear(c.controller_hidden, 2))
         self.controller = nn.Sequential(nn.Linear(self.controller_feature_dim, c.controller_hidden), nn.GELU(),
                                         nn.Linear(c.controller_hidden, 3))
-        self.delta_projection = None
-        self.delta_gate_logit = None
+        self.delta_projection: nn.Linear | None = None
+        self.delta_gate_logit: nn.Parameter | None = None
         if c.temporal_delta_fusion:
             # The temporal pathway uses the same visual encoder on causal
             # frame-to-frame changes. A zero-initialized projection makes the
@@ -239,11 +242,13 @@ class CAJEPA(nn.Module):
         if c.safe_residual_gate:
             # Begin close to the numerical fallback. The gate can earn limited
             # authority from training evidence, never more than safe_gate_max.
-            nn.init.zeros_(self.gate[-1].weight)
-            nn.init.zeros_(self.gate[-1].bias)
+            gate_output = self.gate[-1]
+            assert isinstance(gate_output, nn.Linear)
+            nn.init.zeros_(gate_output.weight)
+            nn.init.zeros_(gate_output.bias)
             with torch.no_grad():
-                self.gate[-1].bias[0] = c.safe_gate_bias / 2
-                self.gate[-1].bias[1] = -c.safe_gate_bias / 2
+                gate_output.bias[0] = c.safe_gate_bias / 2
+                gate_output.bias[1] = -c.safe_gate_bias / 2
         if c.image_encoder_type != "raw":
             from .spectral import SpectralImageEncoder
             # Construct additions after shared modules, in a private CPU RNG
@@ -314,6 +319,8 @@ class CAJEPA(nn.Module):
         embeddings = embeddings * image_mask[..., None]
         temporal_delta_gate = images.new_tensor(0.)
         if c.temporal_delta_fusion:
+            assert self.delta_gate_logit is not None
+            assert self.delta_projection is not None
             pair_mask = image_mask[:, 1:] & image_mask[:, :-1]
             delta_images = images.new_zeros(clean.shape)
             delta_images[:, 1:] = (clean[:, 1:] - clean[:, :-1]).abs()
@@ -378,7 +385,7 @@ class CAJEPA(nn.Module):
                 [latest_contrast, edge_energy, prefix_change, temporal_change, encoder_drift], -1).clamp_min(0))
             visual_support_features = visual_support_features * image_mask.any(1, keepdim=True)
             base_features = torch.cat([base_features, visual_support_features], -1)
-        outputs = {key: [] for key in ("mu", "sigma", "weights", "zero_logit", "count_log", "presence_logit", "latent", "controller_features", "disagreement", "correction_gate", "support_score", "baseline_point", "proposed_correction", "safe_point")}
+        outputs: dict[str, list[Tensor]] = {key: [] for key in ("mu", "sigma", "weights", "zero_logit", "count_log", "presence_logit", "latent", "controller_features", "disagreement", "correction_gate", "support_score", "baseline_point", "proposed_correction", "safe_point")}
         previous_time = cutoff
         for k in range(future.shape[1]):
             future_context = batch.get("future_context", None)

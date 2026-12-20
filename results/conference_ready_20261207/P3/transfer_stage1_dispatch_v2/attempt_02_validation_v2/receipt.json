@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "status": "failed_attempt_retained",
+  "validated_at_utc": "2026-12-14T10:55:18.852777+00:00",
+  "source_commit": "4f0607c0432c073cea28d1242666713453378291",
+  "kernel_source_sha256": "98609ee35eaaf93e9099ce6044fb22b98bae6307576c40732f097d3f115d0fe2",
+  "slot_id": "outer-0-frozen-pre-101-forecast-11",
+  "failure_stage": "p3_transfer_slot",
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false,
+  "file_count": 18,
+  "inventory": [
+    {
+      "path": "git_checkout_stderr.log",
+      "bytes": 63,
+      "sha256": "6be521b75986fe4e66d7774bf64854e038b7fd31ac0699bc8d5ee1ac9b1418a1"
+    },
+    {
+      "path": "git_checkout_stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git_fetch_stderr.log",
+      "bytes": 128,
+      "sha256": "901d6767838606a42983ecfdc22af8237901ab635fc15513c60e7ac02e986178"
+    },
+    {
+      "path": "git_fetch_stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git_init_stderr.log",
+      "bytes": 485,
+      "sha256": "7cc74f74cc8a8f9938bd00571e2c171ce3c59d048f2242a836ccca722182d430"
+    },
+    {
+      "path": "git_init_stdout.log",
+      "bytes": 66,
+      "sha256": "dc32586fd2ffa55f45d279f5e27962d24b032cecb23f0fbf13dfc8b4513ff026"
+    },
+    {
+      "path": "git_remote_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git_remote_stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "kaggle_input_inventory.json",
+      "bytes": 375,
+      "sha256": "4128737836da6adcb089c5aa92ad775145015ced04c2f24931b8bd6a036ccbe4"
+    },
+    {
+      "path": "kernel_failure.json",
+      "bytes": 469,
+      "sha256": "80d8cbed7c999ef0bbd143247474f72f84a16ea2ff7d8f316863e8a480a17f49"
+    },
+    {
+      "path": "p1_bound_input_verification.json",
+      "bytes": 389,
+      "sha256": "b2d42d0122a1e34219e84e31c5e406a22e4b3209201338616f7116b06725b494"
+    },
+    {
+      "path": "p3_checkpoint_verification.json",
+      "bytes": 2408,
+      "sha256": "384b0d71b3786a60fa32ebbec18f5d940089ee5bacd84211cef60a7cfdd0e75a"
+    },
+    {
+      "path": "p3_kaggle_environment.json",
+      "bytes": 2550,
+      "sha256": "50d25f3886e62c5328c58a292b91208d45a60761f78b26af99769f6a128a1e21"
+    },
+    {
+      "path": "p3_transfer_slot_stderr.log",
+      "bytes": 1992,
+      "sha256": "249dc5642d05ed84ddb0f30a483f1f0f2b5a4c89be0cf682fbeae3567d6ef9f8"
+    },
+    {
+      "path": "p3_transfer_slot_stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-0/attempt-001/failure.json",
+      "bytes": 470,
+      "sha256": "8969fc9734c016908c5fa24982151bc5d5b52817205a14254270ef00fc727009"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-1/attempt-001/failure.json",
+      "bytes": 470,
+      "sha256": "46732eda5fb5090c1ebcbef5083eebcfc399058585a9c6cda49196e8c3100c78"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/transfer_stage1_execution_v2/slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-2/attempt-001/failure.json",
+      "bytes": 470,
+      "sha256": "55af7c8facbd4e406f7991fa6288976548988f5648647574e8217da66e0d7f40"
+    }
+  ],
+  "input_verification": {
+    "schema_version": 1,
+    "dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+    "dataset_version": 1,
+    "mounted_directory": "/kaggle/input/datasets/ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+    "manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "verified_record_count": 31,
+    "all_manifest_file_hashes_match": true
+  },
+  "checkpoint_verification": {
+    "schema_version": 1,
+    "protocol_sha256": "9487d9dd1edfc694c12dd1cb1c852be2f5e6fcc944b0a4d646167bd51b085539",
+    "runner_sha256": "331c5be14bdde10345f2109fb694ad6f708327964c4d0f2fcffc018afe02a805",
+    "installed_checkpoint_count": 5,
+    "installed": [
+      {
+        "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/best.pt",
+        "sha256": "101d67430314d9a4519b04df20aa5983d9fadcb95d77bf7e838bd453921753b8",
+        "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/best.pt"
+      },
+      {
+        "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/best.pt",
+        "sha256": "4e5dbb42d5d0dffcdae7b8f6da7e7f92ea429fba5991461c839208c78506919d",
+        "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/best.pt"
+      },
+      {
+        "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/best.pt",
+        "sha256": "a090a76c664f7229b81c619d1e8cf4ff95075cd5237181f4eaf2b89811095829",
+        "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/best.pt"
+      },
+      {
+        "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/best.pt",
+        "sha256": "cfe86b26192e904c3482b2f619c16cfc1b7134203e2a1410e690f1b3530b53a2",
+        "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/best.pt"
+      },
+      {
+        "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/best.pt",
+        "sha256": "e7dd8fde5ab74752d37bb2ac5e2896e56422cc9a22bb6bb7573011ed9ad3d60d",
+        "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/best.pt"
+      }
+    ]
+  },
+  "failed_shadow_rotations": [
+    {
+      "rotation": 0,
+      "completed_epochs": 7,
+      "error_type": "RuntimeError",
+      "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+      "path": "slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-0/attempt-001/failure.json",
+      "sha256": "8969fc9734c016908c5fa24982151bc5d5b52817205a14254270ef00fc727009"
+    },
+    {
+      "rotation": 1,
+      "completed_epochs": 6,
+      "error_type": "RuntimeError",
+      "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+      "path": "slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-1/attempt-001/failure.json",
+      "sha256": "46732eda5fb5090c1ebcbef5083eebcfc399058585a9c6cda49196e8c3100c78"
+    },
+    {
+      "rotation": 2,
+      "completed_epochs": 6,
+      "error_type": "RuntimeError",
+      "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+      "path": "slots/outer-0-frozen-pre-101-forecast-11/shadows/rotation-2/attempt-001/failure.json",
+      "sha256": "55af7c8facbd4e406f7991fa6288976548988f5648647574e8217da66e0d7f40"
+    }
+  ],
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0
+}

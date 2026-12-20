@@ -1,0 +1,86 @@
+{
+  "completed_slots": 5,
+  "declared_slots": 5,
+  "designation": "representation development only",
+  "downloaded_archive": {
+    "bytes": 322475363,
+    "path": "p3_pretraining_five_seed_kaggle_v2.tar.gz",
+    "sha256": "769424a04208b0e725afa0c0c4ad8f90132e66d0e4040ee50cc2aeebb1950753"
+  },
+  "kaggle_execution_receipt_sha256": "4675190b1bd63ec3fd60bc7a296262ce60db2b65c9045184392d052675392c53",
+  "reconciliation_sha256": "c281fdc6d8be6e04663ab4a944df55d86d882ffcbd6d3a2771522f691b4c457c",
+  "runs": [
+    {
+      "best_checkpoint_sha256": "4e5dbb42d5d0dffcdae7b8f6da7e7f92ea429fba5991461c839208c78506919d",
+      "epochs": 100,
+      "final_validation_balanced_mse": 0.015176203837213308,
+      "history_sha256": "89544a5eacc5ea2e805dc4bfdfebf1bfc314e4ff5bf8b4e244c7adb1f84e0c3a",
+      "last_checkpoint_sha256": "fd62ea38ecca29fa0a05df056accc0ba8375134b48580b881cb43e809a0b3737",
+      "receipt_sha256": "60c147adf36d5598e4021e313105d306d1f9f5341fdd72786960f90c4a267121",
+      "seconds": 283.45487354399995,
+      "seed": 101,
+      "selected_epoch": 93,
+      "selected_validation_balanced_mse": 0.015134753226909948
+    },
+    {
+      "best_checkpoint_sha256": "a090a76c664f7229b81c619d1e8cf4ff95075cd5237181f4eaf2b89811095829",
+      "epochs": 100,
+      "final_validation_balanced_mse": 0.0153755410493392,
+      "history_sha256": "d744fc640e08437a8c71d9a7548d807ca5df763f42178952b3ed6fb7ca4e2602",
+      "last_checkpoint_sha256": "7de341b1512c662857fb268c0fe3be399c47d976f5583511fdb15ff54eee202c",
+      "receipt_sha256": "9edc1e59ae4cf463b29e9a9ddb313ddd0f28e1d2877561aa81a49192fc41fb18",
+      "seconds": 279.78650523299996,
+      "seed": 211,
+      "selected_epoch": 91,
+      "selected_validation_balanced_mse": 0.015362847634469686
+    },
+    {
+      "best_checkpoint_sha256": "e7dd8fde5ab74752d37bb2ac5e2896e56422cc9a22bb6bb7573011ed9ad3d60d",
+      "epochs": 100,
+      "final_validation_balanced_mse": 0.0155594796181211,
+      "history_sha256": "81de5af3eb1e90b83cb00ba0ebc892e6285fae2764c2d70a698b8c88b42815e1",
+      "last_checkpoint_sha256": "0988f92f6c732cb0023c1d36196cbf00cbf37f4436f8724fbbfc57c3435e1d63",
+      "receipt_sha256": "606274d34688a3bee2dcecb9a62da9d9c279185b503c829ba40ea8118aa81dfd",
+      "seconds": 282.28129326299995,
+      "seed": 307,
+      "selected_epoch": 96,
+      "selected_validation_balanced_mse": 0.015550164656065728
+    },
+    {
+      "best_checkpoint_sha256": "cfe86b26192e904c3482b2f619c16cfc1b7134203e2a1410e690f1b3530b53a2",
+      "epochs": 100,
+      "final_validation_balanced_mse": 0.015304223325346474,
+      "history_sha256": "a20c5c4df716d925d5c6b46d1de1a5316a56a63ef80bbfd684cc84924955f636",
+      "last_checkpoint_sha256": "993133271d94a20619416c7fc21179958dd1a0ac5eb092cf555eacd15fdcdfa0",
+      "receipt_sha256": "168de0bfc76e117f079bcaee3a665b1acba6571c19a66028c2c9f45e86d992fa",
+      "seconds": 280.61186157099996,
+      "seed": 401,
+      "selected_epoch": 76,
+      "selected_validation_balanced_mse": 0.015191563843223062
+    },
+    {
+      "best_checkpoint_sha256": "101d67430314d9a4519b04df20aa5983d9fadcb95d77bf7e838bd453921753b8",
+      "epochs": 100,
+      "final_validation_balanced_mse": 0.015457371331184456,
+      "history_sha256": "9886fba839aef5a58ab0cc6d44e9e02605abdc4081d9ec392ebcac1c0152a4b4",
+      "last_checkpoint_sha256": "9566beb04260c56f7f1f8d01a2acd9d9f475a807e014d094e258f92c498d59cc",
+      "receipt_sha256": "b8632e2bca126094c29bcf92f972ba193792e059be31433bc8283e980cd1706d",
+      "seconds": 281.25273181800003,
+      "seed": 503,
+      "selected_epoch": 66,
+      "selected_validation_balanced_mse": 0.015373515164398627
+    }
+  ],
+  "schema_version": 1,
+  "selected_validation_balanced_mse": {
+    "maximum": 0.015550164656065728,
+    "mean": 0.015322568905013411,
+    "minimum": 0.015134753226909948,
+    "sample_standard_deviation": 0.0001646623654976922
+  },
+  "source_revision": "4aa1997a7ef4287cb95ce43f1d82daf6c7ca1b4d",
+  "status": "verified_complete",
+  "study": "pretraining_five_seed_kaggle_v2",
+  "truth_boundary": "Five self-supervised representation-development seeds completed; no forecasting, segmentation, or protected-confirmation efficacy is established.",
+  "verified_at_utc": "2026-12-12T07:09:25.344205+00:00"
+}

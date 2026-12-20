@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "P2.03",
+  "status": "passed",
+  "protocol": "results/conference_ready_20261207/P2/protocol_v2/p2_protocol.json",
+  "protocol_file_sha256": "d6ed64485953f267132cb13d02cb47da8c7f56e8914744f6720bad4bf8834a95",
+  "protocol_content_sha256": "230b0704f1b6c1c00c97b5c8c2dd53818e5c7de4d5e97232c940412ecd3cb458",
+  "declared_final_slots": 150,
+  "declared_shadow_fits": 450,
+  "outer_test_outcomes_opened": false,
+  "dispatch_admitted": false,
+  "revision": 2,
+  "supersedes_protocol_sha256": "024411241a89d4655b153ac39a494819c3424706ff3d5106d67713235c559e07",
+  "scientific_design_changed": false,
+  "completed_spectral_slots_before_amendment": 0
+}

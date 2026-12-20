@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task": "P1.05",
+  "status": "engineering_ready_resource_blocked",
+  "verified_at_utc": "2026-12-13T10:15:00Z",
+  "protocol": "results/conference_ready_20261207/P1/protocol_v8/p1_protocol.json",
+  "protocol_sha256": "ea6f0bd067e6de3ae95b1dcc4432cdd7af7ee377a99cf7994b31470f82d8d0ae",
+  "runner": "scripts/run_p1_matrix.py",
+  "runner_sha256": "eec32bef95b7af419cab2511e85d10318d6af73f333d056cf4ae2470c12072e4",
+  "tests": "tests/test_p1_matrix_runner.py",
+  "tests_sha256": "ffdf1a54aa6f7590613820bf8b58c0473b9aca7993e588d95ac481a99679abf9",
+  "bindings": {
+    "model_registry_sha256": "cbba28fdd2bdd7e9119265f13f95f9da31161b9c038186e4886de9a837b68e9e",
+    "data_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "pilot_terminal_receipt_sha256": "c2e896308faa380d3f7055dfd71392cea7cf77ff552d215c9db8b7237085d8b3",
+    "pilot_summary_sha256": "0beb38d875fe16ba99391bf1ed1068e1788919564b26ffa19b1fb5652542b433"
+  },
+  "declared_final_slots": 125,
+  "declared_shadow_fits": 375,
+  "declared_arms": [
+    "bounded_numerical",
+    "bounded_static_ca_jepa",
+    "bounded_temporal_ca_jepa",
+    "cnn_gru",
+    "convlstm"
+  ],
+  "qualified_invariants": [
+    "all 125 arm-fold-seed slot identities are verified against protocol v8",
+    "every slot advances three source-only inner shadows synchronously",
+    "the earliest eligible minimum equal-weight inner-fold mean selects one common epoch",
+    "aggregate patience is 25 epochs and the maximum is 120 epochs",
+    "the final refit rotates one meta block across the three development blocks",
+    "the final checkpoint is the outcome-blind last epoch",
+    "each completed slot opens its outer test fold exactly once",
+    "cached selections, histories, checkpoints, final predictions and distributions are hash-revalidated",
+    "completion reconciliation refuses partial, duplicate or failed matrices",
+    "P1.06 interventions and P1.07 effect analysis cannot be relabelled as P1.05 completion"
+  ],
+  "verification": {
+    "verify_only": "passed",
+    "focused_tests": "11 passed, including two compact source-only epochs for every frozen arm",
+    "full_suite": "399 passed",
+    "ruff": "passed",
+    "mypy": "passed",
+    "py_compile": "passed"
+  },
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "remaining_gate": "The measured resource admission remains refused: 375 shadows project to 89.864 T4 GPU-hours before final refits, and no provider-specific full-matrix budget or durable capacity is approved.",
+  "truth_boundary": "This receipt proves local dispatcher and reconciliation readiness only. It is not a P1 efficacy result and does not change the externally_blocked status of P1.05."
+}

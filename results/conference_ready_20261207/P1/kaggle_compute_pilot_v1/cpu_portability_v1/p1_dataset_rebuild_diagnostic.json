@@ -1,0 +1,1961 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "experiment_id": "DKWH7_L1",
+      "specimen_id": "DKWH7_L1",
+      "field_id": "DKWH7_L1",
+      "condition": "MDCK_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00000.npz",
+      "npz_sha256": "2bb9133d7be89c91c1c83cf556106e5a075d2e47c57dcaa0435bc1382136fc48",
+      "semantic_sha256": "7363f092a0cf4265ce9930b47e920cfde616a17312f59c82fc3d6b75a5e23f5c",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "c202e6b65d59601e3f46d493b617fff6dd99742046ab920f36ff8e3ec0ff77fb"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "bd6789515507d89c5d7a7ef3bf25ffc6b134a25efde280dc915ad4b4588225d0"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L10",
+      "specimen_id": "DKWH7_L10",
+      "field_id": "DKWH7_L10",
+      "condition": "MDCK_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00001.npz",
+      "npz_sha256": "34b24ce49cff1312a79903326536c4da907daeb987d5eff20530ca666cac03be",
+      "semantic_sha256": "dc9f33c540ecdc6ddeae833e9c1ef4559498f441c16ac05508a126322df0352f",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "f8729af15c2f9514b49f02a99cdb63b8e421d00f0dd2ac489e372e2fd81c7e51"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "2a3e92822390ff3b2e31435e144b23a0e07f2ed60ef642bb94b3a09e993df0a5"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "3d6ed1a6a82d932224276089ca4db24d09dc34153d7e6121f5193466398e6fdc"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L15",
+      "specimen_id": "DKWH7_L15",
+      "field_id": "DKWH7_L15",
+      "condition": "MDCK_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00002.npz",
+      "npz_sha256": "621cd1612e8a85e3630980c920fc686878b56f977deb8491f61a2745275ad861",
+      "semantic_sha256": "0607e30e5a72fc9c504f8f25489ea2311e8f9f64aff95e068814b201b8260a1d",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "d4084c8fdffb0aefa13b492ba194c7f0509a2b03d8a3fac903c33db759d60a1b"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "fb18dad9ace2a6bca137d6b1db01e952298ba834cd2f196a959a4d2203c61451"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "d52629ea0a95facc8ca5b166adabb6f5461d804d2e4f31abd31e4324838069fe"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L16",
+      "specimen_id": "DKWH7_L16",
+      "field_id": "DKWH7_L16",
+      "condition": "MDCK_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00003.npz",
+      "npz_sha256": "36020eda4bd26c31600abc1d87b4c1ba3508ab44b06311ebd7bea2d6d26d4156",
+      "semantic_sha256": "57bc7e19f27d5fd80fed91a386f4c1918d85c658d955a3ef810d030d180981e6",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "90b4c35ca7d8a5b17eb2953dfc28ae22274480e1c3f05ccf34f18d1e1c63a1e0"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "b9760dcf6d5215b4df94c56ba9ade5a7234f676c0fb0dc8b205ef7f472203c98"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "b602441ba8d053dc91c22adfea9d87693f909c6277c0036811c2ae5068e16a72"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "d05d3a07aa647fc777acd7c9f5951e474d6d4084ad964708f2004149aa3f127d"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L18",
+      "specimen_id": "DKWH7_L18",
+      "field_id": "DKWH7_L18",
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00004.npz",
+      "npz_sha256": "24ad5359f0b3d2bc2980faf10ff15dfcba70a1d3e7339056182e5761fb6f9d58",
+      "semantic_sha256": "57227d19960fd825dab0c9f39047d8319a7e8aab15804851cf4babc4ed2b59a6",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "7fb4e317549684dee187e8834d4258a78f57238738fb842bc5616c3bfb1e38aa"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5f2fa7795ceb5867074a0c84e774ae68dacb21f1c4536a05a5a8a20dc731e41c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "b04025e6aae850d4df40eb7e2b2dc9044bfb4d3d20178d1436db8cd39756ea91"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "7a5117c681a94ee42abdc49d80982e43c9b4f5680e8048ed3793ef4561b98892"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L19",
+      "specimen_id": "DKWH7_L19",
+      "field_id": "DKWH7_L19",
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00005.npz",
+      "npz_sha256": "87b159d96f0357b148371bd663149f5e4d0d6ef5942ac559dce2524a3617b913",
+      "semantic_sha256": "72f77caad3292c1bf1b1fd511a3687fdadb29eb97c8adc55f14a84674b78718c",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "f09160c30ce773042a5c6fa433ad0227b2811c464a7d5247ba3b1a59669dd3ca"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5f2fa7795ceb5867074a0c84e774ae68dacb21f1c4536a05a5a8a20dc731e41c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "06a20072a48d9755a2ae1ffdd51f87f7c2eaa3ebb06ddc33daab856a1fd14c79"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "d05d3a07aa647fc777acd7c9f5951e474d6d4084ad964708f2004149aa3f127d"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L3",
+      "specimen_id": "DKWH7_L3",
+      "field_id": "DKWH7_L3",
+      "condition": "MDCK_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00006.npz",
+      "npz_sha256": "32d76a559e8acefca1c42c75a2c43c2cd6c2222ef93127073ae0dc6eb10d6af5",
+      "semantic_sha256": "853735fd800cc1104b16419139ecbbb5761868b086d3dce8eb9eba9c1a8dd128",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "2bdb4e66a8d5b83e0f95603287ae650e610ec18e2487f76bc20c05d8b0d32103"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "b2aba893f4533f8aead7bbbcaf1803ad2b7a7a306a8cfb6ea503853f92f1b007"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "adb89548d76ea35cf881239fc0f8f40148a8b36facf3b7d69c980de070aab728"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L4",
+      "specimen_id": "DKWH7_L4",
+      "field_id": "DKWH7_L4",
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00007.npz",
+      "npz_sha256": "e21bc9f8f1ac315187a7ef1425966d92aa0beec9b700502ea541238ac3b56a42",
+      "semantic_sha256": "5b12403b31f756ee5eae8c79d07c996e893016c12f1bd2d8e0e9cc729f40b2ec",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "0af31331bbd2c89f08255a7b157fa535b141b8daf165ae95285dd4a5f836c94b"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5f2fa7795ceb5867074a0c84e774ae68dacb21f1c4536a05a5a8a20dc731e41c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "723f8594e6328d956d733c8a3eec5390cf687a839306cdfbd6098837f55b30fe"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "adb89548d76ea35cf881239fc0f8f40148a8b36facf3b7d69c980de070aab728"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L5",
+      "specimen_id": "DKWH7_L5",
+      "field_id": "DKWH7_L5",
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00008.npz",
+      "npz_sha256": "31872330981ee1824991b63730e5055b696825db032032843e4192002b32a6b0",
+      "semantic_sha256": "986c642f67829db6dfe5cb8aa20b967bd41dd130ec61440e079deb2523b675d8",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "452c97507c1d718e069c5ae2a1ae127cacb47ae60619c9d6fdbcef6b613dd420"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "96adce31dec3107bb527474880bc131bbda9638bc3f4b118027fb5657b1b87f6"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5f2fa7795ceb5867074a0c84e774ae68dacb21f1c4536a05a5a8a20dc731e41c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "11731a39000f97c9da71d7e29d3a1d43eaab0649bbb1c8b1c3ee0a3b8a95815b"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "09543bdc4a9b0fcacd85c426d45ef1eefe235a8936f7024185eb209acb5988b2"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "DKWH7_L6",
+      "specimen_id": "DKWH7_L6",
+      "field_id": "DKWH7_L6",
+      "condition": "MDCK_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00009.npz",
+      "npz_sha256": "b8def67bac2b52f70e0bb322fa1a532472d36d8d120b941d4ecc4d80ae01c5b3",
+      "semantic_sha256": "5f12a12f2bdcf883e1736c43c52dbee2781b5524e065f056f199a69f80577470",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "5e4084eff2f37d637e6502bf9472b0029755bbd130ebb52c8c33bb8148c31fd2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            60,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "2dd016e1de4b32a51faf5a1d521c48700f78a9feec97c7d693b6021e630f39b5"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5f2fa7795ceb5867074a0c84e774ae68dacb21f1c4536a05a5a8a20dc731e41c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "9e354270ba0a836be11163027d6e971c8ed5194419085e9c755bd94cd49aecfb"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            60
+          ],
+          "content_sha256": "7d3825b1436644be0b9a147ab378310bdb87f185a22bd61a3b71ef30db17dac7"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            60
+          ],
+          "content_sha256": "ebfcf5bd6ced82bc1fc16a62422dc006fdd5afca15a51143159c43ed65392ed6"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L1",
+      "specimen_id": "SN29_L1",
+      "field_id": "SN29_L1",
+      "condition": "DA3_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00010.npz",
+      "npz_sha256": "40bab90d74f4c71890fe8fec9ec23027ee5b57ad09796a3d76e9989fe3fd67f4",
+      "semantic_sha256": "fdf2d0e98fc749e155099743eaf5b2427b4d6167344bab618785e7cd3a89f164",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "c6e200d09200bbe9503e54ad61c9f602a704defb942b806f8880d0a436a82c5d"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            114,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "6efa7fea1cea61616574c52368bf8d1e88198b1cba052aeecadce24acaa25303"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "f22f93bdf3289dcf1b0bd75bf3dcf299642d8adcd6cb73513ef3c3c1155dcb62"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "66a7a0be8d12a8b531cf43f984585f0554b9a378cc4e7d976a0394f7fc125030"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "16ea021b1110634078e2b9c2358314a6fd491f64170b8c630b5468b186fec003"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L10",
+      "specimen_id": "SN29_L10",
+      "field_id": "SN29_L10",
+      "condition": "DA3_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00011.npz",
+      "npz_sha256": "6772f7f301a2e23edbe3ae3b6fc098dd3023722aa3948bd37bfafe98d391a43e",
+      "semantic_sha256": "36580c437980164d56a2aa168d092efbe6a283561326755d2c44774bc9f870a0",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            77
+          ],
+          "content_sha256": "256c8c9c8801e74667b5ba03b9f80d125a326c6bf0acfcf7a8f087be59e3a565"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            77,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "f0be760ea5b156284c7c6ed09160fb06d444550c5a421c6e65f8b2c874231aed"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            77
+          ],
+          "content_sha256": "228ec545306b3dcd690ceafad1f6646abc0ede3931804330db75f0eceeb8b2d5"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            77
+          ],
+          "content_sha256": "7f85fbe9b1bafb0357ea4efa8bdd274b92b58175c1e79f34e52eff389637166e"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            77
+          ],
+          "content_sha256": "c1c250429bc793367ce26df67e1af1c888029e4ae054acd0323935119655f280"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L11",
+      "specimen_id": "SN29_L11",
+      "field_id": "SN29_L11",
+      "condition": "DA3_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00012.npz",
+      "npz_sha256": "fc9c1364403351efa438ef267bea2ef21e66273d5bf45eccc617fd7c8de24a49",
+      "semantic_sha256": "b0f11de1568ad89ff1427eaa7e03ff19d713b142cbf2da102071b6abacaac79d",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "8d5d33717af7cc8c137eef33d26b6f867a054bd35c2f2055326b4cb786a264db"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            114,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "5600c0fdd8fb3a9813facae119fb0c990c543ddbc7527b6da5a115ae88483696"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "d0f04a948d256848c971ccb7170f2ae8d3d4f719e902767a31ac451b76a1e68d"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "f4f3327ef36472a9825dc5df07c390eb5816541922703e722308fcbfdaec1ebb"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "16ea021b1110634078e2b9c2358314a6fd491f64170b8c630b5468b186fec003"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L12",
+      "specimen_id": "SN29_L12",
+      "field_id": "SN29_L12",
+      "condition": "DA3_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00013.npz",
+      "npz_sha256": "1a1308f0924ec694b3b56430ec7f71f352ebd4feeb5cdddb0427ebb10cef0cbf",
+      "semantic_sha256": "beacb8548a7fd2126898f8d75be4a8260eb12157047bd90945ba7ac93133d9bf",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            77
+          ],
+          "content_sha256": "256c8c9c8801e74667b5ba03b9f80d125a326c6bf0acfcf7a8f087be59e3a565"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            77,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "c105c3b966b2380daee55382ac6b786a384b780cbdf5c452671ee3ad3f0c35de"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            77
+          ],
+          "content_sha256": "bec960f9a72bfd8590aa7dc9af486253e9220e2a70db7ada0841969a2014ec29"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            77
+          ],
+          "content_sha256": "4a0ab9d9b61797920b5b6b3e6833da0532c0085092d8afe3e31cfe37a9b79a0c"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            77
+          ],
+          "content_sha256": "c1c250429bc793367ce26df67e1af1c888029e4ae054acd0323935119655f280"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L5",
+      "specimen_id": "SN29_L5",
+      "field_id": "SN29_L5",
+      "condition": "DA3_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00014.npz",
+      "npz_sha256": "28673b4d6ec63f29dd881b17ebd7716d0041733e0552a71e24573b050aa7e46a",
+      "semantic_sha256": "a177ea27956e9723e9364a61f6586ff54426eefae7cbbe4abbefdee5117d89ba",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "8d5d33717af7cc8c137eef33d26b6f867a054bd35c2f2055326b4cb786a264db"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            114,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "9ee38ce92b57468008cdffe1476c927677b8212dd3a4059e6d89dd4463039ce9"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "d546ca545e4999d0db5cacfaf35045b85b69d809092445fab5b8ca8250c2ca9b"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "59b976001e14564fc92bef956d51d70bb36c66eb151bb0f296fa3012f59e482e"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "16ea021b1110634078e2b9c2358314a6fd491f64170b8c630b5468b186fec003"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L6",
+      "specimen_id": "SN29_L6",
+      "field_id": "SN29_L6",
+      "condition": "DA3_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00015.npz",
+      "npz_sha256": "5a64f5ec647e448a93f40d582b489fcc8c6c716a8a4258dde7f6bd924df59ee9",
+      "semantic_sha256": "97c80aa608900e746c7dde28f519192911674c537d2a6b141ec66395f922db5c",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "8d5d33717af7cc8c137eef33d26b6f867a054bd35c2f2055326b4cb786a264db"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            114,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "4d952256f785b9f22938770c8503237d55ef7dfb2647531ff0217acff7564fb2"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "4b4d8357a6d52fbbbd4fbccdb06fefedd18b0193afa36962707ebd63c5747289"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "f4f3327ef36472a9825dc5df07c390eb5816541922703e722308fcbfdaec1ebb"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "16ea021b1110634078e2b9c2358314a6fd491f64170b8c630b5468b186fec003"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L8",
+      "specimen_id": "SN29_L8",
+      "field_id": "SN29_L8",
+      "condition": "DA3_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00016.npz",
+      "npz_sha256": "62677bccca9354d9efb77f84779b5bb04865e9969d33e470170479e757febd85",
+      "semantic_sha256": "e309bdf36c368761ff567a892d503b1b4350ea12214c5bc9802cf970388e2475",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "8d5d33717af7cc8c137eef33d26b6f867a054bd35c2f2055326b4cb786a264db"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            114,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "2a3e639e813eb1426a6869f1145572e1bae7d78197e440b3e25a2bf52bcd19c3"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "f321e7d8cac7fdf6c5f9d5ab0278552babb70233f0116aa8b3214d151f1b2e98"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "75f22d68bc33ac6c7bb48d30f63897014f85867266b5d2124821ca6cfd8781c0"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "16ea021b1110634078e2b9c2358314a6fd491f64170b8c630b5468b186fec003"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN29_L9",
+      "specimen_id": "SN29_L9",
+      "field_id": "SN29_L9",
+      "condition": "DA3_cell-line_+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00017.npz",
+      "npz_sha256": "f86e2b61f5ac87cd1c9947f6ce1a9f7bb3bdbcbbbf47e480a856d85cc33d7db4",
+      "semantic_sha256": "fc2aa726a74f0c2204a31b1aeaf2b2b04dbba9061bd1563fe5d8b4bbc3c7e4f0",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "a060526b7a7c059d734ef74de33b43da095c0907a5d7925ce89c370cf685a2fa"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            114,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "cced377f98517ffb2653ca69c4d7b4d4a7d3059ed385a52a5569cc84b019d3c7"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "201d835d6bc21e4f29ebcc9e8f75f023c925ae973a0e91d0fcf43eb07bd0d8c1"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            114
+          ],
+          "content_sha256": "ecd77b00c1630e476477b1cd030fd73b21dae1dc5e482256bc1aa9adfb2f3cbd"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            114
+          ],
+          "content_sha256": "16ea021b1110634078e2b9c2358314a6fd491f64170b8c630b5468b186fec003"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L1",
+      "specimen_id": "SN77_L1",
+      "field_id": "SN77_L1",
+      "condition": "DA3_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00018.npz",
+      "npz_sha256": "7c9f1ebdc12e9d46d09c701ec1f3ad9167abc91a1594dd6a0b4ebe27b75e2911",
+      "semantic_sha256": "d020120f5f38202c2b67be9a5b954d2607658de2b7148a18d8e8d639d9ec3488",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            100
+          ],
+          "content_sha256": "80f93e8c7d0e1e083e6aab0b073011d858d092951eb4bb2d595cd43173e04704"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            100,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "f7991742610c71c9d98df5a5b186bd5e59f2455975722d8ae60d2733829498ca"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            100
+          ],
+          "content_sha256": "3f3d9e65e35534b1d1e7cf6f1b54d31260fc8d24dcf067629d04624767fcbefa"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            100
+          ],
+          "content_sha256": "80f93e8c7d0e1e083e6aab0b073011d858d092951eb4bb2d595cd43173e04704"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            100
+          ],
+          "content_sha256": "817cddd35bc80c1cdfbb5337daef946518388485b929bbddc1784b71d41f7aa0"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L2",
+      "specimen_id": "SN77_L2",
+      "field_id": "SN77_L2",
+      "condition": "DA3_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00019.npz",
+      "npz_sha256": "6db52c8b56f098dc6cdeb4c1c9bf92b19219229fd32d6a746b4e04a3288b7e78",
+      "semantic_sha256": "e1e5f4c5f142452e6455fd84dae1231f8af546a28fd853347e41e34b0bfb2ca7",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            90
+          ],
+          "content_sha256": "e09065d31df188a5fd3ae9c1eddca7deb91a8c9955895f42a7197d3a308e9435"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            90,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "9cb5c30d4ef4510d18ef69f7952921e64a5161e189db98cc6b1aef84846f983e"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            90
+          ],
+          "content_sha256": "4b24ce302c68f9ff652da92c1f434751d7002431e302b9000e176c6ac306f1a9"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            90
+          ],
+          "content_sha256": "e09065d31df188a5fd3ae9c1eddca7deb91a8c9955895f42a7197d3a308e9435"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            90
+          ],
+          "content_sha256": "92f68338db0ef93145cec3c4f7d975b0a8293caba809acdfc3eaf0d31248d5eb"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L20",
+      "specimen_id": "SN77_L20",
+      "field_id": "SN77_L20",
+      "condition": "DA3_cell-line_PHA",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00020.npz",
+      "npz_sha256": "92410f56a7d15c5a989e61bcf893faa72bc5fa3fa5d0c6400a8e14b4a06595e1",
+      "semantic_sha256": "1b4b5b00c1347ec4c9528f5af45c2b5c198a355e0ba402b290e42d67b3eefaf0",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            200,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "9ce36dbf0d0cebaeaefa82ba7a1c37463b2e546f245a2554f91aac4997131dae"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "3dcfd74f17d692e73ded47bd4311051833af4a7e0212ac754a328cee56d311e1"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "2a57bc103c2d23dd5017fd7ca4edfb9cc428b9ade904061854e43f5589198ad1"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L28",
+      "specimen_id": "SN77_L28",
+      "field_id": "SN77_L28",
+      "condition": "DA3_cell-line_PHA",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00021.npz",
+      "npz_sha256": "1d8a6991b8db05304b9b5ccdfb4dbb271a43a1e57cd47754ee65e719c219ef32",
+      "semantic_sha256": "4addff3b20ea2a3d23ddb5e258a27232c4e8b0b753d1bcadbb8af2982916bb62",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            116
+          ],
+          "content_sha256": "beeda2b1db7766647d527ce0252decc2ab77a358946f67b0444f23fadd931fac"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            116,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "306f04edd459a842ce002310745c7c7bc2f2137dcc8e1af21c9d1a808c55b97f"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            116
+          ],
+          "content_sha256": "5bcdedb42e349fc886a4dd1fa964a13923f1e19f682f8bf0a6766ce2a80f06a0"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            116
+          ],
+          "content_sha256": "77772fa7ea7eb89e8ebc4f1ad61160b2cda7e735fee7cdf765ff179c81de589d"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            116
+          ],
+          "content_sha256": "595a8692951103e206708b28b04fefa17ea8d0f9f46ceb7cac60571541085c48"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L29",
+      "specimen_id": "SN77_L29",
+      "field_id": "SN77_L29",
+      "condition": "DA3_cell-line_PHA",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00022.npz",
+      "npz_sha256": "c68c61331a101e3fda6601e2f09e7caabced76b7eb1afd1aaed7616635597ea2",
+      "semantic_sha256": "169b39f031f188c5013d940692686ff3a6ba0419e09731afa35829b327d53c44",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "b82c93d1dff2f2634d0fa370a37cf2865dc1039f40b2cde9cf9b83b638632879"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            200,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "b69d1170339310559376a90793e45840fc6fd344599db017292cf4c2fe05427e"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "debfa7bb0dbe8074d3db3559fec448b16a4b4b6ed3120bf106d5d7bd859cea42"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "562f971b5c0193a09c5f20c6bbd03b4f61d3a6a910d456958783e4b2d85c0744"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "2a57bc103c2d23dd5017fd7ca4edfb9cc428b9ade904061854e43f5589198ad1"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L30",
+      "specimen_id": "SN77_L30",
+      "field_id": "SN77_L30",
+      "condition": "DA3_cell-line_PHA",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00023.npz",
+      "npz_sha256": "c676b8f4c7779e08cdc19098fae6304d9f582a5681ebcba22e2e643cf5f43e19",
+      "semantic_sha256": "b5f700cd887c296c13dafa435ad4ea6bf0454d7e3c2bcca1d58de4571f583f4e",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            180
+          ],
+          "content_sha256": "59278ecd80902c8e0f8efaf1aa8f4bb09aed7d3dfbc14309e17528466cbdd1d2"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            180,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "f521b5644296bda028e7c93137ea30797c021747e7c89b38f5a38b8f1b0a40cc"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            180
+          ],
+          "content_sha256": "c165fceadbee9bd663c224e541b3e6e5db58b6141d8309255eecd38f2c3af09a"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            180
+          ],
+          "content_sha256": "59278ecd80902c8e0f8efaf1aa8f4bb09aed7d3dfbc14309e17528466cbdd1d2"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            180
+          ],
+          "content_sha256": "4dd822f314da3fa146b8a5f1cf5513b751f273d01419fcd070e9a1fe3e716fea"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L33",
+      "specimen_id": "SN77_L33",
+      "field_id": "SN77_L33",
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00024.npz",
+      "npz_sha256": "f4680e9905d3a613840a8f1dfc414d9819d022e93b63245574554bdf223caf5c",
+      "semantic_sha256": "7b73e07489d573ef9bdc43000613b9318fae3c48fb409b96e53b8c9005b2cb02",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "e6749d0f60630809120334281d12feeae54b232bfe56d45e4486ec0d37ce0e2a"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            200,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "1d1623aa97a6f41d8f75e49b3007102f37e3a825fc417379085f43166ef4dfce"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5fafa145b8645f3be1ca21f9b863c67adba53cfbf80bd2c62cf78f2967056cfe"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "5b37aca5a21fd8df2ea7202cd6b054cf1671f65bb6b83ae76ee8a6fbfceabfd2"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "2a57bc103c2d23dd5017fd7ca4edfb9cc428b9ade904061854e43f5589198ad1"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L35",
+      "specimen_id": "SN77_L35",
+      "field_id": "SN77_L35",
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00025.npz",
+      "npz_sha256": "937dce60c8f1d108bc29b18be5e17e4a9a15ea32410707e06d73f83fa8594539",
+      "semantic_sha256": "6235f414de3f5f98aba4e994c4db07c96d41b61992d170e7a6872667a73e3c6d",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "d4e4971e3eef6799fe4dd9054cbe66479e3e361037362f76c82a2424d572ab8d"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            200,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "7f98ed1f6ade3c694dbe7e12490130119e4bcdf2e16b5dd8ed308c7f0e5f08d2"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5fafa145b8645f3be1ca21f9b863c67adba53cfbf80bd2c62cf78f2967056cfe"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "580142d937dddda8d4b45f1976774b8ef3e12feeca176a3f16cbc6ca18b55e18"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "2a57bc103c2d23dd5017fd7ca4edfb9cc428b9ade904061854e43f5589198ad1"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L36",
+      "specimen_id": "SN77_L36",
+      "field_id": "SN77_L36",
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00026.npz",
+      "npz_sha256": "04b7cb5f0ad1c11062b5ffdc748ecf128e27c3137ac743c6bfaa80ab7ec58e68",
+      "semantic_sha256": "1c7eeea915827bbadef064afeda9422f4e3199d449905bb0b56fffff571ed1f7",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            100
+          ],
+          "content_sha256": "80f93e8c7d0e1e083e6aab0b073011d858d092951eb4bb2d595cd43173e04704"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            100,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "b71e81b5167d0d55dd928252a473c11dbbb203bb52ffb28773c3f298d10280ff"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5fafa145b8645f3be1ca21f9b863c67adba53cfbf80bd2c62cf78f2967056cfe"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            100
+          ],
+          "content_sha256": "fa67580bdcea002660f8b5246bac05b32dba09fed427f1697ab93d7147f9238d"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            100
+          ],
+          "content_sha256": "fb59fa707799a9e68cea70796a2809aefa45d658155686c34537d660a5174b22"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            100
+          ],
+          "content_sha256": "817cddd35bc80c1cdfbb5337daef946518388485b929bbddc1784b71d41f7aa0"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L38",
+      "specimen_id": "SN77_L38",
+      "field_id": "SN77_L38",
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00027.npz",
+      "npz_sha256": "924ac23f3001f0a832b191c14f069266aa533b81c2205d6e63de113c5ea7ec84",
+      "semantic_sha256": "28d683679e0ac386700f00d204f398fb02e470aaa84d24f079a54a7c39441f27",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            90
+          ],
+          "content_sha256": "f52086d324563ad513c29d1489439edbfcde9310fd6948535c786ba78b7a1e75"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            90,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "2de4cb411a1faeb6306cf83c5f5ebe7b42a781e308d23791362a4166cc53c827"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5fafa145b8645f3be1ca21f9b863c67adba53cfbf80bd2c62cf78f2967056cfe"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            90
+          ],
+          "content_sha256": "02231937e58fb9abe19e7f6a7c4d4391d75fba85278889a239726b7a2d1ae73e"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            90
+          ],
+          "content_sha256": "e09065d31df188a5fd3ae9c1eddca7deb91a8c9955895f42a7197d3a308e9435"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            90
+          ],
+          "content_sha256": "92f68338db0ef93145cec3c4f7d975b0a8293caba809acdfc3eaf0d31248d5eb"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L40",
+      "specimen_id": "SN77_L40",
+      "field_id": "SN77_L40",
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00028.npz",
+      "npz_sha256": "22c137b507a1e072cdbac87854fc811b74d164be529a573c60ecdfd58b737243",
+      "semantic_sha256": "0357505849f84fcd3fb8e94ed1abe5c699b379000e9db372fb18fa883df548d9",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            70
+          ],
+          "content_sha256": "39afe8a64e3dfe3ea0ec911d3ad15f2a4673ead29d370e513861d5538e0bd084"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            70,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "42094880b0866b4c99200c9ecee0b4b0fca859fab52d795ff2e518a462db6de2"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5fafa145b8645f3be1ca21f9b863c67adba53cfbf80bd2c62cf78f2967056cfe"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            70
+          ],
+          "content_sha256": "10aeb3d9ee615d4375f910777da946118af357765b48ce684155b38baa8f51d5"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            70
+          ],
+          "content_sha256": "3e8ccd8021f033d0e94ef7b7406480fe1882586b379a5bde0e66acb9d61ea1d2"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            70
+          ],
+          "content_sha256": "1f0db268acff290e4419e9d73c3eafa8f509634f63c59c4273fe1897c8804860"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L41",
+      "specimen_id": "SN77_L41",
+      "field_id": "SN77_L41",
+      "condition": "DA3_cell-line_PHA+HGF/SF",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00029.npz",
+      "npz_sha256": "074679eac610bf2fa34dd1a54dee77d310dfe12c407e253ce6bf2bf1e3ffbc40",
+      "semantic_sha256": "ee7c143fadd357e0b888d6ffcaea0914f2bbaec40b88b3f216c9f68d1e5172e1",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "5780af3e31d514b4e9a0615dc672e08845a087ad5e8b605b0064ada75c9ca244"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            200,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "e804e7422e16b146c5f7d3fe4a8b4bf0b94686088e732e9e9eeeda5d2583ca6d"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "5fafa145b8645f3be1ca21f9b863c67adba53cfbf80bd2c62cf78f2967056cfe"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "6422c16b4c4a48b829a7584205858b65562d97bab84f01ed0830648e09b5538a"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            200
+          ],
+          "content_sha256": "d01d38c79a2fe27dceec3fe31d6898266e362331f9c3e98576c69cc486d38597"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            200
+          ],
+          "content_sha256": "2a57bc103c2d23dd5017fd7ca4edfb9cc428b9ade904061854e43f5589198ad1"
+        }
+      ]
+    },
+    {
+      "experiment_id": "SN77_L8",
+      "specimen_id": "SN77_L8",
+      "field_id": "SN77_L8",
+      "condition": "DA3_cell-line_Control",
+      "source": "GigaDB:10.5524/100118; published ROI-derived development endpoint; acquisition-index",
+      "file": "trajectory_00030.npz",
+      "npz_sha256": "37169004fa7d2c7a81bceaf0af01b4d418afb35e6aae70d75cc7c4557a853d3a",
+      "semantic_sha256": "faf1effe0573179a3fa5d9ee7eba21f6095f0f57b87dd3f1f5066bc1abb1e6b9",
+      "arrays": [
+        {
+          "name": "image_mask",
+          "dtype": "|b1",
+          "shape": [
+            90
+          ],
+          "content_sha256": "e09065d31df188a5fd3ae9c1eddca7deb91a8c9955895f42a7197d3a308e9435"
+        },
+        {
+          "name": "images",
+          "dtype": "<f4",
+          "shape": [
+            90,
+            1,
+            256,
+            256
+          ],
+          "content_sha256": "52e2c522668a8be86f2c36a4cb75da74b3e17d2730ab434cd944f0a71934d4b2"
+        },
+        {
+          "name": "metadata",
+          "dtype": "<f4",
+          "shape": [
+            3
+          ],
+          "content_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "name": "target",
+          "dtype": "<f4",
+          "shape": [
+            90
+          ],
+          "content_sha256": "7c69630ea357440673fe04a84b104aa697ffbf8527e4434d8f1f6e549a3fd994"
+        },
+        {
+          "name": "target_mask",
+          "dtype": "|b1",
+          "shape": [
+            90
+          ],
+          "content_sha256": "2c6539adb6b1dbb8225b6d9f8e0069e738abd061c051524e836e2c528c65006a"
+        },
+        {
+          "name": "times",
+          "dtype": "<f4",
+          "shape": [
+            90
+          ],
+          "content_sha256": "92f68338db0ef93145cec3c4f7d975b0a8293caba809acdfc3eaf0d31248d5eb"
+        }
+      ]
+    }
+  ],
+  "record_count": 31,
+  "manifest_file_sha256": "f314a03239ce46e15ed1a580eedff9acf8a64b7b05a1b611cf2f22a8237bb610",
+  "semantic_dataset_sha256": "6f91d5061e591e3e4807409c6f7f41aa77cae4b68298f333c85ad9d2d62a827a"
+}

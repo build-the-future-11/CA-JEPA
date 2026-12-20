@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task": "P2.03",
+  "status": "passed",
+  "protocol": "results/conference_ready_20261207/P2/protocol_v1/p2_protocol.json",
+  "protocol_file_sha256": "024411241a89d4655b153ac39a494819c3424706ff3d5106d67713235c559e07",
+  "protocol_content_sha256": "e3bb21c90936787decbe62c1d0fcb3d5e51bb41f9e1a86148f8d597c4903d9bc",
+  "declared_final_slots": 150,
+  "declared_shadow_fits": 450,
+  "outer_test_outcomes_opened": false,
+  "dispatch_admitted": false
+}

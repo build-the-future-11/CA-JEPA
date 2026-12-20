@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "task": "P1.03",
+  "status": "passed",
+  "protocol_path": "results/conference_ready_20261207/P1/protocol_v7/p1_protocol.json",
+  "protocol_file_sha256": "c27e7df738c75e76c27e272a044fee74afe5ca948fe55807799d6b06e90030a3",
+  "protocol_content_sha256": "da8408c69c63bbab533582ff0f05ade30fcc08fa3c710218af197395bbd7e4ee",
+  "declared_final_slots": 125,
+  "declared_shadow_fits": 375,
+  "declared_final_refits": 125,
+  "pilot_slot_ids": [
+    "outer-0-bounded_numerical-seed-11",
+    "outer-0-bounded_temporal_ca_jepa-seed-11"
+  ],
+  "outcomes_opened_during_freeze": false,
+  "dispatch_started": false,
+  "claim_boundary": "Exposed GigaDB development only. This protocol cannot create independent replication, protected confirmation, or verified common physical time."
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "study": "P3 QPI five-seed representation pretraining",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+  "kernel_version": 1,
+  "observed_at_utc": "2026-12-08T03:36:19Z",
+  "scheduler_state": "KernelWorkerStatus.ERROR",
+  "failure_class": "infrastructure_environment",
+  "failed_command": "/usr/bin/python3 scripts/admit_qpi_from_reference_index.py",
+  "exception": "ModuleNotFoundError: No module named 'ca_jepa'",
+  "root_cause": "The admission subprocess was launched before PYTHONPATH was set to the frozen repository src directory.",
+  "last_successful_stage": "All 496 public QPI source files downloaded and verified; 664398359 bytes recorded.",
+  "declared_slots": 5,
+  "completed_slots": 0,
+  "scientific_protocol_changed": false,
+  "source_revision": "4aa1997a7ef4287cb95ce43f1d82daf6c7ca1b4d",
+  "preservation_rule": "Version 1 remains failed evidence. Any retry must be a new Kaggle kernel version and retain the same commit, data-admission digest, seeds, model, budgets, and analysis rules.",
+  "prepared_retry_source_sha256": "e72e2b97fb021783e294bd09709a73e4c99ff1843310eb57b98b85c3bae90a70",
+  "retry_status": "prepared_locally_not_submitted_pending_explicit_authorization"
+}

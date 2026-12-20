@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "study": "P1 two-arm CUDA/BF16 compute pilot",
+  "designation": "pre-execution-invalid infrastructure attempt",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "kernel_version": 1,
+  "observed_at_utc": "2026-12-13T03:21:55Z",
+  "scheduler_state": "KernelWorkerStatus.QUEUED",
+  "declared_slots": 2,
+  "completed_slots": 0,
+  "failure_class": "source_identity_not_immutable",
+  "root_cause": "The launcher fetched a moving branch reference. The branch advanced after submission, so version 1 no longer bound execution to the reviewed scientific source revision.",
+  "terminal_action": "superseded; do not count or interpret if the queued session later executes",
+  "scientific_protocol_changed": false,
+  "outer_test_outcomes_opened": false,
+  "truth_boundary": "QUEUED is not running or completed. No scientific result or resource measurement exists for version 1."
+}

@@ -26,6 +26,7 @@ results/*
 !results/external_endpoint_image_ablation_v2_20261125/
 !results/external_endpoint_image_ablation_v2_20261125/**
 work/
+.ci-protocol-check/
 *.pt
 data/public/source/*.tar.gz
 data/public/source/recheck/
@@ -47,4 +48,15 @@ manuscript/*.bcf
 !results/scratch_segmenter_v2_augmented_20261130/**
 !results/scratch_segmenter_v3_closure_aware_20261130/
 !results/scratch_segmenter_v3_closure_aware_20261130/**
+
+# Conference-readiness execution receipts are intentionally retained. Large
+# checkpoints and raw datasets remain excluded by their existing patterns.
+!results/conference_ready_20261207/
+!results/conference_ready_20261207/**
+results/conference_ready_20261207/P1/compute_pilot_cpu_smoke_*/**/checkpoint.pt
+results/conference_ready_20261207/P3/**/best.pt
+results/conference_ready_20261207/P3/**/last.pt
+# The reconstructed public tree is reproducible from the policy and master
+# package; keep only its audit receipt under version control.
+results/conference_ready_20261207/P0/public_distribution_v*/
 

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-07T17:30:36+05:30",
+  "status": "passed",
+  "test_command": "output/raw_automation_20261203/runtime/bin/python -m coverage run -m pytest -q",
+  "tests": {"passed": 329, "failed": 0, "duration_seconds": 17.66},
+  "coverage_command": "output/raw_automation_20261203/runtime/bin/python -m coverage report --fail-under=80",
+  "coverage": {"statements": 4635, "missed": 548, "branches": 1716, "partial_branches": 389, "percent": 84, "required_percent": 80},
+  "lint": {"status": "passed", "result": "All checks passed"},
+  "json_validation": "passed",
+  "diff_check": "passed",
+  "truth_boundary": "Local full-suite validation is not hosted CI and does not establish independent restoration or scientific validity."
+}

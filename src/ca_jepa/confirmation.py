@@ -214,16 +214,16 @@ def _prediction_value(value: Any, specification: dict[str, Any], context: str) -
     endpoint = specification["endpoint"]
     lower, upper = endpoint["value_range"]
     if endpoint["primary_metric"] == "scalar_mae":
-        result = _finite_number(value, context)
-        if not lower <= result <= upper:
+        scalar_result = _finite_number(value, context)
+        if not lower <= scalar_result <= upper:
             raise ValueError(f"{context} is outside the frozen value range")
-        return result
+        return scalar_result
     if not isinstance(value, list) or len(value) != endpoint["target_length"]:
         raise ValueError(f"{context} must contain exactly {endpoint['target_length']} values")
-    result = [_finite_number(item, context) for item in value]
-    if any(item < lower or item > upper for item in result):
+    vector_result = [_finite_number(item, context) for item in value]
+    if any(item < lower or item > upper for item in vector_result):
         raise ValueError(f"{context} is outside the frozen value range")
-    return result
+    return vector_result
 
 
 def _validate_predictions(payload: Any, specification: dict[str, Any]) -> list[dict[str, Any]]:
@@ -518,12 +518,16 @@ def evaluate_once(
         parent_ious: dict[str, dict[str, float | None]] = {}
         for model in (spec["primary_model"], spec["comparator"]):
             parent_metrics[model] = {
-                parent: None if any(value is None for value in values) else float(np.mean(values))
+                parent: None
+                if any(value is None for value in values)
+                else float(np.mean([value for value in values if value is not None]))
                 for parent, values in sorted(metric_by_parent[model].items())
             }
             if shape_endpoint:
                 parent_ious[model] = {
-                    parent: None if any(value is None for value in values) else float(np.mean(values))
+                    parent: None
+                    if any(value is None for value in values)
+                    else float(np.mean([value for value in values if value is not None]))
                     for parent, values in sorted(iou_by_parent[model].items())
                 }
 

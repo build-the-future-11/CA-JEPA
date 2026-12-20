@@ -12,7 +12,7 @@ from ca_jepa.losses import LossConfig,loss_bundle
 from ca_jepa.meta import meta_step
 
 
-@pytest.mark.parametrize('kind',['composition_control','fourier_fixed','fourier_learned'])
+@pytest.mark.parametrize('kind',['composition_control','fourier_fixed','fourier_learned','spatial_filter'])
 @pytest.mark.parametrize('seed',[11,23])
 def test_same_shared_initialization_and_initial_encoder_mapping(kind,seed):
     cfg=ModelConfig.compact(residual_prior=True,encoder_chunk_size=2)
@@ -27,7 +27,7 @@ def test_same_shared_initialization_and_initial_encoder_mapping(kind,seed):
     torch.testing.assert_close(new.encoder(x),raw.encoder(x),atol=3e-6,rtol=3e-5)
 
 
-@pytest.mark.parametrize('kind',['composition_control','fourier_fixed','fourier_learned'])
+@pytest.mark.parametrize('kind',['composition_control','fourier_fixed','fourier_learned','spatial_filter'])
 def test_integrated_backward_meta_ema_and_future_invariance(kind):
     torch.manual_seed(11)
     data=make_synthetic(n_groups=4,n_frames=6,image_size=16)
@@ -72,7 +72,8 @@ def test_chunking_and_capacity_control():
     a(x).square().sum().backward();b(x).square().sum().backward()
     for p,q in zip(a.parameters(),b.parameters()):
         if p.grad is not None:torch.testing.assert_close(p.grad,q.grad,atol=3e-5,rtol=2e-4)
-    controls=[CAJEPA(dataclasses.replace(cfg,image_encoder_type=k)) for k in ('composition_control','fourier_fixed','fourier_learned')]
+    controls=[CAJEPA(dataclasses.replace(cfg,image_encoder_type=k)) for k in
+              ('composition_control','fourier_fixed','fourier_learned','spatial_filter')]
     assert len({sum(p.numel() for p in m.parameters()) for m in controls})==1
 
 

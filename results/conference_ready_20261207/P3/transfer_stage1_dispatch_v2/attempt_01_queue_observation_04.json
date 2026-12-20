@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "submission_state": "queued",
+  "observed_at_utc": "2026-12-13T15:59:23Z",
+  "seconds_since_recorded_submission": 14437,
+  "provider": "Kaggle",
+  "kernel_version": 1,
+  "actual_kernel_slug": "ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "provider_status": "KernelWorkerStatus.QUEUED",
+  "paid_spend_cap_usd": 0,
+  "duplicate_submission_created": false,
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false,
+  "submission_receipt": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queued.json",
+  "prior_observation": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_03.json",
+  "truth_boundary": "This is a nonterminal four-hour provider-queue observation, not execution evidence and not a P3 result."
+}

@@ -47,12 +47,18 @@ class MotionResidual(nn.Module):
         self.numerical = nn.Sequential(nn.Linear(numerical_dim,32),nn.GELU(),nn.Linear(32,32),nn.GELU())
         self.image = nn.Sequential(nn.Linear(image_dim,32),nn.GELU(),nn.Linear(32,32),nn.GELU()) if use_images else None
         self.fusion = nn.Sequential(nn.Linear(64 if use_images else 32,32),nn.GELU(),nn.Linear(32,1))
-        nn.init.zeros_(self.fusion[-1].weight)
-        nn.init.zeros_(self.fusion[-1].bias)
+        final = self.fusion[-1]
+        assert isinstance(final, nn.Linear)
+        nn.init.zeros_(final.weight)
+        nn.init.zeros_(final.bias)
 
     def forward(self, numerical, image, anchor, project=True):
         n = self.numerical(numerical)
-        combined = torch.cat([n,self.image(image)],-1) if self.use_images else n
+        if self.use_images:
+            assert self.image is not None
+            combined = torch.cat([n,self.image(image)],-1)
+        else:
+            combined = n
         correction = self.bound*torch.tanh(self.fusion(combined).squeeze(-1))
         raw = anchor+correction
         # Optimize the unprojected forecast so an erroneous closed anchor still

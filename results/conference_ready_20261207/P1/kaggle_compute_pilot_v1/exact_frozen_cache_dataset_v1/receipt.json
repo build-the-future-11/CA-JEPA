@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "designation": "private exact frozen-cache compute input",
+  "created_at_utc": "2026-12-13T07:50:22Z",
+  "verified_at_utc": "2026-12-13T07:55:48Z",
+  "status": "ready",
+  "provider": "Kaggle",
+  "dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+  "dataset_id": 14337297,
+  "dataset_version": 1,
+  "url": "https://www.kaggle.com/datasets/ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+  "privacy": {
+    "is_private": true,
+    "evidence": "Downloaded Kaggle metadata reports isPrivate=true; CLI create omitted the --public flag."
+  },
+  "license": "Attribution 3.0 Unported (CC BY 3.0)",
+  "source_attribution": "A. Zaritsky, S. Natan, D. Kaplan, E. Ben-Jacob, I. Tsarfaty (2015), DOI 10.1186/s13742-015-0049-6; original Cell Image Library attribution retained.",
+  "rights_boundary": "Private compute-only derived cache. Raw archives are absent. Per-file caveats and attribution must be preserved; raw data must not be redistributed in a model bundle.",
+  "integrity": {
+    "processed_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "local_byte_verification": "31 of 31 staged trajectory files matched both the frozen manifest hashes and the protocol-bound local files",
+    "remote_status": "ready",
+    "remote_file_count": 35,
+    "remote_trajectory_file_count": 31,
+    "remote_inventory_matches_local_names_and_sizes": true,
+    "remote_dataset_metadata_sha256": "4489f278963e255cbbff5fcdcd5307fd9c6b5e09f6d7155ae327b6607da15f3a",
+    "readme_sha256": "3439de67de642b0354ea47022c05795eafe3152e3c16be1baa5d4bb53dfdc0c8",
+    "rights_receipt_sha256": "b08c7c1f7a4ad175931bfe8cde0d98e2e33dce0c5338fe1449985c8b6c785683"
+  },
+  "scientific_scope": "Historical exposed development input only; not confirmation eligible.",
+  "declared_scientific_slots": 0,
+  "completed_scientific_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "protocol_amended": false
+}

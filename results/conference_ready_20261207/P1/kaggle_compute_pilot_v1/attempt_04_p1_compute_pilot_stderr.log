@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 322, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 312, in main
+    result = run(
+        args.output.resolve(),
+    ...<2 lines>...
+        engineering_smoke=args.engineering_smoke,
+    )
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 214, in run
+    protocol, frozen_splits, registry = verify_inputs()
+                                        ~~~~~~~~~~~~~^^
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 82, in verify_inputs
+    raise ValueError(f"Frozen P1 binding changed: {key}")
+ValueError: Frozen P1 binding changed: data_manifest_sha256

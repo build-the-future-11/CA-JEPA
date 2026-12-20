@@ -1,0 +1,82 @@
+{
+  "architectures": [
+    {
+      "architecture": "compact_unet_8",
+      "finite_gradients": true,
+      "finite_loss": true,
+      "input_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "parameters": 29777,
+      "trainable_parameters": 29777
+    },
+    {
+      "architecture": "unet_gn16",
+      "finite_gradients": true,
+      "finite_loss": true,
+      "input_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "parameters": 1963809,
+      "trainable_parameters": 1963809
+    },
+    {
+      "architecture": "deeplabv3plus_r18_os16",
+      "finite_gradients": true,
+      "finite_loss": true,
+      "input_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "parameters": 13448993,
+      "trainable_parameters": 13448993
+    }
+  ],
+  "deeplab_contract": {
+    "aspp_branch_channels": 64,
+    "aspp_rates": [
+      1,
+      6,
+      12,
+      18
+    ],
+    "backbone": "ResNet-18",
+    "decoder_channels": 256,
+    "input_channels": 1,
+    "low_level_projection_channels": 48,
+    "output_stride": 16
+  },
+  "pretrained_weights_downloaded": false,
+  "schema_version": 1,
+  "status": "passed",
+  "task": "P5.04",
+  "torch_version": "2.15.0",
+  "torchvision_version": "0.29.2",
+  "truth_boundary": "Synthetic forward/backward qualification only; no training convergence, segmentation efficacy, or held-out comparison was performed."
+}

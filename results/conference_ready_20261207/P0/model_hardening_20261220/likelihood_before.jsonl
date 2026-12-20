@@ -1,0 +1,8 @@
+{"dtype": "torch.float16", "target": 0.0, "loss": 0.693359375, "first_finite": false, "second_finite": false}
+{"dtype": "torch.float16", "target": 1.0, "loss": -2.994140625, "first_finite": true, "second_finite": true}
+{"dtype": "torch.bfloat16", "target": 0.0, "loss": 0.69140625, "first_finite": true, "second_finite": true}
+{"dtype": "torch.bfloat16", "target": 1.0, "loss": -2.984375, "first_finite": true, "second_finite": true}
+{"dtype": "torch.float32", "target": 0.0, "loss": 0.6931471824645996, "first_finite": true, "second_finite": true}
+{"dtype": "torch.float32", "target": 1.0, "loss": -2.99308443069458, "first_finite": true, "second_finite": true}
+{"dtype": "torch.float64", "target": 0.0, "loss": 0.6931471805599453, "first_finite": true, "second_finite": true}
+{"dtype": "torch.float64", "target": 1.0, "loss": -2.993084472223473, "first_finite": true, "second_finite": true}

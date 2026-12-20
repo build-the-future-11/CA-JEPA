@@ -1,0 +1,193 @@
+\section{Subsequent representation study and transfer failure}
+\label{sec:current-evidence}
+This section extends the 3 December empirical audit through 20 December. It
+keeps the earlier results and their fitted models unchanged. The newer program
+separates a completed self-supervised experiment, an unsuccessful transfer
+attempt, implementation qualifications, and studies that have not run. A
+failed optimizer execution supplies no forecasting-error estimate. An
+unexecuted matrix supplies neither positive nor negative efficacy evidence.
+
+\subsection{Registered forecasting model and comparison design}
+The P1 registry binds five learned arms (Table~\ref{tab:registered}), five
+outer folds, and seeds 11, 23, 37, 51, and 71. The primary contrast is bounded
+temporal image versus separately fitted bounded numerical prediction. Static
+image input, CNN--GRU, and compact ConvLSTM are comparators. The CNN--GRU is
+not SimVP, and the compact recurrent arm is not an official video-framework
+reproduction. Total and trainable parameter counts differ because registered
+modules can include fixed components; these counts are implementation checks,
+not evidence that all arms have equivalent optimization cost.
+
+\begin{table}[htbp]\centering\small
+\input{generated/registered_models.tex}
+\caption{Instantiated P1 registry. No full-matrix efficacy score exists for
+these newly frozen comparison slots.}\label{tab:registered}
+\end{table}
+
+The shared registered configuration uses one image channel, four numerical
+features, three metadata features, and one causal context feature. The image
+encoder has stage widths 32, 64, 128, and 256, two blocks per stage, a stride-four
+stem, and latent dimension 128. Numerical and metadata hidden widths are 64;
+the dynamics and controller widths are 256 and 32, respectively. The residual
+bound is 0.25, minimum scale is 0.01, and the configured safe-gate and temporal
+delta maxima are both 0.5. Exact arm switches and parameter counts are bound
+in the machine-readable registry. These bounds constrain model outputs and
+components; they do not establish coverage, no harm, or domain transfer.
+
+The source-attributed P1 partition assigns all 31 named GigaDB experiments
+without inspecting model outcomes or target values. Five outer folds each
+contain three source-only inner rotations. This creates 125 final learned
+slots and 375 inner shadow fits. Common-epoch selection precedes outcome-blind
+final refitting and a single outer opening. The exact FP32 loss boundary
+inside BF16 model autocast is frozen in protocol v8 following a pre-outcome
+pilot failure. Constant-rate and nonincreasing-rate comparators, nested ridge,
+and nested RBF add 20 outer evaluations after learned-slot reconciliation.
+
+The inference-only intervention plan declares six transformations per final
+checkpoint: whole-parent image shuffle, temporal mean, fixed blur, full image
+removal, repeated first frame, and time permutation. Its 750 evaluations must
+reuse the fitted standardizer and checkpoint, first establish clean-replay
+parity, and perform no refitting. The frozen primary analysis averages within
+parent/horizon/seed, uses 10,000 parent bootstrap replicates, retains harmed
+parents, and requires consistent missing-image and shuffle evidence before
+describing an image-utility signal. This is the unexecuted analysis plan, not
+a new result; seeds do not increase biological sample size.
+
+The two-slot exact-cache CUDA pilot passed precision parity with 1.50 GB peak
+allocated memory and 31.99 seconds for its two-epoch qualification. Extrapolating
+the measured schedule gives \ShadowHours{} T4 GPU-hours for the 375 shadows,
+or \ShadowHoursContingency{} with the declared 25\% contingency. The 125 final
+refits are additional. Provider-specific full-matrix capacity and spending
+remain unadmitted. Consequently P1 has zero completed scientific shadows,
+zero final fits, zero baseline outer evaluations, and zero interventions.
+The pilot is a feasibility measurement, not an accuracy comparison.
+
+\subsection{Five-seed masked QPI reconstruction}
+The subsequent P3 study uses the same 496 admitted QPI fields as its frozen
+data source: 448 fitting fields from PC3 and PNT1A, and 48 validation fields
+from A2058 and G361. Cell-line groups do not overlap between these roles;
+field counts do not certify independently prepared biological samples. Each
+grayscale field is percentile-scaled (1st and 99th percentiles), clipped to
+$[0,1]$, and resized to 256 pixels. The encoder uses the registered
+32/64/128/256 stage widths and a 128-dimensional representation. A
+$128\!\to\!256\!\to\!256$ GELU decoder predicts a $16\times16$ thumbnail.
+
+For a binary mask $m_j$ identifying hidden thumbnail coordinates, the loss is
+\begin{equation}
+ L_{\mathrm{mask}}=\frac{\sum_j m_j(\widehat x_j-x_j)^2}
+ {\max\{1,\sum_jm_j\}}, \qquad \Pr(m_j=1)=0.4.
+\end{equation}
+This masked reconstruction objective is not a reproduction of the
+joint-embedding objective of I-JEPA. Each of the five declared seeds runs
+100 epochs with batch size 32, AdamW learning rate $3\times10^{-4}$, weight
+decay 0.05, ten warm-up epochs, and cosine decay. Selection minimizes the
+equal-weight mean of the two validation-group MSEs. No wound-forecast label
+enters this objective or checkpoint selection.
+
+\begin{table}[htbp]\centering
+\input{generated/pretraining_seeds.tex}
+\caption{All five completed P3 reconstruction seeds. Selected epochs are
+zero-based. Validation MSE is used for checkpoint selection and is not an
+independent test endpoint.}\label{tab:pretraining}
+\end{table}
+
+The first provider attempt failed before completing any seed and remains
+retained. An infrastructure-only second attempt preserved the frozen scientific
+inputs and completed five of five seeds on Tesla T4. The exported archive,
+ten checkpoints (best and last per seed), histories, and reconciliation agree.
+Mean selected validation MSE is \PretrainMean{}, with sample standard deviation
+\PretrainSD{} across seeds. This spread describes initialization sensitivity
+on a common validation set. It is neither a biological confidence interval
+nor evidence that pretraining improves forecasting or segmentation.
+
+\subsection{The first transfer slot fails before evaluation}
+Stage one freezes 80 final slots and 240 source-only shadows: 75 pretrained
+policy slots and five scratch controls. All five pretraining checkpoints are
+bound by content hashes. The first dispatched slot uses outer fold zero,
+the frozen-encoder policy, pretraining seed 101, and forecasting seed 11.
+The first provider version fails before fitting because the private attached
+dataset is absent at a legacy mount path. The second version repairs only
+input discovery, verifies the exact 31 cache records and all five checkpoint
+hashes, and starts the unchanged scientific slot.
+
+All three synchronized source-only rotations then fail with non-finite
+controller-gradient norms, after 7, 6, and 6 completed epochs. The frozen
+failure rule makes that slot ineligible and prevents policy selection from
+the incomplete matrix. The validated retained export contains zero completed
+shadows and zero final refits; no outer-test outcome was opened. Thus P3.05
+is a terminal execution failure, not a measured negative transfer effect and
+not evidence that every possible pretraining policy is ineffective. The
+unexecuted slots are not counted as independent numerical failures.
+
+This failure cannot be repaired statistically by dropping the slot, choosing
+another seed, disabling the non-finite-gradient check, or reporting the
+completed early epochs as a fit. A numerical or protocol successor would be
+a separate development study requiring a newly frozen, reviewed decision.
+The present paper makes no claim about the failure's unique causal mechanism.
+Its failure records and failed-protocol identity remain immutable.
+
+\subsection{Post-freeze numerical qualification}
+Subsequent implementation checks reproduce a zero-outcome derivative defect:
+the float16 hurdle loss is finite while its first and second derivatives are
+non-finite at positive-component scale 0.01. The inactive lognormal density
+was evaluated at a tiny surrogate target before masking. The revised loss
+evaluates likelihood arithmetic in at least FP32 and gives the inactive
+positive branch benign operands, preserving the zero-atom likelihood and
+zero gradients into its unused component parameters. All eight combinations
+of zero/positive targets and FP16/BF16/FP32/FP64 inputs now have finite first
+and second derivatives. Separate FP64 finite-difference checks verify first
+and second derivatives on a mixed zero/positive batch.
+
+A second constructed case uses finite FP32 gradients $(3,4)\times10^{30}$.
+The standard FP32 norm overflows; FP64 accumulation gives a finite norm near
+$5\times10^{30}$ and clips to $(0.6,0.8)$. The controller update now uses this
+stable accumulation and explicitly rejects non-finite entries. Additional
+checks identify whether failure first occurs in the inner objective, inner
+gradient, look-ahead parameters, outer score, or controller gradient. Invalid
+updates stop before the controller optimizer step.
+
+The retained CPU-only synthetic qualification covers 24 configurations and
+102 paired model/controller updates. Compact models use seeds 11, 23, and 37
+for five updates each; the registered 6,021,391-parameter temporal model uses
+seed 11 for two updates each. Both capacities cross FP32/BF16 with frozen,
+last-two-stage, and fully trainable encoders. Every configuration completes
+with finite checked losses and gradients and retains the configured residual
+bound. Fitting and meta groups are disjoint and swap roles between updates.
+Inputs are synthetic $16\times16$ fields; full parameter capacity does not
+mean full-resolution biological validation.
+
+These tests establish the stated local numerical behavior, not improved
+forecasting accuracy, CUDA stability, or the unique cause of the retained P3
+failure. They use random initialization rather than the QPI checkpoints.
+The original P1/P3 source hashes and failed P3 records remain unchanged;
+their dispatchers reject this changed implementation. A reviewed successor
+freeze and admitted compute are still required for a new scientific run.
+
+\subsection{Remaining experiments and interpretation}
+The spectral design declares 150 final slots and 450 inner shadows, with
+exact P1 baseline-reuse checks and matched spatial filters. Its frequency
+claims are in cycles per pixel; physical or biological wavelengths are not
+established. The geometry protocol specifies 28 eligible source-verified
+parents, five outer folds, and 12 geometry/damping configurations. It has not
+opened outcomes. The segmentation architecture protocol declares 75 final
+fits over five folds of 128 HUVEC physical units and locks 24 SKOV-3 units for
+later stress evaluation. Physical units are not claimed to be independent
+biological preparations. Its pretrained ResNet-18 weight digest is bound,
+but the convergence decision and independent baseline path remain open.
+The 36-fit official-video comparison and protected confirmation have not run.
+
+\begin{table}[htbp]\centering\small
+\input{generated/program_accounting.tex}
+\caption{Canonical program accounting as of 20 December. Counts refer to
+tasks of unequal scope, not studies, fits, or a percentage of scientific
+completion. ``Passed'' includes engineering qualifications. Planned tasks
+can depend on blocked or failed prerequisites.}\label{tab:program}
+\end{table}
+
+The independent second-host restore and author baseline freeze remain open.
+The PredFormer license inquiry has no owner response in the 20 December
+check. The confirmation path still requires an appropriate untouched cohort,
+governance, certified parent mapping, independent custody/statistics, and
+blinded annotation. The new evidence therefore does not change the numerical
+default or promote an automatic image system. A complete development paper
+can describe these results and limitations, but the full experimental program,
+publication approvals, and submission are incomplete.

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "failed_attempt_retained",
+  "stage": "p3_transfer_slot",
+  "source_commit": "4f0607c0432c073cea28d1242666713453378291",
+  "kernel_source_sha256": "98609ee35eaaf93e9099ce6044fb22b98bae6307576c40732f097d3f115d0fe2",
+  "slot_id": "outer-0-frozen-pre-101-forecast-11",
+  "error_type": "RuntimeError",
+  "error": "p3_transfer_slot failed with exit code 1",
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false
+}

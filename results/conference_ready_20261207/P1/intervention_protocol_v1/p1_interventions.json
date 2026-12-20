@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "project": "P1",
+  "task": "P1.06",
+  "revision": 1,
+  "status": "frozen_not_dispatched",
+  "frozen_date": "2026-12-13",
+  "dependency": "P1.05 complete 125-slot matrix reconciliation",
+  "claim_boundary": "Inference-only source-cohort sensitivity analysis. These interventions cannot create independent replication, protected confirmation, or causal attribution.",
+  "bindings": {
+    "p1_protocol_sha256": "ea6f0bd067e6de3ae95b1dcc4432cdd7af7ee377a99cf7994b31470f82d8d0ae",
+    "p1_matrix_runner_sha256": "eec32bef95b7af419cab2511e85d10318d6af73f333d056cf4ae2470c12072e4",
+    "p1_splits_sha256": "de5d61ca47d004a0a228ac63c65c0b8096a67db94a71ae912313cde2b0deda6e",
+    "data_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "intervention_runner_sha256": "426260bbe044d867af9554a6c491118496a6917b9501cd11b90899f645c4044e",
+    "freeze_script_sha256": "c2eaf69c27ae37774d63bc30f90bcbc5e27eedc64ba1b2b6c5c2f561998c8b25"
+  },
+  "interventions": [
+    "image_shuffled",
+    "mean_image",
+    "blurred_image",
+    "missing_image",
+    "repeated_first_frame",
+    "time_permuted"
+  ],
+  "transform_semantics": {
+    "image_shuffled": {
+      "scope": "held-out outer-test parent rows within one frozen slot",
+      "operation": "Sort parent IDs, map each recipient to the next parent cyclically, copy the donor image tensor at matching prefix positions, and apply the recipient image-availability mask.",
+      "preserved": [
+        "recipient parent identity",
+        "recipient times and masks",
+        "recipient numerical history and metadata",
+        "targets and target masks"
+      ],
+      "randomness": "none"
+    },
+    "mean_image": {
+      "scope": "each held-out parent independently",
+      "operation": "Replace every available prefix image with that parent's pixelwise mean over available prefix images.",
+      "preserved": [
+        "image-availability mask",
+        "all non-image inputs",
+        "targets"
+      ],
+      "randomness": "none"
+    },
+    "blurred_image": {
+      "scope": "each prefix image independently",
+      "operation": "Apply a 3-by-3 average pool with stride 1 and zero padding 1, then zero all unavailable image positions.",
+      "preserved": [
+        "image-availability mask",
+        "all non-image inputs",
+        "targets"
+      ],
+      "randomness": "none"
+    },
+    "missing_image": {
+      "scope": "all held-out prefix images",
+      "operation": "Set image tensors and image masks to zero and set both image-availability predictor channels (context channel 0 and numerical channel 3) to zero.",
+      "preserved": [
+        "numerical history channels 0 through 2",
+        "times and metadata",
+        "targets and target masks"
+      ],
+      "randomness": "none"
+    },
+    "repeated_first_frame": {
+      "scope": "each held-out parent independently",
+      "operation": "Replace every available prefix image with the earliest available prefix image for that parent.",
+      "preserved": [
+        "image-availability mask",
+        "all non-image inputs",
+        "targets"
+      ],
+      "randomness": "none"
+    },
+    "time_permuted": {
+      "scope": "available prefix images within each held-out parent independently",
+      "operation": "Permute available image tensors across their existing prefix positions using a parent-specific SHA-256-derived stream.",
+      "preserved": [
+        "image-availability mask",
+        "times",
+        "numerical history and metadata",
+        "targets and target masks"
+      ],
+      "randomness": "deterministic CPU torch.Generator seeded by the first eight SHA-256 bytes of '90210:<parent-id>', reduced modulo 2^31"
+    }
+  },
+  "seed": 90210,
+  "execution": {
+    "checkpoint_rule": "reuse each frozen P1.05 final-refit checkpoint byte-for-byte",
+    "preprocessing_rule": "reuse the checkpoint-bound fitted standardizer",
+    "clean_replay_rule": "Before interventions, replay clean held-out inference and require identical row identities and failure flags with maximum eligible prediction drift 2e-5.",
+    "refit_allowed": false,
+    "model_selection_allowed": false,
+    "intervention_outcomes_may_change_protocol": false,
+    "canonical_device": "CUDA",
+    "canonical_precision": "BF16 autocast",
+    "overwrite_allowed": false
+  },
+  "analysis_boundary": "P1.06 writes condition-level predictions and distribution tensors only. Parent-level contrasts, intervals, and decisions remain P1.07.",
+  "declared_slots": 125,
+  "conditions_per_slot": 6,
+  "declared_intervention_evaluations": 750,
+  "outer_test_outcomes_opened_during_freeze": false,
+  "protocol_content_sha256": "31a76fa1ada810029164a71808b22a9abf7448914f96b73b6ac3b0a522e0640f"
+}

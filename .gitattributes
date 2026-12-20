@@ -1,0 +1,3 @@
+results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_*_failed_export/**/*.log binary
+results/conference_ready_20261207/P0/final_review_20261220/*.log -diff
+results/conference_ready_20261207/P0/model_hardening_20261220/*.log -diff

@@ -1,0 +1,19 @@
+{
+  "best_checkpoint_sha256": "7d178dc832e78bfd5b5190eb24943e3083a0ba9dbf90f5e9bdd40b49af7e313d",
+  "cuda_device": "Tesla T4",
+  "cuda_peak_bytes": 252744192,
+  "designation": "engineering pilot only; not a declared P3 scientific slot",
+  "device": "cuda",
+  "epochs": 2,
+  "evidence": "self_supervised_representation_development_only",
+  "last_checkpoint_sha256": "f097fcb100bcfa7c98c6853475fa234309e295182b1e47230a7a61bedab24961",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "receipt_sha256": "0451605c8fe442dc609f532a3d6d00f9b16e69631bf5b51df7dd86e6837b5b85",
+  "revision": "901b6f48acec91a8ac1991d07b55ddd2c939fe19",
+  "seconds": 7.9387034960000165,
+  "seed": 101,
+  "selected_epoch": 2,
+  "selected_validation_balanced_mse": 0.02852223284461576,
+  "status": "passed_gpu_admission",
+  "wall_seconds_including_setup": 107.341128269
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "study": "P1 two-arm CUDA/BF16 compute pilot",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p1-compute-pilot-20261212",
+  "kernel_version": 3,
+  "terminal_status": "KernelWorkerStatus.ERROR",
+  "observed_at_utc": "2026-12-13T05:28:12.260110+00:00",
+  "completed_slots": 0,
+  "failure_class": "pretraining_input_binding_failure",
+  "failed_stage": "p1_compute_pilot",
+  "error_type": "ValueError",
+  "error": "Frozen P1 binding changed: data_manifest_sha256",
+  "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "kernel_source_sha256": "2389d47e75ce86865c53cc2a6d4e5f9bec62d1b1f260cd43eb9a8cca87b98975",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_device_count": 2,
+    "cuda_device_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "bf16_reported_supported": true
+  },
+  "downloaded_artifact_sha256": {
+    "kernel_failure.json": "7b96bd85c9853c754d5bb93d203ff8bb2a32c4c97ed056834f5100793c8304db",
+    "p1_compute_pilot_stderr.log": "51306be8e622bbcf4d2ef567edd4c95f587c2010e3cef4bf5f77288d1f16e949",
+    "p1_kaggle_environment.json": "1cea571f4a7a268e178d82021aad70475ea4b30f3cf8bb668d6ea63d7206456e",
+    "ca-jepa-p1-compute-pilot-20261212.log": "689d74ab7edfb876af52ec3a09a1b6d59033178e1029426691af82f9f790bebb"
+  },
+  "outer_test_outcomes_opened": false,
+  "scientific_outcomes_produced": false,
+  "next_action": "Compare a canonical semantic digest of the Kaggle-rebuilt arrays with the frozen local dataset before deciding whether a portability-only binding repair is valid.",
+  "truth_boundary": "CUDA, two Tesla T4 devices and BF16 support were admitted, but training never began. This terminal error is neither a completed pilot nor negative scientific evidence."
+}

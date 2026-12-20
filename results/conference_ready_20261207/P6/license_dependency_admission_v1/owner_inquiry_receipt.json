@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task": "P6.01",
+  "repository": "yyyujintang/PredFormer",
+  "pinned_revision": "a1493c4ade8eed740d7aed11da819e9aa7914c2d",
+  "issue_number": 20,
+  "issue_url": "https://github.com/yyyujintang/PredFormer/issues/20",
+  "submitted_at_utc": "2026-12-08T07:25:56Z",
+  "request": "Add or clarify an authoritative repository license, including the scope covering PredFormer-authored and OpenSTL-derived code.",
+  "status": "awaiting_upstream_response",
+  "truth_boundary": "Opening an inquiry does not grant permission and does not resolve P6.01. Redistribution and scientific execution remain blocked until authoritative terms or written owner permission exist."
+}

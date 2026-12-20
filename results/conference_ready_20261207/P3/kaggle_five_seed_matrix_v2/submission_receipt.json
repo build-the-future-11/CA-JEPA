@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "study": "P3 QPI five-seed representation pretraining",
+  "designation": "representation development only",
+  "provider": "Kaggle",
+  "kernel": "ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p3-five-seed-training-20261207",
+  "kernel_version": 1,
+  "submitted_at_utc": "2026-12-07T15:00:44.270000Z",
+  "last_observed_at_utc": "2026-12-07T15:58:55Z",
+  "scheduler_state": "QUEUED",
+  "declared_slots": 5,
+  "completed_slots": 0,
+  "source_revision": "4aa1997a7ef4287cb95ce43f1d82daf6c7ca1b4d",
+  "verification_revision": "d30773c",
+  "verification_revision_delta": "Hermetic CI test harness only; no training, model, data, protocol, or configuration change.",
+  "hosted_checks": {
+    "revision": "d30773c",
+    "passed": 2,
+    "failed": 0
+  },
+  "accelerator_request": "Kaggle GPU with fail-closed Tesla T4 assertion",
+  "data_route": "Public pinned QPI download followed by per-file hash verification and exact overlap-admission receipt reproduction",
+  "expected_admitted_receipt_sha256": "34897676dfd600641d5e8e0b3ff0c330f143fdb6055b3378a220412d6edc4ece",
+  "truth_boundary": "A queued kernel is not a running or completed experiment. No declared slot is counted until an immutable run receipt reconciles successfully.",
+  "fallback_state": "Daytona is not authenticated on this host; no paid resource was created or charged."
+}

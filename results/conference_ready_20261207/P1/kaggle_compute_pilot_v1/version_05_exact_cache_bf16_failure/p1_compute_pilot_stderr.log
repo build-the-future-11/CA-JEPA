@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 322, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 312, in main
+    result = run(
+        args.output.resolve(),
+    ...<2 lines>...
+        engineering_smoke=args.engineering_smoke,
+    )
+  File "/kaggle/working/project/scripts/run_p1_compute_pilot.py", line 230, in run
+    receipt = train_run(trajectories, splits, config, arm, 11, arm_output)
+  File "/kaggle/working/project/src/ca_jepa/training.py", line 395, in train_run
+    bundle=loss_bundle(model,fit,config=loss_cfg,weight_mode="fixed" if epoch<warmup else spec["mode"],enabled_aux=enabled,aux_override=fixed_override)
+  File "/kaggle/working/project/src/ca_jepa/losses.py", line 229, in loss_bundle
+    gate_bce = masked_mean(F.binary_cross_entropy(normalized_gate, helpful, reduction="none"), target_mask)
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py", line 3574, in binary_cross_entropy
+    return torch._C._nn.binary_cross_entropy(input, target, weight, reduction_enum)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: torch.nn.functional.binary_cross_entropy and torch.nn.BCELoss are unsafe to autocast.
+Many models use a sigmoid layer right before the binary cross entropy layer.
+In this case, combine the two layers using torch.nn.functional.binary_cross_entropy_with_logits
+or torch.nn.BCEWithLogitsLoss.  binary_cross_entropy_with_logits and BCEWithLogits are
+safe to autocast.

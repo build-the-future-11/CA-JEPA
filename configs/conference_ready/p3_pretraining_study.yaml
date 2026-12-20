@@ -1,0 +1,62 @@
+schema_version: 1
+study_id: p3-qpi-pretraining-five-seed-v1
+project: P3
+protocol:
+  task: P3.02
+  designation: representation-development-only
+  research_question: Does source-separated QPI pretraining improve matched forecasting transfer across pretraining seeds?
+  source_record: https://doi.org/10.5281/zenodo.5153251
+  license: CC-BY-4.0
+  train_fields: 448
+  validation_fields: 48
+  source_test_fields_used: 0
+  verified_biological_parents: 0
+  input:
+    shape: [1, 256, 256]
+    normalization: per-image percentile 1 to 99, clipped to 0 to 1
+  architecture:
+    encoder: exact P1 ImageEncoder, widths [32, 64, 128, 256], two residual blocks per stage, 128-dimensional latent
+    masking: 40 percent independent nonoverlapping 16 by 16 blocks per image and epoch
+    decoder: 128 to 256 GELU to 256, reshaped to 16 by 16
+    objective: masked-pixel MSE only
+  optimization:
+    epochs: 100
+    batch_size: 32
+    optimizer: AdamW
+    learning_rate: 0.0003
+    weight_decay: 0.05
+    schedule: 10-epoch linear warmup then cosine decay to zero
+    gradient_clip: 1.0
+    precision: BF16 autocast with FP32 loss on H100
+  selection: lowest equal-weight mean validation-group masked MSE
+  seeds: [101, 211, 307, 401, 503]
+  primary_compute: Daytona on-demand H100, one GPU per slot, maximum two concurrent after admission pilot
+  portability_compute: repeat seed 101 on Kaggle P100 only after the primary checkpoint exists
+  stop_rules:
+    - nonfinite loss is a scientific failure and is retained
+    - changed data or source hash blocks dispatch
+    - no forecasting outcome or source-test image may enter selection
+  truth_boundary: Reconstruction is representation evidence only and cannot establish forecasting or segmentation efficacy.
+sources:
+  - scripts/pretrain_microscopy_v2.py
+  - src/ca_jepa/model.py
+  - src/ca_jepa/training.py
+  - requirements-preprint.lock
+data:
+  - data/external/hf_qpi_20261126
+matrix:
+  - slot_id: seed-101
+    command: [python, scripts/pretrain_microscopy_v2.py, --receipt, data/external/hf_qpi_20261126/admitted_receipt.json, --output, "{attempt_dir}/run", --seed, "101", --epochs, "100", --batch-size, "32", --learning-rate, "0.0003", --weight-decay, "0.05", --warmup-epochs, "10", --mask-fraction, "0.4", --device, cuda]
+    env: {PYTHONPATH: "{repo_root}/src", CUBLAS_WORKSPACE_CONFIG: ":4096:8", OMP_NUM_THREADS: "4", MKL_NUM_THREADS: "4"}
+  - slot_id: seed-211
+    command: [python, scripts/pretrain_microscopy_v2.py, --receipt, data/external/hf_qpi_20261126/admitted_receipt.json, --output, "{attempt_dir}/run", --seed, "211", --epochs, "100", --batch-size, "32", --learning-rate, "0.0003", --weight-decay, "0.05", --warmup-epochs, "10", --mask-fraction, "0.4", --device, cuda]
+    env: {PYTHONPATH: "{repo_root}/src", CUBLAS_WORKSPACE_CONFIG: ":4096:8", OMP_NUM_THREADS: "4", MKL_NUM_THREADS: "4"}
+  - slot_id: seed-307
+    command: [python, scripts/pretrain_microscopy_v2.py, --receipt, data/external/hf_qpi_20261126/admitted_receipt.json, --output, "{attempt_dir}/run", --seed, "307", --epochs, "100", --batch-size, "32", --learning-rate, "0.0003", --weight-decay, "0.05", --warmup-epochs, "10", --mask-fraction, "0.4", --device, cuda]
+    env: {PYTHONPATH: "{repo_root}/src", CUBLAS_WORKSPACE_CONFIG: ":4096:8", OMP_NUM_THREADS: "4", MKL_NUM_THREADS: "4"}
+  - slot_id: seed-401
+    command: [python, scripts/pretrain_microscopy_v2.py, --receipt, data/external/hf_qpi_20261126/admitted_receipt.json, --output, "{attempt_dir}/run", --seed, "401", --epochs, "100", --batch-size, "32", --learning-rate, "0.0003", --weight-decay, "0.05", --warmup-epochs, "10", --mask-fraction, "0.4", --device, cuda]
+    env: {PYTHONPATH: "{repo_root}/src", CUBLAS_WORKSPACE_CONFIG: ":4096:8", OMP_NUM_THREADS: "4", MKL_NUM_THREADS: "4"}
+  - slot_id: seed-503
+    command: [python, scripts/pretrain_microscopy_v2.py, --receipt, data/external/hf_qpi_20261126/admitted_receipt.json, --output, "{attempt_dir}/run", --seed, "503", --epochs, "100", --batch-size, "32", --learning-rate, "0.0003", --weight-decay, "0.05", --warmup-epochs, "10", --mask-fraction, "0.4", --device, cuda]
+    env: {PYTHONPATH: "{repo_root}/src", CUBLAS_WORKSPACE_CONFIG: ":4096:8", OMP_NUM_THREADS: "4", MKL_NUM_THREADS: "4"}

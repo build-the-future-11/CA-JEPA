@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "archive": "/Volumes/PRO-BLADE/Stanford-Ben/output/portfolio/CA_JEPA_FRAMEWORK_HANDOFF_20261202.zip",
+  "bytes": 5742307,
+  "sha256": "ba6ca12c9dd86f856f7070334c5c696a3d0f19756d9e491c336ed31fc7a8d253",
+  "archive_entries": 77,
+  "payload_files_verified": 76,
+  "manifest_sha256": "ce8c75aef850b05bab8f683adc1c2c1243230613e0154afeee01112d1ee1e822",
+  "third_party_source_included": false,
+  "user_attachment_included": false,
+  "full_framework_complete": false,
+  "external_percy_delivery": false,
+  "note": "Local sanitized handoff only; not independent custody, release, submission, or scientific confirmation."
+}

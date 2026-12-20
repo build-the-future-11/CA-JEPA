@@ -1,0 +1,13 @@
+--- ca-jepa-p3-five-seed-training-20261207.py	version-1
++++ ca-jepa-p3-five-seed-training-20261207.py	prepared-version-2
+@@
++admission_environment = os.environ.copy()
++admission_environment["PYTHONPATH"] = str(REPO / "src")
+ run([sys.executable, "scripts/fetch_hf_pretraining.py"], cwd=REPO)
+@@
+     cwd=REPO,
++    env=admission_environment,
+ )
+@@
+-execution_environment = os.environ.copy()
++execution_environment = admission_environment.copy()

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task": "P6.01",
+  "observed_date": "2026-12-20",
+  "source": "GitHub connector",
+  "url": "https://github.com/yyyujintang/PredFormer/issues/20",
+  "state": "open",
+  "updated_at": "2026-12-08T07:25:52Z",
+  "comments": [],
+  "authoritative_license_response": false,
+  "truth_boundary": "The license inquiry has no response. No rights admission is inferred."
+}

@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "project": "P1",
+  "task": "P1.03",
+  "status": "frozen_not_dispatched",
+  "frozen_date": "2026-12-12",
+  "research_question": "Does the causal image branch improve future wound-area prediction over an equal-information numerical anchor on source-verified independent experiments?",
+  "claim_boundary": "Exposed GigaDB development only. This protocol cannot create independent replication, protected confirmation, or verified common physical time.",
+  "bindings": {
+    "parent_receipt_sha256": "b5f74ee0674234e0f199de82b9da6c7352a7a5ec6583d5f46fdd954e4f43268e",
+    "splits_sha256": "de5d61ca47d004a0a228ac63c65c0b8096a67db94a71ae912313cde2b0deda6e",
+    "model_registry_sha256": "cbba28fdd2bdd7e9119265f13f95f9da31161b9c038186e4886de9a837b68e9e",
+    "model_receipt_sha256": "6f6ee860a29cb628a6cbac393335ca9cde39bc07f8451e2298ac24cb14baa08a",
+    "data_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "source_tree_sha256": "82fe15c4497fd3f61dad9eb5617d326a6fa0ccc529e3675ad1a8f6eb32aa678f",
+    "freeze_script_sha256": "678379443bbd2707fbd2f35063515998d9e5aabeffa8022d55bb1b4dd455f39a"
+  },
+  "data": {
+    "dataset": "GigaDB 10.5524/100118",
+    "image_resolution": [
+      256,
+      256
+    ],
+    "parents": 31,
+    "clock": "acquisition index",
+    "outer_folds": 5,
+    "inner_folds_per_outer": 3,
+    "parent_overlap_allowed": false,
+    "outcomes_used_to_construct_folds": false
+  },
+  "arms": [
+    "bounded_numerical",
+    "bounded_static_ca_jepa",
+    "bounded_temporal_ca_jepa",
+    "cnn_gru",
+    "convlstm"
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    71
+  ],
+  "optimization": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "controller_learning_rate": 0.0005,
+    "maximum_epochs": 120,
+    "update_blocks_per_epoch": 4,
+    "batch_size": 4,
+    "gradient_clip": 1.0,
+    "selection_eligible_after_epoch": 12,
+    "aggregate_patience": 25,
+    "precision": "BF16 autocast with FP32 loss on admitted CUDA hardware",
+    "random_stream_rule": "arm, outer fold and seed determine all model and sampler streams"
+  },
+  "nested_selection": {
+    "shadow_models_per_final_slot": 3,
+    "shadow_split_rule": "For inner rotation k, inner fold k is select. The other two inner folds alternate fit and meta roles by epoch. No outer-test parent is opened.",
+    "shadow_training_rule": "Advance the three rotations synchronously. At each epoch compute parent-balanced select MAE for every rotation and its equal-weight mean.",
+    "checkpoint_rule": "Choose the earliest eligible epoch with the lowest finite equal-weight mean inner-fold parent-balanced MAE; ties go to the earlier epoch. Stop after 25 later aggregate epochs without improvement or at epoch 120.",
+    "hyperparameter_rule": "No target-dependent architecture, optimizer, augmentation, or loss search is permitted. The inner loop selects only the common epoch.",
+    "failed_shadow_rule": "A nonfinite or infrastructure-failed shadow is retained. A final slot is a scientific failure unless all three rotations produce a finite common-epoch curve."
+  },
+  "final_refit": {
+    "parents": "all parents outside the outer test fold",
+    "fit_meta_schedule": "At epoch e, inner fold e mod 3 is meta and the other two are fit; the assignment rotates every epoch so every parent is used without opening the outer test fold.",
+    "epochs": "selected common epoch plus one, using zero-based epoch numbering",
+    "checkpoint": "last epoch only; no refit checkpoint is selected by an outcome",
+    "outer_test_openings": 1
+  },
+  "endpoints": {
+    "primary": "parent-balanced absolute wound-area error",
+    "primary_contrast": "bounded_temporal_ca_jepa minus bounded_numerical",
+    "secondary": [
+      "negative log likelihood",
+      "CRPS",
+      "90 percent coverage and interval width",
+      "horizon-specific MAE",
+      "forecast failure rate",
+      "paired harm",
+      "calibration",
+      "worst cell-line/treatment contrast"
+    ],
+    "practical_margin": "No efficacy promotion margin is inherited from historical 0.01. P1 may yield retain-numerical, negative, or inconclusive development decisions."
+  },
+  "deterministic_baselines": [
+    "constant_rate",
+    "nonincreasing_rate",
+    "nested_ridge",
+    "nested_rbf"
+  ],
+  "post_matrix_interventions": [
+    "image_shuffled",
+    "mean_image",
+    "blurred_image",
+    "missing_image",
+    "repeated_first_frame",
+    "time_permuted"
+  ],
+  "compute": {
+    "canonical_device": "one admitted CUDA GPU per active slot",
+    "pilot_slot_ids": [
+      "outer-0-bounded_numerical-seed-11",
+      "outer-0-bounded_temporal_ca_jepa-seed-11"
+    ],
+    "maximum_concurrency_before_pilot_pass": 1,
+    "maximum_concurrency_after_pilot_pass": 2,
+    "local_mps_or_cpu": "engineering smoke only; cannot satisfy P1.04 or P1.05"
+  },
+  "failure_and_integrity_rules": [
+    "write protocol and immutable input hashes before dispatch",
+    "never overwrite an attempt",
+    "retain scientific, infrastructure and interruption failures separately",
+    "changed code, data, parent, fold or model hash blocks resume",
+    "every declared slot must end completed or retained as a declared failure",
+    "no outer-test result may change the protocol, epoch rule or refit schedule"
+  ],
+  "declared_final_slots": 125,
+  "slots": [
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-11",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-23",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-37",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-51",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-bounded_numerical-seed-71",
+      "outer_fold": 0,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-bounded_static_ca_jepa-seed-11",
+      "outer_fold": 0,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-bounded_static_ca_jepa-seed-23",
+      "outer_fold": 0,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-bounded_static_ca_jepa-seed-37",
+      "outer_fold": 0,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-bounded_static_ca_jepa-seed-51",
+      "outer_fold": 0,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-bounded_static_ca_jepa-seed-71",
+      "outer_fold": 0,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 0,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-cnn_gru-seed-11",
+      "outer_fold": 0,
+      "arm": "cnn_gru",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-cnn_gru-seed-23",
+      "outer_fold": 0,
+      "arm": "cnn_gru",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-cnn_gru-seed-37",
+      "outer_fold": 0,
+      "arm": "cnn_gru",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-cnn_gru-seed-51",
+      "outer_fold": 0,
+      "arm": "cnn_gru",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-cnn_gru-seed-71",
+      "outer_fold": 0,
+      "arm": "cnn_gru",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-0-convlstm-seed-11",
+      "outer_fold": 0,
+      "arm": "convlstm",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-0-convlstm-seed-23",
+      "outer_fold": 0,
+      "arm": "convlstm",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-0-convlstm-seed-37",
+      "outer_fold": 0,
+      "arm": "convlstm",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-0-convlstm-seed-51",
+      "outer_fold": 0,
+      "arm": "convlstm",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-0-convlstm-seed-71",
+      "outer_fold": 0,
+      "arm": "convlstm",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-11",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-23",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-37",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-51",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-bounded_numerical-seed-71",
+      "outer_fold": 1,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-bounded_static_ca_jepa-seed-11",
+      "outer_fold": 1,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-bounded_static_ca_jepa-seed-23",
+      "outer_fold": 1,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-bounded_static_ca_jepa-seed-37",
+      "outer_fold": 1,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-bounded_static_ca_jepa-seed-51",
+      "outer_fold": 1,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-bounded_static_ca_jepa-seed-71",
+      "outer_fold": 1,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 1,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-cnn_gru-seed-11",
+      "outer_fold": 1,
+      "arm": "cnn_gru",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-cnn_gru-seed-23",
+      "outer_fold": 1,
+      "arm": "cnn_gru",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-cnn_gru-seed-37",
+      "outer_fold": 1,
+      "arm": "cnn_gru",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-cnn_gru-seed-51",
+      "outer_fold": 1,
+      "arm": "cnn_gru",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-cnn_gru-seed-71",
+      "outer_fold": 1,
+      "arm": "cnn_gru",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-1-convlstm-seed-11",
+      "outer_fold": 1,
+      "arm": "convlstm",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-1-convlstm-seed-23",
+      "outer_fold": 1,
+      "arm": "convlstm",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-1-convlstm-seed-37",
+      "outer_fold": 1,
+      "arm": "convlstm",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-1-convlstm-seed-51",
+      "outer_fold": 1,
+      "arm": "convlstm",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-1-convlstm-seed-71",
+      "outer_fold": 1,
+      "arm": "convlstm",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-11",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-23",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-37",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-51",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-bounded_numerical-seed-71",
+      "outer_fold": 2,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-bounded_static_ca_jepa-seed-11",
+      "outer_fold": 2,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-bounded_static_ca_jepa-seed-23",
+      "outer_fold": 2,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-bounded_static_ca_jepa-seed-37",
+      "outer_fold": 2,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-bounded_static_ca_jepa-seed-51",
+      "outer_fold": 2,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-bounded_static_ca_jepa-seed-71",
+      "outer_fold": 2,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 2,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-cnn_gru-seed-11",
+      "outer_fold": 2,
+      "arm": "cnn_gru",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-cnn_gru-seed-23",
+      "outer_fold": 2,
+      "arm": "cnn_gru",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-cnn_gru-seed-37",
+      "outer_fold": 2,
+      "arm": "cnn_gru",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-cnn_gru-seed-51",
+      "outer_fold": 2,
+      "arm": "cnn_gru",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-cnn_gru-seed-71",
+      "outer_fold": 2,
+      "arm": "cnn_gru",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-2-convlstm-seed-11",
+      "outer_fold": 2,
+      "arm": "convlstm",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-2-convlstm-seed-23",
+      "outer_fold": 2,
+      "arm": "convlstm",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-2-convlstm-seed-37",
+      "outer_fold": 2,
+      "arm": "convlstm",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-2-convlstm-seed-51",
+      "outer_fold": 2,
+      "arm": "convlstm",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-2-convlstm-seed-71",
+      "outer_fold": 2,
+      "arm": "convlstm",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-11",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-23",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-37",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-51",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-bounded_numerical-seed-71",
+      "outer_fold": 3,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-bounded_static_ca_jepa-seed-11",
+      "outer_fold": 3,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-bounded_static_ca_jepa-seed-23",
+      "outer_fold": 3,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-bounded_static_ca_jepa-seed-37",
+      "outer_fold": 3,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-bounded_static_ca_jepa-seed-51",
+      "outer_fold": 3,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-bounded_static_ca_jepa-seed-71",
+      "outer_fold": 3,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 3,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-cnn_gru-seed-11",
+      "outer_fold": 3,
+      "arm": "cnn_gru",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-cnn_gru-seed-23",
+      "outer_fold": 3,
+      "arm": "cnn_gru",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-cnn_gru-seed-37",
+      "outer_fold": 3,
+      "arm": "cnn_gru",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-cnn_gru-seed-51",
+      "outer_fold": 3,
+      "arm": "cnn_gru",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-cnn_gru-seed-71",
+      "outer_fold": 3,
+      "arm": "cnn_gru",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-3-convlstm-seed-11",
+      "outer_fold": 3,
+      "arm": "convlstm",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-3-convlstm-seed-23",
+      "outer_fold": 3,
+      "arm": "convlstm",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-3-convlstm-seed-37",
+      "outer_fold": 3,
+      "arm": "convlstm",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-3-convlstm-seed-51",
+      "outer_fold": 3,
+      "arm": "convlstm",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-3-convlstm-seed-71",
+      "outer_fold": 3,
+      "arm": "convlstm",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-11",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-23",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-37",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-51",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-bounded_numerical-seed-71",
+      "outer_fold": 4,
+      "arm": "bounded_numerical",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-bounded_static_ca_jepa-seed-11",
+      "outer_fold": 4,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-bounded_static_ca_jepa-seed-23",
+      "outer_fold": 4,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-bounded_static_ca_jepa-seed-37",
+      "outer_fold": 4,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-bounded_static_ca_jepa-seed-51",
+      "outer_fold": 4,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-bounded_static_ca_jepa-seed-71",
+      "outer_fold": 4,
+      "arm": "bounded_static_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-11",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-23",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-37",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-51",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-bounded_temporal_ca_jepa-seed-71",
+      "outer_fold": 4,
+      "arm": "bounded_temporal_ca_jepa",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-cnn_gru-seed-11",
+      "outer_fold": 4,
+      "arm": "cnn_gru",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-cnn_gru-seed-23",
+      "outer_fold": 4,
+      "arm": "cnn_gru",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-cnn_gru-seed-37",
+      "outer_fold": 4,
+      "arm": "cnn_gru",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-cnn_gru-seed-51",
+      "outer_fold": 4,
+      "arm": "cnn_gru",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-cnn_gru-seed-71",
+      "outer_fold": 4,
+      "arm": "cnn_gru",
+      "seed": 71
+    },
+    {
+      "slot_id": "outer-4-convlstm-seed-11",
+      "outer_fold": 4,
+      "arm": "convlstm",
+      "seed": 11
+    },
+    {
+      "slot_id": "outer-4-convlstm-seed-23",
+      "outer_fold": 4,
+      "arm": "convlstm",
+      "seed": 23
+    },
+    {
+      "slot_id": "outer-4-convlstm-seed-37",
+      "outer_fold": 4,
+      "arm": "convlstm",
+      "seed": 37
+    },
+    {
+      "slot_id": "outer-4-convlstm-seed-51",
+      "outer_fold": 4,
+      "arm": "convlstm",
+      "seed": 51
+    },
+    {
+      "slot_id": "outer-4-convlstm-seed-71",
+      "outer_fold": 4,
+      "arm": "convlstm",
+      "seed": 71
+    }
+  ],
+  "protocol_content_sha256": "da8408c69c63bbab533582ff0f05ade30fcc08fa3c710218af197395bbd7e4ee"
+}

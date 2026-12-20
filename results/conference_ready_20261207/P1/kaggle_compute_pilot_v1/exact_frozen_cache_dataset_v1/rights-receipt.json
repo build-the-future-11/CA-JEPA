@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-13T07:50:22Z",
+  "purpose": "private compute-only copy of the exact P1 v7 frozen processed cache",
+  "must_remain_private": true,
+  "source_dataset": "https://gigadb.org/dataset/100118",
+  "source_article_doi": "10.1186/s13742-015-0049-6",
+  "attribution": "A. Zaritsky, S. Natan, D. Kaplan, E. Ben-Jacob, I. Tsarfaty (2015); original Cell Image Library attribution retained.",
+  "rights": {
+    "article_data_rights": "CC0 for associated data except where otherwise noted",
+    "source_image_example": "CC BY 3.0",
+    "per_file_caveats_apply": true,
+    "raw_data_included": false,
+    "raw_data_redistribution_allowed_in_model_bundle": false
+  },
+  "integrity": {
+    "processed_manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "local_rights_card_sha256": "366ff2d28612356d754889bb9c5cd8f4a32da25de5a2110b56e303cc7b723f8e",
+    "local_rights_recheck_sha256": "403931dab3b95312761a3ac270e9d29bd444086524b58dc4f4b892cef3742452"
+  },
+  "scientific_scope": "historical exposed development input only; no confirmation eligibility and no outcomes created by upload"
+}

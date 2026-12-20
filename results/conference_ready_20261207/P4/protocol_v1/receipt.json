@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task": "P4.02",
+  "status": "passed",
+  "protocol": "results/conference_ready_20261207/P4/protocol_v1/p4_protocol.json",
+  "protocol_file_sha256": "9f968651f5e5cd40f11b648a7ad03ecb388bab3242e87c7f908e9456be819164",
+  "protocol_content_sha256": "6bc8f59e2e956ad1e559970df99a5aca87f9f583143300798c413f716a6f1c2a",
+  "eligible_parents": 28,
+  "outer_folds": 5,
+  "candidate_configurations": 12,
+  "outcomes_opened_during_freeze": false,
+  "dispatch_admitted": false,
+  "dispatch_blocker": "P0.12 independent restore and baseline freeze is not passed"
+}

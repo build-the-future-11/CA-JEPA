@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "data_manifest.json": "0d02b1311b11c6e4dad02bcde843c4033ce84729610fa9d5ca95c5861c47d63f",
+    "environment.json": "b3c5e49203ec0e1bec17ce710fca8cd4018273b88eeab646e176184ec9737941",
+    "matrix.json": "35a97fd281fb2294add01525daf7829b2f0e239f8a6a8d80685b1575cddbe84f",
+    "protocol.json": "c026a28207a533f393199a5cc3f7a0134eff66396c12952ffc1de609f772ccf5",
+    "source_manifest.json": "7812ef5d97d02f426de23de4c83beb720ddf3d84f8869a3289ef40c26cac1a9a"
+  },
+  "schema_version": 1,
+  "specification_sha256": "9a0ef794d3b402b5a999a2245492e650788a22a8fe2da7d224425dd538686b0b",
+  "status": "frozen"
+}

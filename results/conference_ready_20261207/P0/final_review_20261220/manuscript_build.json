@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "pdf": "output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf",
+  "pdf_bytes": 302549,
+  "pdf_sha256": "61bd9ceed53260363d7738ae51ad9f983726a900ef8bd9755e555c67adfd8eb6",
+  "pages": 26,
+  "compiler": "tectonic",
+  "observed_compile_exit_code": 0,
+  "compiler_log": "results/conference_ready_20261207/P0/final_review_20261220/manuscript.log",
+  "compiler_log_sha256": "545ecf1ade87f69249a23ba03417a0d6c685c3cad6a9c29daac60a71a4ed41b2",
+  "warnings_detected": false,
+  "warning_matches": [],
+  "all_pages_rendered_and_visually_inspected": true,
+  "rendered_page_count": 26,
+  "inputs": [
+    {
+      "path": "manuscript/evidence_20261220/automation_methods.tex",
+      "sha256": "74b4836fbb5b1cad738d59accac7a9290038a9124a7602509bf159cd86d36e2f"
+    },
+    {
+      "path": "manuscript/evidence_20261220/current_evidence.tex",
+      "sha256": "e90a61cd38055db6a8257fe9f17cf3b6ca1e1f74b911ffa066ad95c2890b1440"
+    },
+    {
+      "path": "manuscript/evidence_20261220/evidence_bindings.json",
+      "sha256": "12779030791b2bd12a49ebf2d170fc9c8586af87c2a09845ac9d5144047a9f2f"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_ablation.tex",
+      "sha256": "7de11306a108f1bbeb943c1d40221f2269120a9f6c35d9883dfc105893dfc196"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_all_seeds.tex",
+      "sha256": "ebef167f2f81559753fb182ef0aa1081eefcf116d315c12a135f9a07226e81e9"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_bbbc.tex",
+      "sha256": "4fa8a49b58fa686e18305c2715142ecbbb7d2436b505849ae9d34c7154c08726"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_raw.tex",
+      "sha256": "38ba882a6514fe70cf367c624a48e65f4eb7c6f75f11c7d8f8230504cc909a81"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_results.png",
+      "sha256": "b2051ff891790213d18d7c4ab8f0e8de2da00dfe24ddf2f0035fdf5ce9e68433"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_results.tex",
+      "sha256": "f353a59c3ea7f6a549090f28b566f04fae827edb1c20aad8199bc4f4c208c479"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/automation_stress.tex",
+      "sha256": "8656d747d9f905127f02c0c2b64d8263fc29a2a6535889a5233e98c2bb9131a3"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/completion.tex",
+      "sha256": "38b552585ebc0db83b3515d4d5a1f91d07d633fe57a7839ec9b19c12c7697d14"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/conditions.tex",
+      "sha256": "720167129f2aa08dd984cbf7c173d35ee7cebf0cf5cc543acd37565d6acfaa16"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/contrasts.png",
+      "sha256": "30df4ab09766b0d8ad5747db55aa14bb337eb6e3a5384f316ea9982d8c8626ea"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/current_numbers.tex",
+      "sha256": "b3b0350d18454f6ec7242d658970297625eab1e786c35ff2e3433070ee76e718"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/future_shape.tex",
+      "sha256": "8295169a1190f94fa3c5752eff3956ac42dc839c5d05fc09d759ac5f7b05470f"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/historical.tex",
+      "sha256": "f502e7c3e070ad74b84f1568f5b1f4e14ffe1fae53f3d5572aa476d8b5206d1c"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/horizons.tex",
+      "sha256": "1b362d7970270d98267141313c46f7ca9c1ccc5ef6404f77b648347b21be762f"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/interventions.tex",
+      "sha256": "cedb860e41c8df98cfaf26bd44a3d468515bb5f416aca81c59c50b03b4d7c46c"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/leave_one_out.tex",
+      "sha256": "d1d5742a584bb7441147da90e00b5913eae1ef0a8d3026f6303417495f59d9c8"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/nested.tex",
+      "sha256": "da190949059553e2911c44179d6f0d033989092d079fe9d232cb6930cbed9066"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/pretraining_seeds.tex",
+      "sha256": "5c956ec2041182ca4d6e001afb245c1cddb45e4443c53154a1e8f5a5099e44bf"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/program_accounting.tex",
+      "sha256": "ce679b2d1081a8547809d06aa7d72a6580d95920c651b85974bde35f9a5565f2"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/registered_models.tex",
+      "sha256": "97f9cc87ae9f1c1dd91f64f8f08af045f59a5285c5a977419f21148373e9a2fd"
+    },
+    {
+      "path": "manuscript/evidence_20261220/generated/series.tex",
+      "sha256": "ac3fd6debeea26dffd80c767456f1dabb0e16dbc29c048a1422f62039e01a4ec"
+    },
+    {
+      "path": "manuscript/evidence_20261220/main.tex",
+      "sha256": "3bf74e7670db1c5653eec09286b6ac1235ecac9543cb334dfd8ea1cb5da41b99"
+    }
+  ],
+  "visual_qa_completed_at_utc": "2026-12-20T05:19:42.881597+00:00",
+  "visual_qa_notes": "All 26 rendered pages inspected; no clipping, overlaps, missing glyphs, or compiler warnings. Appendix seed table placed with its heading; revised pages 25-26 re-rendered and inspected."
+}

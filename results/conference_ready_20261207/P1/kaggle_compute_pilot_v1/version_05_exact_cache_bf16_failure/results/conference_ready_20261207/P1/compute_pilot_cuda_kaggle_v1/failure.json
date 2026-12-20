@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "status": "failed_attempt_retained",
+  "error_type": "RuntimeError",
+  "error": "torch.nn.functional.binary_cross_entropy and torch.nn.BCELoss are unsafe to autocast.\nMany models use a sigmoid layer right before the binary cross entropy layer.\nIn this case, combine the two layers using torch.nn.functional.binary_cross_entropy_with_logits\nor torch.nn.BCEWithLogitsLoss.  binary_cross_entropy_with_logits and BCEWithLogits are\nsafe to autocast.",
+  "completed_arms": {},
+  "outer_test_outcomes_opened": false
+}

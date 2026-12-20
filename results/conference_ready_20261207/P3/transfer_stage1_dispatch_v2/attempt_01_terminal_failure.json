@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "submission_state": "terminal_error",
+  "observed_at_utc": "2026-12-14T10:44:06Z",
+  "provider": "Kaggle",
+  "kernel_version": 1,
+  "actual_kernel_slug": "ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "url": "https://www.kaggle.com/code/ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "provider_status": "KernelWorkerStatus.ERROR",
+  "paid_spend_cap_usd": 0,
+  "duplicate_submission_created": false,
+  "allocated_accelerator": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "source_commit": "4f0607c0432c073cea28d1242666713453378291",
+  "failure_stage": "verify_frozen_dataset",
+  "failure_type": "FileNotFoundError",
+  "failure_message": "Missing frozen Kaggle dataset: /kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213",
+  "classification": "pre_execution_infrastructure_failure",
+  "completed_shadow_fits": 0,
+  "completed_final_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "policy_selection_completed": false,
+  "retained_export": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_failed_export",
+  "evidence_sha256": {
+    "provider_log": "36a3cf33b194d8f5bea3191a16747ce40664ec63c6807da180621b9ceff688cf",
+    "kernel_failure": "00e16fe332a2e663b9b41e417b7d02e636eb031d508591ec3572439c74668540",
+    "kaggle_environment": "e9af323521c0632e1561576e6df90a7881e3b39f1585b913ec10ef1feb4be52d",
+    "git_checkout_stderr": "6be521b75986fe4e66d7774bf64854e038b7fd31ac0699bc8d5ee1ac9b1418a1"
+  },
+  "diagnosis": "The attached dataset still exists in the provider catalog and remains declared in the kernel metadata, but version 1 did not expose it at the fixed slug-derived mount path. The authorized source commit checked out successfully and no scientific fit began.",
+  "repair_boundary": "Permit only mount-path discovery by the already-bound manifest SHA-256, retain the input inventory, refuse zero or ambiguous matches, and keep the frozen source commit, protocol, runner, dataset digest, checkpoint digests, slot, budgets, accelerator class, privacy, and zero-spend cap unchanged.",
+  "prior_observation": "results/conference_ready_20261207/P3/transfer_stage1_dispatch_v2/attempt_01_queue_observation_07.json",
+  "truth_boundary": "This terminal error is retained as 0/240 shadows and 0/80 final refits. It is neither scientific evidence nor a P3 policy result."
+}

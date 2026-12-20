@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "9487d9dd1edfc694c12dd1cb1c852be2f5e6fcc944b0a4d646167bd51b085539",
+  "runner_sha256": "331c5be14bdde10345f2109fb694ad6f708327964c4d0f2fcffc018afe02a805",
+  "installed_checkpoint_count": 5,
+  "installed": [
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/best.pt",
+      "sha256": "101d67430314d9a4519b04df20aa5983d9fadcb95d77bf7e838bd453921753b8",
+      "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-503/attempt-001/run/best.pt"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/best.pt",
+      "sha256": "4e5dbb42d5d0dffcdae7b8f6da7e7f92ea429fba5991461c839208c78506919d",
+      "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-101/attempt-001/run/best.pt"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/best.pt",
+      "sha256": "a090a76c664f7229b81c619d1e8cf4ff95075cd5237181f4eaf2b89811095829",
+      "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-211/attempt-001/run/best.pt"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/best.pt",
+      "sha256": "cfe86b26192e904c3482b2f619c16cfc1b7134203e2a1410e690f1b3530b53a2",
+      "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-401/attempt-001/run/best.pt"
+    },
+    {
+      "path": "results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/best.pt",
+      "sha256": "e7dd8fde5ab74752d37bb2ac5e2896e56422cc9a22bb6bb7573011ed9ad3d60d",
+      "source": "/kaggle/input/notebooks/ryangomez010/ca-jepa-p3-five-seed-training-20261207/ca-jepa/results/conference_ready_20261207/P3/pretraining_five_seed_kaggle_v2/runs/seed-307/attempt-001/run/best.pt"
+    }
+  ]
+}

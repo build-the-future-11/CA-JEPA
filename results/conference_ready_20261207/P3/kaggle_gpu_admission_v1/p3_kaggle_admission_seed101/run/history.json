@@ -1,0 +1,22 @@
+[
+  {
+    "epoch": 1,
+    "learning_rate": 0.0003,
+    "train_masked_mse": 0.030256193397300585,
+    "validation_group_mse": {
+      "A2058": 0.03734361425042152,
+      "G361": 0.02914746243344701
+    },
+    "validation_balanced_mse": 0.033245538341934264
+  },
+  {
+    "epoch": 2,
+    "learning_rate": 0.0003,
+    "train_masked_mse": 0.021099092438817024,
+    "validation_group_mse": {
+      "A2058": 0.030384449437260628,
+      "G361": 0.026660016251970894
+    },
+    "validation_balanced_mse": 0.02852223284461576
+  }
+]

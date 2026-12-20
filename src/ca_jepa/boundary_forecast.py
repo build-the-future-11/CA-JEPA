@@ -11,16 +11,18 @@ METHODS = (
 
 
 def _distance(mask: np.ndarray) -> np.ndarray:
-    # Reflect padding avoids treating the camera crop as a wound boundary.
+    # For a mixed mask, every reflected sample is at least as far from an
+    # interior query as its original. EDT on the finite grid is therefore
+    # exactly the reflected-grid EDT without its 9x workspace at 256x256.
+    # Constant masks need explicit handling: scipy otherwise invents exterior
+    # background for the all-one case.
     if not mask.any():
         return np.full(mask.shape, -float(max(mask.shape)))
     if mask.all():
         return np.full(mask.shape, float(max(mask.shape)))
-    pad = max(mask.shape)
-    padded = np.pad(mask, pad, mode="reflect")
-    distance = distance_transform_edt(padded) - distance_transform_edt(~padded)
+    distance = distance_transform_edt(mask) - distance_transform_edt(~mask)
     distance -= 0.5 * np.sign(distance)
-    return distance[pad:pad + mask.shape[0], pad:pad + mask.shape[1]]
+    return distance
 
 
 def forecast_boundary(

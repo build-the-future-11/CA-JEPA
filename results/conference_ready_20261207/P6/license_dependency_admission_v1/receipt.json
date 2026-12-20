@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "externally_blocked",
+  "task": "P6.01",
+  "source_admission": {
+    "OpenSTL": {
+      "repository": "chengtan9907/OpenSTL",
+      "revision": "eecf8a3078f0a178dbc7b28723da20f94ce36985",
+      "tree_sha256": "dfa32a1b663a3d3422a49dc12f1830b554fcb3afcd3ebd4790e9e9fb180ccb46",
+      "license_file": "Apache-2.0 license present and hash-bound",
+      "license_sha256": "bb34e42b3344c140de83a66be805064f263a3a3d3ee6bcc3914677e658d7fd16",
+      "redistribution": "admissible_with_Apache_2_0_notice_and_attribution"
+    },
+    "PredFormer": {
+      "repository": "yyyujintang/PredFormer",
+      "revision": "a1493c4ade8eed740d7aed11da819e9aa7914c2d",
+      "tree_sha256": "b451ae3c74e786a6073666f70db793d9c126b576646b939acc6703c5a1a8cb45",
+      "root_license_file": null,
+      "setup_metadata_claim": "Apache License 2.0",
+      "redistribution": "blocked_until_the_pinned_revision_has_authoritative_license_terms_or_owner_permission"
+    }
+  },
+  "dependencies": {"torch": "2.15.0", "torchvision": "0.29.2", "timm": "1.0.22", "einops": "0.8.1"},
+  "qualification": {
+    "status": "both_architectures_qualified_synthetic_only",
+    "source_files_verified": 162,
+    "planned_full_matrix_fits": 36,
+    "scientific_fits": 0,
+    "upstream_framework_reproduction": false
+  },
+  "blockers": [
+    "PredFormer pinned revision lacks a root license file despite setup metadata claiming Apache-2.0",
+    "no owner permission or authoritative pinned-revision license receipt is available",
+    "official scientific inputs and a funded H100 execution budget are not admitted"
+  ],
+  "evidence": [
+    "results/portfolio_execution_20261202/official_sources_attempt02/RECOVERY.json",
+    "results/portfolio_execution_20261202/official_sources_attempt02/OpenSTL/LICENSE",
+    "results/portfolio_execution_20261202/official_sources_attempt02/PredFormer/setup.py",
+    "results/official_qualification_20261203/summary.json"
+  ],
+  "truth_boundary": "Local source recovery and synthetic qualification do not authorize PredFormer redistribution and do not count as any of the 36 scientific fits."
+}

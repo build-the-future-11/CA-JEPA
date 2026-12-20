@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "task": "P1.04",
+  "designation": "processed-data reproducibility diagnostic only",
+  "created_at_utc": "2026-12-13T07:55:48Z",
+  "status": "terminal_negative",
+  "source_revision": "fed3c1a5a96ba568d6e8a9dca3d3c11767a83983",
+  "frozen_cache": {
+    "manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+    "semantic_dataset_sha256": "e6083270877bb740c469b3a10ce14f63669397ba47672c1613d3f38d8e6b472a"
+  },
+  "fresh_local_rebuild": {
+    "manifest_sha256": "fe7fbbc08ee71268a4a27e2c71fd723cd356411cc30cfcfd510996fd7e3a1ee9",
+    "semantic_dataset_sha256": "e80b4ad157624d8ff2bb848c41953ccc4f2e92d5bf356e058e011e2dd5fbce37",
+    "semantic_match_to_frozen": false,
+    "differing_arrays": "images for all 31 records and image_mask for one record"
+  },
+  "pinned_kaggle_rebuild": {
+    "semantic_dataset_sha256": "6f91d5061e591e3e4807409c6f7f41aa77cae4b68298f333c85ad9d2d62a827a",
+    "semantic_match_to_fresh_local": false,
+    "differing_arrays": "images for all 31 records; image_mask matched the fresh local rebuild"
+  },
+  "comparisons": {
+    "frozen_vs_fresh_local": {
+      "file": "ca-jepa-p1-local-rebuild-comparison.json",
+      "sha256": "8bdfc68822550addb82eadefe5d78fb496856a449e854626a87377736c5351b8"
+    },
+    "pinned_kaggle_vs_fresh_local": {
+      "file": "ca-jepa-p1-remote-vs-local-rebuild-comparison.json",
+      "sha256": "e05c842534e96860e575ef22c866244d9f3c1542c14fa483dc026c987b88f488"
+    }
+  },
+  "conclusion": "The frozen November cache is not reproducible from the current preprocessing path even on the local machine. The frozen manifest does not bind the original preprocessing environment, so the missing provenance cannot be reconstructed from the repository. The exact frozen cache must remain the protocol-bound input; the byte-integrity gate must not be weakened.",
+  "declared_scientific_slots": 0,
+  "completed_scientific_slots": 0,
+  "outer_test_outcomes_opened": false,
+  "protocol_amended": false
+}

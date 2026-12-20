@@ -1,0 +1,17 @@
+{
+  "id": "ryangomez010/ca-jepa-p3-transfer-stage-one-slot-001",
+  "title": "CA-JEPA P3 transfer stage-one slot 001",
+  "code_file": "transfer.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ryangomez010/ca-jepa-p3-five-seed-training-20261207"
+  ]
+}

@@ -53,7 +53,7 @@ class BiologicalUnit:
         return f"{self.laboratory_id}::{self.biological_parent_id}"
 
 
-TASKS = {
+TASKS: dict[str, dict[str, str | None]] = {
     "scratch_closure": {"unit": "fraction_of_baseline_gap_area", "modality": "microscopy"},
     "porcine_healing": {"unit": "fraction_of_baseline_wound_area", "modality": "photograph"},
     "segmentation": {"unit": "instance_mask", "modality": None},
@@ -64,7 +64,8 @@ ROLES = {"pretraining", "development", "validation", "confirmation"}
 
 def validate_units(units, *, purpose="development", verify_files=False, near_distance=4):
     errors, warnings = [], []
-    parents, animals, acquisitions, hashes, identities = defaultdict(set), defaultdict(set), defaultdict(set), {}, set()
+    parents, animals, acquisitions, identities = defaultdict(set), defaultdict(set), defaultdict(set), set()
+    hashes: dict[str, int] = {}
     for i, unit in enumerate(units):
         def error(code):
             errors.append({"row": i, "code": code})
@@ -155,7 +156,7 @@ def bind_parents(trajectories, units, *, allow_acquisition_only=False):
     audit = validate_units(units)
     if audit["errors"]:raise ValueError(f"Rejected manifest: {audit['errors'][:3]}")
     if len({unit.clock_unit for unit in units}) != 1:raise ValueError("Cannot pool incompatible clock units")
-    mapping = {}
+    mapping: dict[str, str] = {}
     for unit in units:
         if not unit.grouping_verified and not allow_acquisition_only:
             raise ValueError("Authoritative biological grouping is required")

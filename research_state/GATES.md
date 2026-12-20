@@ -10,6 +10,6 @@
 | 6. Run ready | Passed for admitted development work | Historical matrices and new external benchmarks executed; clean install verified |
 | 7. Confirmatory protocol frozen | Blocked | No untouched powered cohort; draft explicitly remains unfrozen |
 | 8. Evidence locked | Passed only for declared development matrices | Raw predictions, failures and hashes retained; no confirmatory evidence |
-| 9. Verified | Passed locally for engineering/development artifacts | Repository audit and clean environment; no independent third-party replication |
+| 9. Verified | Passed for local and hosted engineering checks; scientific verification remains incomplete | Repository audit, same-host clean environment, and GitHub Actions run 46863687754 at the exact current revision; no independent scientific replication |
 | 10. Research complete | Blocked for intended confirmatory claim | Image utility remains unsupported and required external evidence is unavailable |
 | Conference ready | No | Current package is a rigorous development/negative-result package, not a verified submission |

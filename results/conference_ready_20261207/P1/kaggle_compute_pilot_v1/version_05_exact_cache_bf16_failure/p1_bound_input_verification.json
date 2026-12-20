@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "dataset": "ryangomez010/ca-jepa-p1-frozen-processed-cache-20261213",
+  "dataset_version": 1,
+  "mount": "/kaggle/input/ca-jepa-p1-frozen-processed-cache-20261213",
+  "manifest_sha256": "16530910cbb13f56058034486c518cc7dd3c3de25a230a074fd76b91038d165a",
+  "verified_record_count": 31,
+  "all_manifest_file_hashes_match": true,
+  "outer_test_outcomes_opened": false
+}

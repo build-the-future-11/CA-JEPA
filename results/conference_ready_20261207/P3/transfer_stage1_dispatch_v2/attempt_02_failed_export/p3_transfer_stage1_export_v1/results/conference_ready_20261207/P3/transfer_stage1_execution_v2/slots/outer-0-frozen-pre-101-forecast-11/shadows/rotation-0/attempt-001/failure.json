@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "task": "P3.05",
+  "slot_id": "outer-0-frozen-pre-101-forecast-11",
+  "rotation": 0,
+  "status": "failed_attempt_retained",
+  "error_type": "RuntimeError",
+  "error": "The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`",
+  "completed_epochs": 7,
+  "outer_test_outcomes_opened": false
+}

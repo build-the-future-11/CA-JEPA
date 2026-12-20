@@ -1,0 +1,1002 @@
+{
+  "scope": "Pinned identities and file digests only; no recovered third-party source is included.",
+  "architectures_executed": false,
+  "official_fits": 0,
+  "redistribution": "Recovered source excluded from this handoff.",
+  "source_recovery": [
+    {
+      "family": "OpenSTL",
+      "repository": "chengtan9907/OpenSTL",
+      "revision": "eecf8a3078f0a178dbc7b28723da20f94ce36985",
+      "url": "https://codeload.github.com/chengtan9907/OpenSTL/tar.gz/eecf8a3078f0a178dbc7b28723da20f94ce36985",
+      "tree_sha256": "dfa32a1b663a3d3422a49dc12f1830b554fcb3afcd3ebd4790e9e9fb180ccb46",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11348,
+          "git_blob": "2455b74a3226b13fedfe00303249eea51faad974",
+          "sha256": "bb34e42b3344c140de83a66be805064f263a3a3d3ee6bcc3914677e658d7fd16"
+        },
+        {
+          "path": "README.md",
+          "bytes": 17432,
+          "git_blob": "ac38d77ab54ca4085d9f70468bdcc911d361008a",
+          "sha256": "acd9c914095f4ae0d7a255f29c34689ff343be1936fcda09286713cd648c278d"
+        },
+        {
+          "path": "configs/mmnist/ConvLSTM-L.py",
+          "bytes": 433,
+          "git_blob": "6dc16547a7bce4019dcce788c0de30ea1feca62b",
+          "sha256": "1e7fb430b1b071feda0d87bb40fcf95b705dc78127c53b6b79ab49febeb34ad7"
+        },
+        {
+          "path": "configs/mmnist/ConvLSTM.py",
+          "bytes": 433,
+          "git_blob": "81b3e261b6499e3ee98cab9a7b26a6866f3c75c0",
+          "sha256": "92b40df0cd0d93751150d9370da80024db102f7b99782b97593ce96830e176a6"
+        },
+        {
+          "path": "configs/mmnist/E3DLSTM.py",
+          "bytes": 432,
+          "git_blob": "9ba23ac36fef0467e629cad4d44863c8bf074dc0",
+          "sha256": "c7b27c5a2b1855fe3c6f2e693159e67684f6acd184492e5311fd46b527d36c6a"
+        },
+        {
+          "path": "configs/mmnist/MAU.py",
+          "bytes": 356,
+          "git_blob": "2030dd3466db84ccad4b2271d64289435460390b",
+          "sha256": "f5977b1dfe58c0dec46b2b293b419078609d72a954736ffd14270d4dc800135e"
+        },
+        {
+          "path": "configs/mmnist/MIM.py",
+          "bytes": 465,
+          "git_blob": "0935bc9d54d69f6d482043ede9f70841962526fa",
+          "sha256": "190b6efed3cea075f9df0ef15994160893eb6f540fa2fb955c13202aeec29edf"
+        },
+        {
+          "path": "configs/mmnist/MMVP.py",
+          "bytes": 222,
+          "git_blob": "6e463c038ae7e439d43a406cb8c03f1b942f50c2",
+          "sha256": "b800db8521024a4fccae6cbb7f204e1be5730d39bd38742d471479f6a2121643"
+        },
+        {
+          "path": "configs/mmnist/PhyDNet.py",
+          "bytes": 97,
+          "git_blob": "0b569c1261da80a98edf52086d6f744c256051ee",
+          "sha256": "081fff991655e01b0f54bdcd8bf5414ed3df76fc39523ddbca101d221228a526"
+        },
+        {
+          "path": "configs/mmnist/PredRNN.py",
+          "bytes": 432,
+          "git_blob": "1e8281b4923ad48c41736d8b9a7d4435f7c25b45",
+          "sha256": "f4513b307c0e9954ab83953dfeedc02c79505207198cd6152b2c3bd668b82795"
+        },
+        {
+          "path": "configs/mmnist/PredRNNpp.py",
+          "bytes": 434,
+          "git_blob": "f145ef0d28797c7d54d16c33801ee72e74fa5f33",
+          "sha256": "4c9757c43a4ae60f6174874b8e9919deefec850aadec42c624e79bd017909fb8"
+        },
+        {
+          "path": "configs/mmnist/PredRNNv2.py",
+          "bytes": 454,
+          "git_blob": "a29a9e0514e2c5ec345a5c98b80b61d7cbabb942",
+          "sha256": "05803bec472b5925f85af840953d2571d6bb23a9774bffe578673bbaba830a90"
+        },
+        {
+          "path": "configs/mmnist/SimVP.py",
+          "bytes": 299,
+          "git_blob": "cbe97c32bf61f681735fe512befc1bccc169ff22",
+          "sha256": "74bb39fa3cb2885fe10f0bd27731b5f93b46b88d64d2d0672a5d3a5e61933ffd"
+        },
+        {
+          "path": "configs/mmnist/SwinLSTM-D.py",
+          "bytes": 200,
+          "git_blob": "b6073ee791b26f750912880532496316a189a8d8",
+          "sha256": "53a44971c2b86cc538d8083e3d11357515196ddf8113e1d7394d8850e7727826"
+        },
+        {
+          "path": "configs/mmnist/TAU.py",
+          "bytes": 206,
+          "git_blob": "7f52f6ff2ad77347a5a2ae0c435f84e956e8b765",
+          "sha256": "5e3e7b3dac3bdd704a8ed86cab708dfa567a2e01844ff008ba10e1975ee427f6"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP-L.py",
+          "bytes": 231,
+          "git_blob": "a7060cc4dcd19b8d13f53793c730a520f19aeacc",
+          "sha256": "0898f247743ba7299d16f700e7d10b7546638e58a5f13f2c1899dbedcac5b3b8"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_ConvMixer.py",
+          "bytes": 202,
+          "git_blob": "8b73cb2e6d578a08030c55efa60fb1f4b8b467e6",
+          "sha256": "07a9f4d37f65e8092f9ad597795fb15c6f90fd3182bff7b56c19b64449ce9146"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_ConvNeXt.py",
+          "bytes": 201,
+          "git_blob": "b959353ebbef7b5283285a7ad8a32f6c72ea7d28",
+          "sha256": "003cb4877270b50a72b2316a6ffc9f0756ebdacdf796b3531e563d58efc823cc"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_HorNet.py",
+          "bytes": 199,
+          "git_blob": "89fc88b14a34934c4456ff5470ed43bcac7d8e68",
+          "sha256": "14c82c8de2b660aca2f3b335e4df77b1b3f1d0b22de528458079a7afdd565bbe"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_IncepU.py",
+          "bytes": 197,
+          "git_blob": "bfbf8098097b18bd45c8b77b02fa7e252f2c0cde",
+          "sha256": "01c97ff455fdcc4d24fda6951cd2c370e5ccdc50e05ff18ac0e0f459cf224f3e"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_MLPMixer.py",
+          "bytes": 196,
+          "git_blob": "1483fdb04fd07b1cb1b6f21ac20cf703dee6a930",
+          "sha256": "410ac1974ec43896cfcf9835baf868c55aaa1839847f45cb62a462ee96986065"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_MogaNet.py",
+          "bytes": 197,
+          "git_blob": "dee581e8d704350d6b8dbe60507ad0b1d45972c3",
+          "sha256": "bb31067f23b2db9cf9d482b1d81f7003b60d910a4b45a7a549fcef100b244968"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_Poolformer.py",
+          "bytes": 203,
+          "git_blob": "2bfef56e4254f43e8d6b9d794287db6d55265563",
+          "sha256": "881c4e004c4aca9318d2023177de14d6dac72d9ca2a5da6513f2698685886f35"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_Swin.py",
+          "bytes": 197,
+          "git_blob": "91bca5414a6fa941811afdc31872cf5eaeb51846",
+          "sha256": "02b0aacc58b6937995e9248fb76f0488b971c6eea15d8c26678ac6641108f2d0"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_Uniformer.py",
+          "bytes": 202,
+          "git_blob": "0991bee593b4cb1f007712bc5547c6f798207ad6",
+          "sha256": "37758f9b55488db46f9e71aac3854f66a5607c59a123036c61afc24d0d448c94"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_VAN.py",
+          "bytes": 196,
+          "git_blob": "86ee87fa4d110d97155d3752a56969ac189ffaa9",
+          "sha256": "3b0d02df83edbbf26a3ae3cfde4a500f01439effa05064e465ccb50e8312feb1"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_ViT.py",
+          "bytes": 196,
+          "git_blob": "5c5e269719f99e47b40528bf5acb85d2dc223adb",
+          "sha256": "04ec64138f2b1b7b8f766999204b13be9d3987c5a69d9608bb65d0d5d9494b0c"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_gSTA-L.py",
+          "bytes": 200,
+          "git_blob": "eb1af8f65a148ccadc8b59b79af5425592eadc17",
+          "sha256": "832f1ebda534fc64b3251e76b954bd793c2f162b6cfa5e9b64d409002a9df6a6"
+        },
+        {
+          "path": "configs/mmnist/simvp/SimVP_gSTA.py",
+          "bytes": 197,
+          "git_blob": "377623cbb7743bafa64bedeb017ef272c3be695d",
+          "sha256": "c56a672016ee95652eb79134bed2d0699769e46dfa89269744ef4404659be7b7"
+        },
+        {
+          "path": "environment.yml",
+          "bytes": 344,
+          "git_blob": "debb5e78353aa97d625e1ed62c4a0cf62f7ae48a",
+          "sha256": "6129707d51e3b5db12ddece7677245b5b26d1867d3b004e7a15721a2af1aa163"
+        },
+        {
+          "path": "openstl/__init__.py",
+          "bytes": 1523,
+          "git_blob": "7f5e87f6419c8f984bf2beeb4820c3978d730bc2",
+          "sha256": "89979d7a168c556d6d0c9d6b1c3f6bcc2131e14bfe2ee8f4f79135cc446204a3"
+        },
+        {
+          "path": "openstl/api/__init__.py",
+          "bytes": 119,
+          "git_blob": "c1e0636290d105a2fa272610fbf4bab58441f38d",
+          "sha256": "606216d2000a269afe20aaed3cab506bdcf54357be00eeca14955398bb3f54a4"
+        },
+        {
+          "path": "openstl/api/exp.py",
+          "bytes": 6499,
+          "git_blob": "a47d35d40d074e8bea6d31463443fbf91a175013",
+          "sha256": "abe991a7fcb6bc2d840331c5b6efd1e3ed8922333e2061cc7918e7d3efea0c6b"
+        },
+        {
+          "path": "openstl/core/__init__.py",
+          "bytes": 280,
+          "git_blob": "c31a0364fe0f159249394bb976c84389c0a15b9f",
+          "sha256": "d91f550663927e4f5f9cc14787c126ba89d8ffdad1cacba5e2d3554e7230446b"
+        },
+        {
+          "path": "openstl/core/drop_scheduler.py",
+          "bytes": 1006,
+          "git_blob": "084a51e05ef47327a6de2e8b9743c53ea6d41299",
+          "sha256": "c4b6ccaf842e07010f727f2ee32a0738945a807398bf250548655435fb083e7c"
+        },
+        {
+          "path": "openstl/core/metrics.py",
+          "bytes": 10053,
+          "git_blob": "843ddc17d2ad25850a5546beefecce686ae1b78f",
+          "sha256": "c589d41c877585adf16c794a94cfe67a6f8fdbac4cf1eaf3c45ae2a139a7883b"
+        },
+        {
+          "path": "openstl/core/optim_constant.py",
+          "bytes": 243,
+          "git_blob": "581f8c12f8b41b9d73b94527d614e3a46f579a77",
+          "sha256": "600148707ef448342178f8173bf1677c4b4e61189142ebcbf5bda3d31536c8be"
+        },
+        {
+          "path": "openstl/core/optim_scheduler.py",
+          "bytes": 6549,
+          "git_blob": "0d189b98ef6d4e779b275d1c2a23e27234ef538f",
+          "sha256": "1b3d8f831ba7ebcab3a0cd68dcc57204314e980ddb67400e560a53095b40a6be"
+        },
+        {
+          "path": "openstl/datasets/__init__.py",
+          "bytes": 776,
+          "git_blob": "3f11e13139d927eb5898f1e136a702de06ef5ea7",
+          "sha256": "e467fa90a95f0c5da79e7ba4c3b74d75a02522be3cde91e15efb2ddfbdebc269"
+        },
+        {
+          "path": "openstl/datasets/base_data.py",
+          "bytes": 628,
+          "git_blob": "ea522104018c5f3b1f690cb9a73b0eeb79cf6eea",
+          "sha256": "a773a4f0f1df486595cd7ac33d702b6a16a1f21edc9f8020acff033224e8bcde"
+        },
+        {
+          "path": "openstl/datasets/dataloader.py",
+          "bytes": 3212,
+          "git_blob": "85fee7c3761d4684f16ed3e6dfe4c4b8d973acfb",
+          "sha256": "d200a1de0b824111f405629ce9c8e17f62541f50197a0b41a78653a16ac81a2d"
+        },
+        {
+          "path": "openstl/datasets/dataloader_bair.py",
+          "bytes": 11505,
+          "git_blob": "ded5d91e916f4a7f08704b669cadbd7d4dcf07ac",
+          "sha256": "04df8ec4534a22931e39519ab87f0a0d76d1cc69449d2144f2488f612eb5367a"
+        },
+        {
+          "path": "openstl/datasets/dataloader_human.py",
+          "bytes": 6244,
+          "git_blob": "16e4ce91b47eab77501a9f190c988708fa3b9f55",
+          "sha256": "9de774321bc016d3bf80f3bdb5c29622bba3500df5349371a1240a1b47219491"
+        },
+        {
+          "path": "openstl/datasets/dataloader_kinetics.py",
+          "bytes": 9249,
+          "git_blob": "25f42d6d0ce8d0a846e98253b0ad01cf6440f262",
+          "sha256": "68045cba7af3d8c830585ddefb3327e0c1311423f2d90e26a7f753a149d6ca13"
+        },
+        {
+          "path": "openstl/datasets/dataloader_kitticaltech.py",
+          "bytes": 8824,
+          "git_blob": "7fda44bc460e9fdfdc33205691442766a2e4cf28",
+          "sha256": "054855666090dd3f5ac9154c0ed45c69f7ccb04c63fd16f31e1ac28fe04f786d"
+        },
+        {
+          "path": "openstl/datasets/dataloader_kth.py",
+          "bytes": 11228,
+          "git_blob": "ed67b2d6624378a500818fd9a2379b30e2d744da",
+          "sha256": "54fdd1716a89623e60bd3c6ff85b2bf0b09b2d83cfc0378a350256b836b9d3b4"
+        },
+        {
+          "path": "openstl/datasets/dataloader_moving_mnist.py",
+          "bytes": 11638,
+          "git_blob": "bd3545fc7cc91fc7580841fb738b4dd5b455c479",
+          "sha256": "c8ea5cbc1624cf882ec21f284026badb6f4ebec7b7a91074263f86ce4f6b0e24"
+        },
+        {
+          "path": "openstl/datasets/dataloader_noisy_moving_mnist.py",
+          "bytes": 7706,
+          "git_blob": "78704dcb7dc03253dc77c7a2d3fb9ebb15f9167c",
+          "sha256": "ddbd3598bae0a0680e699308d993054fae839f5adc2c576b7e1c8bfac626fffb"
+        },
+        {
+          "path": "openstl/datasets/dataloader_sevir.py",
+          "bytes": 10846,
+          "git_blob": "19031fc9256f3e961a970edeba12a8752e4a743d",
+          "sha256": "704e879be4dd595ae2a8fd4322b0d5816becb18090be61694bb51550be4d4d7d"
+        },
+        {
+          "path": "openstl/datasets/dataloader_taxibj.py",
+          "bytes": 3667,
+          "git_blob": "dfddbe69294e4d17232d2357c03250b57f2dd148",
+          "sha256": "d83c56ba630e93197271c5ebdc13af6551bd7f4a7d97a59d88cb3f0fa02162ee"
+        },
+        {
+          "path": "openstl/datasets/dataloader_weather.py",
+          "bytes": 12035,
+          "git_blob": "867779c6d0a4cb5e804d58e8e00d94397282033a",
+          "sha256": "df76df6b01cf781df52609a3f010c8e789e28acce4500a8358b1bb39d6d165a7"
+        },
+        {
+          "path": "openstl/datasets/dataset_constant.py",
+          "bytes": 7725,
+          "git_blob": "9c1d4440dc1c065b8ea13fc0b0d4f83130edf496",
+          "sha256": "3f6bcfa4017151cc8af622183302460545f11b85ccf75a2368a699966a2f17a9"
+        },
+        {
+          "path": "openstl/datasets/pipelines/__init__.py",
+          "bytes": 77,
+          "git_blob": "833ee969f968db300e3de82fa18387c1638ee170",
+          "sha256": "6e6efe97697bfc4593ad568635acf6269abda8a24ee88b288cc715e36a39cce6"
+        },
+        {
+          "path": "openstl/datasets/pipelines/transforms.py",
+          "bytes": 20271,
+          "git_blob": "ed57e96cc24d4c13a7e16c9ba035ce5d6200d298",
+          "sha256": "b1bc6dfb9792ff52b9cbc7d133682189a4f3e7e1b3c83064a45a39443029e383"
+        },
+        {
+          "path": "openstl/datasets/utils.py",
+          "bytes": 10429,
+          "git_blob": "b30897acbe76ce97280989e18a3eab0b2ee8ce03",
+          "sha256": "abf6b5aa2d4c970be5e8985526efbb3515435be3662af10be116177425676755"
+        },
+        {
+          "path": "openstl/methods/__init__.py",
+          "bytes": 963,
+          "git_blob": "64ecb5292f23b4aee48b60f8c833efff0fa18674",
+          "sha256": "4a5af253eb378f4fd82fb73beef05d65bb0ca16891775052af97032c8bf30f34"
+        },
+        {
+          "path": "openstl/methods/base_method.py",
+          "bytes": 3270,
+          "git_blob": "0e2c00205061e8da2d5e4329dc7e06a013a62963",
+          "sha256": "5d6559ed140501329182853b9704048b4322f64af20f1c703e6f9314f6cb57bb"
+        },
+        {
+          "path": "openstl/methods/convlstm.py",
+          "bytes": 562,
+          "git_blob": "596e6413d236fff3b08651453dd86fdf19dd9bac",
+          "sha256": "527ec0416dacae71cd767a895e4de6059cf57a10173d7e1e07249a0c4ea0fe21"
+        },
+        {
+          "path": "openstl/methods/e3dlstm.py",
+          "bytes": 539,
+          "git_blob": "84e59807dd594bb7de5a32d9f379a18a68e1dffd",
+          "sha256": "eca437eacfeb576a65b11c9a8f829c88a78d991b2248a52d4e3ad6bcb9b28f6f"
+        },
+        {
+          "path": "openstl/methods/mau.py",
+          "bytes": 1743,
+          "git_blob": "2e403a6459bf0ebd9164539e13368bcd04272efe",
+          "sha256": "898d0956839fdf088e60cf691b6bf224a20e961b1b99c1d6b9f7bb228043a05b"
+        },
+        {
+          "path": "openstl/methods/mim.py",
+          "bytes": 712,
+          "git_blob": "8303ce3c1fe8100d0760c020055fd540d3550a93",
+          "sha256": "0bf6ec2cdcaef61efcf35ecba0b109df5f7d7f78284e8647deb96121200a21bb"
+        },
+        {
+          "path": "openstl/methods/mmvp.py",
+          "bytes": 801,
+          "git_blob": "d8e1ff7e7b8a165782b8284f075b457cb48abffe",
+          "sha256": "27aa30e754b8ea1d4e0af5cfa38778134002c3ee043956f2c403b533c01646c5"
+        },
+        {
+          "path": "openstl/methods/phydnet.py",
+          "bytes": 1496,
+          "git_blob": "ac7bf01efa12514c6382695f0e0f8e0ccb435b49",
+          "sha256": "1bf642460a234eda53fd04f87164fe63d3c8d0ea391dadecca38e50b07da59a4"
+        },
+        {
+          "path": "openstl/methods/predrnn.py",
+          "bytes": 2734,
+          "git_blob": "1349bea6542d45e9ff5333a324c2f941ec981c21",
+          "sha256": "9a55bb3e5b5af15b2a5d95a39e91d3a2d7584853c6e93ca08dd54f1a7ee6ee56"
+        },
+        {
+          "path": "openstl/methods/predrnnpp.py",
+          "bytes": 579,
+          "git_blob": "0a91b4a4e81a76acd4c3c166272ef723805d87e0",
+          "sha256": "32cb7df9bcf94899e0527464e17bd94a91da264dbc0debc4475708211d8b9a82"
+        },
+        {
+          "path": "openstl/methods/predrnnv2.py",
+          "bytes": 558,
+          "git_blob": "4d7fe10635ae6dce6875dd64b2a48998d84b9e5a",
+          "sha256": "8c31a253fd2b0ca9a1d9f8be4fe7f8470c0c3b67788ef1686eeff922791a74ec"
+        },
+        {
+          "path": "openstl/methods/simvp.py",
+          "bytes": 1557,
+          "git_blob": "83dce07997efc88cf8f5f168448f20092e6655f4",
+          "sha256": "76568334cb2826163364161f73babe73d3f348af4113ec2f6c611d0607a5f13e"
+        },
+        {
+          "path": "openstl/methods/swinlstm.py",
+          "bytes": 1666,
+          "git_blob": "844d861b31dcf5ef583f3dc216459abca9c192cf",
+          "sha256": "2be042053371e7eaffa863d72026f4c298a6c95c288e81aebf3a1d00d0f4b406"
+        },
+        {
+          "path": "openstl/methods/tau.py",
+          "bytes": 1308,
+          "git_blob": "86734039812430f0f244b871a5bb2d19b820c9f2",
+          "sha256": "9762f38bd5d2d7fafb6a922728e1300348af9bb916733cbcc645d86cec8584bc"
+        },
+        {
+          "path": "openstl/methods/wast.py",
+          "bytes": 1287,
+          "git_blob": "9868093a87e01a8955e72c73fe2c708c788ef2d7",
+          "sha256": "1f6fccb1a7ca2d94100ad22c1ce936d2669c35d2e133d0d8495ac86cf29ed5ae"
+        },
+        {
+          "path": "openstl/models/__init__.py",
+          "bytes": 735,
+          "git_blob": "c12a3b473128c0a3895fabe85c04bae41a610f9d",
+          "sha256": "12b848310bb510cc578ae0b6f1286031d0cdfaa189b0bb0b544ba51a614b273b"
+        },
+        {
+          "path": "openstl/models/convlstm_model.py",
+          "bytes": 3338,
+          "git_blob": "c7102457307734501fac36a37560f58b28a43ce1",
+          "sha256": "fefbdffed8ef3800a53eae41dfbfdd0718e962734e0f94b7b90dd441297b40ee"
+        },
+        {
+          "path": "openstl/models/e3dlstm_model.py",
+          "bytes": 4409,
+          "git_blob": "047ef1850503bf5547d8d08508fd693bfcecfc26",
+          "sha256": "a491dac1e0b5259b4c7cf476acd54c1870558c68f963733a144e2d68bf9b8a40"
+        },
+        {
+          "path": "openstl/models/mau_model.py",
+          "bytes": 7860,
+          "git_blob": "d6583853a4f66e3f66d2b5efb39ca95d2605441e",
+          "sha256": "533692b864147ffc83fb80fd0fdbe4754239a51263f2505c64114f085d24e96c"
+        },
+        {
+          "path": "openstl/models/mim_model.py",
+          "bytes": 4978,
+          "git_blob": "0ee97bd0581f7a71cd477b15a28d87a31c221138",
+          "sha256": "50eb8bef1a42f1dfe87d8052fb0422dd8e54f76421bb4908b3fa5bfbb9288936"
+        },
+        {
+          "path": "openstl/models/mmvp_model.py",
+          "bytes": 20048,
+          "git_blob": "5503442cd1e2d9ec1aa270e662d4d4f0edaec550",
+          "sha256": "fd1924ae75403704dc47d7333198750dbe0d84666233e23e4bef75f12024fab6"
+        },
+        {
+          "path": "openstl/models/phydnet_model.py",
+          "bytes": 3708,
+          "git_blob": "2de3fd1229f77fed9b4b4108f0be3699948de117",
+          "sha256": "2f05a09ba622ad33c0c651295518060804a7c38eba25cd8304ad35ffc7e4d65b"
+        },
+        {
+          "path": "openstl/models/predrnn_model.py",
+          "bytes": 3491,
+          "git_blob": "7f0f21914d2be90b10d2a660fed4cc445fc825b4",
+          "sha256": "29326a0390b9ba77c3ee17a9ad7876bafae44106f7d003196e119cde8a0ec379"
+        },
+        {
+          "path": "openstl/models/predrnnpp_model.py",
+          "bytes": 3836,
+          "git_blob": "f7783b67ea378e1dd6880970d7d58af63e98f795",
+          "sha256": "2db287e8902a2e19948e5fa8df5d777564742efb898a97fdeda2b33279cbb1a6"
+        },
+        {
+          "path": "openstl/models/predrnnv2_model.py",
+          "bytes": 4981,
+          "git_blob": "7f9c4a334c5e5b8705cb890635886a9c3fbc5d44",
+          "sha256": "7ffb056f51ef9f83a6ba9f20736f931eaaa4c91c8153f45ad56a90fc46cb191d"
+        },
+        {
+          "path": "openstl/models/simvp_model.py",
+          "bytes": 9817,
+          "git_blob": "604687196eefbeeb652973b6cf49cc7351a5d813",
+          "sha256": "1de78c0de74c89131470a3538498e301a9b2c2ca7c2598c9187576a7a60aa46c"
+        },
+        {
+          "path": "openstl/models/swinlstm_model.py",
+          "bytes": 4285,
+          "git_blob": "ea9f7fcb885a053f4f45a6ba6cef4d5c637db48d",
+          "sha256": "bad9b04475ed32298a80abbfc1c1d037a7ea2ef2062c12b578ff33a034e23617"
+        },
+        {
+          "path": "openstl/modules/__init__.py",
+          "bytes": 1800,
+          "git_blob": "b91de7ecc89d51f3464ee7d1344f8d9d4915ddba",
+          "sha256": "e3906b9dc071cf5521e4c0acd85a5aa3e7b22c04395ee20842b464a57c0998a1"
+        },
+        {
+          "path": "openstl/modules/convlstm_modules.py",
+          "bytes": 2466,
+          "git_blob": "a560fc64ff18de3ea45c20888ee5d7f749a0cce6",
+          "sha256": "4a545b9fe104716636183665bee01bdd4ec63f7eb65152906d2f5df6518940c6"
+        },
+        {
+          "path": "openstl/modules/e3dlstm_modules.py",
+          "bytes": 5366,
+          "git_blob": "5430ffe1119cecbab88614ee4a1cad1b140a2893",
+          "sha256": "3d089310897590c45cbbc884d485028c776919288016362aa115ccb05540e86a"
+        },
+        {
+          "path": "openstl/modules/layers/__init__.py",
+          "bytes": 420,
+          "git_blob": "b7835a19fb1507a7b119b24771cb3cbf401919e5",
+          "sha256": "96d6b297660eb04fe448b7f9be78b32bd573aee44771f6179c8570925e2a3c03"
+        },
+        {
+          "path": "openstl/modules/layers/hornet.py",
+          "bytes": 4170,
+          "git_blob": "6acb36ef9f5ce319e5e4af6ccf3b4178b6c7a353",
+          "sha256": "1206dfd9cd479fd06df869697cf6b0f2039d1ebc4e5086e4e8d9cfc10ec03405"
+        },
+        {
+          "path": "openstl/modules/layers/moganet.py",
+          "bytes": 5508,
+          "git_blob": "e861912689ce431ec99b7d0ff9b374efcfed02e0",
+          "sha256": "27991c43e5acce432fa321096982932d8e92f67ab07ab402ce6345cc51ceca8b"
+        },
+        {
+          "path": "openstl/modules/layers/poolformer.py",
+          "bytes": 3325,
+          "git_blob": "9e0dcb99c4f1c8bc58e97c6b3345ee1723b77a42",
+          "sha256": "e06b51a1e9ddcb7c7802ec73ddf3a19af98a5944903e37dfe90434c2186d0613"
+        },
+        {
+          "path": "openstl/modules/layers/uniformer.py",
+          "bytes": 6189,
+          "git_blob": "1088dbd3acd4ca6c5df6fe5d0d53264afc3e5690",
+          "sha256": "66d250d7c3ed7c373f5de975142e37ad970e5096f9fb82273bca320c14fec3a5"
+        },
+        {
+          "path": "openstl/modules/layers/van.py",
+          "bytes": 4105,
+          "git_blob": "44f3b718ce7c23a2568bec692f85dab27cfabb60",
+          "sha256": "0c767653a4140ec9b8d698ffd032a2e5fa722089a883397db7f9a528b163582c"
+        },
+        {
+          "path": "openstl/modules/mau_modules.py",
+          "bytes": 2726,
+          "git_blob": "96ed0cb6553ba0a4a632c787eb3c40514415f817",
+          "sha256": "ad175ade9cb1b41ebde8cf34c5a47aee6fdf3f1781279db00056c9dfaef885d3"
+        },
+        {
+          "path": "openstl/modules/mim_modules.py",
+          "bytes": 8105,
+          "git_blob": "67c006b128b7dd8f8798684b823be7181ddcf8e0",
+          "sha256": "0720427b52cc940a42f8fc0be4a100e5f2eeb33a53c1069389e4821ffb6c26a0"
+        },
+        {
+          "path": "openstl/modules/mmvp_modules.py",
+          "bytes": 16533,
+          "git_blob": "9b6b656dfbf0757e0de107f747c086ec1a4ea7e3",
+          "sha256": "e12ab9052a32175fe73da3fc2fd627a96d82f9ed9baf4456bfb3c65a480560d2"
+        },
+        {
+          "path": "openstl/modules/phydnet_modules.py",
+          "bytes": 16226,
+          "git_blob": "997b40a9d743abff53374f0fb847b773b5210009",
+          "sha256": "1c9ad9b566b337fc40c65eae4afd50c09eba7d5299a7903cee835dba7dd9499a"
+        },
+        {
+          "path": "openstl/modules/predrnn_modules.py",
+          "bytes": 3460,
+          "git_blob": "81290ce4ea3f2bcd33f06384bb8d37b3100a792f",
+          "sha256": "caf10d92f1f66808c762e535e4b06d97aa0867577b4020256c22a8df1ed331ce"
+        },
+        {
+          "path": "openstl/modules/predrnnpp_modules.py",
+          "bytes": 7217,
+          "git_blob": "61637a782b85077ea1889f80ed2feba8b1be889d",
+          "sha256": "dadd8836a8e0c79a1d1f4ff7173790548aaca2961e3b1b3b2d7e01cc04a105cd"
+        },
+        {
+          "path": "openstl/modules/predrnnv2_modules.py",
+          "bytes": 3535,
+          "git_blob": "321489c12ace81bdcb2ea36b5a255caf257c5acd",
+          "sha256": "25adcd6127d548365e6281c3207191f6ae91e0575507460be36f9ab4e14f14da"
+        },
+        {
+          "path": "openstl/modules/simvp_modules.py",
+          "bytes": 21493,
+          "git_blob": "a2a12dc3b9f3ad625c6f61d22c7d2a820af586ed",
+          "sha256": "8ad85f06781db7398374b9ef339bdacf22f74fc7510f153cd2414d85d5bb78e0"
+        },
+        {
+          "path": "openstl/modules/swinlstm_modules.py",
+          "bytes": 13375,
+          "git_blob": "90bfe00d6cf991be0e5a698081b52d7e2b98b645",
+          "sha256": "c393acac7fa8f7da3fa23d264ac93dcf40fa5ef96d377a6d7d80fa904be6684b"
+        },
+        {
+          "path": "openstl/modules/wast_modules.py",
+          "bytes": 23866,
+          "git_blob": "14b1d928cd4252c0ca0f63880576b179bb0e7dca",
+          "sha256": "405ff0e3a117620b523b561706f012faf51a74d42d921d91625260304eb85b11"
+        },
+        {
+          "path": "openstl/utils/__init__.py",
+          "bytes": 1515,
+          "git_blob": "4df5cb88fb4f5884ae4cfb16443631e199d39b62",
+          "sha256": "68876840e5720ed2aa23d8b01d4a40f0e70be871205a1598ee1476d6b3def94d"
+        },
+        {
+          "path": "openstl/utils/callbacks.py",
+          "bytes": 3296,
+          "git_blob": "93620a7d1ca9293faa606519f6a78497bada9437",
+          "sha256": "53ce0f7f3a3991d0bb8a02fa4a7223bb664bf0a2f532a166d5b9188619f6bbd3"
+        },
+        {
+          "path": "openstl/utils/config_utils.py",
+          "bytes": 3978,
+          "git_blob": "b571444916a9650858462cfeea1eea0088144817",
+          "sha256": "af86106a93d32d00421405083e966713859d2b0a4574467403c70e155531b1c2"
+        },
+        {
+          "path": "openstl/utils/main_utils.py",
+          "bytes": 5396,
+          "git_blob": "6374c83170f32dd73788207286ad4b77af5aa806",
+          "sha256": "fd99f6bebf3d43fe55d246eb3901c12bef87cd53633ee27bc630c9a914043cc4"
+        },
+        {
+          "path": "openstl/utils/mmvp_utils.py",
+          "bytes": 5916,
+          "git_blob": "f707c91319e477d65236cc9d159c3641d991019b",
+          "sha256": "a4f0a21b26de8a881229134348519813b913831208fe6262150c737eec773bca"
+        },
+        {
+          "path": "openstl/utils/parser.py",
+          "bytes": 9558,
+          "git_blob": "468704281918de9134ac77c0806040ff0169ca74",
+          "sha256": "0ba2849d1e5b4561897f49c5736c301d014e8c1c761d51b06c741ba1b131f2d9"
+        },
+        {
+          "path": "openstl/utils/prednet_utils.py",
+          "bytes": 2091,
+          "git_blob": "bff7f954c2c2b398e422ba396b7656129f956fc4",
+          "sha256": "403ef4589a6c6bc41fabdc32a9c21d5765c7e197689b3235a135b00e1f7c752c"
+        },
+        {
+          "path": "openstl/utils/predrnn_utils.py",
+          "bytes": 5229,
+          "git_blob": "85e0fd1262ed00907df20a84f8b7484f8072835d",
+          "sha256": "15a9a6516b68d64c752c824de7669d69f7b5d43a1013a7bf67c3f841c1b741c5"
+        },
+        {
+          "path": "openstl/utils/visualization.py",
+          "bytes": 10051,
+          "git_blob": "2ba3778314dfdb9b40166dc834a4136c6fc890d0",
+          "sha256": "9fbfc4b3e3a706e64f3bc4e692c4a8b262669bd1ca64ebe1d0b9b9c3c2c418c9"
+        },
+        {
+          "path": "openstl/version.py",
+          "bytes": 834,
+          "git_blob": "8b78564d642cf36e2d8755f78203a7ad7c1d25c1",
+          "sha256": "ad4761535f1ee8b54ea33287c901c8ad78828869f29f5609f9d0a65fbb0c5f45"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 83,
+          "git_blob": "6da5adea757ffc79ac35e544d4afe85c5f44a90d",
+          "sha256": "c37e28bc3c905d070431a916db84aca95e454968c73a572fa6b076a92f6f36d9"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 4982,
+          "git_blob": "309ac88039c3ed8b1e06b8c202323cec26dd283c",
+          "sha256": "aac37f2655c05fd8b35a98df00ce5790f111c2a1ba1071e8eaacc09363f3b551"
+        }
+      ],
+      "status": "PINNED_SOURCE_RECOVERED",
+      "archive_sha256": "5a2c84487d7d1c6ce1644b51e4c0d4e22dea16b2e0134554e2edc713464b659b"
+    },
+    {
+      "family": "PredFormer",
+      "repository": "yyyujintang/PredFormer",
+      "revision": "a1493c4ade8eed740d7aed11da819e9aa7914c2d",
+      "url": "https://codeload.github.com/yyyujintang/PredFormer/tar.gz/a1493c4ade8eed740d7aed11da819e9aa7914c2d",
+      "tree_sha256": "b451ae3c74e786a6073666f70db793d9c126b576646b939acc6703c5a1a8cb45",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3314,
+          "git_blob": "6dae00459c6b9c49a5a019139ee39b5f4da45443",
+          "sha256": "870764f8e87d77fd8cac93ffb9f36a4bd33cc4831a4ed8c294952a5295cfb270"
+        },
+        {
+          "path": "configs/mmnist/PredFormer.py",
+          "bytes": 522,
+          "git_blob": "9899ca485db33517984207143edb237f9e09038c",
+          "sha256": "c4ad28c0f8c2a812f509377dfddfa5c9e11a353f4b53e5d79ee6ad9916f3a91f"
+        },
+        {
+          "path": "environment.yml",
+          "bytes": 333,
+          "git_blob": "838564e93d389ef7161f5de47c89ff4e8fc51dd3",
+          "sha256": "b4bd822fb95da3147d2e86fc530e430d8331798b47ce935af7b68bfb9e87eb86"
+        },
+        {
+          "path": "openstl/__init__.py",
+          "bytes": 1472,
+          "git_blob": "dff6e85c9d517691134fcc3d754f024290947db5",
+          "sha256": "cd5434ef0ef635a5caaae0f91ae6d5891ccb0b12298499f40566d0e253978ac0"
+        },
+        {
+          "path": "openstl/api/__init__.py",
+          "bytes": 70,
+          "git_blob": "a827e58c4afe9225ef1e3316ba07d22888414c0c",
+          "sha256": "60981001ffab32f23afbd89d1cd4fbacb847b13e71f14d18998d9a33716eb276"
+        },
+        {
+          "path": "openstl/api/train.py",
+          "bytes": 18396,
+          "git_blob": "db3d51f76ecba640ca9d8c5c84074fd540afefb2",
+          "sha256": "a54d7763e972ee91266299ea3b91f693f00086e8312671df62052c08f0f93fcd"
+        },
+        {
+          "path": "openstl/core/__init__.py",
+          "bytes": 565,
+          "git_blob": "6fcb25ed92eeeec71eeed293027dcfe2b932b4e9",
+          "sha256": "be77875e44fc2c2ec0da2b4b7a10b961fe3fb33377769f2f924ffa9a3ca620cb"
+        },
+        {
+          "path": "openstl/core/drop_scheduler.py",
+          "bytes": 1006,
+          "git_blob": "084a51e05ef47327a6de2e8b9743c53ea6d41299",
+          "sha256": "c4b6ccaf842e07010f727f2ee32a0738945a807398bf250548655435fb083e7c"
+        },
+        {
+          "path": "openstl/core/ema_hook.py",
+          "bytes": 13193,
+          "git_blob": "2e6e0224d23ac77276ae3d4f864544ffff40339b",
+          "sha256": "db0c2f0fad4f2b6a63f26324c506b230f7c16f7ab5893cf5d6eb299c9d19e737"
+        },
+        {
+          "path": "openstl/core/hooks.py",
+          "bytes": 4726,
+          "git_blob": "5c016be14fd90af9498cb53193b6a5ad4fc02f5e",
+          "sha256": "e9a8a397b2f907dbcf85760b5d980b4055ae03c87df2de0e4f200d0bc05b2991"
+        },
+        {
+          "path": "openstl/core/metrics.py",
+          "bytes": 8477,
+          "git_blob": "4cc0390f3284c8b83ca0da0b52d4fb4398198cb1",
+          "sha256": "9c5bd4523ac8fe203e47a4cc0de0d48186732317d9f04caf53b4399f81bb14f9"
+        },
+        {
+          "path": "openstl/core/optim_constant.py",
+          "bytes": 244,
+          "git_blob": "8e2be6cd064b88f7edcebb0b4db469fa31d3f1ab",
+          "sha256": "b10dc9febe57ec63922f582def7dec78a24e9fa6892d7e19787bf30eab210153"
+        },
+        {
+          "path": "openstl/core/optim_scheduler.py",
+          "bytes": 7050,
+          "git_blob": "67308718a01dd6bb7707d52460a463a8b78ae62a",
+          "sha256": "28ea5e42d496a6bb3e0732e2bf9449ea89f2a70be7f6ef08a331cf8cca593465"
+        },
+        {
+          "path": "openstl/core/recorder.py",
+          "bytes": 1186,
+          "git_blob": "0380a13b92466b5b40c1108f2175fa15ea490ae6",
+          "sha256": "ab0ec2f37eef47bb5d60b56eedc81d5163acf4e1c53e43fa6fa61a60323d5ed4"
+        },
+        {
+          "path": "openstl/datasets/__init__.py",
+          "bytes": 478,
+          "git_blob": "40251182376c00d66d77cdb88d796c80021839c8",
+          "sha256": "712742b454a6acad2ba8d81b4b59e46ad73a0671d81e3f237989f12896beb090"
+        },
+        {
+          "path": "openstl/datasets/dataloader.py",
+          "bytes": 2861,
+          "git_blob": "add97c397be55341c99df08d3288804a7428826a",
+          "sha256": "aa370d2f20c1f13a58ab2171a76c147c876c6d0eedc9fcdc346f768c237beabe"
+        },
+        {
+          "path": "openstl/datasets/dataloader_human.py",
+          "bytes": 6400,
+          "git_blob": "950a53cbe01fe9c26f82c5b02206a51dff3e0e93",
+          "sha256": "bbb858bfdd6d97cedb647dbfca210a9fce29998c3e63f288c2346c6f2f4cb932"
+        },
+        {
+          "path": "openstl/datasets/dataloader_moving_mnist.py",
+          "bytes": 11932,
+          "git_blob": "7bcd182d1226918802312934e771f0ec582fe0d0",
+          "sha256": "9f1954e170d8abbda7aeaaa064dece1b84b2574b9d67c4520bd0f89ce6860978"
+        },
+        {
+          "path": "openstl/datasets/dataloader_taxibj.py",
+          "bytes": 3605,
+          "git_blob": "5660015e64c18dfdf6a2d1f5a9fc1b532e772f90",
+          "sha256": "69882dee6aca9dd3943ebb23030bf3a1641b5dc2230d850415247196dcad8c71"
+        },
+        {
+          "path": "openstl/datasets/dataloader_weather.py",
+          "bytes": 14252,
+          "git_blob": "9319e07dca8753c7ee452e74a5fbe36074bcc577",
+          "sha256": "17919bc6a7780084117edbf23e12d144706c1f2347bd91e5acf275c8875abc74"
+        },
+        {
+          "path": "openstl/datasets/dataset_constant.py",
+          "bytes": 7696,
+          "git_blob": "e9cfcab1ec08e26c1109719b451e090fcbd7780a",
+          "sha256": "143fb428e290aa6be4531aae65862d20a9692607430ff1ae7cb64b04c69c4095"
+        },
+        {
+          "path": "openstl/datasets/pipelines/__init__.py",
+          "bytes": 26,
+          "git_blob": "7986cdd642998fb0638a81c9ea22615faf8bad0b",
+          "sha256": "fc55f69ff1b3cfda065021eaa10968e1ecf6101b97ce1b831c3a2dfa1d9208c1"
+        },
+        {
+          "path": "openstl/datasets/pipelines/transforms.py",
+          "bytes": 20271,
+          "git_blob": "ed57e96cc24d4c13a7e16c9ba035ce5d6200d298",
+          "sha256": "b1bc6dfb9792ff52b9cbc7d133682189a4f3e7e1b3c83064a45a39443029e383"
+        },
+        {
+          "path": "openstl/datasets/utils.py",
+          "bytes": 10429,
+          "git_blob": "b30897acbe76ce97280989e18a3eab0b2ee8ce03",
+          "sha256": "abf6b5aa2d4c970be5e8985526efbb3515435be3662af10be116177425676755"
+        },
+        {
+          "path": "openstl/methods/PredFormer.py",
+          "bytes": 3933,
+          "git_blob": "b0c931972165ec7c76ed81d0656ad4c31dca087c",
+          "sha256": "61b51cada3b01342dfe43e6ffc73be450df5958a64e66455666871a20d789a54"
+        },
+        {
+          "path": "openstl/methods/__init__.py",
+          "bytes": 131,
+          "git_blob": "4aa28c6c90276a304e5dbe676c6211bb255176fd",
+          "sha256": "4e8ea1a2fae8f9aabede4531b4f28943a6fb9172a3cf75be87a9655b5c835eb5"
+        },
+        {
+          "path": "openstl/methods/base_method.py",
+          "bytes": 10827,
+          "git_blob": "35782f0e5d982fba1e463308adac5ea83456ccbb",
+          "sha256": "54d0b3b995dca89343d1390c362c449ce4f825ce90c0d4243885102d4752c0e4"
+        },
+        {
+          "path": "openstl/models/PredFormer_Binary_ST.py",
+          "bytes": 8038,
+          "git_blob": "ca23d93536840256a1d50d4bcb804f38e3bdbdcd",
+          "sha256": "954a6b9339a64751b15aa465089703881b32be89242de0dcec872663facfa4ea"
+        },
+        {
+          "path": "openstl/models/PredFormer_Binary_TS.py",
+          "bytes": 8071,
+          "git_blob": "cecf54cea91a9fadaf81fb13d87defba44e719dd",
+          "sha256": "1ea7247cbfe74b6a86936c932872f663dab39e4df4d90d9c242f18a9dec1c735"
+        },
+        {
+          "path": "openstl/models/PredFormer_FacST.py",
+          "bytes": 7368,
+          "git_blob": "c36bef6cd4137f1180f5fb64d087d07611bcc3a6",
+          "sha256": "17514d26ca79ebc00459299e6e96df031c6310488df920cf90aa9f06ea386521"
+        },
+        {
+          "path": "openstl/models/PredFormer_FacTS.py",
+          "bytes": 7412,
+          "git_blob": "196cb08d044c031c82999982b2827abff0f15c32",
+          "sha256": "6bec8086cd9ab7a40c3273db3729258c1360d4039114c82865bea24c091a441e"
+        },
+        {
+          "path": "openstl/models/PredFormer_FullAttention.py",
+          "bytes": 6910,
+          "git_blob": "d55589b692d32aac10c632d5867fcea6ff4b556a",
+          "sha256": "3e249a70c40b61a41c85d29f7b5111d31261057f87c9f83ee6555dcaa2d47f67"
+        },
+        {
+          "path": "openstl/models/PredFormer_Quadruplet_STTS.py",
+          "bytes": 9063,
+          "git_blob": "1115381fc339d35760febaa9447e254b1f88021e",
+          "sha256": "bce90ba7528a11d59b9a37bfa0b5530de1c215154555b99aa0f2913bf6070c9e"
+        },
+        {
+          "path": "openstl/models/PredFormer_Quadruplet_TSST.py",
+          "bytes": 9020,
+          "git_blob": "55af0dbf3fec9a63ea8292640f9ef3462586968c",
+          "sha256": "eeca5f0bff6e88e412b255d7d00a26bcd4a1b26c9de17b1963b2a19492425a9d"
+        },
+        {
+          "path": "openstl/models/PredFormer_Triplet_STS.py",
+          "bytes": 8544,
+          "git_blob": "62d4f66ec20316087ee5395834313abf0d569277",
+          "sha256": "9dbcbb02cf7bb2bdd067eca7a27a05d61d68472c336ac8a5790355db13d08485"
+        },
+        {
+          "path": "openstl/models/PredFormer_Triplet_TST.py",
+          "bytes": 8655,
+          "git_blob": "e82d05ff84e68922403c9b79021c5641e71aa21c",
+          "sha256": "eed03cfe4ff3a37464552b802e88b3df7837b5b80380829e33e3d643493de25a"
+        },
+        {
+          "path": "openstl/models/__init__.py",
+          "bytes": 524,
+          "git_blob": "fe17c78f88c71a283a8262bd5dbe98c1345199b2",
+          "sha256": "8ee854f7c5892c888edc51beb14238060d69af10eeb4b2b4f130d991502faae3"
+        },
+        {
+          "path": "openstl/modules/PredFormer_modules.py",
+          "bytes": 1750,
+          "git_blob": "9007bba7fb3c1e276948492797e9d6474bb956cf",
+          "sha256": "ff4422358cf2099ddd3db366ec781b2ac2e52f5540c8b04afa21ed6662e6962f"
+        },
+        {
+          "path": "openstl/modules/__init__.py",
+          "bytes": 118,
+          "git_blob": "6cd4d8df53f8d58cf80bef7d6e19bd42a5744198",
+          "sha256": "684a901fe4e9017b42570255221f924189796a58a52d33f9e87a8fa48c022004"
+        },
+        {
+          "path": "openstl/utils/__init__.py",
+          "bytes": 1583,
+          "git_blob": "6b225f6d6727a82e564e3bf77100a7e9a7c0ea8b",
+          "sha256": "42b089f75183fd51700257f528719f01598902c8f22ae0d64956f2020873ae9a"
+        },
+        {
+          "path": "openstl/utils/collect.py",
+          "bytes": 7700,
+          "git_blob": "a6ea3b903233e68c90401503512806ebb2bf8b73",
+          "sha256": "8f6889f12e4e678b4e5c4c9f4e1bdeb0a993a26acf0745e9e344f449077ac725"
+        },
+        {
+          "path": "openstl/utils/config_utils.py",
+          "bytes": 3978,
+          "git_blob": "b571444916a9650858462cfeea1eea0088144817",
+          "sha256": "af86106a93d32d00421405083e966713859d2b0a4574467403c70e155531b1c2"
+        },
+        {
+          "path": "openstl/utils/main_utils.py",
+          "bytes": 10872,
+          "git_blob": "116c6449fb3259cdae9aab1a18abfa19ceb955a5",
+          "sha256": "d45a1f707176ab93a9cf69ec61e39b562f0ab93ddd984501ae3126eb4807bdd5"
+        },
+        {
+          "path": "openstl/utils/parser.py",
+          "bytes": 12555,
+          "git_blob": "61a5f709473515d544116b6552e3d0397c7716a0",
+          "sha256": "f0f68e22f3404b49d450d55de17442c4d7acb46426ccd86e74ab7ecd28613280"
+        },
+        {
+          "path": "openstl/utils/progressbar.py",
+          "bytes": 10078,
+          "git_blob": "01aeb38f1ccb1a2aa17d329ad0c2c72dbbd82e34",
+          "sha256": "13a56f2fd4f62dff302a4176a1c0c63ef244551a903b58581f6f92e07b1d4256"
+        },
+        {
+          "path": "openstl/utils/visualization.py",
+          "bytes": 14316,
+          "git_blob": "d6a0214f1fbdbf1960d327d9a841c32846c454e5",
+          "sha256": "4b58f5092256555d0def857415c74158ce604d2e114c0f2acb48063739871dc4"
+        },
+        {
+          "path": "openstl/version.py",
+          "bytes": 783,
+          "git_blob": "ce42ea5dc25af52a21fc1511b6cfec78df918cf1",
+          "sha256": "edbc2f9646f1034d37f772f2df97ce56a2786afcc8230dd8bc81417ad5ae4ca6"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 83,
+          "git_blob": "6da5adea757ffc79ac35e544d4afe85c5f44a90d",
+          "sha256": "c37e28bc3c905d070431a916db84aca95e454968c73a572fa6b076a92f6f36d9"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 4982,
+          "git_blob": "309ac88039c3ed8b1e06b8c202323cec26dd283c",
+          "sha256": "aac37f2655c05fd8b35a98df00ce5790f111c2a1ba1071e8eaacc09363f3b551"
+        }
+      ],
+      "status": "PINNED_SOURCE_RECOVERED",
+      "archive_sha256": "f5b619574dcdf427954347a0dc632d1f8bd4505b85e439e798ed2a2544377c15"
+    }
+  ]
+}

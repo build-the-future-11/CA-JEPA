@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "same-host test, coverage, lint and type verification",
+  "verified_at_utc": "2026-12-20T05:16:29.610274+00:00",
+  "source_revision": "2c559d2bf94678fa32c8bcaa2ecbf09c1d20e38b",
+  "tests": {
+    "passed": 441,
+    "failed": 0,
+    "seconds": 72.83
+  },
+  "coverage": {
+    "percent": 84.07508325764456,
+    "rounded_percent": 84,
+    "threshold": 80
+  },
+  "ruff_source_wide": "passed",
+  "mypy": {
+    "status": "passed",
+    "files": 40
+  },
+  "transcript_sha256": {
+    "pytest.log": "7c65a0202ae69f1b0429f95164c0ec4c2404c0b1e0ddb04d5647427943e48d75",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "mypy.log": "ecc16c0564b42e826048bd3cc3026ed6f52b5dc94d3419716c4a1f1ab458ac8d",
+    "coverage.json": "c09a1416a62280f95d33a20f4cac79067182598532a91bbd173a98cf594038cd"
+  },
+  "truth_boundary": "Engineering verification only; no new scientific fit, independent restore, outcome opening, or efficacy claim."
+}

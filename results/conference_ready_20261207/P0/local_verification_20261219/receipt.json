@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task": "local_engineering_verification_refresh",
+  "status": "passed",
+  "verified_at_utc": "2026-12-19T13:58:28Z",
+  "source_revision_verified": "2cbd6d686647a4bf72c37bf5e94d10350e9124fc",
+  "environment": {
+    "python": "3.11.15",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "1.20.2",
+    "coverage": "7.17.5",
+    "environment_creation": "UV_CACHE_DIR=/tmp/ca-jepa-uv-cache VIRTUAL_ENV=.venv uv sync --frozen --all-extras --active"
+  },
+  "bindings": {
+    "uv_lock_sha256": "55520307426734ab7b3a68618b619048f8111caec60cb77e3c81567721e65a99",
+    "pyproject_sha256": "798fa5580a06c1bff99c1a147cde4c6ffd25efa0361af50e8dc289e02236e161",
+    "ledger_sha256": "133f49376ba22a3c0d66467f4cd02a565129ce155b64b4b904d4e5af698b6d94"
+  },
+  "checks": {
+    "full_pytest": {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m coverage run -m pytest -q",
+      "passed": 441,
+      "failed": 0,
+      "duration_seconds": 183.47
+    },
+    "coverage": {
+      "command": ".venv/bin/coverage report --fail-under=80",
+      "combined_statement_branch_percent": 84,
+      "threshold_percent": 80,
+      "passed": true
+    },
+    "ruff_source_wide": {
+      "command": ".venv/bin/ruff check src tests experiments",
+      "passed": true
+    },
+    "ruff_ci_scoped": {
+      "description": "All additional file-scoped Ruff commands from .github/workflows/tests.yml",
+      "passed": true
+    },
+    "mypy": {
+      "command": ".venv/bin/mypy src/ca_jepa",
+      "source_files": 40,
+      "issues": 0,
+      "passed": true
+    },
+    "ci_protocol_qualifications": {
+      "p1_model_registry": "passed",
+      "p2_spatial_control": "passed",
+      "p4_mass_parity": "passed",
+      "p5_segmentation_architectures": "passed",
+      "p2_protocol_freeze_replay": "passed",
+      "p5_protocol_freeze_replay": "passed",
+      "outer_or_stress_outcomes_opened": false,
+      "dispatch_admitted": false
+    },
+    "repository_integrity_audit": {
+      "command": ".venv/bin/python scripts/audit_repository.py",
+      "status": "passed",
+      "problems": [],
+      "verified_training_receipts": 485,
+      "usable_non_smoke_training_runs": 459,
+      "missing_declared_runs": 0,
+      "all_declared_jobs_resolved": true,
+      "all_declared_jobs_successful": false
+    }
+  },
+  "truth_boundary": "Same-host engineering, protocol, and artifact-integrity verification only. This is not P0.11 independent restoration, scientific efficacy, protected confirmation, conference readiness, release approval, or publication evidence. Retained failed jobs remain failed."
+}

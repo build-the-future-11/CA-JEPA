@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-07T00:00:00+05:30",
+  "status": "passed_focused_validation",
+  "tasks": {
+    "P0.06": {"status": "passed", "evidence": ["src/ca_jepa/study_runtime.py", "scripts/freeze_study.py", "tests/test_study_runtime.py"]},
+    "P0.07": {"status": "passed", "evidence": ["src/ca_jepa/study_runtime.py", "scripts/run_study_matrix.py", "tests/test_study_runtime.py"]},
+    "P0.08": {"status": "passed", "evidence": ["scripts/reconcile_study.py", "scripts/package_study.py", "tests/test_study_runtime.py"]},
+    "P0.09": {"status": "passed_with_external_blocks_preserved", "evidence": ["data_registry/cards/index.json"]},
+    "P0.10": {
+      "status": "passed",
+      "evidence": ["configs/distribution_policy.json", "src/ca_jepa/distribution.py", "tests/test_distribution.py", "results/conference_ready_20261207/P0/public_distribution_v2_final_audit.json"],
+      "public_distribution": {"files": 809, "bytes": 110350811, "audit_problems": 0, "generated_cache_files": 0}
+    }
+  },
+  "focused_test_result": "6 passed",
+  "lint_result": "All checks passed",
+  "truth_boundary": "This receipt establishes focused engineering validation only. It is not a scientific result, a full-suite receipt, a hosted-CI receipt, or an independent restoration."
+}
