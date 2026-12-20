@@ -1,0 +1,11 @@
+\begin{tabular}{llrrrr}
+\toprule
+Evaluation & Candidate & Units & Candidate MAE & Numerical MAE & $\Delta$ \\
+\midrule
+GigaDB nested & Learned anatomy & 28 & 0.087489 & 0.115506 & -0.028017 \\
+HUVEC frozen transfer & Learned anatomy & 11 & 0.094036 & 0.075718 & +0.018318 \\
+GigaDB fixed rule & Exponential fallback & 28 & 0.052551 & 0.115506 & -0.062955 \\
+HUVEC post-failure & Exponential fallback & 11 & 0.050643 & 0.075718 & -0.025075 \\
+SKOV-3 no-retuning & Exponential fallback & 6 & 0.082480 & 0.068849 & +0.013631 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,156 @@
+\section{Raw-image automation: design and implementation}
+\label{sec:automation}
+The 3 December extension prioritizes the complete path from two raw prefix
+images to future occupancy. Reviewed masks remain a component diagnostic, but
+the automatic system must estimate its own masks and areas. We declare a
+factorial source-trained study, a segmentation-only external challenge, and a
+complete six-case forecast audit. All earlier favorable, negative, superseded,
+and incomplete studies remain separate evidence. This extension does not create
+an untouched biological cohort.
+
+\subsection{A compact, acquisition-balanced segmentation study}
+All four arms use the same 29,777-parameter two-level U-Net, 128-pixel inputs,
+AdamW learning rate 0.002, weight decay $10^{-4}$, gradient clipping at one,
+batch size 24, and 12 epochs. Initializations are 11, 23, and 37, yielding 12
+declared fits. The HUVEC fitting and validation acquisition IDs are fixed to the
+earlier v4 partition; changing a seed does not change the data split. SKOV-3 and
+BBBC labels never enter fitting, checkpoint selection, or threshold selection.
+The full-factor arm and seed 11 are declared primary before new scoring; all
+seeds and factor removals are reported. Seeds quantify fitting sensitivity,
+not additional biological replication.
+
+The common training repair gives frame $i$ from acquisition $g$ weight
+$w_i=N/(G n_g)$, where $N$ is the number of fitting frames, $G$ the number of
+fitting acquisitions, and $n_g$ that acquisition's frame count. With uniformly
+shuffled minibatches this targets an acquisition-balanced expected objective.
+The earlier frame-balanced objective overrepresented acquisitions with more
+frames. The earlier checkpoint-selection code also averaged validation batches;
+the new selection explicitly weights frames by acquisition. These common
+repairs are not factorial factors and cannot be attributed specifically to
+either new factor.
+
+For pixel probabilities $p$ and binary wound-gap mask $y$, the per-image loss is
+\begin{equation}
+ L(p,y)=\operatorname{BCE}(p,y)+1-
+ \frac{2\sum_j p_jy_j+1}{\sum_jp_j+\sum_jy_j+1}
+ +\lambda_A\left|\overline p-\overline y\right|.
+\end{equation}
+The two factors are $\lambda_A\in\{0,1\}$ and robust photometry/resolution
+augmentation on or off. All arms retain paired D4 geometry, gamma, gain, bias,
+and noise augmentation. The robust factor adds per-image planar illumination
+with slopes sampled uniformly from $[-0.6,0.6]$, gain floored at 0.2, and, with
+probability one half, antialiased downsampling to a sampled size between half
+and full resolution followed by upsampling. Targets retain their geometry.
+The augmentation cannot reconstruct information lost by downsampling; its
+effect must be measured. A separate random-number stream ensures that enabling
+this factor does not change the common geometric minibatch schedule.
+
+Every arm chooses the minimum acquisition-balanced validation objective using
+base segmentation loss plus soft area error. After eight-view D4 averaging,
+thresholds in $\{0.35,0.50,0.65,0.80\}$ and minimum-gap fractions in
+$\{0,0.02,0.05\}$ are selected by acquisition-mean $1-\mathrm{Dice}$ plus absolute
+area-fraction error. Thus each fit has 12 postprocessing trials. Source
+validation also supplies the 95th-percentile uncertainty and disagreement
+limits; fragmentation above eight components rejects an image. Validation
+scores are selection diagnostics, not independent test estimates. The v4
+checkpoint is a historical reference with a different schedule, selection grid,
+and objective; the matched four-arm comparison carries the factor claims.
+
+An initial CPU attempt was interrupted for an engineering acceleration change
+before completing a fit; its training history is retained. A five-step local
+Apple-GPU qualification recorded finite gradients, approximately 0.83 seconds
+per step, and 1.05 GiB driver allocation at the observation point. Strict
+deterministic backward execution failed because an MPS accumulation operation
+lacks a deterministic implementation. The replacement full matrix uses fixed
+seeds with that warning retained, not a promise of bitwise refitting. Checkpoint
+inference is reloaded and compared on CPU. This is same-host engineering
+verification, not independent reproduction.
+
+\subsection{Additional segmentation data and measurement sensitivity}
+We add 56 image/manual-mask pairs from three BBBC019v2 subsets: TScratch (24),
+Melanoma (20), and HEK293 (12) \cite{bbbc019,zaritskyseg}. Cell-foreground masks
+are inverted to wound-gap masks. Pairing uses exact stems and dimensions; ZIP
+CRCs, raw-file hashes, and decoded-image duplicates are checked. There are 31
+alternate annotations in the acquired archives; these provide paired
+measurement sensitivity and do not increase sample size. No exact raw-file
+match to the HUVEC/SKOV-3 manifest was found. Near duplicates across differently
+encoded datasets and biological parentage remain unresolved. These are
+segmentation transfer images, not an admitted longitudinal forecasting cohort.
+Subset-level image averages are descriptive; no confidence interval treats
+these images as independent biological units.
+
+\subsection{Efficient causal shape projection and ablations}
+The compact candidate separates projected wound mass from spatial allocation.
+Let $h=(T-t_2)/(t_2-t_1)$, $r=\min(0,(A_2-A_1)/A_2)$ for $A_2>0$, and
+\begin{equation}
+ d_\phi(h)=\begin{cases}
+ h,&\phi=1,\\
+ \phi(1-\phi^h)/(1-\phi),&0<\phi<1.
+ \end{cases}\qquad
+ f=\operatorname{clip}_{[0,1]}[1+d_\phi(h)r].
+\end{equation}
+For last binary mask $M$, $E(M,f)$ retains the deepest wound pixels until mass
+$f\sum M$ remains, sharing a fractional occupancy across all tied distances.
+The candidate is
+\begin{equation}
+ \widehat M=\omega E(M,f)+(1-\omega)fM.
+\end{equation}
+It conserves this projected mass, never creates support outside $M$, and returns
+zero for a closed last wound. It assumes nonincreasing closure and cannot model
+reopening, expansion, or unobserved support; these are structural limitations,
+not errors repaired by more tuning. It is an occupancy prior, not a mechanistic
+cell-density law or a probabilistic uncertainty model.
+
+The fixed grid $\phi\in\{0.5,0.8,0.95,1\}$ and
+$\omega\in\{0,0.5,1\}$ has 12 candidates. Five acquisition-held-out source folds
+select using only the remaining GigaDB/HUVEC acquisitions, giving equal weight
+to the two source domains and then to acquisitions within each domain. The
+all-source choice is applied to the six previously exposed SKOV-3 cases.
+Selection does not fit any image encoder or target-dependent transform. Removing
+geometry or damping holds the other selected value fixed. Uniform-full-image
+and four-column spatial-shift controls preserve forecast mass. Additional
+leave-one-source-domain-out selection tests sensitivity to domain pooling.
+All rules and all outcomes are reported; a failed new parameterization is not
+silently replaced by a favorable target-specific winner.
+
+We also remove reflected padding from the historical signed-distance
+calculation. For any interior query, a reflected sample cannot be closer than
+its original sample coordinate-wise; hence the unpadded transform has the same
+nearest distance for mixed masks. Constant masks retain explicit sentinel
+handling. This removes the ninefold expanded grid at 256 pixels. Exhaustive
+small-mask tests and all 408 historical case/rule outputs check exact
+equivalence. The new mass allocator uses partial selection rather than sorting
+all distances. Accuracy and engineering speed are evaluated separately.
+
+\subsection{End-to-end testing and failure-aware diagnostics}
+All 12 raw SKOV-3 prefix frames enter the six existing 0/24-to-48-hour forecasts.
+The primary automatic front uses only predicted masks and their areas; accepted
+fully closed prefixes issue an empty forecast without division by zero. A
+historical numerical/hybrid pathway remains a separate comparator with its
+original positive-initial-area requirement and historical time-feature mapping.
+The reference-area hybrid isolates segmentation shape from area measurement;
+its access to reviewed area prevents it from being called fully automatic.
+
+The seven frozen input conditions are identity, gamma 0.7, planar illumination,
+64- and 96-pixel downsampling, 90-degree rotation restored before scoring, and
+10\% crop with median padding. Targets stay fixed. These are sensitivities to
+input corruption, not observations at new horizons or new biological samples.
+Every failed prefix yields an explicit case failure for the corresponding
+pipeline; conditional scores never replace the all-case denominator.
+
+For a finite occupancy prediction $P$ and target $Y$, the primary loss is
+$\ell=\overline{|P-Y|}$. We additionally report absolute mass error
+$|\overline P-\overline Y|$ and centered spatial error
+$\overline{|(P-\overline P)-(Y-\overline Y)|}$. Mass error is bounded above by
+primary MAE, but these two diagnostics do not add to MAE. For a failed case,
+the bounded operational loss remains in $[0,1]$; assigning its lower and upper
+limits and then averaging within acquisitions gives identification bounds for
+all-case risk. These are not predictive intervals or imputed performance.
+
+For complete paired predictions we report acquisition differences, the fraction
+harmed by more than 0.01, mean excess harm, and the mean of the largest
+$\lceil0.2G\rceil$ acquisition differences. The 0.01 threshold is descriptive
+here and is not an independently justified clinical margin. These transparent
+diagnostics are not claimed as new validated metrics or a composite ranking
+score. Resampling acquisition IDs cannot establish independence of unknown
+biological parents, and training seeds are never resampled as biological units.

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "problems": [],
+  "verified_training_receipts": 485,
+  "usable_non_smoke_training_runs": 459,
+  "missing_declared_runs": 0,
+  "all_declared_jobs_resolved": true,
+  "all_declared_jobs_successful": false,
+  "audit_sha256": "5748a2b87d5a5a7caaab26d097ad386a82a8eb9850371e592a54ed2ec780e9dc",
+  "audit_path": "output/integrity_audit.json",
+  "scope": "Retained repository research-artifact integrity; manuscript separately generated and visually checked",
+  "truth_boundary": "Resolved attempts include retained failures. This audit does not certify completion of unexecuted P1-P8 protocols."
+}

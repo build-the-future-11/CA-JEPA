@@ -1,5 +1,20 @@
 # CA-JEPA
 
+**20 December consolidated development manuscript:** the
+[26-page paper](output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf) now
+integrates the historical area, shape, and raw-image experiments with all five
+completed QPI pretraining seeds and the terminal P3 transfer failure. The
+[editable TeX](manuscript/evidence_20261220/main.tex),
+[evidence-bound generator](scripts/build_evidence_paper.py), and
+[delivery and reproduction notes](docs/PAPER_AND_CODE_DELIVERY_20261220.md)
+retain the distinction between completed, failed, and unexecuted studies.
+Fresh local verification passes 441 tests at 84% aggregate statement/branch
+coverage, plus Ruff and mypy. This is a development paper: the full experimental
+program remains incomplete (24 passed, 49 planned, 11 externally blocked,
+and one failed ledger task). No new scientific fit or outer outcome opening
+is claimed by this manuscript revision. The existing draft PR is
+[PR #1](https://github.com/build-the-future-11/CA-JEPA/pull/1).
+
 **14 December terminal P3 transfer result:** the immutable first P3.05 transfer
 slot reached terminal negative execution evidence. Private Kaggle version 1
 failed before training because the attached dataset was not visible at the

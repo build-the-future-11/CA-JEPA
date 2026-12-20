@@ -1,0 +1,10 @@
+{
+  "status": "verified_paper_delivery",
+  "pages": 26,
+  "pdf": "output/pdf/CA_JEPA_Consolidated_Development_20261220.pdf",
+  "pdf_sha256": "61bd9ceed53260363d7738ae51ad9f983726a900ef8bd9755e555c67adfd8eb6",
+  "tex_archive": "output/paper/CA_JEPA_Consolidated_Development_20261220_TeX.zip",
+  "tex_archive_sha256": "a541c43f5519863f58e448e8ea8a66fd95d731dd20e20bfc2b120faa49b66c71",
+  "tex_members": 26,
+  "scientific_program_complete": false
+}
